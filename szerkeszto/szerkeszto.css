@@ -179,3 +179,5 @@ dialog.beillesztes{max-width:460px}
 .pipalista label{display:grid;grid-template-columns:20px 120px 1fr;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #f0eee8;cursor:pointer}
 .pipalista input{width:auto}
 .pipalista .pe{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.vt-sor.all>.vt-ikon{width:30px;height:30px}
