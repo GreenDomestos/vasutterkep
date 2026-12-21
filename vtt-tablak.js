@@ -23,6 +23,11 @@
         const vonalSorrend = new Map(vonalak.map((v, i) => [v.vonal_szam, i]));
         const vonal = new Map(vonalak.map(v => [v.vonal_szam, v]));
 
+        // Az üres építés / nyitás a vonal alapértékét követi (adatok/MODSZERTAN.md 3.2)
+        szakaszok.forEach(s => ['epites_kezdete', 'nyitas'].forEach(m => {
+            if (ures(s[m]) && vonal.get(s.vonal_szam) && !ures(vonal.get(s.vonal_szam)[m])) s[m] = vonal.get(s.vonal_szam)[m];
+        }));
+
         szakaszByKey.clear();
         const szakaszokVonalon = new Map();
         szakaszok.forEach(s => {
@@ -67,6 +72,7 @@
                 vonal_zar: r.vonal_zar || '',
                 allomas_koodrinata_szelesseg: a.szelesseg || '',
                 allomas_koodrinata_hosszusag: a.hosszusag || '',
+                allomas_koordinata_becsult: a.koordinata_becsult || '',
                 allomas_megjegyzes: a.megjegyzes || '',
                 allomas_alternativ_nevek: a.alternativ_nevek || '',
                 allomas_tipus: a.tipus || '',
@@ -106,9 +112,10 @@
 
     const eredetiStatus = getSegmentStatus;
     window.getSegmentStatus = function (meta, t) {
-        const sajat = meta.szakasz && (meta.szakaszBezarasok.length || meta.szakaszElbontas !== Infinity);
-        if (!sajat) return eredetiStatus(meta, t);
-        if (isSegmentOmitted(meta, t)) return 'none';
+        // A szakasztábla a mérvadó (MODSZERTAN 5.3): a pálya állapota csak a szakasz saját dátumaiból jön,
+        // az állomás bezárása nem zárja le a pályát, ezért a bezárt állomást áthidaló vonalra sincs szükség.
+        if (meta.isBridge && szakaszByKey.size) return 'none';
+        if (!meta.szakasz) return eredetiStatus(meta, t);
         if (t < meta.maxOpen) {
             if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
             return 'none';

@@ -63,6 +63,8 @@ Ha a szerkesztőfelület, a térkép vagy egy szkript mást csinál, mint ami it
 
 Egy állomás több vonalon is szerepelhet (pl. Budapest-Keleti), de az `allomasok` táblában csak egyszer van. Egy vonal állomássorrendjét a `vonal_allomasok` adja meg, a szakaszok ebből a sorrendből következnek: az 1. és a 2. állomás közti szakasz, a 2. és a 3. közti, és így tovább.
 
+**Közös pálya.** Ha ugyanaz az állomáspár több vonalon is szerepel (pl. Budapest-Déli–Budapest-Kelenföld az 1-es, a 30-as és a 40-es vonalon), az egyetlen fizikai pálya. Ilyenkor a `szakaszok` táblában vonalanként külön sor van, de **az adataik azonosak**: a nyitás, az építés, a villamosítás, a bezárás, az elbontás, a forrás és az ellenőrzési adatok. Ha valaki az egyiket átírja, a szerkesztő a többit is átírja. A csoportot mindig az állomáspár adja, iránytól függetlenül, külön azonosító nincs. Kivételt, vagyis egy vonal saját, eltérő adatát csak kézzel lehet beállítani a `kulon_adat = igen` jelöléssel. A `megjegyzes` vonalanként külön marad.
+
 ---
 
 ## 3. Mezők táblánként
@@ -77,6 +79,7 @@ A táblázatokban a **Kötelező** oszlop jelentése: **igen** = enélkül a sor
 | `nev` | igen | A mai (vagy utolsó) hivatalos név. | `Budapest-Keleti` |
 | `alternativ_nevek` | nem | Korábbi és más nyelvű nevek, vesszővel elválasztva. Ha ismert, zárójelben az időszak. | `Budapest központi pályaudvar (1884–1892)` |
 | `tipus` | igen | Zárt lista, lásd [4.6](#46-zárt-listák). Mindig a legutolsó működő állapot típusa. | `megállóhely` |
+| `koordinata_becsult` | nem | `igen`, ha a hely nem mért, hanem a vonal két legközelebbi ismert szomszédja között, egyenlő távolságra becsült. A térkép négyzetes jellel mutatja. Pontos hely megadásakor törölni kell. | `igen` |
 | `uzemelteto` ⏳ | nem | Ha nem a MÁV: `GySEV`, magánvasút neve stb. | `GySEV` |
 | `szelesseg`, `hosszusag` | igen | WGS84 koordináta, tizedesponttal, legalább 5 tizedesjegy. Az épület / a peron közepe. | `47.500332`, `19.082716` |
 | `allomas_epites` | nem | Az állomás építésének kezdete, ha eltér a vonalétól. | `1882.` |
@@ -93,9 +96,11 @@ A táblázatokban a **Kötelező** oszlop jelentése: **igen** = enélkül a sor
 |---|---|---|---|
 | `vonal_szam` | igen | A vonal száma, ahogy a forrás használja. Betű is lehet benne. | `1`, `8a` |
 | `vonal_nev` | igen | A vonal neve a számmal együtt, végpontokkal. | `1 Budapest - Hegyeshalom - Bruck-Királyhida` |
+| `nyomtav` | nem | A vonal nyomtávja: `normál (1435)`, `keskeny (1000)`, `keskeny (760)`, `keskeny (600)`, `széles (1520)`, `egyéb`. Üres = normál. | |
+| `epites_kezdete`, `nyitas` | nem | A vonal szakaszainak **alapértéke**. Ami a szakaszon üres, azt a vonal értékét követi (öröklés); ha a szakaszon van érték, az a felülírás. Egy vonal alapértékét tehát egyszer, a vonalnál kell megadni, és nem kell minden szakaszra kiírni. Kivétel: a közös pályás szakaszok (lásd [2. fejezet](#2-a-négy-tábla-és-kapcsolataik)) kiírva maradnak, mert azokat több vonal osztja, és ott a vonalak értéke eltérhet. | `1884.07.15.` |
 | `wikipedia_vonal_szam`, `wikipedia_vonal_nev` | nem | A mai MÁV-szám és a Wikipédia-cikk címe. | `1`, `Budapest–Hegyeshalom–Rajka-vasútvonal` |
 
-A vonalnak nincs saját nyitási dátuma: azt a szakaszai adják. „A vonal nyitása” = a legkorábbi szakasz nyitása, „a vonal teljes átadása” = a legkésőbbi.
+A térkép és az ellenőrzés a szakasz **tényleges** értékét használja: a szakasz saját értékét, ha van, különben a vonalét. „A vonal nyitása” a panelen = a legkorábbi szakasz nyitása, „a vonal teljes átadása” = a legkésőbbi.
 
 ### 3.3 `vonal_allomasok`
 
@@ -107,7 +112,8 @@ A vonalnak nincs saját nyitási dátuma: azt a szakaszai adják. „A vonal nyi
 | `allomas_nev` | nem | Csak olvashatóság miatt, a szerkesztő magától tölti ki. Ha eltér az `allomasok.nev`-től, az `allomasok` érvényes. |
 | `allomas_nyitas_ezen_a_vonalon` | nem | Ha az állomás ezen a vonalon később kezdett kiszolgálni, mint maga az állomás megnyílt (pl. csatlakozó vonal). |
 | `bezarasok` ⏳ (most: `bezaras_intervallum`) | nem | Időszakok, amikor **ezen a vonalon** nem állnak meg itt a vonatok, de a pálya járható. |
-| `alternativ_nyomvonalon` | nem | `igen`, ha az állomás egy régi vagy kerülő nyomvonalon van (pl. „Biatorbágy régi”). Átállás után a szakasz `nyomvonal` mezőjébe kerül. |
+| ~~`villamositas`~~ | – | Törölve. A villamosítás csak a szakaszon van (`szakaszok.villamositas`). |
+| `alternativ_nyomvonalon` | nem | `igen`, ha az állomás egy régi vagy kerülő nyomvonalon van (pl. „Biatorbágy régi”). A kezelése még nincs kidolgozva, lásd [3.5](#35-alternatív-nyomvonal). |
 | `vonal_zar` | nem | `igen, DÁTUM`, ha a vonal itt végződik egy adott időponttól (pl. határlezárás). Átállás után a túloldali szakasz bezárása lesz belőle. |
 
 ### 3.4 `szakaszok`
@@ -119,15 +125,19 @@ A vonalnak nincs saját nyitási dátuma: azt a szakaszai adják. „A vonal nyi
 | `honnan_id`, `hova_id` | igen | A két végpont; a `vonal_allomasok` szerint szomszédosnak kell lenniük. | `bukf`, `koer` |
 | `honnan`, `hova` | nem | A nevek, csak olvashatóság miatt. | |
 | `tervezes` ⏳ | nem | Az első hivatalos terv vagy engedély dátuma. Csak akkor, ha a térképen tervezettként is meg kell jelennie. | `1880.` |
-| `epites_kezdete` | ha van | Az építés kezdete (első kapavágás). Üres = a térkép a nyitás előtti 12 hónapot veszi. | `1882.` |
-| `nyitas` | igen | A forgalom megindulása. | `1884.07.15.` |
+| `epites_kezdete` | ha van | Az építés kezdete (első kapavágás). Üres = a vonal alapértékét követi; ha a vonalnak sincs, a térkép a nyitás előtti 12 hónapot veszi. Csak akkor írd ide, ha eltér a vonaltól. | `1882.` |
+| `nyitas` | igen | A forgalom megindulása. Üres = a vonal alapértékét követi. Csak akkor írd ide, ha eltér a vonaltól (vagy a szakasz közös pályás). | `1884.07.15.` |
 | `villamositas` ⏳ | ha van | A villamos üzem kezdete. Üres = nem villamosított. | `1932.09.12.` |
 | `bezarasok` ⏳ | ha van | Időszakok, amikor a pályán nincs forgalom (szünetel), lásd [4.3](#43-időszakok). | `2009.12.13. - 2010.12.12.` |
 | `elbontas` ⏳ | ha van | A sínek felszedése. Ettől kezdve a pálya „elbontott”. | `1972.` |
-| `nyomvonal` ⏳ | nem | `régi`, ha a szakaszt később új nyomvonal váltotta. | |
+| `kulon_adat` | nem | `igen`, ha ez a sor kézzel le van választva a közös pályáról, és saját adatot tart (lásd [2. fejezet](#2-a-négy-tábla-és-kapcsolataik)). Üres = a közös adatot követi. | |
 | `megjegyzes` | nem | Szabad szöveg. A szétbontáskor ide kerültek a gyanús esetek; javítás után törölhető. | |
 | `forras` ⏳ | igen | Lásd [6.1](#61-forrásmegjelölés). | |
 | `ellenorzes_allapot`, `ellenorizte`, `modositva` ⏳ | igen | Lásd [7.2](#72-ellenőrzési-állapotok). | |
+
+### 3.5 Alternatív nyomvonal
+
+Előfordul, hogy egy vonal egy része új nyomvonalra kerül, és az új pálya kihagy egy régi állomást. Ennek a leírása **még nincs eldöntve**, mert az alternatív nyomvonalak többnyire csak egy ideig működtek, és ezt a mostani modell még nem kezeli jól. Addig a régi `alternativ_nyomvonalon` jelölés marad (20 állomás), és ezekhez a sorokhoz nem nyúlunk.
 
 ---
 
@@ -186,9 +196,9 @@ Példa: `2007.03.04. - 2009.12.13. | 2012.12.09. -` = 2007-ben bezárták, 2009-
 
 ### 4.6 Zárt listák
 
-**`tipus` (állomás típusa):** `állomás`, `megállóhely`, `feltételes megállóhely`, `megálló-rakodóhely`, `szolgálati hely`, `teherpályaudvar`.
+**`tipus` (állomás típusa):** `állomás`, `megállóhely`, `feltételes megállóhely`, `megálló-rakodóhely`, `szolgálati hely`, `teherpályaudvar`, `ismeretlen` (ha a típus nem tudható). Kivétel: `sosem létezett megállóhely` (terv volt, nem épült meg; a térkép külön szűrővel mutatja).
 
-A „megszűnt” nem típus: hogy egy hely megszűnt, azt a bezárás dátuma mondja meg. A „GySEV” sem típus, hanem az `uzemelteto` mezőbe kerül. A régi „sosem létezett megállóhely” sorokat a szerkesztők döntik el: ha csak terv volt, a hely `tervezes` dátumot kap nyitás nélkül, ha tévesen került be, törölhető.
+A „megszűnt” nem típus: hogy egy hely megszűnt, azt a bezárás dátuma mondja meg. **Kivétel:** ha a megszűnés dátuma nem ismert, a típus elé „megszűnt” kerülhet (`megszűnt megállóhely`), és a `bezarasok` üres marad. A térkép az ilyen helyeket külön, megszűntként jelöli. Ha a dátum később kiderül, a „megszűnt” szó lekerül, és a dátum a `bezarasok`-ba kerül. A „GySEV” sem típus, hanem az `uzemelteto` mezőbe kerül. Ha a megszűnt hely típusa sem ismert: `megszűnt ismeretlen`.
 
 **`ellenorzes_allapot`:** `nyers`, `ellenorzendo`, `ellenorzott` (lásd [7.2](#72-ellenőrzési-állapotok)).
 
@@ -206,7 +216,7 @@ A térkép minden hónapra kiszámolja minden szakasz és állomás állapotát.
 
 ### 5.1 Szakasz (pálya) állapota egy adott hónapban
 
-A szabályokat **fentről lefelé** kell nézni, az első teljesülő számít.
+A pálya állapota **kizárólag a szakasz saját mezőiből** jön. Az állomások bezárása nem zárja le a pályát, és fordítva. A szabályokat **fentről lefelé** kell nézni, az első teljesülő számít.
 
 | # | Ha… | Állapot | Térképi jel |
 |---|---|---|---|
@@ -308,6 +318,7 @@ Bármilyen módosítás után a sor `ellenorzendo` lesz, akkor is, ha előtte `e
 - **Új megállóhely egy meglévő vonalon:** új sor az `allomasok`-ban (új azonosító, `allomas_nyitas` = a megálló megnyitása), beszúrás a `vonal_allomasok`-ba a helyére, és a régi A–B szakasz helyett két új: A–új és új–B, **mindkettő a régi szakasz dátumaival**, hiszen a pálya ugyanaz.
 - **Megállóhely megszűnése:** csak az `allomasok.bezarasok` kap dátumot. A szakaszok maradnak.
 - **Vonal bezárása:** minden érintett szakasz `bezarasok` mezője megkapja ugyanazt az időszakot.
+- **Közös pálya szerkesztése:** egy közös szakasz dátumát egyszer írod át, és minden vonalon átíródik. Ha az egyik vonalnak tényleg más az adata (pl. egy vonal később kapott saját vágányt ugyanott), azt a sort „Leválasztás”-sal `kulon_adat = igen`-re állítod, és külön szerkeszted. Ha egy vonal csak nem jár egy közös pályán, de a pálya nyitva van, az nem leválasztás: a megállók `bezarasok` mezője jelzi.
 - **Átnevezés:** az új név a `nev` mezőbe, a régi az `alternativ_nevek`-be az időszakkal. Az azonosító marad.
 
 ### 7.5 Mit nem szabad
@@ -356,7 +367,7 @@ A térkép betöltéskor:
 2. **Dátumokat értelmez** a [4.1](#41-dátumok) szerint: év, hónap, pontosság, bizonytalanság. A régi szöveges formákat („1884. július 15”) az átmeneti időszakban még elfogadja.
 3. **Összeköti** a táblákat az azonosítókon át. Ha egy hivatkozott állomás hiányzik, vagy nincs koordinátája, a szakaszt kihagyja, és a böngésző konzoljára figyelmeztetést ír.
 4. **Hónaponként kiszámolja** minden szakasz és állomás állapotát az [5. fejezet](#5-állapotok-hogyan-lesz-a-dátumokból-térkép) szabályai szerint.
-5. **Visszaesés:** ha egy szakasznak nincs sora a `szakaszok` táblában, a mai módon, a végállomások adataiból számol, hogy semmi ne tűnjön el.
+5. **Csak a szakasztábla számít:** a szakasz állapotát (épül, nyitva, villamosított, zárt, elbontott) csak a `szakaszok` sorából veszi, a végpontok bezárásából nem. Bezárt állomás mellett a pálya ugyanúgy megmarad, csak a megálló látszik zártnak. Ha egy szakasznak egyáltalán nincs sora (ez hibának számít), a régi módon, a végpontokból számol.
 6. **A panelen** kiírja a dátumokat a megadott pontossággal („1884. július”, „1884”), a bizonytalanokat „kb.” jelzéssel, és megmutatja a forrást.
 
 ### 9.3 Más felhasználók
@@ -377,38 +388,44 @@ python adatok/ellenorzes.py --csv hibak.csv  # minden tétel soronként, táblá
 - **HIBA:** a térkép rosszul vagy sehogy nem jelenítené meg (hiányzó hivatkozás, koordináta vagy nyitás, lehetetlen dátumsorrend, nem szomszédos szakasz). Ha van ilyen, a szkript hibakóddal áll le, így beküldés előtt javítani kell.
 - **FIGYELMEZTETÉS:** szabálytalan, de olvasható adat (régi dátumformátum, régi típusnév, gyanúsnak jelölt szakasz).
 
-A mostani adatokon (2026.12.21.) ezt találja:
+Az átállás után (2026.12.21.) ezt találja:
 
 | Szint | Darab | Mi |
 |---|---|---|
-| HIBA | 156 | állomás koordináta nélkül (nem jelenik meg a térképen) |
-| HIBA | 58 | szakasz, ahol az építés kezdete a nyitás után van. Jellemzően vonalanként évről évre léptetett, gépi kitöltésű építési dátumok (pl. 11-es vonal: 1897, 1898, 1899… a nyitás pedig 1896). |
-| HIBA | 3 | szakasz nyitási dátum nélkül |
-| FIGY. | 680 | régi típusnév („megszűnt megállóhely”, „állomás (GySEV)” stb.) |
-| FIGY. | 447 | bezárási időszak régi, szöveges formában („2009. december 13 - 2010. december 12”) |
-| FIGY. | 113 | a szétbontáskor megjelölt szakasz (a két végpont dátuma eltért vagy hiányzott) |
-| FIGY. | 13 + 7 | egyéb (üres típus, szabálytalan dátum) |
+| HIBA | 3 | állomás koordináta nélkül, a vonal végén, ezért becsülni sem lehetett |
+| FIGY. | 153 | becsült hely, pontosítandó |
+| FIGY. | 140 | megjegyzéssel jelölt, ellenőrizendő szakasz (szétbontáskor vagy gépi javításkor jelölve) |
 
-A régi formátumú tételek (típusnevek, szöveges bezárási dátumok) nagy része gépi átalakítással javítható, ezt az átállás első lépése elvégzi. A koordináták, a hibás építési dátumok és a megjelölt szakaszok szakemberi munkát igényelnek.
+Az ellenőrzés azt is figyeli, hogy a közös pálya nem leválasztott sorai azonosak-e.
 
 ---
 
 ## 11. Átállás a régi mezőkről
 
-Javasolt sorrend. Az 1–3. lépés gépi, és a térkép képét nem változtatja meg; a 4–5. lépés szakemberi munka.
+Az átállást az `adatok/atallas.py` végezte el 2026.12.21-én. Egyszer kellett lefuttatni; újra futtatva már nem változtat semmin.
 
-1. **Új oszlopok felvétele** a ⏳ jelű mezőkkel, üresen; minden sor `ellenorzes_allapot = nyers`.
-2. **Gépi átalakítás:**
-   - dátumok `ÉÉÉÉ.HH.NN.` formára, a szöveges hónapnevek számmá;
-   - `tipus`: a „megszűnt” előtag és a „(GySEV)” utótag levágása, a GySEV az `uzemelteto` mezőbe; a „megszűnt: 1968” típusú értékekből a dátum a `bezarasok`-ba;
-   - `villamositas`: a `vonal_allomasok`-ból a szakaszokra, akkor, ha a két végpont egyezik; eltérés esetén a későbbi dátum, és `ellenorzendo`;
-   - `bezaras_intervallum`: ha egy vonalon több egymást követő állomásnál ugyanaz az időszak, a köztük lévő **szakaszok** `bezarasok` mezőjébe kerül; ha csak egy állomásnál, akkor a `vonal_allomasok.bezarasok`-ba, és `ellenorzendo`. A „Végleg megszűnt” üres végű időszak lesz.
-   - `vonal_zar` és `alternativ_nyomvonalon`: a megfelelő szakaszmezőkbe.
-3. **A térkép átállítása** az új táblákra, ugyanazzal a képpel (összehasonlítás évenként).
-4. **Hibák javítása** az ellenőrző szkript listája szerint.
-5. **Folyamatos átnézés** vonalanként, a `nyers` sorok `ellenorzott`-tá tétele.
+**Amit gépileg megcsinált:**
 
-A régi oszlopokat (`bezaras_intervallum`, `vonal_allomasok.villamositas`) az átállás után még egy kiadásig megtartjuk, utána törölhetők.
+- Felvette az új oszlopokat. Minden sor `ellenorzes_allapot = nyers`; a gépi javítással érintettek `ellenorzendo` állapotot és megjegyzést kaptak, a szerkesztő ezeket az Ellenőrizendő listában mutatja.
+- Dátumok `ÉÉÉÉ.HH.NN.` formára (1426 cella), bezárások `KEZDET - VÉGE | …` formára (474 cella). A „Végleg megszűnt” üres végű időszak lett.
+- Ha egy állomás minden vonalán ugyanaz a bezárás, az az állomás bezárása lett (`allomasok.bezarasok`, 365 állomás).
+- Típusok: a „(GySEV)” az `uzemelteto` mezőbe került. A „megszűnt …” előtag lekerült ott, ahol van máig tartó bezárási dátum (248 állomás); ahol a dátum nem ismert, maradt (lásd [4.6](#46-zárt-listák)).
+- Szakaszbezárás: ha a két végpont bezárása azonos, a szakasz megkapta (378 szakasz). Kivétel a közös pálya: ha ugyanez az állomáspár egy másik vonalon is szerepel, a pálya nem zárt, csak ez a vonal nem járt rajta (42 szakasz). Ha a két végpont bezárása eltér, az csak az állomás bezárása, a pálya nyitva marad.
+- Szakaszvillamosítás: ha mindkét végponton van dátum, a későbbi (819 szakasz); ha csak az egyiken, az (17 szakasz, ellenőrzendő).
+- Közös pálya (91 állomáspár): a vonalak adata egyesítve. Nyitás, építés és villamosítás a legkorábbi, bezárás és elbontás csak akkor, ha minden vonalon azonos volt, különben üres, mert a pálya addig nyitva volt, amíg valamelyik vonal használta. A korábbi értékeket a megjegyzés őrzi.
+- Egyvonalas állomások bezárása az állomásra került, a `vonal_allomasok.villamositas` oszlop törölve.
+- Vonalszintű alapérték: a `vonalak.nyitas` (99 vonal) és `epites_kezdete` (18 vonal) a vonal szakaszain leggyakoribb dátum lett, ha az a szakaszok legalább felénél szerepelt. A vele azonos szakaszértékek lekerültek a szakaszról (1399 nyitás, 385 építés), a közös pályás szakaszok kivételével. Ahol a szakasz építése üres volt, ott most a vonal építése érvényes (12 szakasz a 70-es vonalon, 1 az 1-esen). Új oszlop a `vonalak.nyomtav` (mind üres = normál).
+- Típus: az üres és a hibás (`&nbsp`) típus `ismeretlen` lett, a csak „megszűnt” jelölésű `megszűnt ismeretlen`.
+- Nyitás nélküli szakaszok (12): a más vonalon szereplő azonos pálya legkorábbi nyitása, ha nincs ilyen, a legközelebbi szakaszé (nem korábbi az építésnél).
+- Koordináta nélküli állomások (153): a vonal két legközelebbi ismert helyű szomszédja közé, egyenlő távolságra, `koordinata_becsult = igen` jelöléssel.
+- Gépi kitöltési hibák: a vonalanként évről évre léptetett dátumsorok (11-es vonal építés, 30b nyitás) javítva, a nyitás utáni építési dátumok törölve (ilyenkor a térkép a nyitás előtti 12 hónapot veszi).
+- Egyedi esetek: „táblás megállóként” nyílt megálló dátuma és megjegyzése szétválasztva; a 70-es vonal megszakított villamosítása („1923 – 1945, majd 1971”) 1923-mal maradt, a teljes szöveg a szakasz megjegyzésébe került, mert megszakított villamosításra még nincs mező.
+
+**Ellenőrzés:** a régi és az új adatokkal évenként (1845–2026) összevetettük a térképen minden szakasz és állomás állapotát. A változások a fenti szabályokból következnek: a közös pályák a legkorábbi nyitástól és villamosítástól látszanak; a bezárt megálló melletti pálya már nem piros, csak a megálló zárt; a javított dátumsorok (11, 20, 30b vonal); a most megjelenő 12 szakasz; és a „megszűnt: évszám” típusú állomások, amelyek most a megadott évtől látszanak bezártnak.
+
+**Ami szakemberre vár:** a 3 koordináta nélküli állomás, a 153 becsült hely pontosítása, az `ismeretlen` típusok, és az `ellenorzendo` sorok forrásos átnézése.
+
+A `vonal_allomasok.bezaras_intervallum` csak a több vonalon szereplő állomásoknál maradt meg, jelentése: ezen a vonalon nem áll meg itt a vonat (lásd [5.3](#53-állomás-bezárása-kontra-pálya-bezárása)).
 
 ---
 

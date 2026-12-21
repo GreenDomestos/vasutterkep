@@ -13,5 +13,6 @@ mikor piros; ha nincs, a térkép a régi módon a két végállomás bezárása
 Ha a táblák nem tölthetők be (pl. a fájlt helyben, böngészőben nyitod meg), vagy a cím végén `#regi` áll,
 a térkép a beágyazott `adatok.js`-t használja (a régi, egy táblás CSV).
 A táblákat eredetileg az `adatok/szetbontas.py` gyártotta a `vasut_adatok_javitott.csv`-ből.
+Az `adatok/atallas.py` hozta a táblákat a `MODSZERTAN.md` szerinti formára (új oszlopok, egységes dátumok, szakaszonkénti bezárás és villamosítás). A szerkesztési szabályok az `adatok/MODSZERTAN.md`-ben vannak.
 
 Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: ekkor megjelenik a CSV-feltöltő.
