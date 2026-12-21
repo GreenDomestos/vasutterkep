@@ -59,6 +59,11 @@ function csvIr(oszlopok, sorok) {
   return '\uFEFF' + [oszlopok.join(','), ...sorok.map(r => oszlopok.map(o => q(r[o])).join(','))].join('\r\n') + '\r\n';
 }
 
+// A szakasz építése és nyitása üresen a vonal értékét örökli; csak az eltérés (felülírás) áll a szakaszon.
+const OROKOLT_MEZOK = new Set(['epites_kezdete', 'nyitas']);
+function vonalErtek(s, mezo) { return OROKOLT_MEZOK.has(mezo) ? ((IDX?.vonal?.get(s.vonal_szam) || {})[mezo] || '') : ''; }
+function efektiv(s, mezo) { return (s[mezo] || '').trim() || vonalErtek(s, mezo); }
+
 // ---------- Dátumok, ellenőrzés ----------
 // ÉÉÉÉ, ÉÉÉÉ.HH. vagy ÉÉÉÉ.HH.NN.; a végén ? = bizonytalan
 const DATUM_RE = /^(\d{4})(?:\.(\d{2})(?:\.(\d{2}))?)?\.?(\?)?$/;
@@ -93,7 +98,7 @@ function mezoHiba(tabla, mezo, ertek, sor) {
   if (mezo === 'szelesseg' && !(+ertek >= 44 && +ertek <= 50)) return '44 és 50 közötti szám kell (pl. 47.4979).';
   if (mezo === 'hosszusag' && !(+ertek >= 15 && +ertek <= 24)) return '15 és 24 közötti szám kell (pl. 19.0402).';
   if (sor && tabla === 'szakaszok') {
-    const e = datumSzam(sor.epites_kezdete), n = datumSzam(sor.nyitas), v = datumSzam(sor.villamositas), b = datumSzam(sor.elbontas);
+    const e = datumSzam(efektiv(sor, 'epites_kezdete')), n = datumSzam(efektiv(sor, 'nyitas')), v = datumSzam(sor.villamositas), b = datumSzam(sor.elbontas);
     if (mezo === 'nyitas' && e && n && e > n) return 'A nyitás nem lehet az építés kezdete előtt.';
     if (mezo === 'villamositas' && v && n && v < n) return 'A villamosítás nem lehet a nyitás előtt.';
     if (mezo === 'elbontas' && b && n && b < n) return 'Az elbontás nem lehet a nyitás előtt.';
@@ -109,7 +114,7 @@ function adatGond(tabla, mezo, ertek, sor) {
   const modositott = ered && (ered[mezo] || '') !== ertek;
   if (tabla === 'szakaszok') {
     if (sor.ellenorzes_allapot === 'ellenorzott') return '';
-    if (mezo === 'nyitas' && !ertek) return 'Hiányzik a nyitás dátuma, enélkül a szakasz nem jelenik meg a térképen.';
+    if (mezo === 'nyitas' && !ertek && !vonalErtek(sor, 'nyitas')) return 'Hiányzik a nyitás dátuma, enélkül a szakasz nem jelenik meg a térképen. Add meg itt, vagy a vonalnál.';
     if (modositott) return '';
     const m = (sor.megjegyzes || '').split(';').map(x => x.trim()).find(x => x.startsWith(mezo === 'nyitas' ? 'nyitás' : mezo === 'epites_kezdete' ? 'építés' : '\u0000'));
     if (m) return 'A két végállomásnál más dátum szerepel (' + (m.match(/\(([^)]*)\)/)?.[1] || '') + '). Írd be a helyeset, majd jelöld ellenőrzöttnek.';
@@ -383,7 +388,7 @@ function beallit(tabla, sor, mezo, ertek) {
   if (tabla === 'szakaszok' && KOZOS_MEZOK.includes(mezo)) kozosreMasol(sor, [mezo, 'modositva', 'ellenorzes_allapot', 'ellenorizte']);
   valtozott();
 }
-function szakaszJelolt(s) { return s.ellenorzes_allapot !== 'ellenorzott' && (!!s.megjegyzes || !s.nyitas || s.ellenorzes_allapot === 'ellenorzendo'); }
+function szakaszJelolt(s) { return s.ellenorzes_allapot !== 'ellenorzott' && (!!s.megjegyzes || !efektiv(s, 'nyitas') || s.ellenorzes_allapot === 'ellenorzendo'); }
 function megjOk(m) { return /építés/.test(m) && /nyitás/.test(m) ? 'Építés és nyitás: a végpontok eltérnek' : /^építés/.test(m) ? 'Építés: a végpontok eltérnek' : /^nyitás/.test(m) ? 'Nyitás: a végpontok eltérnek' : 'Megjegyzés'; }
 
 // ---------- Segédek ----------
@@ -465,7 +470,7 @@ function ellenorizendok() {
       continue;
     }
     if (!szakaszJelolt(s)) continue;
-    tetelek.push({ tipus: 'szakasz', sor: s, ok: !s.nyitas ? 'Nincs nyitási dátum' : s.megjegyzes ? megjOk(s.megjegyzes) : 'Módosítva, jóváhagyásra vár' });
+    tetelek.push({ tipus: 'szakasz', sor: s, ok: !efektiv(s, 'nyitas') ? 'Nincs nyitási dátum' : s.megjegyzes ? megjOk(s.megjegyzes) : 'Módosítva, jóváhagyásra vár' });
   }
   for (const a of T.allomasok) {
     if (!a.szelesseg || !a.hosszusag) tetelek.push({ tipus: 'allomas', ok: 'Nincs koordináta', sor: a });
@@ -520,7 +525,7 @@ function listaRajzol() {
   } else if (nezet.fül === 'szakaszok') {
     elemek = [...T.szakaszok].sort((a, b) => vonalSzamRendez(a.vonal_szam, b.vonal_szam) || a.sorrend - b.sorrend).map(s => ({
       cel: '#szakasz/' + encodeURIComponent(KULCS.szakaszok(s)), cim: s.honnan + ' – ' + s.hova,
-      al: s.vonal_szam + '. vonal · nyitás ' + (s.nyitas || '?') + (s.villamositas ? ' · villamosítás ' + s.villamositas : ''),
+      al: s.vonal_szam + '. vonal · nyitás ' + (efektiv(s, 'nyitas') || '?') + (s.villamositas ? ' · villamosítás ' + s.villamositas : ''),
       kereso: s.honnan + ' ' + s.hova + ' ' + s.vonal_szam, mod: modJel('szakaszok', KULCS.szakaszok(s)) }));
   } else if (nezet.fül === 'modositasok') {
     for (const t of TABLAK) {
@@ -602,7 +607,7 @@ let DATUMSZIN = {};
 function datumSzinek(szakaszok) {
   DATUMSZIN = {};
   for (const [mezo, hue] of Object.entries(SZIN_ARNYALAT)) {
-    const ertekek = [...new Set(szakaszok.map(s => (s[mezo] || '').trim()).filter(v => datumSzam(v.replace(/\?$/, ''))))]
+    const ertekek = [...new Set(szakaszok.map(s => efektiv(s, mezo)).filter(v => datumSzam(v.replace(/\?$/, ''))))]
       .sort((a, b) => datumSzam(a.replace(/\?$/, '')) - datumSzam(b.replace(/\?$/, '')));
     const n = ertekek.length;
     DATUMSZIN[mezo] = new Map(ertekek.map((v, i) => {
@@ -631,8 +636,10 @@ function cella(tabla, sor, nev, hol, opciok = {}) {
   inp.title = (opciok.cim || CIMKE[nev] || nev) + ((ered && (ered[nev] || '') !== (sor[nev] || '')) ? ' · eredeti: ' + (ered[nev] || '(üres)') : '');
   if (ered && (ered[nev] || '') !== (sor[nev] || '')) inp.classList.add('valtozott');
   if (opciok.felulirt) inp.classList.add('felulirt');
-  const szin = tabla === 'szakaszok' && DATUMSZIN[nev]?.get((sor[nev] || '').trim());
+  const orokolt = tabla === 'szakaszok' && OROKOLT_MEZOK.has(nev) && !(sor[nev] || '').trim() ? vonalErtek(sor, nev) : '';
+  const szin = tabla === 'szakaszok' && DATUMSZIN[nev]?.get(efektiv(sor, nev));
   if (szin) { inp.style.background = szin; inp.classList.add('szinezett'); }
+  if (orokolt) { inp.placeholder = orokolt; inp.classList.add('orokolt'); inp.title = (opciok.cim || CIMKE[nev] || nev) + ' · a vonal értékét örökli (' + orokolt + '). Írj be egy dátumot a felülíráshoz.'; }
   const formai = mezoHiba(tabla, nev, inp.value, sor);
   const tartalmi = !formai && adatGond(tabla, nev, inp.value, sor);
   // a végpont-eltérést a szakasz soránál egyszer jelezzük, a mező csak piros
@@ -644,6 +651,12 @@ function cella(tabla, sor, nev, hol, opciok = {}) {
     (opciok.beallit || beallit)(tabla, sor, nev, inp.value.trim());
     ujrarajzol();
   });
+  // felülírás törlése: a szakasz újra a vonal értékét örökli
+  if (tabla === 'szakaszok' && OROKOLT_MEZOK.has(nev) && (sor[nev] || '').trim() && vonalErtek(sor, nev)) {
+    return el('span', { class: 'cellaterv' }, inp, el('button', { class: 'felulirtorles', type: 'button',
+      title: 'Felülírás törlése: a szakasz újra a vonal értékét örökli (' + vonalErtek(sor, nev) + ')',
+      onclick: () => { if (!SZERKESZTO) nevBeker(); beallit('szakaszok', sor, nev, ''); ujrarajzol(); } }, '↺'));
+  }
   return inp;
 }
 
@@ -658,19 +671,9 @@ function ujrarajzol() {
   }, 0);
 }
 
-// A vonal építését / nyitását átírja azokon a szakaszokon, amelyek üresek vagy a régi vonalértéket hordozzák.
-// A közös pályás szakaszokat kihagyja, hogy egy vonal ne írja át egy másik vonal pályáját.
+// A vonal építése / nyitása: csak a vonalat módosítja, a szakaszok üresen ezt öröklik.
 function vonalDatumBeallit(tabla, v, mezo, ertek) {
-  const regi = v[mezo] || '';
   beallit(tabla, v, mezo, ertek);
-  let db = 0, kihagyott = 0;
-  for (const s of T.szakaszok) {
-    if (s.vonal_szam !== v.vonal_szam) continue;
-    if ((s[mezo] || '') !== '' && (s[mezo] || '') !== regi) continue;
-    if (kozosTarsai(s).length) { kihagyott++; continue; }
-    beallit('szakaszok', s, mezo, ertek); db++;
-  }
-  uzen(db + ' szakasz frissítve' + (kihagyott ? ', ' + kihagyott + ' közös pályás kimaradt (azt szakaszonként írd át)' : '') + '.');
 }
 
 function vonalNezet(vszam, fokuszKulcs) {
@@ -687,7 +690,7 @@ function vonalNezet(vszam, fokuszKulcs) {
     el('label', {}, el('span', {}, 'Nyitás (vonal)'), cella('vonalak', v, 'nyitas', vh, { ph: 'ÉÉÉÉ.HH.NN.', cim: 'Nyitás (vonal)', beallit: vonalDatumBeallit })),
     el('label', {}, el('span', {}, 'Nyomtáv'), cella('vonalak', v, 'nyomtav', vh, { lista: NYOMTAVOK, cim: 'Nyomtáv' })),
     el('label', {}, el('span', {}, 'Wikipédia vonalnév'), cella('vonalak', v, 'wikipedia_vonal_nev', vh)),
-    el('p', { class: 'sugo2' }, 'A vonal építése és nyitása minden szakaszra átíródik, amelyiknek nincs saját értéke. A szakasznál eltérő érték kék szegéllyel jelzi a felülírást.')));
+    el('p', { class: 'sugo2' }, 'Az üres építés- és nyitásdátumú szakaszok a vonal értékét öröklik (halvány, dőlt szám). Ha egy szakasznál más a dátum, írd be ott: ez felülírás, kék szegély jelzi, a ↺ gombbal törölhető.')));
 
   datumSzinek(T.szakaszok.filter(s => s.vonal_szam === vszam));
   const tabla = el('div', { class: 'vt', style: '--cols:' + oszlopSablon() });
@@ -786,7 +789,7 @@ function szakaszSor(vszam, v, a, b, sz, fokuszKulcs) {
 function jovahagy(sz, sor) {
   if (sz.ellenorzes_allapot === 'ellenorzott') { beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzendo'); beallit('szakaszok', sz, 'ellenorizte', ''); utvonal(true); return; }
   if (!(sz.forras || '').trim()) { uzen('Előbb add meg a forrást (link vagy irodalom).'); sor.querySelector('[data-id$="|forras"]')?.focus(); return; }
-  if (!(sz.nyitas || '').trim()) { uzen('Előbb add meg a nyitás dátumát.'); return; }
+  if (!efektiv(sz, 'nyitas')) { uzen('Előbb add meg a nyitás dátumát (a szakasznál vagy a vonalnál).'); return; }
   if (!SZERKESZTO) nevBeker();
   beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzott'); beallit('szakaszok', sz, 'ellenorizte', SZERKESZTO);
   utvonal(true);

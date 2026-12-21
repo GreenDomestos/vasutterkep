@@ -152,3 +152,8 @@ dialog h3{margin-top:0}
 .idoszaksor input{padding:4px 6px;font-size:.85rem}
 input.szinezett{color:#1d2321;font-weight:500;border-color:rgba(0,0,0,.15)}
 input.szinezett.hibas{border-color:var(--err)!important;border-width:2px}
+.cellaterv{position:relative;display:block;min-width:0}
+.cellaterv input{width:100%;padding-right:20px}
+.felulirtorles{display:none;position:absolute;right:2px;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,.85);border-radius:3px;padding:0 4px;height:20px;font-size:.8rem;color:#3b6fd6;cursor:pointer}
+.cellaterv:hover .felulirtorles{display:block}
+.vt-sor input.orokolt::placeholder{color:#6d746f;font-style:italic;opacity:.95}
