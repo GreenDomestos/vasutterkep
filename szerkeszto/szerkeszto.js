@@ -128,9 +128,15 @@ const Tarolo = {
   async betolt() {
     const eredeti = {};
     for (const t of TABLAK) {
-      const r = await fetch('../adatok/' + t + '.csv', { cache: 'no-cache' });
-      if (!r.ok) throw new Error(t + '.csv nem tölthető be (' + r.status + ')');
-      const { fejlec, adatok } = csvBeolvas(await r.text());
+      // GitHub-kapcsolattal a legfrissebb állapotot olvassuk (a weboldal 1–2 percet késhet egy mentés után)
+      let szoveg = null;
+      if (GH.token) { try { szoveg = await GH.fajl('adatok/' + t + '.csv'); } catch (e) { console.warn(e); } }
+      if (szoveg == null) {
+        const r = await fetch('../adatok/' + t + '.csv', { cache: 'no-cache' });
+        if (!r.ok) throw new Error(t + '.csv nem tölthető be (' + r.status + ')');
+        szoveg = await r.text();
+      }
+      const { fejlec, adatok } = csvBeolvas(szoveg);
       const oszlopok = [...fejlec, ...(UJ_OSZLOPOK[t] || []).filter(o => !fejlec.includes(o))];
       adatok.forEach(s => oszlopok.forEach(o => { if (s[o] == null) s[o] = ''; }));
       eredeti[t] = { oszlopok, sorok: adatok };
@@ -145,6 +151,134 @@ const Tarolo = {
   },
   torol() { localStorage.removeItem(PISZKOZAT); },
 };
+
+// ---------- Mentés közvetlenül a GitHubra ----------
+// Minden szakember a saját GitHub-fiókjával és tokenjével ment (a tároló közreműködője kell legyen).
+// A token csak ebben a böngészőben tárolódik. Mentéskor a GitHubon lévő legfrissebb táblákra
+// tesszük rá a saját módosításainkat, így két szakember nem írja felül egymás munkáját.
+const GH = {
+  tulaj: 'GreenDomestos', tarolo: 'vasutterkep', ag: 'main',
+  token: localStorage.getItem('vtt-gh-token') || '',
+  login: localStorage.getItem('vtt-gh-login') || '',
+  async api(ut, opciok = {}) {
+    const r = await fetch('https://api.github.com/repos/' + this.tulaj + '/' + this.tarolo + ut, {
+      ...opciok, cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + this.token, Accept: opciok.nyers ? 'application/vnd.github.raw' : 'application/vnd.github+json', ...(opciok.body ? { 'Content-Type': 'application/json' } : {}) },
+    });
+    if (!r.ok) { const e = new Error('GitHub ' + r.status + ': ' + ((await r.json().catch(() => ({}))).message || r.statusText)); e.status = r.status; throw e; }
+    return opciok.nyers ? r.text() : r.json();
+  },
+  async fajl(ut, ref) {
+    try { return await this.api('/contents/' + ut + '?ref=' + (ref || this.ag), { nyers: true }); }
+    catch (e) { if (e.status === 404) return null; throw e; }
+  },
+  async kapcsol(token) {
+    this.token = token.trim();
+    const repo = await this.api('');
+    if (!repo.permissions?.push) throw new Error('Ehhez a tárolóhoz nincs írási jogod. Kérd meg a tulajdonost, hogy hívjon meg közreműködőnek.');
+    const u = await fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + this.token } }).then(r => r.json());
+    this.login = u.login || '';
+    localStorage.setItem('vtt-gh-token', this.token); localStorage.setItem('vtt-gh-login', this.login);
+  },
+  bontas() { this.token = ''; this.login = ''; localStorage.removeItem('vtt-gh-token'); localStorage.removeItem('vtt-gh-login'); },
+};
+
+// A saját módosításokat (alap → saját) ráteszi a GitHubon lévő friss táblára.
+function osszefesul(t, alap, sajat, tavoli) {
+  const K = KULCS[t];
+  const bM = new Map(alap.map(r => [K(r), r])), mM = new Map(sajat.map(r => [K(r), r])), rM = new Map(tavoli.map(r => [K(r), r]));
+  // ha egy vonalon állomást szúrtunk be vagy vettünk le, annak a vonalnak a sorait egészben a sajátunkból vesszük
+  const egeszVonal = new Set();
+  if (t === 'vonal_allomasok' || t === 'szakaszok') {
+    for (const k of mM.keys()) if (!bM.has(k)) egeszVonal.add(mM.get(k).vonal_szam);
+    for (const k of bM.keys()) if (!mM.has(k)) egeszVonal.add(bM.get(k).vonal_szam);
+  }
+  const ki = [];
+  for (const r of tavoli) {
+    if (egeszVonal.has(r.vonal_szam)) continue;
+    const k = K(r), m = mM.get(k), b = bM.get(k);
+    if (b && !m) continue;                       // mi töröltük
+    if (m && b) {                                // csak azokat a mezőket írjuk át, amiket mi módosítottunk
+      const uj = { ...r };
+      for (const c of Object.keys(m)) if ((m[c] || '') !== (b[c] || '')) uj[c] = m[c];
+      ki.push(uj);
+    } else ki.push(r);
+  }
+  for (const m of sajat) {
+    const k = K(m);
+    if (egeszVonal.has(m.vonal_szam) || (!bM.has(k) && !rM.has(k))) ki.push(m);
+  }
+  if (t === 'vonal_allomasok' || t === 'szakaszok') ki.sort((a, b) => vonalSzamRendez(a.vonal_szam, b.vonal_szam) || a.sorrend - b.sorrend);
+  return ki;
+}
+
+async function mentesGithubra() {
+  const v = valtozasok();
+  if (!v.osszes) { uzen('Nincs mit menteni.'); return; }
+  if (!GH.token) { githubAblak(); return; }
+  if (!SZERKESZTO) nevBeker();
+  const gomb = $('#githubMentes'); gomb.disabled = true; gomb.textContent = 'Mentés…';
+  try {
+    for (let probalkozas = 0; ; probalkozas++) {
+      const ref = await GH.api('/git/ref/heads/' + GH.ag);
+      const fejSha = ref.object.sha;
+      const fej = await GH.api('/git/commits/' + fejSha);
+      const ujTablak = {}, fajlok = [];
+      for (const t of TABLAK) {
+        if (!v[t].db) continue;
+        const { fejlec, adatok } = csvBeolvas(await GH.fajl('adatok/' + t + '.csv', fejSha) || '');
+        const oszlopok = [...fejlec, ...E[t].oszlopok.filter(o => !fejlec.includes(o))];
+        const sorok = osszefesul(t, E[t].sorok, T[t], adatok);
+        ujTablak[t] = { oszlopok, sorok };
+        fajlok.push({ path: 'adatok/' + t + '.csv', mode: '100644', type: 'blob', content: csvIr(oszlopok, sorok) });
+      }
+      const regiNaplo = await GH.fajl('adatok/modositasi_naplo.csv', fejSha);
+      const naploSorok = NAPLO.map(n => ({ ...n, ki: n.ki || SZERKESZTO || GH.login, ido: new Date(n.t).toLocaleString('hu-HU') }));
+      const naploOszl = ['ido', 'ki', 'tabla', 'kulcs', 'mezo', 'regi', 'uj'];
+      fajlok.push({ path: 'adatok/modositasi_naplo.csv', mode: '100644', type: 'blob',
+        content: regiNaplo ? regiNaplo.replace(/\s*$/, '\r\n') + csvIr(naploOszl, naploSorok).split('\r\n').slice(1).join('\r\n') : csvIr(naploOszl, naploSorok) });
+      const fa = await GH.api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: fej.tree.sha, tree: fajlok }) });
+      const commit = await GH.api('/git/commits', { method: 'POST', body: JSON.stringify({
+        message: 'Szerkesztő: ' + v.osszes + ' módosított sor (' + (SZERKESZTO || GH.login) + ')', tree: fa.sha, parents: [fejSha] }) });
+      try {
+        await GH.api('/git/refs/heads/' + GH.ag, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
+      } catch (e) {
+        if (e.status === 422 && probalkozas < 3) continue;   // közben más is mentett: újra ráillesztjük
+        throw e;
+      }
+      // a mentett állapot lesz az új kiindulópont
+      for (const t of Object.keys(ujTablak)) { ujTablak[t].sorok.forEach(s => ujTablak[t].oszlopok.forEach(o => { if (s[o] == null) s[o] = ''; })); E[t] = ujTablak[t]; }
+      for (const t of TABLAK) { EIDX[t] = new Map(E[t].sorok.map(r => [KULCS[t](r), r])); T[t] = E[t].sorok.map(r => ({ ...r })); }
+      NAPLO = []; Tarolo.torol();
+      valtozott(); utvonal();
+      uzen('Mentve a GitHubra. A nyilvános térképen 1–2 perc múlva látszik.');
+      break;
+    }
+  } catch (e) {
+    console.error(e);
+    alert('A mentés nem sikerült, a módosításaid megmaradtak ebben a böngészőben.\n\n' + e.message);
+  } finally {
+    gomb.textContent = 'Mentés a térképre'; fejlecFrissit();
+  }
+}
+
+function githubAblak() {
+  const d = $('#githubAblak');
+  const allapot = d.querySelector('.allapot'), inp = d.querySelector('input');
+  inp.value = '';
+  allapot.textContent = GH.token ? 'Kapcsolódva mint: ' + (GH.login || '?') : 'Nincs kapcsolat.';
+  d.querySelector('.bont').hidden = !GH.token;
+  d.querySelector('.bont').onclick = () => { GH.bontas(); fejlecFrissit(); d.close(); };
+  d.querySelector('.kapcsol').onclick = async () => {
+    allapot.textContent = 'Ellenőrzés…';
+    try {
+      await GH.kapcsol(inp.value);
+      if (!SZERKESZTO && GH.login) { SZERKESZTO = GH.login; localStorage.setItem('vtt-szerkeszto-nev', SZERKESZTO); }
+      fejlecFrissit(); d.close(); uzen('Kapcsolódva mint ' + GH.login + '. Most már menthetsz a térképre.');
+    } catch (e) { GH.bontas(); allapot.textContent = e.status === 401 ? 'Hibás vagy lejárt token.' : e.message; }
+  };
+  d.showModal(); inp.focus();
+}
 
 // ---------- Állapot ----------
 let E = {};        // eredeti táblák: {tabla: {oszlopok, sorok}}
@@ -285,8 +419,10 @@ function mezo(tabla, sor, nev, opciok = {}) {
 // ---------- Fejléc, navigáció ----------
 function fejlecFrissit() {
   const v = valtozasok();
-  $('#szamlalo').innerHTML = v.osszes ? '<b>' + v.osszes + '</b> módosított sor, még nem töltötted le' : 'Nincs módosítás';
+  $('#szamlalo').innerHTML = v.osszes ? '<b>' + v.osszes + '</b> módosított sor, még nincs mentve' : 'Nincs módosítás';
   $('#letoltes').disabled = !v.osszes;
+  $('#githubMentes').disabled = !v.osszes;
+  $('#githubGomb').textContent = GH.token ? 'GitHub: ' + (GH.login || 'kapcsolódva') : 'GitHub-kapcsolat';
   $('#elvet').disabled = !v.osszes;
   $('#szerkesztoNev').textContent = SZERKESZTO || 'névtelen';
 }
@@ -659,10 +795,12 @@ async function indit() {
   $('#kereses').addEventListener('input', e => { nezet.kereses = e.target.value; listaRajzol(); });
   $('#szuro').addEventListener('change', e => { nezet.szuro = e.target.value; listaRajzol(); });
   $('#letoltes').onclick = letoltoAblak;
+  $('#githubMentes').onclick = mentesGithubra;
+  $('#githubGomb').onclick = githubAblak;
   $('#ujAllomasGomb').onclick = () => ujAllomas();
   $('#nevGomb').onclick = nevBeker;
   $('#elvet').onclick = () => {
-    if (!confirm('Biztosan elveted az összes, még le nem töltött módosítást? Ez nem vonható vissza.')) return;
+    if (!confirm('Biztosan elveted az összes, még nem mentett módosítást? Ez nem vonható vissza.')) return;
     Tarolo.torol(); NAPLO = [];
     for (const t of TABLAK) T[t] = E[t].sorok.map(r => ({ ...r }));
     valtozott(); utvonal();
