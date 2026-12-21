@@ -91,3 +91,15 @@ dialog h3{margin-top:0}
 .mezo .hibauzenet{font-weight:500}
 .hianyjel{color:var(--err);font-weight:600}
 .szakdoboz:has(.mezo.gond){border-color:var(--err)}
+.palyasav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:#5a5f5c;margin:0 0 6px}
+.palyasav .vonalszam{min-width:30px;padding:1px 7px;border-radius:6px;border:1px solid var(--acc);background:#fff;color:var(--acc);font-weight:600;font-size:.8rem;text-align:center}
+.palyasav button.vonalszam:hover{background:var(--acc);color:#fff}
+.palyasav .vonalszam.aktiv{background:var(--acc);color:#fff}
+.palyasav .vonalszam.kulon{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.palyasav .allapotszoveg{margin:0 4px}
+.palyasav.kulon .allapotszoveg{color:var(--warn);font-weight:600}
+.elteresdoboz{border:1px solid var(--err);background:var(--errbg);color:var(--err);border-radius:8px;padding:8px 10px;margin:0 0 6px;font-size:.82rem;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.elteres{border-collapse:collapse;color:var(--ink);background:#fff}
+.elteres th,.elteres td{border:1px solid #f0c9c5;padding:2px 8px;text-align:left;font-weight:400}
+.elteres th{color:var(--muted);font-size:.75rem}
+.elteres tr.aktiv td{font-weight:600}
