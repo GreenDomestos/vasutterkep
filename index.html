@@ -3302,6 +3302,8 @@
             const name = (row.allomas_nev ?? row['allomas_nev'] ?? row['Allomas Neve'] ?? '').trim();
             if (!name) return;
             const coords = parseCoordsFromRow(row);
+            // becsült hely (adatok/allomasok.csv koordinata_becsult = igen): négyzetes jellel, mint a térkép saját becslései
+            const coordsEstimated = !!coords && /^igen$/i.test(String(row.allomas_koordinata_becsult ?? '').trim());
 
             const lineKey = String(row.vonal_szam ?? row['vonal_szam'] ?? formatLineNameFromRow(row)).trim();
             const lineName = formatLineNameFromRow(row);
@@ -3345,7 +3347,7 @@
             }
 
             line.stations.push({
-                name, coords: coords || null, coordsInterpolated: false,
+                name, coords: coords || null, coordsInterpolated: coordsEstimated,
                 allomasId: row.allomas_id || null,
                 buildStart: lBuild, openDate: lOpen, electrifyDate: lElectrify,
                 closeDate: lClose, reopenDate: lReopen, closures: lClosures,
@@ -3369,7 +3371,7 @@
                 const existing = stationsMap.get(name);
                 if (coords && !hasValidCoords(existing.coords)) {
                     existing.coords = coords;
-                    existing.coordsInterpolated = false;
+                    existing.coordsInterpolated = coordsEstimated;
                 }
                 existing.stationOpen = getEarliestDate(existing.stationOpen, sOpen);
                 existing.lineBuild = getEarliestDate(existing.lineBuild, lBuild);
@@ -3407,7 +3409,7 @@
                 }
             } else {
                 stationsMap.set(name, {
-                    name, coords: coords || null, coordsInterpolated: false,
+                    name, coords: coords || null, coordsInterpolated: coordsEstimated,
                     stationOpen: sOpen, lineBuild: lBuild, lineOpen: lOpen,
                     lineNames: new Set([lineName]),
                     megjegyzes: stationClosure.megjegyzes || '',

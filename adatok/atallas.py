@@ -20,7 +20,7 @@ import csv, os, re, sys, collections
 DIR = os.path.dirname(os.path.abspath(__file__))
 MA = '2026.12.21.'
 HONAP = {'január': 1, 'február': 2, 'március': 3, 'április': 4, 'május': 5, 'június': 6, 'július': 7,
-         'augusztus': 8, 'szeptember': 9, 'október': 10, 'november': 11, 'december': 12}
+         'augusztus': 8, 'august': 8, 'szeptember': 9, 'október': 10, 'november': 11, 'december': 12}
 DATUM_OK = re.compile(r'^\d{4}\.(\d{2}\.(\d{2}\.)?)?\??$')
 TIPUSOK = {'állomás', 'megállóhely', 'feltételes megállóhely', 'megálló-rakodóhely', 'szolgálati hely', 'teherpályaudvar'}
 
@@ -59,7 +59,7 @@ def datum(s):
     m = re.match(r'^(\d{4})\.(\d{2})\.(\d{2})$', s)
     if m:
         return s + '.'
-    m = re.match(r'^(\d{4})\.\s*([a-záéíóöőúüű]+)\.?(?:\s*(\d{1,2})\.?)?$', s, re.I)
+    m = re.match(r'^(\d{4})\.?\s*([a-záéíóöőúüű]+)\.?(?:\s*(\d{1,2})\.?)?$', s, re.I)
     if m and m[2].lower() in HONAP:
         out = f'{m[1]}.{HONAP[m[2].lower()]:02d}.'
         return out + (f'{int(m[3]):02d}.' if m[3] else '')
@@ -111,7 +111,7 @@ def main():
     fva, va = load('vonal_allomasok')
     fs, szakaszok = load('szakaszok')
 
-    for uj, utana in (('uzemelteto', 'tipus'), ('bezarasok', 'allomas_epites'), ('forras', 'forras_link'),
+    for uj, utana in (('koordinata_becsult', 'hosszusag'), ('uzemelteto', 'tipus'), ('bezarasok', 'allomas_epites'), ('forras', 'forras_link'),
                       ('ellenorzes_allapot', None), ('ellenorizte', None), ('modositva', None)):
         oszlop_be(fa, uj, utana)
     for uj, utana in (('villamositas', 'nyitas'), ('bezarasok', 'villamositas'), ('elbontas', 'bezarasok'),
@@ -125,6 +125,18 @@ def main():
                 s['ellenorzes_allapot'] = 'nyers'
 
     # --- 2. dátumok
+    for a in allomasok:
+        m = re.match(r'^(\d{4}\.\d{2}\.\d{2})\.?\s*\((.+)\)$', a['allomas_nyitas'].strip())
+        if m:
+            a['allomas_nyitas'] = m[1] + '.'
+            a['megjegyzes'] = '; '.join(x for x in [a['megjegyzes'].strip(), f'nyitás: {m[2]}'] if x)
+    tobb_villamositas = {}   # (vonal, állomás) → eredeti szöveg, ha a villamosítás közben megszűnt
+    for r in va:
+        v = r['villamositas'].strip()
+        m = re.match(r'^(\d{4}\.\s*[a-záéíóöőúüű]+\s*\d{1,2})\.?\s*-\s*\d{4}', v, re.I)
+        if m and datum(m[1]):
+            tobb_villamositas[(r['vonal_szam'], r['allomas_id'])] = v
+            r['villamositas'] = datum(m[1])
     def dat_mezo(tabla, kulcs, sor, mezo, kivetel=()):
         v = sor.get(mezo, '').strip()
         if not v or v in kivetel:
@@ -190,9 +202,7 @@ def main():
             if utolso_nyitott_vegu(a['bezarasok']):
                 t = alap
                 stat['„megszűnt” típus dátumra cserélve'] += 1
-            else:
-                kezi.append(('allomasok', a['allomas_id'], 'tipus', orig,
-                             'megszűntként jelölt, de nincs (máig tartó) bezárási dátum: add meg, mikor szűnt meg'))
+            # különben marad a „megszűnt …” típus: a megszűnés dátuma nem ismert (MODSZERTAN 4.6)
         if t != orig:
             a['tipus'] = t
             if t and t not in TIPUSOK and not t.startswith('megszűnt'):
@@ -209,20 +219,24 @@ def main():
         r, a = vaidx.get((vsz, aid), {}), allomas.get(aid, {})
         return ' | '.join(x for x in (r.get('bezaras_intervallum', ''), a.get('bezarasok', '')) if x)
 
+    parok = collections.defaultdict(set)
+    for s in szakaszok:
+        parok[(s['honnan_id'], s['hova_id'])].add(s['vonal_szam'])
+    parok_mas_vonalon = collections.defaultdict(set)
+    for p, vsz in parok.items():
+        for v in vsz:
+            if vsz - {v}:
+                parok_mas_vonalon[v].add(p)
     for s in szakaszok:
         kulcs = f"{s['vonal_szam']}:{s['honnan_id']}-{s['hova_id']}"
         ba, bb = bezaras_vegpont(s['vonal_szam'], s['honnan_id']), bezaras_vegpont(s['vonal_szam'], s['hova_id'])
-        csomopont = len(vonalai.get(s['honnan_id'], [])) > 1 or len(vonalai.get(s['hova_id'], [])) > 1
-        if ba and ba == bb and not s['bezarasok'] and idoszakok(ba) is not None and not csomopont:
+        # közös pálya: ugyanez az állomáspár egy másik vonalon is szerepel → a pálya nem zárt, csak ez a vonal nem járt rajta
+        kozos = any(p in parok_mas_vonalon[s['vonal_szam']] for p in ((s['honnan_id'], s['hova_id']), (s['hova_id'], s['honnan_id'])))
+        if ba and ba == bb and not s['bezarasok'] and idoszakok(ba) is not None and not kozos:
             s['bezarasok'] = ba
             stat['szakaszbezárás a végpontokból'] += 1
-        elif ba and ba == bb and not s['bezarasok'] and csomopont:
-            # csomóponti állomásnál a pálya gyakran közös egy másik, nyitva maradt vonallal: ezt ember döntse el
-            kezi.append(('szakaszok', kulcs, 'bezarasok', ba,
-                         'a két végpont bezárása azonos, de csomópont (közös pálya lehet): döntsd el, zárt-e a pálya'))
-        elif (ba or bb) and ba != bb and not s['bezarasok']:
-            kezi.append(('szakaszok', kulcs, 'bezarasok', f'{ba or "–"} / {bb or "–"}',
-                         'a két végpont bezárása eltér: döntsd el, zárt-e a pálya, vagy csak az állomás'))
+        elif ba and ba == bb and not s['bezarasok'] and kozos:
+            stat['közös pálya, nem zárva'] += 1
         va_a = vaidx.get((s['vonal_szam'], s['honnan_id']), {}).get('villamositas', '').strip()
         va_b = vaidx.get((s['vonal_szam'], s['hova_id']), {}).get('villamositas', '').strip()
         da, db = (datum(x) if x not in ('nem', '?') else '' for x in (va_a, va_b))
@@ -231,9 +245,14 @@ def main():
             stat['szakaszvillamosítás a végpontokból'] += 1
             if ev_ho(da) != ev_ho(db):
                 jelol(s, f'villamosítás: a két végpont eltért ({da} / {db}), a későbbi került be')
-        elif bool(da) != bool(db):
-            kezi.append(('szakaszok', kulcs, 'villamositas', f'{va_a or "–"} / {va_b or "–"}',
-                         'csak az egyik végponton van villamosítás: a térkép nem villamosítottnak mutatja'))
+        elif bool(da) != bool(db) and not s['villamositas']:
+            s['villamositas'] = da or db
+            jelol(s, f'villamosítás: csak az egyik végponton volt megadva ({da or db})')
+            stat['egyoldali villamosítás a szakaszra'] += 1
+        for k in ((s['vonal_szam'], s['honnan_id']), (s['vonal_szam'], s['hova_id'])):
+            if k in tobb_villamositas and 'villamosítás régi adata' not in s['megjegyzes']:
+                s['megjegyzes'] = '; '.join(x for x in [s['megjegyzes'].strip(), f'villamosítás régi adata: {tobb_villamositas[k]}'] if x)
+                break
 
     # --- 8. gépi kitöltési hibák
     vonalon = collections.defaultdict(list)
@@ -267,6 +286,24 @@ def main():
                                  'évről évre léptetett dátumsor gépileg javítva: forrással ellenőrizendő'))
                 i = j + 1
     for s in szakaszok:
+        if not s['nyitas']:
+            ep = ev_ho(s['epites_kezdete'])
+            jo = lambda x: x['nyitas'] and (not ep or ev_ho(x['nyitas']) >= ep)   # nyitás nem lehet az építés előtt
+            masik = sorted((x for x in szakaszok if x is not s and jo(x) and {x['honnan_id'], x['hova_id']} == {s['honnan_id'], s['hova_id']}),
+                           key=lambda x: ev_ho(x['nyitas']))
+            ss = vonalon[s['vonal_szam']]
+            i = ss.index(s)
+            szomszed = [ss[j] for j in sorted(range(len(ss)), key=lambda j: (abs(j - i), j > i)) if j != i and jo(ss[j])]
+            if masik:
+                s['nyitas'] = masik[0]['nyitas']
+                jelol(s, f"nyitás átvéve a {masik[0]['vonal_szam']}. vonal azonos szakaszáról")
+                stat['nyitás közös pályáról'] += 1
+            elif szomszed:
+                s['nyitas'] = szomszed[0]['nyitas']
+                jelol(s, f"nyitás átvéve a szomszédos szakaszról ({szomszed[0]['honnan']}–{szomszed[0]['hova']})")
+                stat['nyitás szomszédos szakaszról'] += 1
+
+    for s in szakaszok:
         ep, ny = ev_ho(s['epites_kezdete']), ev_ho(s['nyitas'])
         if ep and ny:
             pontos = min(s['epites_kezdete'].count('.'), s['nyitas'].count('.'))
@@ -278,6 +315,32 @@ def main():
         if not s['nyitas']:
             kezi.append(('szakaszok', f"{s['vonal_szam']}:{s['honnan_id']}-{s['hova_id']}", 'nyitas', '',
                          'nincs nyitási dátum: a szakasz nem jelenik meg a térképen'))
+
+    # --- 9. hiányzó koordináták: a vonalon a két legközelebbi, ismert helyű szomszéd közé, egyenlő távolságra
+    van = lambda a: a['szelesseg'].strip() and a['hosszusag'].strip() and a.get('koordinata_becsult') != 'igen'
+    sorrendben = collections.defaultdict(list)
+    for r in sorted(va, key=lambda r: int(r['sorrend'])):
+        sorrendben[r['vonal_szam']].append(r['allomas_id'])
+    for a in allomasok:
+        if a['szelesseg'].strip() and a['hosszusag'].strip():
+            continue
+        for vsz in [r['vonal_szam'] for r in vonalai.get(a['allomas_id'], [])]:
+            lst = sorrendben[vsz]
+            i = lst.index(a['allomas_id'])
+            e = next((j for j in range(i - 1, -1, -1) if lst[j] in allomas and van(allomas[lst[j]])), None)
+            u = next((j for j in range(i + 1, len(lst)) if lst[j] in allomas and van(allomas[lst[j]])), None)
+            if e is None or u is None:
+                continue
+            t = (i - e) / (u - e)
+            pa, pb = allomas[lst[e]], allomas[lst[u]]
+            lat = float(pa['szelesseg']) + t * (float(pb['szelesseg']) - float(pa['szelesseg']))
+            lon = float(pa['hosszusag']) + t * (float(pb['hosszusag']) - float(pa['hosszusag']))
+            a['szelesseg'], a['hosszusag'], a['koordinata_becsult'] = f'{lat:.6f}', f'{lon:.6f}', 'igen'
+            a['megjegyzes'] = '; '.join(x for x in [a['megjegyzes'].strip(),
+                                        f"hely becsült: {pa['nev']} és {pb['nev']} között, egyenlő távolságra ({vsz}. vonal)"] if x)
+            a['ellenorzes_allapot'], a['modositva'] = 'ellenorzendo', MA
+            stat['koordináta becsülve'] += 1
+            break
 
     for a in allomasok:
         if not (a['szelesseg'].strip() and a['hosszusag'].strip()):

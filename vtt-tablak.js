@@ -67,6 +67,7 @@
                 vonal_zar: r.vonal_zar || '',
                 allomas_koodrinata_szelesseg: a.szelesseg || '',
                 allomas_koodrinata_hosszusag: a.hosszusag || '',
+                allomas_koordinata_becsult: a.koordinata_becsult || '',
                 allomas_megjegyzes: a.megjegyzes || '',
                 allomas_alternativ_nevek: a.alternativ_nevek || '',
                 allomas_tipus: a.tipus || '',

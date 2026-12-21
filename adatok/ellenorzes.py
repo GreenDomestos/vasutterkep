@@ -139,6 +139,10 @@ def ellenoriz():
         if not a.get('nev', '').strip():
             r(HIBA, 'allomasok', k, 'nev', '', 'üres név')
         tip = a.get('tipus', '').strip()
+        if tip.startswith('megszűnt ') and tip[9:] in TIPUSOK and not a.get('bezarasok', '').strip():
+            tip = tip[9:]   # megszűnt, de a dátum nem ismert: megengedett (MODSZERTAN 4.6)
+        if a.get('koordinata_becsult') == 'igen':
+            r(FIGY, 'allomasok', k, 'koordinata_becsult', '', 'becsült hely (két szomszéd között): pontosítandó')
         if tip and tip not in TIPUSOK:
             r(FIGY, 'allomasok', k, 'tipus', tip, 'nem a típuslista eleme (a „megszűnt” és a „GySEV” külön mezőbe kerül)')
         elif not tip:
