@@ -886,7 +886,13 @@
     const stationLayerGroup = L.layerGroup().addTo(map);
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
     
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map);
+    /* Kulcs nélküli sötét háttér (Esri Dark Gray Canvas); a CARTO csempéi API-kulcsot kérnek */
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxNativeZoom: 16, maxZoom: 19, attribution: 'Háttér: &copy; Esri, HERE, Garmin, &copy; OpenStreetMap közreműködők'
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxNativeZoom: 16, maxZoom: 19, opacity: 0.8
+    }).addTo(map);
 
     let selectedLineName = null;
     let selectedStationName = null;
