@@ -72,3 +72,7 @@ dialog h3{margin-top:0}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1d2321;color:#fff;padding:8px 16px;border-radius:8px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.lat{opacity:1}
 @media (max-width:1000px){header{flex-wrap:wrap}header h1{flex-basis:100%}main{grid-template-columns:1fr}nav{flex-direction:row;overflow:auto;border-right:none;border-bottom:1px solid var(--line)}nav .sugo{display:none}#lista{max-height:40vh}.all,.fejlec{grid-template-columns:28px 1fr 110px 110px;}.all>:nth-child(5),.fejlec>:nth-child(5){display:none}.szakdoboz{grid-template-columns:repeat(2,minmax(0,1fr))}.urlap{grid-template-columns:1fr}}
+.mezo.gond label{color:var(--err);font-weight:600}
+.mezo .hibauzenet{font-weight:500}
+.hianyjel{color:var(--err);font-weight:600}
+.szakdoboz:has(.mezo.gond){border-color:var(--err)}

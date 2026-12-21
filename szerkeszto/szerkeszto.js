@@ -100,6 +100,26 @@ function mezoHiba(tabla, mezo, ertek, sor) {
   return '';
 }
 
+// Tartalmi gond egy mezőben (hiányzik vagy ellentmond), amit már megnyitáskor pirossal jelzünk.
+// Ha a szakember már módosította a mezőt, vagy a szakasz ellenőrzött, nem jelezzük tovább.
+function adatGond(tabla, mezo, ertek, sor) {
+  ertek = (ertek || '').trim();
+  const ered = EIDX[tabla]?.get(KULCS[tabla](sor));
+  const modositott = ered && (ered[mezo] || '') !== ertek;
+  if (tabla === 'szakaszok') {
+    if (sor.ellenorzes_allapot === 'ellenorzott') return '';
+    if (mezo === 'nyitas' && !ertek) return 'Hiányzik a nyitás dátuma, enélkül a szakasz nem jelenik meg a térképen.';
+    if (modositott) return '';
+    const m = (sor.megjegyzes || '').split(';').map(x => x.trim()).find(x => x.startsWith(mezo === 'nyitas' ? 'nyitás' : mezo === 'epites_kezdete' ? 'építés' : '\u0000'));
+    if (m) return 'A két végállomásnál más dátum szerepel (' + (m.match(/\(([^)]*)\)/)?.[1] || '') + '). Írd be a helyeset, majd jelöld ellenőrzöttnek.';
+  }
+  if (tabla === 'allomasok') {
+    if ((mezo === 'szelesseg' || mezo === 'hosszusag') && !ertek) return 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.';
+    if (mezo === 'tipus' && (!ertek || ertek === '&nbsp')) return 'Hiányzik a típus.';
+  }
+  return '';
+}
+
 // ---------- Tárolás ----------
 // Helyi tárolás: a böngészőben piszkozatként megmarad, a kész táblák CSV-ként letölthetők.
 const PISZKOZAT = 'vtt-szerkeszto-piszkozat-v1';
@@ -240,16 +260,16 @@ function mezo(tabla, sor, nev, opciok = {}) {
   const hibaEl = el('div', { class: 'hibauzenet' });
   const eredEl = el('div', { class: 'eredeti' });
   const frissit = () => {
-    const h = mezoHiba(tabla, nev, inp.value, { ...sor, [nev]: inp.value });
-    hibaEl.textContent = h; inp.classList.toggle('hibas', !!h);
+    const h = mezoHiba(tabla, nev, inp.value, { ...sor, [nev]: inp.value }) || adatGond(tabla, nev, inp.value, sor);
+    hibaEl.textContent = h; inp.classList.toggle('hibas', !!h); doboz.classList.toggle('gond', !!h);
     const valt = ered && (ered[nev] || '') !== (sor[nev] || '');
     inp.classList.toggle('valtozott', !!valt);
     eredEl.replaceChildren();
     if (valt) eredEl.append('Eredeti: ' + (ered[nev] || '(üres)') + ' ', el('button', { class: 'link', type: 'button', onclick: () => { inp.value = ered[nev] || ''; beallit(tabla, sor, nev, inp.value); frissit(); } }, 'visszaállít'));
   };
   inp.addEventListener('input', () => {
-    const h = mezoHiba(tabla, nev, inp.value, { ...sor, [nev]: inp.value });
-    hibaEl.textContent = h; inp.classList.toggle('hibas', !!h);
+    const h = mezoHiba(tabla, nev, inp.value, { ...sor, [nev]: inp.value }) || adatGond(tabla, nev, inp.value, sor);
+    hibaEl.textContent = h; inp.classList.toggle('hibas', !!h); doboz.classList.toggle('gond', !!h);
   });
   inp.addEventListener('change', () => {
     if (!SZERKESZTO) nevBeker();
@@ -257,8 +277,9 @@ function mezo(tabla, sor, nev, opciok = {}) {
     frissit();
     opciok.utana?.();
   });
+  const doboz = el('div', { class: 'mezo' + (opciok.szeles ? ' szeles' : '') }, el('label', {}, opciok.cimke || CIMKE[nev] || nev), inp, hibaEl, eredEl);
   frissit();
-  return el('div', { class: 'mezo' + (opciok.szeles ? ' szeles' : '') }, el('label', {}, opciok.cimke || CIMKE[nev] || nev), inp, hibaEl, eredEl);
+  return doboz;
 }
 
 // ---------- Fejléc, navigáció ----------
@@ -389,7 +410,7 @@ function vonalNezet(vszam, fokuszKulcs) {
     const a = IDX.allomas.get(va.allomas_id) || { nev: va.allomas_nev };
     sorozat.append(el('div', { class: 'all' },
       el('span', { class: 'ssz' }, String(i + 1)),
-      el('span', { class: 'nev' }, el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev), el('small', {}, a.tipus || '')),
+      el('span', { class: 'nev' }, el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev), el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' nincs koordináta') : null)),
       kisMezo('vonal_allomasok', va, 'villamositas', 'pl. 1932 vagy nem'),
       el('span', { class: 'al', style: 'font-size:.85rem;color:var(--muted)' }, a.allomas_nyitas || '–'),
       kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009'),
@@ -404,7 +425,7 @@ function kisMezo(tabla, sor, nev, ph) {
   const inp = el('input', { value: sor[nev] || '', placeholder: ph, title: CIMKE[nev] || nev });
   const ered = EIDX[tabla].get(KULCS[tabla](sor));
   const jelol = () => {
-    const h = mezoHiba(tabla, nev, inp.value, sor);
+    const h = mezoHiba(tabla, nev, inp.value, sor) || adatGond(tabla, nev, inp.value, sor);
     inp.classList.toggle('hibas', !!h); inp.title = h || ((ered && (ered[nev] || '') !== inp.value) ? 'Eredeti: ' + (ered[nev] || '(üres)') : (CIMKE[nev] || nev));
     inp.classList.toggle('valtozott', !!ered && (ered[nev] || '') !== (sor[nev] || ''));
   };
@@ -431,8 +452,8 @@ function szakaszDoboz(vszam, a, b, sz, fokuszKulcs) {
     el('div', { style: 'grid-column:1/-1' }, mezo('szakaszok', sz, 'forras', { placeholder: 'Könyv, oldalszám vagy link' })));
   if (jelolt || sz.ellenorzes_allapot === 'ellenorzott') {
     const kesz = sz.ellenorzes_allapot === 'ellenorzott';
-    const szoveg = kesz ? '✓ Ellenőrizve' + (sz.ellenorizte ? ' (' + sz.ellenorizte + ')' : '') + '.'
-      : (sz.megjegyzes ? sz.megjegyzes + '.' : !sz.nyitas ? 'Nincs nyitási dátum.' : 'Módosítva, jóváhagyásra vár.') + ' A két állomás saját nyitása: ' + allomasDatum(a.allomas_id) + ' / ' + allomasDatum(b.allomas_id) + '.';
+    const szoveg = (kesz ? '✓ Ellenőrizve' + (sz.ellenorizte ? ' (' + sz.ellenorizte + ')' : '') + '.'
+      : (sz.megjegyzes ? sz.megjegyzes + '.' : !sz.nyitas ? 'Nincs nyitási dátum.' : 'Módosítva, jóváhagyásra vár.') + ' A két állomás saját nyitása: ' + allomasDatum(a.allomas_id) + ' / ' + allomasDatum(b.allomas_id) + '.').replace(/\.\.+/g, '.');
     doboz.append(el('div', { class: 'megj' + (kesz ? ' kesz' : '') }, el('span', {}, szoveg),
       el('button', { class: 'kicsi', onclick: () => {
         if (kesz) { beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzendo'); beallit('szakaszok', sz, 'ellenorizte', ''); }
