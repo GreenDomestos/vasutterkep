@@ -592,10 +592,10 @@ let OSZL = (() => {
 })();
 function oszlopMent() { localStorage.setItem('vtt-oszlopok', JSON.stringify(OSZL)); }
 function oszlopSablon() {
-  return '24px 22px ' + OSZL.nev + 'px ' + OSZL.lista.map(k => (OSZL.w[k] || OSZLOP_DEF[k].w) + 'px').join(' ') + ' 56px';
+  return '24px 30px ' + OSZL.nev + 'px ' + OSZL.lista.map(k => (OSZL.w[k] || OSZLOP_DEF[k].w) + 'px').join(' ') + ' 56px';
 }
 const NYOMTAVOK = ['normál (1435)', 'keskeny (1000)', 'keskeny (760)', 'keskeny (600)', 'széles (1520)', 'egyéb'];
-const IKON_ALLOMAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 4l9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M2 20h20"/></svg>';
+const IKON_ALLOMAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h20"/><path d="M3 9l2-4h14l2 4"/><path d="M4 9v11h16V9"/><circle cx="12" cy="13" r="2.6"/><path d="M12 11.8v1.4l.9.6"/><path d="M6 20v-3M18 20v-3"/><path d="M1.5 20h21"/></svg>';
 const IKON_SIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v20M16 2v20"/><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg>';
 
 let HIBAK = [];   // a vonalnézet hibái a jobb oldali sávhoz
@@ -724,6 +724,10 @@ function allomasSor(vszam, va, i) {
     el('small', {}, a.tipus || ''));
   if (!a.szelesseg || !a.hosszusag) hibaFelvesz(nevCella, hol, 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.', [['Megnyitás', () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); }]]);
   else if (a.koordinata_becsult === 'igen') nevCella.append(el('small', { class: 'becsultjel' }, 'becsült hely'));
+  const erintok = [...new Set((IDX.allomasVonalai.get(va.allomas_id) || []).map(x => x.vonal_szam))].sort(vonalSzamRendez);
+  if (erintok.length > 1) nevCella.append(el('span', { class: 'vonalak' },
+    ...erintok.map(x => x === vszam ? el('span', { class: 'vonalszam aktiv', title: 'Ez a vonal' }, x)
+      : el('button', { class: 'vonalszam', title: 'Ugrás a(z) ' + x + '. vonalra', onclick: () => { location.hash = '#vonal/' + encodeURIComponent(x); } }, x))));
   const cellak = OSZL.lista.map(k => {
     const o = OSZLOP_DEF[k].all;
     if (!o || !IDX.allomas.has(va.allomas_id)) return el('span');
