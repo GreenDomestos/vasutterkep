@@ -13,13 +13,15 @@
   <span class="szamlalo" id="szamlalo"></span>
   <button id="nevGomb" title="Ki szerkeszt? A módosítási naplóba kerül.">Szerkesztő: <span id="szerkesztoNev"></span></button>
   <button id="elvet">Elvetés</button>
-  <button id="letoltes" class="fo">Változások letöltése</button>
+  <button id="githubGomb" title="Kapcsolódás a GitHubhoz a közvetlen mentéshez"></button>
+  <button id="letoltes" title="A módosított táblák letöltése CSV-ként">Letöltés</button>
+  <button id="githubMentes" class="fo" title="Mentés közvetlenül a nyilvános térkép adataiba">Mentés a térképre</button>
 </header>
 <main>
   <nav>
     <div id="fulek" style="display:contents"></div>
     <div class="sugo">
-      A módosítások automatikusan megmaradnak ebben a böngészőben. Ha végeztél, a „Változások letöltése” gombbal mentsd le a táblákat, és küldd el őket.<br><br>
+      A módosítások automatikusan megmaradnak ebben a böngészőben. Ha végeztél, a „Mentés a térképre” gomb felteszi őket a nyilvános térképre (ehhez egyszer kapcsolódni kell a GitHubhoz).<br><br>
       Dátum: <b>1884.07.15.</b>, ha nem ismert pontosan <b>1884.07.</b> vagy <b>1884</b>; bizonytalan: <b>1884?</b><br>Időszak: <b>1976.05.23. - 1980</b>, több időszak <b>|</b> jellel.<br><br>Egy szakaszt csak forrással lehet ellenőrzöttnek jelölni.
     </div>
   </nav>
@@ -49,6 +51,23 @@
     <button type="button" class="naplobtn">Csak a napló</button>
     <button type="button" class="mind fo">Mind letöltése</button>
     <button>Bezárás</button>
+  </form>
+</dialog>
+<dialog id="githubAblak">
+  <h3>Kapcsolódás a GitHubhoz</h3>
+  <p>A „Mentés a térképre” gomb a saját GitHub-fiókoddal menti a módosításokat a térkép adataiba. Ehhez egyszer meg kell adnod egy hozzáférési kulcsot (tokent):</p>
+  <ol style="padding-left:20px;line-height:1.5">
+    <li>Legyen GitHub-fiókod, és kérd meg a térkép gazdáját, hogy hívjon meg a tárolóba (Settings → Collaborators).</li>
+    <li>Nyisd meg ezt: <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Vasutterkep-szerkeszto" target="_blank" rel="noopener">új token létrehozása ↗</a>. A „public_repo” már be van jelölve; a lejáratot állítsd be, majd alul „Generate token”.</li>
+    <li>Másold ide a kapott, <code>ghp_</code> kezdetű kulcsot.</li>
+  </ol>
+  <input type="password" placeholder="ghp_..." autocomplete="off">
+  <p class="allapot" style="color:var(--muted);font-size:.9rem"></p>
+  <p style="color:var(--muted);font-size:.8rem">A kulcs csak ebben a böngészőben tárolódik. Közös gépen mentés után kattints a „Kapcsolat bontása” gombra.</p>
+  <form method="dialog" class="sor" style="justify-content:flex-end">
+    <button type="button" class="bont">Kapcsolat bontása</button>
+    <button>Mégse</button>
+    <button type="button" class="kapcsol fo">Kapcsolódás</button>
   </form>
 </dialog>
 <div class="toast" id="toast"></div>

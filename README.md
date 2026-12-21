@@ -20,5 +20,8 @@ az `adatok/` mappa négy táblájának szerkesztéséhez:
 - **Állomások**, **Szakaszok:** kereshető listák.
 
 A dátumokat és időszakokat a felület ellenőrzi. Egy szakasz csak forrás megadásával jelölhető ellenőrzöttnek.
-A módosítások a böngészőben piszkozatként megmaradnak. A „Változások letöltése” gomb a módosított táblákat teljes CSV-ként
-és egy módosítási naplót ad; ezeket kell kicserélni az `adatok/` mappában.
+A módosítások a böngészőben piszkozatként megmaradnak. A **„Mentés a térképre”** gomb közvetlenül a `main` ágra menti őket
+(egy commit a módosított `adatok/*.csv` táblákkal és az `adatok/modositasi_naplo.csv` naplóval), így a nyilvános térkép 1–2 perc múlva frissül.
+Ehhez a szakembernek GitHub-fiók, közreműködői meghívás a tárolóba és egy `public_repo` jogú token kell (a szerkesztő GitHub-kapcsolat ablaka lépésenként leírja).
+Mentéskor a szerkesztő a GitHubon lévő legfrissebb táblákra teszi rá a saját módosításait, így más közben mentett munkáját nem írja felül.
+Kapcsolat nélkül a „Letöltés” gomb továbbra is CSV-ként adja a táblákat.
