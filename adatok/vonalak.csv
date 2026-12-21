@@ -1,111 +1,111 @@
 ﻿vonal_szam,vonal_nev,nyomtav,wikipedia_vonal_szam,wikipedia_vonal_nev,epites_kezdete,nyitas
-1,1 Budapest - Hegyeshalom - Bruck-Királyhida,,1,Budapest–Hegyeshalom–Rajka-vasútvonal,1882.,1884.07.15.
-2,2 Budapest-Esztergom,,2,Budapest–Esztergom-vasútvonal,1893.,1895.
-4,4 Esztergom-Komárom,,2,Budapest–Esztergom-vasútvonal,1890.05.17.,1891.11.28.
-5,5 Székesfehérvár-Komárom,,5,Székesfehérvár–Komárom-vasútvonal,1858.05.21.,1860.07.01.
-8,8 Győr-Sopron-Ebenfurth,,8,Győr–Sopron-vasútvonal,1873.,1876.
-9,9 Fertőszentmiklós-Pomogy-Nezsider,,8,Győr–Sopron-vasútvonal,1897.03.,1897.12.19.
-10,10 Győr-Celldömölk,,10,Győr–Celldömölk-vasútvonal,,1871.10.01.
-11,11 Győr-Veszprém,,11,Győr–Veszprém-vasútvonal,,1896.08.11.
+1,1 Budapest - Hegyeshalom - Bruck-Királyhida,,1,Budapest–Hegyeshalom–Rajka-vasútvonal,,
+2,2 Budapest-Esztergom,,2,Budapest–Esztergom-vasútvonal,,
+4,4 Esztergom-Komárom,,2,Budapest–Esztergom-vasútvonal,,
+5,5 Székesfehérvár-Komárom,,5,Székesfehérvár–Komárom-vasútvonal,,
+8,8 Győr-Sopron-Ebenfurth,,8,Győr–Sopron-vasútvonal,,
+9,9 Fertőszentmiklós-Pomogy-Nezsider,,8,Győr–Sopron-vasútvonal,,
+10,10 Győr-Celldömölk,,10,Győr–Celldömölk-vasútvonal,,
+11,11 Győr-Veszprém,,11,Győr–Veszprém-vasútvonal,,
 12,12 Felsőgalla-Tatabánya- Oroszlány,,12,Tatabánya–Oroszlány-vasútvonal,,
-14,14 Pápa-Csorna,,14,Pápa–Csorna-vasútvonal,1896.,1896.08.01.
-15,15 Sopron-Szombathely,,15,Sopron–Szombathely-vasútvonal,,1865.09.21.
-16,16 Pozsony-Rajka-Hegyeshalom-Szombathely,,1,Budapest–Hegyeshalom–Rajka-vasútvonal,,1891.11.09.
-17,17 Szombathely-Nagykanizsa,,17,Szombathely–Nagykanizsa-vasútvonal,,1865.09.21.
-18,18 Szombathely-Kőszeg,,18,Szombathely–Kőszeg-vasútvonal,,1883.08.01.
-20,20 Székesfehérvár-Szombathely,,20,Székesfehérvár–Szombathely-vasútvonal,,1872.10.03.
-21,21 Szombathely-Szentgotthárd-Gyanafalva,,21,Szombathely–Szentgotthárd-vasútvonal,,1872.09.01.
-23,23 Zalaegerszeg-Rédics-Lendva-Csáktornya,,23,Zalaegerszeg–Rédics-vasútvonal,,1890.10.12.
+14,14 Pápa-Csorna,,14,Pápa–Csorna-vasútvonal,,
+15,15 Sopron-Szombathely,,15,Sopron–Szombathely-vasútvonal,,
+16,16 Pozsony-Rajka-Hegyeshalom-Szombathely,,1,Budapest–Hegyeshalom–Rajka-vasútvonal,,
+17,17 Szombathely-Nagykanizsa,,17,Szombathely–Nagykanizsa-vasútvonal,,
+18,18 Szombathely-Kőszeg,,18,Szombathely–Kőszeg-vasútvonal,,
+20,20 Székesfehérvár-Szombathely,,20,Székesfehérvár–Szombathely-vasútvonal,,
+21,21 Szombathely-Szentgotthárd-Gyanafalva,,21,Szombathely–Szentgotthárd-vasútvonal,,
+23,23 Zalaegerszeg-Rédics-Lendva-Csáktornya,,23,Zalaegerszeg–Rédics-vasútvonal,,
 25,25 Celldömölk-Boba-Ukk- Zalaegerszeg-Bajánsenye-Muraszombat-Murahely,,10,Győr–Celldömölk-vasútvonal,,
-26,26 Tapolca-Ukk,,26,Balatonszentgyörgy–Tapolca–Ukk-vasútvonal,,1891.
-29,29 Székesfehérvár-Tapolca,,29,Börgönd–Szabadbattyán–Tapolca-vasútvonal,1907.,1909.07.01.
-30,30 Budapest-Székesfehérvár- Nagykanizsa,,30,Budapest–Murakeresztúr-vasútvonal,1858.,1861.
-30b,30b Balatonszentgyörgy-Tapolca,,26,Balatonszentgyörgy–Tapolca–Ukk-vasútvonal,,1903.07.07.
-35,35 Kaposvár-Siófok,,35,Kaposvár–Siófok-vasútvonal,,1906.
-36,36 Kaposvár-Fonyód,,36,Kaposvár–Fonyód-vasútvonal,,1896.07.15.
-37,37 Somogyszob- Balatonszentgyörgy,,37,Somogyszob–Balatonszentgyörgy-vasútvonal,,1893.10.24.
-38,38 Nagyatád-Somogyszob,,38,Nagyatád–Somogyszob-vasútvonal,,1890.09.17.
-40,40 Budapest-Pusztaszabolcs- Pécs,,40,Budapest–Pécs-vasútvonal,,1882.
-41,41 Dombóvár-Gyékényes,,41,Dombóvár–Gyékényes-vasútvonal,,1872.08.14.
-42,42 Pusztaszabolcs- Dunaújváros-Paks,,42,Pusztaszabolcs–Paks-vasútvonal,,1896.12.23.
-43,43 Mezőfalva-Rétszilas,,43,Mezőfalva–Rétszilas-vasútvonal,,1954.01.14.
-44,44 Pusztaszabolcs-Székesfehérvár,,44,Székesfehérvár–Pusztaszabolcs-vasútvonal,,1896.10.01.
-45,45 Sárbogárd-Székesfehérvár,,5,Székesfehérvár–Komárom-vasútvonal,,1897.06.22.
-46,46 Sárbogárd-Bátaszék,,154,Bátaszék–Kiskunhalas-vasútvonal,,1883.12.02.
-47,47 Dombóvár-Komló,,47,Godisa–Komló-vasútvonal,,1897.05.13.
-50,50 Dombóvár-Bátaszék,,50,Dombóvár–Bátaszék-vasútvonal,,1873.07.20.
+26,26 Tapolca-Ukk,,26,Balatonszentgyörgy–Tapolca–Ukk-vasútvonal,,
+29,29 Székesfehérvár-Tapolca,,29,Börgönd–Szabadbattyán–Tapolca-vasútvonal,,
+30,30 Budapest-Székesfehérvár- Nagykanizsa,,30,Budapest–Murakeresztúr-vasútvonal,,
+30b,30b Balatonszentgyörgy-Tapolca,,26,Balatonszentgyörgy–Tapolca–Ukk-vasútvonal,,
+35,35 Kaposvár-Siófok,,35,Kaposvár–Siófok-vasútvonal,,
+36,36 Kaposvár-Fonyód,,36,Kaposvár–Fonyód-vasútvonal,,
+37,37 Somogyszob- Balatonszentgyörgy,,37,Somogyszob–Balatonszentgyörgy-vasútvonal,,
+38,38 Nagyatád-Somogyszob,,38,Nagyatád–Somogyszob-vasútvonal,,
+40,40 Budapest-Pusztaszabolcs- Pécs,,40,Budapest–Pécs-vasútvonal,,
+41,41 Dombóvár-Gyékényes,,41,Dombóvár–Gyékényes-vasútvonal,,
+42,42 Pusztaszabolcs- Dunaújváros-Paks,,42,Pusztaszabolcs–Paks-vasútvonal,,
+43,43 Mezőfalva-Rétszilas,,43,Mezőfalva–Rétszilas-vasútvonal,,
+44,44 Pusztaszabolcs-Székesfehérvár,,44,Székesfehérvár–Pusztaszabolcs-vasútvonal,,
+45,45 Sárbogárd-Székesfehérvár,,5,Székesfehérvár–Komárom-vasútvonal,,
+46,46 Sárbogárd-Bátaszék,,154,Bátaszék–Kiskunhalas-vasútvonal,,
+47,47 Dombóvár-Komló,,47,Godisa–Komló-vasútvonal,,
+50,50 Dombóvár-Bátaszék,,50,Dombóvár–Bátaszék-vasútvonal,,
 60,60 Nagykanizsa-Pécs,,60,Murakeresztúr–Szentlőrinc-vasútvonal,,
-61,61 Sellye-Szentlőrinc,,61,Szentlőrinc–Sellye-vasútvonal,,1895.05.21.
-64,64 Pécs-Bátaszék,,64,Pécs–Bátaszék-vasútvonal,,1911.
-65,65 Pécs-Mohács,,65,Pécs–Mohács-vasútvonal,,1859.04.24.
-66,66 Villány-Magyarbóly-Pélmonostor-Eszék,,66,Villány–Magyarbóly-vasútvonal,,1870.12.20.
-70,70 Budapest-Szob-Párkánynána,,70,Budapest–Szob-vasútvonal,1844.10.05.,1846.07.15.
-71,71 Budapest-Vácrátót-Vác,,71,Budapest–Vácrátót–Vác-vasútvonal,1909.,
-75,75 Vác-Balassagyarmat,,75,Vác–Balassagyarmat-vasútvonal,,1909.
-77,77 Aszód-Galgamácsa-Vácrátót,,77,Aszód–Vácrátót-vasútvonal,,1896.09.13.
-78,78 Aszód-Balassagyarmat- Ipolytarnóc-Losonc,,78,Aszód–Balassagyarmat–Ipolytarnóc-vasútvonal,,1896.09.13.
+61,61 Sellye-Szentlőrinc,,61,Szentlőrinc–Sellye-vasútvonal,,
+64,64 Pécs-Bátaszék,,64,Pécs–Bátaszék-vasútvonal,,
+65,65 Pécs-Mohács,,65,Pécs–Mohács-vasútvonal,,
+66,66 Villány-Magyarbóly-Pélmonostor-Eszék,,66,Villány–Magyarbóly-vasútvonal,,
+70,70 Budapest-Szob-Párkánynána,,70,Budapest–Szob-vasútvonal,,
+71,71 Budapest-Vácrátót-Vác,,71,Budapest–Vácrátót–Vác-vasútvonal,,
+75,75 Vác-Balassagyarmat,,75,Vác–Balassagyarmat-vasútvonal,,
+77,77 Aszód-Galgamácsa-Vácrátót,,77,Aszód–Vácrátót-vasútvonal,,
+78,78 Aszód-Balassagyarmat- Ipolytarnóc-Losonc,,78,Aszód–Balassagyarmat–Ipolytarnóc-vasútvonal,,
 80,80 Budapest-Hatvan- Miskolc-Sátoraljaújhely,,80,Budapest–Sátoraljaújhely-vasútvonal,,
-81,81 Hatvan-Somoskőújfalu-Fülek,,81,Hatvan–Somoskőújfalu-vasútvonal,,1867.05.09.
-82,82 Hatvan-Szolnok,,82,Hatvan–Újszász-vasútvonal,,1873.
-85,85 Vámosgyörk-Gyöngyös,,85,Vámosgyörk–Gyöngyös-vasútvonal,,1870.03.15.
-86,86 Vámosgyörk-Újszász-Szolnok,,86,Vámosgyörk–Újszász-vasútvonal,,1909.
-87a,87a Füzesabony-Eger,,87,Füzesabony–Putnok-vasútvonal,1872.,1872.11.03.
-87,87 Eger-Putnok,,87,Füzesabony–Putnok-vasútvonal,,1908.11.12.
-89,89 Tiszapalkonya-Erőmű - Tiszaújváros - Miskolc,,92,Miskolc–Bánréve–Ózd-vasútvonal,,1955.
-90,90 Miskolc-Hidasnémeti-Kassa,,90,Felsőzsolca–Hidasnémeti-vasútvonal,,1860.08.14.
-92,92 Miskolc-Bánréve-Ózd,,92,Miskolc–Bánréve–Ózd-vasútvonal,,1871.06.13.
-94,94 Miskolc-Tornanádaska-Torna-Szepsi,,94,Sajóecseg–Hídvégardó-vasútvonal,,1892.08.23.
-98,98 Szerencs-Hidasnémeti,,98,Szerencs–Hidasnémeti-vasútvonal,,1909.09.30.
+81,81 Hatvan-Somoskőújfalu-Fülek,,81,Hatvan–Somoskőújfalu-vasútvonal,,
+82,82 Hatvan-Szolnok,,82,Hatvan–Újszász-vasútvonal,,
+85,85 Vámosgyörk-Gyöngyös,,85,Vámosgyörk–Gyöngyös-vasútvonal,,
+86,86 Vámosgyörk-Újszász-Szolnok,,86,Vámosgyörk–Újszász-vasútvonal,,
+87a,87a Füzesabony-Eger,,87,Füzesabony–Putnok-vasútvonal,,
+87,87 Eger-Putnok,,87,Füzesabony–Putnok-vasútvonal,,
+89,89 Tiszapalkonya-Erőmű - Tiszaújváros - Miskolc,,92,Miskolc–Bánréve–Ózd-vasútvonal,,
+90,90 Miskolc-Hidasnémeti-Kassa,,90,Felsőzsolca–Hidasnémeti-vasútvonal,,
+92,92 Miskolc-Bánréve-Ózd,,92,Miskolc–Bánréve–Ózd-vasútvonal,,
+94,94 Miskolc-Tornanádaska-Torna-Szepsi,,94,Sajóecseg–Hídvégardó-vasútvonal,,
+98,98 Szerencs-Hidasnémeti,,98,Szerencs–Hidasnémeti-vasútvonal,,
 100,100 Budapest-Szolnok- Debrecen-Nyíregyháza,,100,Budapest–Záhony-vasútvonal,,
-100b,100b Nyíregyháza-Záhony-Csap,,100,Budapest–Záhony-vasútvonal,,1905.09.27.
-100c,100c Szerencs-Nyíregyháza,,100c,Mezőzombor–Nyíregyháza-vasútvonal,1856.,1859.05.
-101,101 Püspökladány-Biharkeresztes-Nagyvárad,,101,Püspökladány–Biharkeresztes-vasútvonal,,1858.04.24.
-102,102 Kál-Kápolna - Kisújszállás,,102,Kál-Kápolna–Kisújszállás-vasútvonal,,1887.07.31.
-103,103 Karcag-Tiszafüred,,103,Karcag–Tiszafüred-vasútvonal,,1896.05.17.
-105,105 Debrecen-Nyírábrány-Érmihályfalva,,105 (MÁV) 421 (CFR),Debrecen–Nyírábrány-vasútvonal,,1871.06.05.
-106,106 Debrecen-Sáránd-Nagykereki-Nagyvárad,,106,Debrecen–Nagykereki-vasútvonal,,1911.
-107,107 Debrecen-Sáránd-Létavértes,,107,Sáránd–Létavértes-vasútvonal,,1894.12.08.
-108,108 Debrecen-Füzesabony,,108,Debrecen–Füzesabony-vasútvonal,,1891.08.05.
-109,109 Debrecen-Tiszalök,,109,Debrecen–Tiszalök-vasútvonal,,1884.10.05.
-110,110 Debrecen-Nyírbátor- Mátészalka,,110,Apafa–Mátészalka-vasútvonal,,1911.07.29.
-111,111 Mátészalka-Záhony,,111,Mátészalka–Záhony-vasútvonal,,1905.09.27.
-113,113 Nyíregyháza-Mátészalka-Zajta-Szatmárnémeti,,113,Nyíregyháza–Mátészalka–Zajta-vasútvonal,,1887.08.20.
-114,114 Mátészalka-Csenger-Szatmárnémeti,,114,Kocsord–Csenger-vasútvonal,,1908.08.01.
-115,115 Mátészalka-Tiborszállás-Nagykároly,,115,Mátészalka–Nagykároly-vasútvonal,,1905.09.27.
-116,116 Vásárosnamény-Nyíregyháza,,116,Nyíregyháza–Vásárosnamény-vasútvonal,,1904.12.13.
-117,117 Ohat-Pusztakócs - Nyíregyháza,,100c,Mezőzombor–Nyíregyháza-vasútvonal,,1891.08.05.
+100b,100b Nyíregyháza-Záhony-Csap,,100,Budapest–Záhony-vasútvonal,,
+100c,100c Szerencs-Nyíregyháza,,100c,Mezőzombor–Nyíregyháza-vasútvonal,,
+101,101 Püspökladány-Biharkeresztes-Nagyvárad,,101,Püspökladány–Biharkeresztes-vasútvonal,,
+102,102 Kál-Kápolna - Kisújszállás,,102,Kál-Kápolna–Kisújszállás-vasútvonal,,
+103,103 Karcag-Tiszafüred,,103,Karcag–Tiszafüred-vasútvonal,,
+105,105 Debrecen-Nyírábrány-Érmihályfalva,,105 (MÁV) 421 (CFR),Debrecen–Nyírábrány-vasútvonal,,
+106,106 Debrecen-Sáránd-Nagykereki-Nagyvárad,,106,Debrecen–Nagykereki-vasútvonal,,
+107,107 Debrecen-Sáránd-Létavértes,,107,Sáránd–Létavértes-vasútvonal,,
+108,108 Debrecen-Füzesabony,,108,Debrecen–Füzesabony-vasútvonal,,
+109,109 Debrecen-Tiszalök,,109,Debrecen–Tiszalök-vasútvonal,,
+110,110 Debrecen-Nyírbátor- Mátészalka,,110,Apafa–Mátészalka-vasútvonal,,
+111,111 Mátészalka-Záhony,,111,Mátészalka–Záhony-vasútvonal,,
+113,113 Nyíregyháza-Mátészalka-Zajta-Szatmárnémeti,,113,Nyíregyháza–Mátészalka–Zajta-vasútvonal,,
+114,114 Mátészalka-Csenger-Szatmárnémeti,,114,Kocsord–Csenger-vasútvonal,,
+115,115 Mátészalka-Tiborszállás-Nagykároly,,115,Mátészalka–Nagykároly-vasútvonal,,
+116,116 Vásárosnamény-Nyíregyháza,,116,Nyíregyháza–Vásárosnamény-vasútvonal,,
+117,117 Ohat-Pusztakócs - Nyíregyháza,,100c,Mezőzombor–Nyíregyháza-vasútvonal,,
 120,120 Budapest-Szolnok- Békéscsaba-Lőkösháza-Arad,,100,Budapest–Záhony-vasútvonal,,
-121,121 Békéscsaba-Kétegyháza- Mezőhegyes-Újszeged,,121,Kétegyháza–Újszeged-vasútvonal,,1883.05.20.
-125,125 Mezőtúr-Orosháza-Mezőhegyes,,147,Kiskunfélegyháza–Orosháza-vasútvonal,,1893.11.23.
-125a,125a Mezőhegyes-Battonya-Ópécska,,121,Kétegyháza–Újszeged-vasútvonal,,1882.11.25.
-126,126 Kisszénás-Kondoros,,126,Kisszénás–Kondoros-vasútvonal,,1893.
-127,127 Gyoma-Vésztő- Körösnagyharsány-Nagyvárad,,127,Körösnagyharsány–Vésztő–Gyoma-vasútvonal,,1887.11.01.
+121,121 Békéscsaba-Kétegyháza- Mezőhegyes-Újszeged,,121,Kétegyháza–Újszeged-vasútvonal,,
+125,125 Mezőtúr-Orosháza-Mezőhegyes,,147,Kiskunfélegyháza–Orosháza-vasútvonal,,
+125a,125a Mezőhegyes-Battonya-Ópécska,,121,Kétegyháza–Újszeged-vasútvonal,,
+126,126 Kisszénás-Kondoros,,126,Kisszénás–Kondoros-vasútvonal,,
+127,127 Gyoma-Vésztő- Körösnagyharsány-Nagyvárad,,127,Körösnagyharsány–Vésztő–Gyoma-vasútvonal,,
 128,128 Békéscsaba-Kötegyán- Vésztő-Püspökladány,,128,Kötegyán–Püspökladány-vasútvonal,,
 130,130 Szolnok-Hódmezővásárhely-Makó,,130,Tiszatenyő–Hódmezővásárhely–Makó-vasútvonal,,
-135,135 Szeged-Békéscsaba,,135,Szeged–Kötegyán-vasútvonal,1863.03.29.,1870.06.16.
-136,136 Szeged-Röszke-Szabadka,,136,Szeged–Szabadka-vasútvonal,1863.,1869.11.11.
-140,140 Cegléd-Szeged,,140,Cegléd–Szeged-vasútvonal,1847.,1854.03.04.
+135,135 Szeged-Békéscsaba,,135,Szeged–Kötegyán-vasútvonal,,
+136,136 Szeged-Röszke-Szabadka,,136,Szeged–Szabadka-vasútvonal,,
+140,140 Cegléd-Szeged,,140,Cegléd–Szeged-vasútvonal,,
 142,142 Budapest-Lajosmizse- Kecskemét,,142,Budapest–Kecskemét-vasútvonal,,
-145,145 Szolnok-Kiskunfélegyháza,,145,Kecskemét–Szolnok-vasútvonal,,1896.10.03.
-146,146 Kecskemét-Kunszentmárton,,145,Kecskemét–Szolnok-vasútvonal,,1896.10.03.
-147,147 Kiskunfélegyháza- Orosháza,,147,Kiskunfélegyháza–Orosháza-vasútvonal,,1888.09.16.
-150,150 Budapest - Kunszentmiklós-Tass - Kelebia - Szabadka,,150,Budapest–Kelebia-vasútvonal,1881.08.,1882.12.05.
+145,145 Szolnok-Kiskunfélegyháza,,145,Kecskemét–Szolnok-vasútvonal,,
+146,146 Kecskemét-Kunszentmárton,,145,Kecskemét–Szolnok-vasútvonal,,
+147,147 Kiskunfélegyháza- Orosháza,,147,Kiskunfélegyháza–Orosháza-vasútvonal,,
+150,150 Budapest - Kunszentmiklós-Tass - Kelebia - Szabadka,,150,Budapest–Kelebia-vasútvonal,,
 154,154 Bátaszék-Baja-Kiskunhalas,,154,Bátaszék–Kiskunhalas-vasútvonal,,
-155,155 Kiskunhalas- Kiskunfélegyháza,,155,Kiskunhalas–Kiskunfélegyháza-vasútvonal,,1899.03.03.
-13,13 Tatabánya-Pápa,,12,Tatabánya–Oroszlány-vasútvonal,1902.,1902.09.12.
-22,22 Körmend-Zalalövő,,22,Körmend–Zalalövő-vasútvonal,,1906.12.24.
-24,24 Zalabér-Batyk - Zalaszentgrót,,24,Zalabér-Batyk–Zalaszentgrót-vasútvonal,,1892.01.28.
-27,27 Lepsény-Veszprém,,49,Dombóvár–Lepsény-vasútvonal,,1895.12.30.
-48,48 Keszőhidegkút-Gyönk - Tamási,,48,Keszőhidegkút-Gyönk–Tamási-vasútvonal,,1893.11.29.
-49,49 Dombóvár-Lepsény,,49,Dombóvár–Lepsény-vasútvonal,,1895.12.31.
-62,62 Barcs-Villány,,62,Középrigóc–Villány-vasútvonal,,1912.11.06.
-76,76 Diósjenő-Romhány,,76,Diósjenő–Romhány-vasútvonal,,1909.07.11.
-83,83 Mátramindszent - Mátranovák-Homokterenye,,83,Mátramindszent–Mátranovák-Homokterenye-vasútvonal,,1887.07.31.
-84,84 Kisterenye - Kál-Kápolna,,84,Kisterenye–Kál-Kápolna-vasútvonal,,1887.07.31.
-88,88 Mezőcsát-Miskolc,,92,Miskolc–Bánréve–Ózd-vasútvonal,,1906.11.03.
-95,95 Kazincbarcika-Rudabánya,,95,Kazincbarcika–Rudabánya-vasútvonal,,1912.11.01.
-112,112 Nyíregyháza-Nyíradony,,100c,Mezőzombor–Nyíregyháza-vasútvonal,,1912.11.01.
-129,129 Murony-Békés,,129,Murony–Békés-vasútvonal,,1883.11.17.
-151,151 Kunszentmiklós-Tass - Dunapataj,,151,Kunszentmiklós-Tass–Dunapataj-vasútvonal,,1902.10.22.
-152,152 Fülöpszállás-Kecskemét,,152,Fülöpszállás–Kecskemét-vasútvonal,,1895.10.27.
-153,153 Kiskőrös-Kalocsa,,153,Kiskőrös–Kalocsa-vasútvonal,,1882.12.05.
+155,155 Kiskunhalas- Kiskunfélegyháza,,155,Kiskunhalas–Kiskunfélegyháza-vasútvonal,,
+13,13 Tatabánya-Pápa,,12,Tatabánya–Oroszlány-vasútvonal,,
+22,22 Körmend-Zalalövő,,22,Körmend–Zalalövő-vasútvonal,,
+24,24 Zalabér-Batyk - Zalaszentgrót,,24,Zalabér-Batyk–Zalaszentgrót-vasútvonal,,
+27,27 Lepsény-Veszprém,,49,Dombóvár–Lepsény-vasútvonal,,
+48,48 Keszőhidegkút-Gyönk - Tamási,,48,Keszőhidegkút-Gyönk–Tamási-vasútvonal,,
+49,49 Dombóvár-Lepsény,,49,Dombóvár–Lepsény-vasútvonal,,
+62,62 Barcs-Villány,,62,Középrigóc–Villány-vasútvonal,,
+76,76 Diósjenő-Romhány,,76,Diósjenő–Romhány-vasútvonal,,
+83,83 Mátramindszent - Mátranovák-Homokterenye,,83,Mátramindszent–Mátranovák-Homokterenye-vasútvonal,,
+84,84 Kisterenye - Kál-Kápolna,,84,Kisterenye–Kál-Kápolna-vasútvonal,,
+88,88 Mezőcsát-Miskolc,,92,Miskolc–Bánréve–Ózd-vasútvonal,,
+95,95 Kazincbarcika-Rudabánya,,95,Kazincbarcika–Rudabánya-vasútvonal,,
+112,112 Nyíregyháza-Nyíradony,,100c,Mezőzombor–Nyíregyháza-vasútvonal,,
+129,129 Murony-Békés,,129,Murony–Békés-vasútvonal,,
+151,151 Kunszentmiklós-Tass - Dunapataj,,151,Kunszentmiklós-Tass–Dunapataj-vasútvonal,,
+152,152 Fülöpszállás-Kecskemét,,152,Fülöpszállás–Kecskemét-vasútvonal,,
+153,153 Kiskőrös-Kalocsa,,153,Kiskőrös–Kalocsa-vasútvonal,,
