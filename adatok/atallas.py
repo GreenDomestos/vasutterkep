@@ -420,13 +420,6 @@ def main():
                 v[m] = gy[0][0]
                 stat[f'vonalszintű {m}'] += 1
 
-    # --- 15. alternatív nyomvonal: vonal_allomasok.nyomvonal (üres = közös/fő, más érték = a nyomvonal neve)
-    if 'alternativ_nyomvonalon' in fva:
-        fva[fva.index('alternativ_nyomvonalon')] = 'nyomvonal'
-        for r in va:
-            r['nyomvonal'] = 'régi' if r.pop('alternativ_nyomvonalon', '').strip() == 'igen' else ''
-            stat['nyomvonal = régi'] += r['nyomvonal'] == 'régi'
-
     save('allomasok', fa, allomasok)
     save('vonal_allomasok', fva, va)
     save('vonalak', fv, vonalak)

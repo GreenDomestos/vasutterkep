@@ -113,7 +113,7 @@ A térkép a szakaszok kiírt dátumaiból dolgozik, a vonalszintű érték csak
 | `allomas_nyitas_ezen_a_vonalon` | nem | Ha az állomás ezen a vonalon később kezdett kiszolgálni, mint maga az állomás megnyílt (pl. csatlakozó vonal). |
 | `bezarasok` ⏳ (most: `bezaras_intervallum`) | nem | Időszakok, amikor **ezen a vonalon** nem állnak meg itt a vonatok, de a pálya járható. |
 | ~~`villamositas`~~ | – | Törölve. A villamosítás csak a szakaszon van (`szakaszok.villamositas`). |
-| `nyomvonal` (korábban `alternativ_nyomvonalon`) | nem | Üres = az állomás a fő vonalon van (és minden nyomvonalon közös). Más érték = annak az alternatív nyomvonalnak a neve, amelyiken csak ez az állomás van, pl. `régi` (Biatorbágy régi). Lásd [3.5](#35-alternatív-nyomvonal). |
+| `alternativ_nyomvonalon` | nem | `igen`, ha az állomás egy régi vagy kerülő nyomvonalon van (pl. „Biatorbágy régi”). A kezelése még nincs kidolgozva, lásd [3.5](#35-alternatív-nyomvonal). |
 | `vonal_zar` | nem | `igen, DÁTUM`, ha a vonal itt végződik egy adott időponttól (pl. határlezárás). Átállás után a túloldali szakasz bezárása lesz belőle. |
 
 ### 3.4 `szakaszok`
@@ -137,16 +137,7 @@ A térkép a szakaszok kiírt dátumaiból dolgozik, a vonalszintű érték csak
 
 ### 3.5 Alternatív nyomvonal
 
-Előfordul, hogy egy vonal egy része új nyomvonalra kerül, és az új pálya kihagy egy régi állomást (vagy fordítva: egy kerülő pálya plusz állomásokat érint). Ezt így írjuk le:
-
-1. A `vonal_allomasok` sorrendjében **minden** állomás szerepel, a régiek és az újak is, földrajzi sorrendben.
-2. A csak az egyik nyomvonalon lévő állomás `nyomvonal` mezőjébe a nyomvonal neve kerül (`régi`, `új`, `1975-ös kerülő` stb.). A közös állomásoknál üres marad.
-3. **A fő vonal** szakaszai a csak üres `nyomvonal`-ú állomások között futnak, egymás után. **Egy nyomvonal** szakaszai az üres és a saját nevét viselő állomások között.
-4. Minden szakasz a szokásos módon kapja a dátumait: a régi nyomvonal szakaszai bezárást vagy elbontást, az új nyomvonal szakaszai saját nyitást.
-
-Példa (1-es vonal): Biatorbágy, *Biatorbágy régi* (`nyomvonal = régi`), Herceghalom. A fő vonal szakasza Biatorbágy–Herceghalom. A régi nyomvonal szakaszai: Biatorbágy–Biatorbágy régi és Biatorbágy régi–Herceghalom, ezek a bezárásuk dátumáig látszanak.
-
-A régi adatokban 20 állomás van így megjelölve, de a fő vonal kihagyó szakaszai (pl. Biatorbágy–Herceghalom) még hiányoznak, ezeket a szakemberek veszik fel. Amíg a térkép nem rajzol nyomvonal szerint, a mostani sorrendben köti össze az állomásokat.
+Előfordul, hogy egy vonal egy része új nyomvonalra kerül, és az új pálya kihagy egy régi állomást. Ennek a leírása **még nincs eldöntve**, mert az alternatív nyomvonalak többnyire csak egy ideig működtek, és ezt a mostani modell még nem kezeli jól. Addig a régi `alternativ_nyomvonalon` jelölés marad (20 állomás), és ezekhez a sorokhoz nem nyúlunk.
 
 ---
 
@@ -424,7 +415,6 @@ Az átállást az `adatok/atallas.py` végezte el 2026.12.21-én. Egyszer kellet
 - Közös pálya (91 állomáspár): a vonalak adata egyesítve. Nyitás, építés és villamosítás a legkorábbi, bezárás és elbontás csak akkor, ha minden vonalon azonos volt, különben üres, mert a pálya addig nyitva volt, amíg valamelyik vonal használta. A korábbi értékeket a megjegyzés őrzi.
 - Egyvonalas állomások bezárása az állomásra került, a `vonal_allomasok.villamositas` oszlop törölve.
 - Vonalszintű alapérték: a `vonalak.nyitas` (99 vonal) és `epites_kezdete` (23 vonal) a vonal szakaszain leggyakoribb dátum lett, ha az a szakaszok legalább felénél szerepelt. Új oszlop a `vonalak.nyomtav` (mind üres = normál).
-- `alternativ_nyomvonalon = igen` → `nyomvonal = régi` (20 állomás).
 - Típus: az üres és a hibás (`&nbsp`) típus `ismeretlen` lett, a csak „megszűnt” jelölésű `megszűnt ismeretlen`.
 - Nyitás nélküli szakaszok (12): a más vonalon szereplő azonos pálya legkorábbi nyitása, ha nincs ilyen, a legközelebbi szakaszé (nem korábbi az építésnél).
 - Koordináta nélküli állomások (153): a vonal két legközelebbi ismert helyű szomszédja közé, egyenlő távolságra, `koordinata_becsult = igen` jelöléssel.
