@@ -415,17 +415,17 @@
 25,21,pozv,pozr,Pózva,Pózva régi,,1890.10.12.,,,,,,,,,
 25,22,pozr,zlek,Pózva régi,Zalaegerszeg külső kórház,,1890.10.12.,,,,,,,,,
 25,23,zlek,zleg,Zalaegerszeg külső kórház,Zalaegerszeg,,1890.10.12.,,,,,,,,,
-25,24,zleg,zlol,Zalaegerszeg,Zalaegerszeg-Ola,,1906.12.24.,,,,,"nyitás: a két végpont eltér (1890.10.12. / 1906.12.24.), a későbbi került be",,,,
-25,25,zlol,zleo,Zalaegerszeg-Ola,Zalaegerszeg-Ola régi,,1906.12.24.,,,,,,,,,
-25,26,zleo,andh,Zalaegerszeg-Ola régi,Andráshida,,1906.12.24.,,,,,,,,,
-25,27,andh,anhi,Andráshida,Andráshida régi,,1906.12.24.,,,,,,,,,
-25,28,anhi,bago,Andráshida régi,Bagod,,1906.12.24.,,,,,,,,,
-25,29,bago,cscs,Bagod,Csurgaszi csárda,,1906.12.24.,,,,,,,,,
-25,30,cscs,zlgy,Csurgaszi csárda,Zalaszentgyörgy,,1906.12.24.,,,,,,,,,
-25,31,zlgy,zlcs,Zalaszentgyörgy,Zalacséb-Salomvár,,1906.12.24.,,,,,,,,,
-25,32,zlcs,bufa,Zalacséb-Salomvár,Budafa,,1906.12.24.,,,,,,,,,
-25,33,bufa,zlpa,Budafa,Zalapatakalja,,1906.12.24.,,,,,,,,,
-25,34,zlpa,zllo,Zalapatakalja,Zalalövő,1898,1906.12.24.,,,,,,,,,
+25,24,zleg,zlol,Zalaegerszeg,Zalaegerszeg-Ola,,1913.10.08,,,,,"nyitás: a két végpont eltér (1890.10.12. / 1906.12.24.), a későbbi került be",,,,2026.12.21.
+25,25,zlol,zleo,Zalaegerszeg-Ola,Zalaegerszeg-Ola régi,,1913.10.08,,,,,,,,,2026.12.21.
+25,26,zleo,andh,Zalaegerszeg-Ola régi,Andráshida,,1913.10.08,,,,,,,,,2026.12.21.
+25,27,andh,anhi,Andráshida,Andráshida régi,,1913.10.08,,,,,,,,,2026.12.21.
+25,28,anhi,bago,Andráshida régi,Bagod,,1913.10.08,,,,,,,,,2026.12.21.
+25,29,bago,cscs,Bagod,Csurgaszi csárda,,1913.10.08,,,,,,,,,2026.12.21.
+25,30,cscs,zlgy,Csurgaszi csárda,Zalaszentgyörgy,,1913.10.08,,,,,,,,,2026.12.21.
+25,31,zlgy,zlcs,Zalaszentgyörgy,Zalacséb-Salomvár,,1913.10.08,,,,,,,,,2026.12.21.
+25,32,zlcs,bufa,Zalacséb-Salomvár,Budafa,,1913.10.08,,,,,,,,,2026.12.21.
+25,33,bufa,zlpa,Budafa,Zalapatakalja,,1913.10.08,,,,,,,,,2026.12.21.
+25,34,zlpa,zllo,Zalapatakalja,Zalalövő,1898,1913.10.08,,,,,,,,,2026.12.21.
 25,35,zllo,feja,Zalalövő,Felsőjánosfa,1898,1906.12.24.,,,,,,,,,
 25,36,feja,pank,Felsőjánosfa,Pankasz,1898,1906.12.24.,,,,,,,,,
 25,37,pank,ngra,Pankasz,Nagyrákos,1898,1906.12.24.,,,,,,,,,
