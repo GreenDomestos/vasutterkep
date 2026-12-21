@@ -12,64 +12,22 @@
     const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const $ = (id) => document.getElementById(id);
 
-    /* ---------- Alsó sáv felépítése ---------- */
-    const bar = document.createElement('div');
-    bar.id = 'vttBar';
-    bar.innerHTML = `
-        <div id="vttSliderRow"><span id="vttDateSmall" aria-live="off"></span></div>
-        <div id="vttControlsRow">
-            <img id="vttLogo" src="vtt-logo.png" alt="VTT – Vasúttörténeti Térkép" width="735" height="344">
-            <div class="vtt-col vtt-col--search">
-                <input id="vttSearch" class="vtt-field" type="search" placeholder="Kereső" autocomplete="off"
-                    aria-label="Állomás vagy vonal keresése" aria-controls="vttResults" aria-expanded="false">
-                <div id="vttResults" role="listbox"></div>
-                <button id="vttFilter" class="vtt-btn" type="button" aria-pressed="false">Filter</button>
-            </div>
-            <div class="vtt-col vtt-col--play">
-                <div style="display:flex;gap:10px">
-                    <button id="vttPlay" class="vtt-btn" type="button" aria-pressed="false" style="flex:1">Auto Play</button>
-                </div>
-                <div class="vtt-year-row">
-                    <button id="vttYearBack" class="vtt-btn" type="button" aria-label="Egy évvel vissza">&#9664;</button>
-                    <div id="vttYear" aria-live="polite">1846</div>
-                    <button id="vttYearFwd" class="vtt-btn" type="button" aria-label="Egy évvel előre">&#9654;</button>
-                </div>
-            </div>
-            <div id="vttStats"></div>
-        </div>`;
-    document.body.appendChild(bar);
-
-    // A meglévő idővonal-csúszka és sebességválasztó átköltözik az alsó sávba
-    $('vttSliderRow').insertBefore(slider, $('vttDateSmall'));
-    slider.setAttribute('aria-label', 'Idővonal');
-    speedSelect.setAttribute('aria-label', 'Lejátszási sebesség');
-    speedSelect.className = 'vtt-btn';
-    speedSelect.style.cssText = 'width:76px;padding:0 8px;text-align:center';
-    $('vttPlay').parentElement.appendChild(speedSelect);
-
     const panels = document.createElement('div');
     panels.id = 'vttPanels';
     panels.innerHTML = `
-        <section id="vttStation" class="vtt-panel vtt-panel--station" aria-label="Állomás adatai">
-            <header class="vtt-panel-head">${ICON_PIN}<h2 id="vttStationTitle"></h2>
-                <button class="vtt-x" type="button" id="vttStationClose" aria-label="Állomáspanel bezárása">${ICON_X}</button></header>
-            <div class="vtt-panel-body" id="vttStationBody"></div>
-        </section>
         <section id="vttLine" class="vtt-panel vtt-panel--line" aria-label="Vasútvonal adatai">
             <header class="vtt-panel-head">${ICON_ROUTE}<h2>Vasútvonal</h2>
                 <button class="vtt-x" type="button" id="vttLineClose" aria-label="Vonalpanel bezárása">${ICON_X}</button></header>
             <div class="vtt-panel-body" id="vttLineBody"></div>
+        </section>
+        <section id="vttStation" class="vtt-panel vtt-panel--station" aria-label="Állomás adatai">
+            <header class="vtt-panel-head">${ICON_PIN}<h2 id="vttStationTitle"></h2>
+                <button class="vtt-x" type="button" id="vttStationClose" aria-label="Állomáspanel bezárása">${ICON_X}</button></header>
+            <div class="vtt-panel-body" id="vttStationBody"></div>
         </section>`;
     document.body.appendChild(panels);
     L.DomEvent.disableClickPropagation(panels);
     L.DomEvent.disableScrollPropagation(panels);
-    L.DomEvent.disableClickPropagation(bar);
-    L.DomEvent.disableScrollPropagation(bar);
-
-    // Oldalsávok alapból csukva: a térkép a főszereplő
-    $('sidebarLeft').classList.remove('open');
-    $('sidebar').classList.remove('open');
-    if (typeof syncSidebarToggleButtons === 'function') syncSidebarToggleButtons();
 
     /* ---------- Állapot ---------- */
     const ui = { lineKey: null, lastStation: undefined, lastLine: undefined, lastMonths: null, stationHtmlKey: '', lineHtmlKey: '' };
@@ -287,7 +245,7 @@
         }));
         if (firstRender) {
             const act = body.querySelector('.vtt-stop.active');
-            if (act) act.scrollIntoView({ block: 'center' });
+            if (act) body.scrollTop = Math.max(0, act.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight / 2 + act.offsetHeight / 2);
         } else {
             body.scrollTop = scroll;
         }
@@ -315,11 +273,11 @@
         const size = map.getSize();
         const mobile = window.innerWidth <= 768;
         const open = panels.classList.contains('has-open');
-        let left = 0, top = 0;
+        const ctrl = document.getElementById('controls');
+        let left = 0, top = ctrl ? ctrl.getBoundingClientRect().bottom : 0;
         if (!mobile) left = open ? panels.getBoundingClientRect().right : 0;
-        else if (open) top = panels.getBoundingClientRect().bottom;
-        const bottom = bar.getBoundingClientRect().height;
-        return { left, top, bottom, size };
+        else if (open) top = Math.max(top, panels.getBoundingClientRect().bottom);
+        return { left, top, bottom: 0, size };
     }
     function flyToFree(latlng, zoom) {
         const a = freeArea();
@@ -351,168 +309,32 @@
         renderRing();
         const anyOpen = $('vttStation').classList.contains('open') || $('vttLine').classList.contains('open');
         panels.classList.toggle('has-open', anyOpen);
+        if (anyOpen) {
+            const ctrl = document.getElementById('controls');
+            const top = Math.round((ctrl ? ctrl.getBoundingClientRect().bottom : 0) + 12);
+            panels.style.top = top + 'px';
+            panels.style.setProperty('--vtt-top', top + 'px');
+        }
         panels.classList.toggle('m-line', !!ui.mobileLine || !$('vttStation').classList.contains('open'));
         if (anyOpen && !ui.panelsWereOpen) $('sidebarLeft').classList.remove('open');
         ui.panelsWereOpen = anyOpen;
-        syncFilterButton();
-    }
-
-    /* ---------- Alsó sáv frissítése ---------- */
-    function syncBar() {
-        const val = parseInt(slider.value, 10);
-        const max = parseInt(slider.max, 10) || 1;
-        slider.style.setProperty('--vtt-pct', (val / max * 100).toFixed(2) + '%');
-        const d = getMonthYearFromSliderValue(val);
-        $('vttYear').textContent = d.year;
-        $('vttDateSmall').textContent = dateDisplay.textContent;
-        const play = $('vttPlay');
-        play.setAttribute('aria-pressed', String(!!isPlaying));
-        play.textContent = isPlaying ? 'Szünet' : 'Auto Play';
-        const total = $('totalKm') ? $('totalKm').textContent : '0';
-        const elec = $('elecKm') ? $('elecKm').textContent : '0';
-        const closedWrap = $('statClosedWrap');
-        const closedShown = closedWrap && closedWrap.style.display !== 'none';
-        $('vttStats').innerHTML =
-            `${esc($('statOpenLabel') ? $('statOpenLabel').textContent : 'Összesen kb.')} <b class="vtt-stat-green">${esc(total)}</b> km<br>` +
-            `${esc($('statElecLabel') ? $('statElecLabel').textContent : 'ebből villamosított')} <b>${esc(elec)}</b> km` +
-            (closedShown ? `<br>${esc($('statClosedLabel').textContent)} <b class="vtt-stat-red">${esc($('closedKm').textContent)}</b> km` : '');
-    }
-
-    function syncFilterButton() {
-        const open = $('sidebarLeft').classList.contains('open');
-        $('vttFilter').setAttribute('aria-pressed', String(open));
     }
 
     // A fő frissítő függvény kiegészítése
     const origUpdateMap = updateMap;
     window.updateMap = function (fullUpdate) {
         origUpdateMap(fullUpdate);
-        syncBar();
         render(false);
     };
 
-    /* ---------- Vezérlők ---------- */
-    $('vttPlay').addEventListener('click', () => { togglePlay(); syncBar(); });
-    $('vttYearBack').addEventListener('click', () => stepTimeSlider(-12));
-    $('vttYearFwd').addEventListener('click', () => stepTimeSlider(12));
-    $('vttFilter').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const sb = $('sidebarLeft');
-        const willOpen = !sb.classList.contains('open');
-        sb.classList.toggle('open', willOpen);
-        if (willOpen) {
-            switchLeftPanel('filters');
-            $('vttStation').classList.remove('open');
-            $('vttLine').classList.remove('open');
-            clearMapSelection();
-            ui.lineKey = null;
-            scheduleUpdateMap(true);
-        }
-        if (typeof syncSidebarToggleButtons === 'function') syncSidebarToggleButtons();
-        syncFilterButton();
-        scheduleMapResize();
+    window.addEventListener('scroll', () => {
+        if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
     });
-    $('sidebarLeftToggle').addEventListener('click', () => setTimeout(syncFilterButton, 0));
-    slider.addEventListener('input', syncBar);
 
     document.addEventListener('keydown', (e) => {
-        const t = e.target;
-        if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-            e.preventDefault();
-            stepTimeSlider((e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 12 : 1));
-        } else if (e.key === ' ' && !(t && t.tagName === 'BUTTON')) {
-            e.preventDefault();
-            togglePlay(); syncBar();
-        } else if (e.key === 'Escape') {
-            if (selectedStationName || selectedLineName || ui.lineKey) {
-                clearMapSelection(); ui.lineKey = null; scheduleUpdateMap(true);
-            }
+        if (e.key !== 'Escape') return;
+        if (selectedStationName || selectedLineName || ui.lineKey) {
+            clearMapSelection(); ui.lineKey = null; scheduleUpdateMap(true);
         }
     });
-
-    /* ---------- Kereső ---------- */
-    const search = $('vttSearch');
-    const results = $('vttResults');
-    let index = null;
-    let hits = [];
-    let activeHit = -1;
-
-    function buildIndex() {
-        if (!linesData.length) return null;
-        const items = [];
-        stationsMap.forEach(st => {
-            const f = stationFields(st);
-            const sub = norm(f.altNames) === norm(st.name) ? '' : f.altNames;
-            items.push({ kind: 'station', id: st.name, label: st.name, sub, hay: norm(st.name + ' ' + f.altNames) });
-        });
-        linesData.forEach(l => {
-            const label = lineLabel(l);
-            items.push({ kind: 'line', id: l.key, label: stripLeadingLineNumbers(l.name) || l.name, num: label, sub: l.wikiName || '', hay: norm(label + ' ' + l.name + ' ' + (l.wikiName || '')) });
-        });
-        return items;
-    }
-
-    function runSearch() {
-        const q = norm(search.value.trim());
-        if (!q) { closeResults(); return; }
-        if (!index) index = buildIndex();
-        if (!index) return;
-        const isNum = /^\d+[a-z]?$/.test(q);
-        hits = index.filter(it => it.hay.includes(q)).map(it => {
-            let score = it.hay.startsWith(q) ? 0 : 1;
-            if (isNum && it.kind === 'line' && norm(it.num).split('/').includes(q)) score = -1;
-            if (norm(it.label) === q) score = -2;
-            return { it, score };
-        }).sort((a, b) => a.score - b.score || a.it.label.localeCompare(b.it.label, 'hu')).slice(0, 14).map(x => x.it);
-        activeHit = hits.length ? 0 : -1;
-        drawResults();
-    }
-
-    function drawResults() {
-        results.innerHTML = hits.length ? hits.map((h, i) =>
-            `<button type="button" role="option" class="vtt-result${i === activeHit ? ' active' : ''}" data-i="${i}" aria-selected="${i === activeHit}">` +
-            (h.kind === 'line' ? `<span class="vtt-result-kind">${esc(h.num)}</span>` : `<span class="vtt-result-kind" style="border-color:var(--vtt-purple);color:#c9a8ff">Áll.</span>`) +
-            `<span>${esc(h.label)}</span>${h.sub ? `<small>${esc(h.sub.length > 32 ? h.sub.slice(0, 31) + '…' : h.sub)}</small>` : ''}</button>`
-        ).join('') : '<div class="vtt-result-empty">Nincs találat</div>';
-        results.classList.add('open');
-        search.setAttribute('aria-expanded', 'true');
-        results.querySelectorAll('.vtt-result').forEach(b => b.addEventListener('click', () => pick(hits[+b.dataset.i])));
-    }
-
-    function closeResults() {
-        results.classList.remove('open');
-        search.setAttribute('aria-expanded', 'false');
-    }
-
-    function pick(h) {
-        if (!h) return;
-        closeResults();
-        search.value = h.kind === 'line' ? `${h.num} ${h.label}` : h.label;
-        search.blur();
-        $('sidebarLeft').classList.remove('open');
-        if (h.kind === 'station') selectStation(h.id, true);
-        else selectLine(h.id, true);
-    }
-
-    search.addEventListener('input', runSearch);
-    search.addEventListener('focus', () => { if (search.value.trim()) runSearch(); });
-    search.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            if (!hits.length) return;
-            e.preventDefault();
-            activeHit = (activeHit + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
-            drawResults();
-        } else if (e.key === 'Enter') {
-            e.preventDefault();
-            pick(hits[activeHit]);
-        } else if (e.key === 'Escape') {
-            closeResults();
-        }
-    });
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest || !e.target.closest('.vtt-col--search')) closeResults();
-    });
-
-    syncBar();
 })();

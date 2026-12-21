@@ -1,272 +1,105 @@
-/* VTT – Vasúttörténeti Térkép: felület a Figma-tervek alapján */
-:root {
-    --vtt-purple: #7B2FF7;
-    --vtt-purple-soft: rgba(123, 47, 247, 0.18);
-    --vtt-green: #5BC94A;
-    --vtt-yellow: #F5C400;
-    --vtt-red: #FF1E1E;
-    --vtt-gray: #8A8A8A;
-    --vtt-panel: #0f0f10;
-    --vtt-line: #2b2b2e;
-    --vtt-text: #f2f2f2;
-    --vtt-muted: #a3a3a8;
-    --vtt-bar-h: 176px;
-}
-
-html, body { background: #000; font-family: 'Poppins', 'Montserrat', sans-serif; }
-#map { background: radial-gradient(120% 90% at 100% 40%, #2a0b3d 0%, #10051a 45%, #000 80%) !important; }
-#map .leaflet-tile-pane { opacity: 0.55; }
-
-/* A régi felső vezérlősáv helyett az alsó sáv él */
-#controls { display: none !important; }
-
-/* ---------- Alsó sáv ---------- */
-#vttBar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1200;
-    padding: 18px 40px calc(18px + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(to top, rgba(0,0,0,0.96) 70%, rgba(0,0,0,0));
-    color: var(--vtt-text);
-}
-#vttSliderRow { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-#vttSliderRow #timeSlider {
-    flex: 1; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; margin: 0;
-    background: linear-gradient(to right, var(--vtt-purple) 0%, var(--vtt-purple) var(--vtt-pct, 0%), #6b6b6b var(--vtt-pct, 0%), #6b6b6b 100%);
-    cursor: pointer; outline: none;
-}
-#vttSliderRow #timeSlider::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
-    background: var(--vtt-purple); border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(123,47,247,0.45);
-}
-#vttSliderRow #timeSlider::-moz-range-thumb {
-    width: 16px; height: 16px; border-radius: 50%;
-    background: var(--vtt-purple); border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(123,47,247,0.45);
-}
-#vttSliderRow #timeSlider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(123,47,247,0.6); }
-#vttDateSmall { min-width: 120px; text-align: right; font-size: 13px; color: var(--vtt-muted); white-space: nowrap; }
-
-#vttControlsRow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-#vttLogo { height: 92px; width: auto; flex: none; margin-right: 24px; user-select: none; }
-.vtt-col { display: flex; flex-direction: column; gap: 10px; }
-.vtt-col--search { width: min(490px, 34vw); position: relative; }
-.vtt-col--play { width: 254px; }
-
-.vtt-field, .vtt-btn {
-    height: 42px; border-radius: 6px; font: 600 15px/1 'Poppins', sans-serif; color: #fff;
-    border: 2px solid #d9d9d9; background: #000; padding: 0 18px; box-sizing: border-box;
-}
-.vtt-field { background: #242427; width: 100%; outline: none; }
-.vtt-field::placeholder { color: #fff; opacity: 1; }
-.vtt-field:focus { border-color: var(--vtt-purple); }
-.vtt-btn { cursor: pointer; text-align: left; transition: background .15s, border-color .15s; }
-.vtt-btn:hover { border-color: #fff; background: #151517; }
-.vtt-btn:focus-visible, .vtt-field:focus-visible, .vtt-chip:focus-visible, .vtt-x:focus-visible { outline: 2px solid var(--vtt-purple); outline-offset: 2px; }
-.vtt-btn[aria-pressed="true"] { background: var(--vtt-purple); border-color: var(--vtt-purple); }
-#vttPlay { text-align: center; font-size: 19px; display: flex; align-items: center; justify-content: center; gap: 10px; }
-#vttPlay select {
-    font: 500 12px 'Poppins', sans-serif; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 4px; padding: 2px 4px; cursor: pointer;
-}
-#vttPlay select option { color: #000; }
-.vtt-year-row { display: flex; gap: 10px; }
-.vtt-year-row .vtt-btn { width: 58px; padding: 0; text-align: center; font-size: 18px; }
-#vttYear {
-    flex: 1; height: 42px; border-radius: 6px; background: #fff; color: #000; display: flex;
-    align-items: center; justify-content: center; font: 600 30px/1 'Poppins', sans-serif; letter-spacing: 0.5px;
-}
-#vttStats { margin-left: auto; text-align: right; font-size: 13px; color: var(--vtt-muted); line-height: 1.6; }
-#vttStats b { color: #fff; font-size: 17px; font-weight: 600; }
-#vttStats .vtt-stat-green { color: var(--vtt-green); }
-#vttStats .vtt-stat-red { color: var(--vtt-red); }
-
-/* Kereső találatai */
-#vttResults {
-    position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); max-height: 46vh; overflow-y: auto;
-    background: var(--vtt-panel); border: 1px solid var(--vtt-line); border-radius: 8px; padding: 6px; display: none;
-    box-shadow: 0 -10px 30px rgba(0,0,0,0.6);
-}
-#vttResults.open { display: block; }
-.vtt-result {
-    display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px;
-    background: transparent; color: #fff; font: 400 14px 'Poppins', sans-serif; text-align: left; cursor: pointer;
-}
-.vtt-result:hover, .vtt-result.active { background: var(--vtt-purple-soft); }
-.vtt-result small { color: var(--vtt-muted); margin-left: auto; font-size: 12px; white-space: nowrap; }
-.vtt-result-kind { font-size: 11px; font-weight: 600; border: 1px solid #fff; border-radius: 3px; padding: 2px 6px; flex: none; }
-.vtt-result-empty { padding: 10px; color: var(--vtt-muted); font-size: 14px; }
-
-/* ---------- Oldalsávok (szűrők, statisztika, vonallista) ---------- */
-#sidebarLeft, #sidebar {
-    top: 24px !important; bottom: calc(var(--vtt-bar-h) + 8px) !important; height: auto !important;
-    background: var(--vtt-panel) !important; border: 1px solid var(--vtt-line) !important;
-    font-family: 'Poppins', sans-serif !important;
-}
-#sidebarLeft .left-tab.active, #sidebar .sort-btn.active { background: var(--vtt-purple) !important; color: #fff !important; }
-#sidebar .sidebar-title { font-family: 'Poppins', sans-serif; }
-body.vtt-panels-open #sidebarLeft { display: none !important; }
-
-/* ---------- Állomás- és vonalpanelek ---------- */
+/* Vonal- és állomáspanel – a régi felület stílusában */
 #vttPanels {
-    position: fixed; top: 24px; left: 40px; z-index: 1100; display: flex; gap: 28px; align-items: flex-start;
-    max-height: calc(100vh - var(--vtt-bar-h) - 40px); pointer-events: none;
+    position: fixed; top: var(--sidebar-top, 135px); left: 16px; z-index: 1100;
+    display: flex; gap: 14px; align-items: flex-start; pointer-events: none;
 }
 .vtt-panel {
-    pointer-events: auto; width: 360px; max-height: calc(100vh - var(--vtt-bar-h) - 40px); display: none; flex-direction: column;
-    background: var(--vtt-panel); color: var(--vtt-text); border-radius: 4px; overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    pointer-events: auto; width: 330px; max-height: calc(100vh - var(--vtt-top, 135px) - 30px);
+    display: none; flex-direction: column; overflow: hidden;
+    background: rgba(25, 25, 25, 0.95); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5); color: #f0f0f0; font-family: 'Montserrat', sans-serif;
 }
 .vtt-panel.open { display: flex; }
-.vtt-panel--station { border: 2px solid var(--vtt-purple); }
-.vtt-panel--line { border: 2px solid #fff; }
 .vtt-panel-head {
-    display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; gap: 8px; padding: 8px 12px; flex: none;
+    display: grid; grid-template-columns: 20px minmax(0, 1fr) 28px; align-items: center; gap: 10px;
+    padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); flex: none;
 }
-.vtt-panel--station .vtt-panel-head { background: var(--vtt-purple); color: #fff; }
-.vtt-panel--line .vtt-panel-head { background: #fff; color: #000; }
+.vtt-panel--station .vtt-panel-head { color: #e84393; }
+.vtt-panel--line .vtt-panel-head { color: #2ED573; }
 .vtt-panel-head h2 {
-    margin: 0; text-align: center; font: 500 22px/1.2 'Poppins', sans-serif; letter-spacing: 1px; text-transform: uppercase;
+    margin: 0; font: 700 16px/1.25 'Montserrat', sans-serif; color: #fff;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.vtt-panel-head svg { width: 22px; height: 22px; display: block; }
+.vtt-panel-head svg { width: 18px; height: 18px; display: block; }
 .vtt-x {
-    width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent; color: inherit; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; padding: 0;
+    width: 28px; height: 28px; border-radius: 6px; border: 0; background: rgba(255,255,255,0.06);
+    color: #ccc; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
 }
-.vtt-panel-body { overflow-y: auto; padding: 8px 0 16px; }
-.vtt-sec { padding: 14px 28px; border-bottom: 1px solid var(--vtt-line); }
+.vtt-x svg { width: 18px; height: 18px; }
+.vtt-x:hover { background: rgba(255,255,255,0.14); color: #fff; }
+.vtt-x:focus-visible, .vtt-chip:focus-visible, .vtt-stop:focus-visible { outline: 2px solid #e84393; outline-offset: 2px; }
+.vtt-panel-body { overflow-y: auto; padding: 4px 0 10px; }
+.vtt-sec { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
 .vtt-sec:last-child { border-bottom: 0; }
-.vtt-sec-title { font-size: 13px; color: #fff; margin: 0 0 10px; font-weight: 400; }
-.vtt-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.vtt-sec-title { margin: 0 0 8px; font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.vtt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .vtt-chip {
-    min-width: 58px; height: 34px; padding: 0 12px; border: 1px solid #fff; background: transparent; color: #fff;
-    font: 500 15px/1 'Poppins', sans-serif; cursor: pointer; border-radius: 2px; box-sizing: border-box;
+    min-width: 40px; height: 30px; padding: 0 10px; border-radius: 6px; box-sizing: border-box; cursor: pointer;
+    background: rgba(232, 67, 147, 0.12); border: 1px solid rgba(232, 67, 147, 0.45); color: #fff;
+    font: 700 12px/1 'Montserrat', sans-serif;
 }
-.vtt-chip:hover { background: rgba(255,255,255,0.1); }
-.vtt-chip.active { background: #fff; color: #000; font-weight: 600; }
-.vtt-chip--name { flex: 1; text-transform: uppercase; font-size: 13px; font-weight: 500; cursor: default; background: #fff; color: #000; }
+.vtt-chip:hover { background: rgba(232, 67, 147, 0.22); }
+.vtt-chip.active { background: rgba(232, 67, 147, 0.35); border-color: #e84393; box-shadow: 0 0 0 2px rgba(232, 67, 147, 0.25); }
+.vtt-chip--name {
+    flex: 1; cursor: default; background: rgba(46, 213, 115, 0.1); border-color: rgba(46, 213, 115, 0.4);
+    font-weight: 600;
+}
+.vtt-panel--line .vtt-chip.active { background: rgba(46, 213, 115, 0.25); border-color: #2ED573; box-shadow: none; }
 .vtt-photo {
-    aspect-ratio: 343 / 222; background: #000; border: 1px solid var(--vtt-line); display: flex; align-items: center;
-    justify-content: center; overflow: hidden; position: relative;
+    margin: 0; aspect-ratio: 16 / 10; background: #111; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;
 }
 .vtt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vtt-photo svg { width: 30px; height: 30px; opacity: 0.4; }
+.vtt-photo svg { width: 28px; height: 28px; opacity: 0.35; }
 .vtt-photo figcaption {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 8px; font-size: 10px; color: #ddd;
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 8px; font-size: 10px;
     background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
 }
-.vtt-photo figcaption a { color: inherit; }
-.vtt-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
-.vtt-kv dt { color: #fff; }
-.vtt-kv dd { margin: 0; text-align: right; color: #e6e6e6; overflow-wrap: anywhere; }
-.vtt-kv dd.muted { color: var(--vtt-muted); }
-.vtt-panel--line .vtt-kv { font-size: 12px; font-weight: 300; }
-
-.vtt-tl { list-style: none; margin: 0; padding: 0; font-size: 13px; }
-.vtt-tl li { display: grid; grid-template-columns: 1fr auto 18px; gap: 14px; align-items: center; height: 24px; position: relative; }
-.vtt-tl li span:nth-child(2) { text-align: right; color: #e6e6e6; }
-.vtt-tl li::after {
-    content: ''; grid-column: 3; justify-self: center; width: 7px; height: 7px; border-radius: 50%; background: #fff;
-}
-.vtt-tl li:not(:last-child)::before {
-    content: ''; position: absolute; right: 8px; top: 14px; height: 20px; border-left: 2px dashed rgba(255,255,255,0.8);
-}
-.vtt-tl li.c-build::after { background: var(--vtt-yellow); }
-.vtt-tl li.c-open::after { background: var(--vtt-green); }
-.vtt-tl li.c-elec::after { background: var(--vtt-green); box-shadow: 0 0 0 2px #000, 0 0 0 3px var(--vtt-green); }
-.vtt-tl li.c-close::after { background: var(--vtt-red); }
+.vtt-photo figcaption a { color: #ddd; }
+.vtt-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 12px; }
+.vtt-kv dt { color: #999; }
+.vtt-kv dd { margin: 0; text-align: right; color: #eee; overflow-wrap: anywhere; }
+.vtt-kv dd.muted { color: #999; }
+.vtt-tl { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+.vtt-tl li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.vtt-tl li span:first-child { color: #999; }
+.vtt-tl li span:last-child { font-weight: 700; }
+.vtt-tl li.c-build span:last-child { color: #FFA502; }
+.vtt-tl li.c-open span:last-child { color: #2ED573; }
+.vtt-tl li.c-elec span:last-child { color: #4aa3ff; }
+.vtt-tl li.c-close span:last-child { color: #ff4757; }
 .vtt-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; }
-.vtt-links a { color: #c9a8ff; }
+.vtt-links a { color: #e84393; }
 
 .vtt-stops { list-style: none; margin: 0; padding: 0; position: relative; }
-.vtt-stops::before { content: ''; position: absolute; left: 7px; top: 14px; bottom: 14px; border-left: 2px dashed rgba(255,255,255,0.7); }
+.vtt-stops::before { content: ''; position: absolute; left: 13px; top: 14px; bottom: 14px; border-left: 2px solid rgba(255,255,255,0.12); }
 .vtt-stop {
-    position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 31px; padding: 0 10px 0 0;
-    background: transparent; border: 0; color: #fff; font: 400 13px 'Poppins', sans-serif; text-align: left; cursor: pointer; border-radius: 12px;
+    position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 30px; padding: 0 8px;
+    background: transparent; border: 0; border-radius: 6px; color: #e6e6e6; cursor: pointer; text-align: left;
+    font: 500 12px 'Montserrat', sans-serif;
 }
-.vtt-stop i {
-    flex: none; width: 16px; height: 16px; border-radius: 50%; background: #000; border: 3px solid #fff; box-sizing: border-box; position: relative; z-index: 1;
-}
-.vtt-stop.s-open i { border-color: var(--vtt-green); }
-.vtt-stop.s-building i { border-color: var(--vtt-yellow); }
-.vtt-stop.s-closed i { border-color: var(--vtt-red); }
-.vtt-stop.s-none i { border-color: var(--vtt-gray); }
-.vtt-stop em { font-style: normal; color: var(--vtt-muted); font-size: 11px; margin-left: auto; }
-.vtt-stop:hover { background: rgba(255,255,255,0.07); }
-.vtt-stop.active { background: linear-gradient(90deg, var(--vtt-purple), #6a26d9); }
-.vtt-stop.active i { border-color: #fff; background: #fff; box-shadow: inset 0 0 0 3px var(--vtt-purple); }
-.vtt-stop.active em { color: #e9dcff; }
-
-/* ---------- Térképi jelölők a jelmagyarázat színeivel ---------- */
-.marker-green, .marker-green-dot, .marker-electric, .marker-electric-dot { background-color: var(--vtt-green) !important; border-color: var(--vtt-green) !important; }
-.marker-electric, .marker-electric-dot { border-color: #000 !important; }
-.marker-orange, .marker-station-open, .marker-station-open-dot { background-color: var(--vtt-yellow) !important; border-color: var(--vtt-yellow) !important; }
-.marker-red, .marker-red-dot { background-color: var(--vtt-red) !important; border-color: var(--vtt-red) !important; }
-.marker-gray, .marker-gray-dot { background-color: var(--vtt-gray) !important; border-color: var(--vtt-gray) !important; }
-.marker-selected, .marker-selected-dot { background-color: #fff !important; border: 3px solid #fff !important; box-shadow: 0 0 0 2px #000 !important; }
-.marker-megszunt-open, .marker-megszunt-open-dot { border-color: var(--vtt-green) !important; }
-.marker-never-existed { border-color: var(--vtt-green) !important; }
-.vtt-sel-station .marker-inner {
-    background: #fff !important; border: 3px solid #000 !important;
-    box-shadow: 0 0 0 4px var(--vtt-purple), 0 0 14px 4px rgba(123,47,247,0.7) !important;
-}
-.vtt-building-dash { stroke-dasharray: 0.1, 9 !important; stroke-linecap: round !important; animation: vttMarch 1.2s linear infinite; }
-@keyframes vttMarch { to { stroke-dashoffset: -18; } }
+.vtt-stop i { flex: none; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; position: relative; z-index: 1; border: 2px solid #4a4a4a; background: #6b6b6b; }
+.vtt-stop.s-open i { background: #2ED573; border-color: #1E904B; }
+.vtt-stop.s-building i { background: #FFA502; border-color: #CC8400; }
+.vtt-stop.s-closed i { background: #ff4757; border-color: #c0392b; }
+.vtt-stop em { font-style: normal; margin-left: auto; color: #777; font-size: 11px; }
+.vtt-stop:hover { background: rgba(255,255,255,0.06); }
+.vtt-stop.active { background: rgba(232, 67, 147, 0.22); color: #fff; font-weight: 700; box-shadow: inset 3px 0 0 #e84393; }
+.vtt-stop.active i { background: #e84393; border-color: #9c27b0; }
 
 .vtt-ring span {
-    display: block; width: 34px; height: 34px; border-radius: 50%; box-sizing: border-box;
-    border: 5px solid var(--vtt-purple); box-shadow: 0 0 16px 4px rgba(123,47,247,0.6);
+    display: block; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box;
+    border: 3px solid #e84393; box-shadow: 0 0 0 4px rgba(232, 67, 147, 0.3);
 }
 
-/* Jelmagyarázat-minták */
-.legend-swatch-line--open { background: var(--vtt-green) !important; }
-.legend-swatch-line--closed { background: var(--vtt-red) !important; }
-.legend-swatch-line--building { background: repeating-linear-gradient(90deg, var(--vtt-yellow) 0 4px, transparent 4px 9px) !important; }
-.legend-swatch-line--electrified { background: repeating-linear-gradient(90deg, var(--vtt-green) 0 3px, var(--vtt-green) 3px 12px) !important; box-shadow: inset 0 0 0 0 transparent; }
-.legend-swatch-line--highlight { background: #fff !important; }
-.legend-marker--open { background: var(--vtt-green) !important; border-color: var(--vtt-green) !important; }
-.legend-marker--building { background: var(--vtt-yellow) !important; border-color: var(--vtt-yellow) !important; }
-.legend-marker--closed { background: var(--vtt-red) !important; border-color: var(--vtt-red) !important; }
-.legend-marker--gray { background: var(--vtt-gray) !important; border-color: var(--vtt-gray) !important; }
-.legend-marker--selected { background: #fff !important; border-color: var(--vtt-purple) !important; }
-
-/* Leaflet vezérlők a sáv fölé */
-.leaflet-bottom.leaflet-left { bottom: calc(var(--vtt-bar-h) + 4px); }
-.leaflet-bottom.leaflet-right { bottom: calc(var(--vtt-bar-h) - 6px); }
-.leaflet-control-zoom a { background: #111 !important; color: #fff !important; border-color: #333 !important; }
-.leaflet-control-attribution { background: rgba(0,0,0,0.6) !important; color: #888 !important; }
-.leaflet-control-attribution a { color: #aaa !important; }
-.station-tooltip, .line-building-tooltip, .line-closed-tooltip { font-family: 'Poppins', sans-serif !important; }
-
-/* ---------- Kisebb képernyők ---------- */
-@media (max-width: 1100px) {
-    #vttStats { display: none; }
-    #vttLogo { height: 70px; margin-right: 8px; }
-}
 @media (max-width: 768px) {
-    :root { --vtt-bar-h: 196px; }
-    #vttBar { padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); }
-    #vttSliderRow { margin-bottom: 12px; }
-    #vttDateSmall { min-width: 0; font-size: 12px; }
-    #vttControlsRow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
-    #vttLogo { height: 44px; margin: 0; grid-row: 1; }
-    .vtt-col--search { width: auto; grid-row: 1; grid-column: 2; }
-    .vtt-col--play { width: auto; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-    .vtt-field, .vtt-btn { height: 40px; font-size: 14px; }
-    #vttYear { height: 40px; font-size: 24px; }
-    .vtt-year-row .vtt-btn { width: 44px; }
-    #vttPanels {
-        left: 8px; right: 8px; top: 8px; flex-direction: column; gap: 10px; overflow-y: auto;
-        max-height: calc(100vh - var(--vtt-bar-h) - 16px); pointer-events: auto;
-    }
+    #vttPanels { left: 8px; right: 8px; width: auto; flex-direction: column; align-items: stretch; overflow: hidden; }
+    .vtt-panel, .vtt-panel * { min-width: 0; }
     #vttPanels:not(.has-open) { pointer-events: none; }
-    #vttPanels { overflow: hidden; }
-    .vtt-panel { width: 100%; box-sizing: border-box; max-height: min(56vh, calc(100vh - var(--vtt-bar-h) - 16px)); }
+    .vtt-panel { width: 100%; box-sizing: border-box; max-height: 52vh; }
     #vttPanels.m-line #vttStation, #vttPanels:not(.m-line) #vttLine { display: none; }
-    #vttPlay { font-size: 15px; white-space: nowrap; padding: 0 8px; }
-    .vtt-panel-head h2 { font-size: 18px; }
-    .vtt-sec { padding: 12px 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .vtt-building-dash { animation: none; }
 }
 
-#sidebarLeft input[type=checkbox] { accent-color: var(--vtt-purple); }
+/* A teljes képernyős oldal soha ne görgessen el (mobilon elcsúszhatott) */
+html, body { overflow: clip; }

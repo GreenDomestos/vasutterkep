@@ -7,7 +7,7 @@
     <title>Magyar Vasúttörténeti Térkép</title>
     <meta name="description" content="Interaktív térkép a magyar vasúthálózat fejlődéséről 1846-tól napjainkig: vonalak, állomások, nyitások, villamosítások és bezárások évről évre.">
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -748,7 +748,7 @@
             </label>
             <label class="map-filter-option map-filter-option--highlight">
                 <input type="checkbox" id="filterDiscontinuedHighlight" />
-                <span>Kijelölés (fehér)</span>
+                <span>Kijelölés (rózsaszín)</span>
             </label>
         </div>
         <div class="map-filter-group">
@@ -760,7 +760,7 @@
             </label>
             <label class="map-filter-option map-filter-option--highlight">
                 <input type="checkbox" id="filterNeverExistedHighlight" />
-                <span>Kijelölés (fehér)</span>
+                <span>Kijelölés (rózsaszín)</span>
             </label>
         </div>
         <div id="politicalPanel" class="map-filter-group">
@@ -795,7 +795,7 @@
                 <div id="politicalPanelHint">Zöld: pálya megnyitás · Narancs: új állomás (pálya nélkül) · Vastag zöld+pont: villamosítás · Piros: bezárás · Szürke: vonal többi része</div>
             </div>
         </div>
-        <div id="leftPanelFiltersHint">A „Megjelenítés” kapcsolja a réteget ki/be. A „Kijelölés” a szűrőnek megfelelő vonalakat és állomásokat fehérrel emeli ki.</div>
+        <div id="leftPanelFiltersHint">A „Megjelenítés” kapcsolja a réteget ki/be. A „Kijelölés” a szűrőnek megfelelő vonalakat és állomásokat rózsaszínnel emeli ki.</div>
     </div>
     <div id="leftPanelLegend" class="left-panel-pane open" aria-label="Jelmagyarázat">
         <button type="button" id="legendPanelToggle">
@@ -881,9 +881,6 @@
 <script src="adatok.js"></script>
 
 <script>
-    const VTT_COLORS = { green: '#5BC94A', yellow: '#F5C400', red: '#FF1E1E', gray: '#8A8A8A', selected: '#FFFFFF', purple: '#7B2FF7' };
-    const VTT_TICK_WEIGHT = 11;
-    const VTT_TICK_DASH = '2.5, 14';
     const map = L.map('map', { zoomControl: false, preferCanvas: true }).setView([47.1625, 19.5033], 7);
     const lineLayerGroup = L.layerGroup().addTo(map);
     const stationLayerGroup = L.layerGroup().addTo(map);
@@ -2815,7 +2812,7 @@
 
     function pushSegmentLayerFromMeta(meta) {
         const baseLine = L.polyline(meta.coords, {
-            color: VTT_COLORS.green, weight: LINE_WEIGHT_NORMAL, opacity: 0.9, interactive: true,
+            color: '#2ED573', weight: LINE_WEIGHT_NORMAL, opacity: 0.9, interactive: true,
             lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE
         });
         segmentLayers.push({ meta, baseLine, overlay: null, visible: false, overlayVisible: false, lastStatus: null });
@@ -2824,8 +2821,8 @@
     function ensureSegmentOverlay(layer) {
         if (!layer.overlay) {
             layer.overlay = L.polyline(layer.meta.coords, {
-                color: VTT_COLORS.green, weight: VTT_TICK_WEIGHT, dashArray: VTT_TICK_DASH,
-                lineCap: 'butt', lineJoin: LINE_JOIN_STYLE,
+                color: '#111', weight: LINE_WEIGHT_ELECTRIFIED_DASH, dashArray: '6, 7',
+                lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE,
                 opacity: 0.95, interactive: false
             });
         }
@@ -2965,21 +2962,21 @@
     function applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight) {
         const rose = isSelected || isFilterHighlight;
         let baseColor;
-        let opacity = 1;
+        let opacity = rose ? 1 : 0.9;
         let dashArray = null;
         let weight = LINE_WEIGHT_NORMAL;
         const showElectrifiedStyle = isElectrified && segStatus === 'open';
 
         if (segStatus === 'political-closed') {
-            baseColor = VTT_COLORS.red;
+            baseColor = '#ff4757';
             opacity = 0.95;
             weight = 5;
         } else if (segStatus === 'political-open') {
-            baseColor = VTT_COLORS.green;
+            baseColor = '#2ED573';
             opacity = 0.95;
             weight = 5;
         } else if (segStatus === 'political-electrified') {
-            baseColor = VTT_COLORS.green;
+            baseColor = '#2ED573';
             opacity = 0.95;
             weight = LINE_WEIGHT_ELECTRIFIED;
         } else if (segStatus === 'political-dim') {
@@ -2990,16 +2987,15 @@
             opacity = 0.55;
             dashArray = '8, 10';
         } else if (segStatus === 'closed') {
-            baseColor = rose ? VTT_COLORS.selected : VTT_COLORS.red;
+            baseColor = rose ? '#e84393' : '#ff4757';
         } else if (segStatus === 'building') {
-            baseColor = rose ? VTT_COLORS.selected : VTT_COLORS.yellow;
+            baseColor = rose ? '#e84393' : '#FFA502';
         } else {
-            baseColor = rose ? VTT_COLORS.selected : VTT_COLORS.green;
+            baseColor = rose ? '#e84393' : '#2ED573';
             if (showElectrifiedStyle) weight = LINE_WEIGHT_ELECTRIFIED;
         }
 
-        if (segStatus === 'building') { dashArray = '0.1, 9'; weight = Math.max(weight, 4); }
-        const dashClass = segStatus === 'building' ? 'vtt-building-dash' : '';
+        const dashClass = segStatus === 'building' ? 'animated-dash' : '';
         layer.baseLine.setStyle({
             color: baseColor, weight, opacity,
             dashArray: dashArray || undefined,
@@ -3009,11 +3005,11 @@
         });
         if (layer.overlayVisible) {
             layer.overlay.setStyle({
-                color: rose ? VTT_COLORS.selected : VTT_COLORS.green,
-                weight: VTT_TICK_WEIGHT,
-                opacity: 1,
-                dashArray: VTT_TICK_DASH,
-                lineCap: 'butt',
+                color: '#111',
+                weight: LINE_WEIGHT_ELECTRIFIED_DASH,
+                opacity: 0.95,
+                dashArray: '6, 7',
+                lineCap: LINE_CAP_STYLE,
                 lineJoin: LINE_JOIN_STYLE
             });
         }
@@ -3349,9 +3345,7 @@
                 stationOpen: sOpen,
                 megjegyzes: stationClosure.megjegyzes,
                 altNames: stationClosure.altNames,
-                tipus: stationClosure.tipus,
-                wikiCikk: String(row.wikipedia_allomas_cikk || '').trim(),
-                forrasLink: String(row.forras_link || '').trim()
+                tipus: stationClosure.tipus
             });
             if (!line.wikiName && row.wikipedia_vonal_nev) line.wikiName = String(row.wikipedia_vonal_nev).trim();
 
@@ -3412,8 +3406,6 @@
                     megjegyzes: stationClosure.megjegyzes || '',
                     altNames: stationClosure.altNames || '',
                     tipus: stationClosure.tipus || '',
-                    wikiCikk: String(row.wikipedia_allomas_cikk || '').trim(),
-                    forrasLink: String(row.forras_link || '').trim(),
                     perLine: new Map([[lineKey, perLineEntry]])
                 });
             }
