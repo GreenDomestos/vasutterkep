@@ -28,6 +28,9 @@ Kapcsolat nélkül a „Letöltés” gomb továbbra is CSV-ként adja a táblá
 ## Előnézet összevonás előtt
 
 Minden pull requestnél (PR) automatikusan megjelenik egy megjegyzés „👀 Előnézet” címmel, két linkkel: **Térkép** és **Szerkesztő**.
-Ezek a PR változatát mutatják, még az összevonás (merge) előtt, így a módosítás megnézhető, mielőtt az élő oldalra kerül.
-A linkek a PR minden új módosításakor maguktól frissülnek (1–2 perc). A beállítás a `.github/workflows/elonezet.yml` fájlban van;
-a linkeket a raw.githack.com ingyenes szolgáltatás adja, fiók nem kell hozzá.
+Ezek a PR változatát mutatják a GitHub Pages-en (`https://greendomestos.github.io/vasutterkep/elonezet/pr-<szám>/`),
+még az összevonás (merge) előtt. Az előnézeti oldalak alján narancssárga „ELŐNÉZET” sáv jelzi, hogy nem az élő oldalt látod.
+A PR minden új módosításakor az előnézet pár perc alatt magától frissül; a PR lezárása után eltűnik.
+
+A közzétételt a `.github/workflows/oldal.yml` végzi (a main ágat is ez teszi ki a főoldalra).
+Feltétele: **Settings → Pages → Build and deployment → Source: „GitHub Actions”**.
