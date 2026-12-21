@@ -63,7 +63,7 @@
                 allomas_epites: a.allomas_epites || '',
                 allomas_nyitas: r.allomas_nyitas_ezen_a_vonalon || a.allomas_nyitas || '',
                 allomas_villamositas: r.villamositas || '',
-                alternativ_nyomvonalon: r.alternativ_nyomvonalon || '',
+                alternativ_nyomvonalon: (r.nyomvonal || r.alternativ_nyomvonalon) ? 'igen' : '',
                 vonal_zar: r.vonal_zar || '',
                 allomas_koodrinata_szelesseg: a.szelesseg || '',
                 allomas_koodrinata_hosszusag: a.hosszusag || '',

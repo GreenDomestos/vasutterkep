@@ -96,9 +96,11 @@ A táblázatokban a **Kötelező** oszlop jelentése: **igen** = enélkül a sor
 |---|---|---|---|
 | `vonal_szam` | igen | A vonal száma, ahogy a forrás használja. Betű is lehet benne. | `1`, `8a` |
 | `vonal_nev` | igen | A vonal neve a számmal együtt, végpontokkal. | `1 Budapest - Hegyeshalom - Bruck-Királyhida` |
+| `nyomtav` | nem | A vonal nyomtávja: `normál (1435)`, `keskeny (1000)`, `keskeny (760)`, `keskeny (600)`, `széles (1520)`, `egyéb`. Üres = normál. | |
+| `epites_kezdete`, `nyitas` | nem | A vonal szakaszainak **alapértéke**. A szerkesztőben a vonalnál egyszer beírod, és a szerkesztő minden olyan szakaszra kiírja, amelyik üres, vagy a régi vonalértéket hordozta. Ahol egy szakasz más dátumot kapott, az felülírás, és megmarad. A közös pályás szakaszokat a szerkesztő ilyenkor kihagyja, hogy egy vonal ne írja át egy másik vonal pályáját. | `1884.07.15.` |
 | `wikipedia_vonal_szam`, `wikipedia_vonal_nev` | nem | A mai MÁV-szám és a Wikipédia-cikk címe. | `1`, `Budapest–Hegyeshalom–Rajka-vasútvonal` |
 
-A vonalnak nincs saját nyitási dátuma: azt a szakaszai adják. „A vonal nyitása” = a legkorábbi szakasz nyitása, „a vonal teljes átadása” = a legkésőbbi.
+A térkép a szakaszok kiírt dátumaiból dolgozik, a vonalszintű érték csak a szerkesztést könnyíti. „A vonal nyitása” a panelen = a legkorábbi szakasz nyitása, „a vonal teljes átadása” = a legkésőbbi.
 
 ### 3.3 `vonal_allomasok`
 
@@ -111,7 +113,7 @@ A vonalnak nincs saját nyitási dátuma: azt a szakaszai adják. „A vonal nyi
 | `allomas_nyitas_ezen_a_vonalon` | nem | Ha az állomás ezen a vonalon később kezdett kiszolgálni, mint maga az állomás megnyílt (pl. csatlakozó vonal). |
 | `bezarasok` ⏳ (most: `bezaras_intervallum`) | nem | Időszakok, amikor **ezen a vonalon** nem állnak meg itt a vonatok, de a pálya járható. |
 | ~~`villamositas`~~ | – | Törölve. A villamosítás csak a szakaszon van (`szakaszok.villamositas`). |
-| `alternativ_nyomvonalon` | nem | `igen`, ha az állomás egy régi vagy kerülő nyomvonalon van (pl. „Biatorbágy régi”). Átállás után a szakasz `nyomvonal` mezőjébe kerül. |
+| `nyomvonal` (korábban `alternativ_nyomvonalon`) | nem | Üres = az állomás a fő vonalon van (és minden nyomvonalon közös). Más érték = annak az alternatív nyomvonalnak a neve, amelyiken csak ez az állomás van, pl. `régi` (Biatorbágy régi). Lásd [3.5](#35-alternatív-nyomvonal). |
 | `vonal_zar` | nem | `igen, DÁTUM`, ha a vonal itt végződik egy adott időponttól (pl. határlezárás). Átállás után a túloldali szakasz bezárása lesz belőle. |
 
 ### 3.4 `szakaszok`
@@ -129,10 +131,22 @@ A vonalnak nincs saját nyitási dátuma: azt a szakaszai adják. „A vonal nyi
 | `bezarasok` ⏳ | ha van | Időszakok, amikor a pályán nincs forgalom (szünetel), lásd [4.3](#43-időszakok). | `2009.12.13. - 2010.12.12.` |
 | `elbontas` ⏳ | ha van | A sínek felszedése. Ettől kezdve a pálya „elbontott”. | `1972.` |
 | `kulon_adat` | nem | `igen`, ha ez a sor kézzel le van választva a közös pályáról, és saját adatot tart (lásd [2. fejezet](#2-a-négy-tábla-és-kapcsolataik)). Üres = a közös adatot követi. | |
-| `nyomvonal` ⏳ | nem | `régi`, ha a szakaszt később új nyomvonal váltotta. | |
 | `megjegyzes` | nem | Szabad szöveg. A szétbontáskor ide kerültek a gyanús esetek; javítás után törölhető. | |
 | `forras` ⏳ | igen | Lásd [6.1](#61-forrásmegjelölés). | |
 | `ellenorzes_allapot`, `ellenorizte`, `modositva` ⏳ | igen | Lásd [7.2](#72-ellenőrzési-állapotok). | |
+
+### 3.5 Alternatív nyomvonal
+
+Előfordul, hogy egy vonal egy része új nyomvonalra kerül, és az új pálya kihagy egy régi állomást (vagy fordítva: egy kerülő pálya plusz állomásokat érint). Ezt így írjuk le:
+
+1. A `vonal_allomasok` sorrendjében **minden** állomás szerepel, a régiek és az újak is, földrajzi sorrendben.
+2. A csak az egyik nyomvonalon lévő állomás `nyomvonal` mezőjébe a nyomvonal neve kerül (`régi`, `új`, `1975-ös kerülő` stb.). A közös állomásoknál üres marad.
+3. **A fő vonal** szakaszai a csak üres `nyomvonal`-ú állomások között futnak, egymás után. **Egy nyomvonal** szakaszai az üres és a saját nevét viselő állomások között.
+4. Minden szakasz a szokásos módon kapja a dátumait: a régi nyomvonal szakaszai bezárást vagy elbontást, az új nyomvonal szakaszai saját nyitást.
+
+Példa (1-es vonal): Biatorbágy, *Biatorbágy régi* (`nyomvonal = régi`), Herceghalom. A fő vonal szakasza Biatorbágy–Herceghalom. A régi nyomvonal szakaszai: Biatorbágy–Biatorbágy régi és Biatorbágy régi–Herceghalom, ezek a bezárásuk dátumáig látszanak.
+
+A régi adatokban 20 állomás van így megjelölve, de a fő vonal kihagyó szakaszai (pl. Biatorbágy–Herceghalom) még hiányoznak, ezeket a szakemberek veszik fel. Amíg a térkép nem rajzol nyomvonal szerint, a mostani sorrendben köti össze az állomásokat.
 
 ---
 
@@ -409,6 +423,8 @@ Az átállást az `adatok/atallas.py` végezte el 2026.12.21-én. Egyszer kellet
 - Szakaszvillamosítás: ha mindkét végponton van dátum, a későbbi (819 szakasz); ha csak az egyiken, az (17 szakasz, ellenőrzendő).
 - Közös pálya (91 állomáspár): a vonalak adata egyesítve. Nyitás, építés és villamosítás a legkorábbi, bezárás és elbontás csak akkor, ha minden vonalon azonos volt, különben üres, mert a pálya addig nyitva volt, amíg valamelyik vonal használta. A korábbi értékeket a megjegyzés őrzi.
 - Egyvonalas állomások bezárása az állomásra került, a `vonal_allomasok.villamositas` oszlop törölve.
+- Vonalszintű alapérték: a `vonalak.nyitas` (99 vonal) és `epites_kezdete` (23 vonal) a vonal szakaszain leggyakoribb dátum lett, ha az a szakaszok legalább felénél szerepelt. Új oszlop a `vonalak.nyomtav` (mind üres = normál).
+- `alternativ_nyomvonalon = igen` → `nyomvonal = régi` (20 állomás).
 - Típus: az üres és a hibás (`&nbsp`) típus `ismeretlen` lett, a csak „megszűnt” jelölésű `megszűnt ismeretlen`.
 - Nyitás nélküli szakaszok (12): a más vonalon szereplő azonos pálya legkorábbi nyitása, ha nincs ilyen, a legközelebbi szakaszé (nem korábbi az építésnél).
 - Koordináta nélküli állomások (153): a vonal két legközelebbi ismert helyű szomszédja közé, egyenlő távolságra, `koordinata_becsult = igen` jelöléssel.

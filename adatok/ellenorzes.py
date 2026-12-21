@@ -20,6 +20,7 @@ DATUM_EV = re.compile(r'^(\d{4})\??$')                                # 1884  va
 TIPUSOK = {'állomás', 'megállóhely', 'feltételes megállóhely', 'megálló-rakodóhely',
            'szolgálati hely', 'teherpályaudvar', 'ismeretlen',
            'sosem létezett megállóhely'}   # az utóbbi kivétel: terv volt, sosem épült meg
+NYOMTAV = {'', 'normál (1435)', 'keskeny (1000)', 'keskeny (760)', 'keskeny (600)', 'széles (1520)', 'egyéb'}
 ELLENORZES = {'', 'nyers', 'ellenorzendo', 'ellenorzott'}
 MAGYARORSZAG = (45.4, 48.9, 15.8, 23.2)   # tág keret a mai határok körül (déli, északi szélesség, nyugati, keleti hosszúság)
 TORTENETI = (44.0, 49.7, 13.5, 27.0)      # a történeti Magyarország tág kerete
@@ -172,6 +173,11 @@ def ellenoriz():
         if k in vszamok:
             r(HIBA, 'vonalak', k, 'vonal_szam', k, 'kétszer szereplő vonalszám')
         vszamok.add(k)
+        if v.get('nyomtav', '').strip() not in NYOMTAV:
+            r(FIGY, 'vonalak', k, 'nyomtav', v['nyomtav'], 'nem a nyomtávlista eleme')
+        for m in ('epites_kezdete', 'nyitas'):
+            if m in v:
+                datum_mezo('vonalak', k, m, v[m])
         if not v.get('vonal_nev', '').strip():
             r(FIGY, 'vonalak', k, 'vonal_nev', '', 'üres vonalnév')
 
@@ -183,19 +189,25 @@ def ellenoriz():
             r(HIBA, 'vonal_allomasok', k, 'vonal_szam', x['vonal_szam'], 'nincs ilyen vonal a vonalak.csv-ben')
         if x['allomas_id'] not in ids:
             r(HIBA, 'vonal_allomasok', k, 'allomas_id', x['allomas_id'], 'nincs ilyen állomás az allomasok.csv-ben')
-        sorrend[x['vonal_szam']].append((int(x['sorrend']), x['allomas_id']))
+        sorrend[x['vonal_szam']].append((int(x['sorrend']), x['allomas_id'], x.get('nyomvonal', '').strip()))
         if 'villamositas' in x:
             datum_mezo('vonal_allomasok', k, 'villamositas', x['villamositas'], megengedett=('nem', '?'))
         if 'bezaras_intervallum' in x:
             idoszak_mezo('vonal_allomasok', k, 'bezaras_intervallum', x['bezaras_intervallum'])
     for vsz, lst in sorrend.items():
-        nums = sorted(n for n, _ in lst)
+        nums = sorted(n for n, *_ in lst)
         if nums != list(range(1, len(nums) + 1)):
             r(HIBA, 'vonal_allomasok', vsz, 'sorrend', '', 'a sorrend nem 1-től folyamatos')
 
     # --- szakaszok
     seen = set()
-    egymas_utan = {vsz: [a for _, a in sorted(lst)] for vsz, lst in sorrend.items()}
+    # szomszédos párok nyomvonalanként: a fő vonal a közös (üres) állomásokon át, egy nyomvonal a közös és a sajátjain át
+    szomszedok = collections.defaultdict(set)
+    for vsz, lst in sorrend.items():
+        lst = sorted(lst)
+        for nv in {n for *_, n in lst}:
+            sor = [a for _, a, n in lst if n in ('', nv)]
+            szomszedok[vsz] |= set(zip(sor, sor[1:]))
     for s in sz or []:
         k = f"{s['vonal_szam']}:{s['honnan_id']}-{s['hova_id']}"
         if k in seen:
@@ -204,9 +216,8 @@ def ellenoriz():
         for m in ('honnan_id', 'hova_id'):
             if s[m] not in ids:
                 r(HIBA, 'szakaszok', k, m, s[m], 'nincs ilyen állomás')
-        lst = egymas_utan.get(s['vonal_szam'], [])
-        szomszed = any(lst[i] == s['honnan_id'] and lst[i + 1] == s['hova_id'] for i in range(len(lst) - 1))
-        if lst and not szomszed:
+        par = (s['honnan_id'], s['hova_id'])
+        if szomszedok.get(s['vonal_szam']) and par not in szomszedok[s['vonal_szam']] and par[::-1] not in szomszedok[s['vonal_szam']]:
             r(HIBA, 'szakaszok', k, 'honnan_id/hova_id', '', 'a két állomás nem szomszédos ezen a vonalon (vonal_allomasok)')
         ep = datum_mezo('szakaszok', k, 'epites_kezdete', s.get('epites_kezdete'))
         ny = datum_mezo('szakaszok', k, 'nyitas', s.get('nyitas'))

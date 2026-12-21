@@ -407,8 +407,29 @@ def main():
         if not (a['szelesseg'].strip() and a['hosszusag'].strip()):
             kezi.append(('allomasok', a['allomas_id'], 'szelesseg/hosszusag', a['nev'], 'nincs koordináta: nem jelenik meg a térképen'))
 
+    # --- 14. vonalszintű adatok: nyomtáv (üres = normál), építés és nyitás alapértéke (a szakaszok értékei kiírva maradnak)
+    for uj in ('nyomtav', 'epites_kezdete', 'nyitas'):
+        oszlop_be(fv, uj, 'vonal_nev' if uj == 'nyomtav' else None)
+    for v in vonalak:
+        for k in ('nyomtav', 'epites_kezdete', 'nyitas'):
+            v.setdefault(k, '')
+        ss = vonalon.get(v['vonal_szam'], [])
+        for m in ('epites_kezdete', 'nyitas'):
+            gy = collections.Counter(x[m] for x in ss if x[m]).most_common(1)
+            if not v[m] and gy and gy[0][1] >= len(ss) / 2:
+                v[m] = gy[0][0]
+                stat[f'vonalszintű {m}'] += 1
+
+    # --- 15. alternatív nyomvonal: vonal_allomasok.nyomvonal (üres = közös/fő, más érték = a nyomvonal neve)
+    if 'alternativ_nyomvonalon' in fva:
+        fva[fva.index('alternativ_nyomvonalon')] = 'nyomvonal'
+        for r in va:
+            r['nyomvonal'] = 'régi' if r.pop('alternativ_nyomvonalon', '').strip() == 'igen' else ''
+            stat['nyomvonal = régi'] += r['nyomvonal'] == 'régi'
+
     save('allomasok', fa, allomasok)
     save('vonal_allomasok', fva, va)
+    save('vonalak', fv, vonalak)
     save('szakaszok', fs, szakaszok)
 
     for k, n in stat.items():
