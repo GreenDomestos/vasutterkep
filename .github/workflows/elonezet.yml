@@ -1,0 +1,55 @@
+# PR-előnézet: minden pull requesthez kiír egy megjegyzést két linkkel
+# (térkép és szerkesztő), amelyek a PR ágának aktuális állapotát mutatják,
+# összevonás nélkül. A linkeket a raw.githack.com ingyenes szolgáltatás
+# szolgálja ki közvetlenül a GitHubról, ezért nem kell hozzá fiók vagy beállítás.
+name: PR-előnézet
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  elonezet:
+    # Csak a tároló saját ágaihoz (forkból érkező PR-nál nincs írási jog).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Előnézeti linkek kiírása a PR-ba
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const repo = pr.head.repo.full_name;
+            const sha = pr.head.sha;
+            const ag = encodeURIComponent(pr.head.ref).replace(/%2F/g, '/');
+            const alap = `https://raw.githack.com/${repo}/${ag}/`;
+            const rogzitett = `https://rawcdn.githack.com/${repo}/${sha}/`;
+            const jel = '<!-- pr-elonezet -->';
+            const most = new Date().toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' });
+            const szoveg = [
+              jel,
+              '### 👀 Előnézet – így néz ki a változás összevonás előtt',
+              '',
+              `- **Térkép:** ${alap}index.html`,
+              `- **Szerkesztő:** ${alap}szerkeszto/index.html`,
+              '',
+              'A linkek mindig a PR legfrissebb állapotát mutatják. Új módosítás után 1–2 perc, mire megjelenik; ha régit látsz, frissítsd az oldalt (Ctrl+F5 / Cmd+Shift+R).',
+              '',
+              '⚠️ A szerkesztő „Mentés a térképre” gombja az előnézetben is az **élő** térképre ment, ezt itt ne használd.',
+              '',
+              `<sub>Ez a pillanatnyi állapot rögzítve (nem változik): [térkép](${rogzitett}index.html) · [szerkesztő](${rogzitett}szerkeszto/index.html) · frissítve: ${most}</sub>`,
+            ].join('\n');
+
+            const { owner, repo: nev } = context.repo;
+            const megjegyzesek = await github.paginate(github.rest.issues.listComments, {
+              owner, repo: nev, issue_number: pr.number, per_page: 100,
+            });
+            const regi = megjegyzesek.find(m => m.user.type === 'Bot' && m.body.includes(jel));
+            if (regi) {
+              await github.rest.issues.updateComment({ owner, repo: nev, comment_id: regi.id, body: szoveg });
+            } else {
+              await github.rest.issues.createComment({ owner, repo: nev, issue_number: pr.number, body: szoveg });
+            }

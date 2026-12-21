@@ -25,3 +25,9 @@ A módosítások a böngészőben piszkozatként megmaradnak. A **„Mentés a t
 Ehhez a szakembernek GitHub-fiók, közreműködői meghívás a tárolóba és egy `public_repo` jogú token kell (a szerkesztő GitHub-kapcsolat ablaka lépésenként leírja).
 Mentéskor a szerkesztő a GitHubon lévő legfrissebb táblákra teszi rá a saját módosításait, így más közben mentett munkáját nem írja felül.
 Kapcsolat nélkül a „Letöltés” gomb továbbra is CSV-ként adja a táblákat.
+## Előnézet összevonás előtt
+
+Minden pull requestnél (PR) automatikusan megjelenik egy megjegyzés „👀 Előnézet” címmel, két linkkel: **Térkép** és **Szerkesztő**.
+Ezek a PR változatát mutatják, még az összevonás (merge) előtt, így a módosítás megnézhető, mielőtt az élő oldalra kerül.
+A linkek a PR minden új módosításakor maguktól frissülnek (1–2 perc). A beállítás a `.github/workflows/elonezet.yml` fájlban van;
+a linkeket a raw.githack.com ingyenes szolgáltatás adja, fiók nem kell hozzá.
