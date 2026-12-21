@@ -10,7 +10,8 @@ const TABLAK = ['allomasok', 'vonalak', 'vonal_allomasok', 'szakaszok'];
 const UJ_OSZLOPOK = {
   // az adatok/MODSZERTAN.md szerinti új mezők
   szakaszok: ['villamositas', 'bezarasok', 'elbontas', 'forras', 'ellenorzes_allapot', 'ellenorizte', 'modositva', 'kulon_adat'],
-  allomasok: ['bezarasok', 'uzemelteto', 'koordinata_becsult'],
+  allomasok: ['bezarasok', 'uzemelteto', 'koordinata_becsult', 'forras'],
+  vonalak: ['epites_kezdete', 'nyitas', 'nyomtav'],
 };
 const KULCS = {
   allomasok: r => r.allomas_id,
@@ -27,7 +28,7 @@ const CIMKE = {
   wikipedia_cikk: 'Wikipédia-cikk', vonal_nev: 'Vonal neve', wikipedia_vonal_szam: 'Wikipédia vonalszám',
   wikipedia_vonal_nev: 'Wikipédia vonalnév', epites_kezdete: 'Építés kezdete', nyitas: 'Nyitás',
   villamositas: 'Villamosítás', bezarasok: 'Bezárás (időszakok)', elbontas: 'Elbontás', forras: 'Forrás',
-  bezaras_intervallum: 'Bezárás ezen a vonalon', uzemelteto: 'Üzemeltető',
+  bezaras_intervallum: 'Itt nem állt meg (ezen a vonalon)', nyomtav: 'Nyomtáv', uzemelteto: 'Üzemeltető',
 };
 
 // ---------- CSV ----------
@@ -541,156 +542,246 @@ function listaRajzol() {
 }
 
 // ---------- Részletek ----------
-function utvonal() {
+function utvonal(megtart) {
+  if (megtart instanceof Event) megtart = false;
   indexel();
   const [tipus, ...resz] = location.hash.slice(1).split('/');
   const id = decodeURIComponent(resz.join('/'));
-  const r = $('#reszlet'); r.replaceChildren(); r.scrollTop = 0;
+  const r = $('#reszlet'); const g = r.scrollTop; r.replaceChildren();
+  if (megtart) r.dataset.megtart = '1'; else delete r.dataset.megtart;
+  const vonalmod = (tipus === 'vonal' && IDX.vonal.has(id)) || (tipus === 'szakasz' && IDX.szakasz.has(id));
+  document.body.classList.toggle('vonalmod', vonalmod);
+  if (!vonalmod) document.body.classList.remove('lista-lat');
+  if (vonalmod) r.append(el('button', { class: 'kicsi listagomb', onclick: () => document.body.classList.toggle('lista-lat') }, '☰ Lista'));
   if (tipus === 'vonal' && IDX.vonal.has(id)) vonalNezet(id);
   else if (tipus === 'szakasz' && IDX.szakasz.has(id)) vonalNezet(id.split('|')[0], id);
   else if (tipus === 'allomas' && IDX.allomas.has(id)) allomasNezet(id);
   else r.append(el('div', { class: 'ures' }, el('p', {}, 'Válassz egy tételt a listából.'), el('p', {}, 'Az „Ellenőrizendő” fülön azok a szakaszok és állomások vannak, ahol az adat hiányzik vagy ellentmondásos. Érdemes ott kezdeni.')));
-  document.querySelectorAll('#listaElemek li').forEach(li => li.classList.remove('kivalasztott'));
+  r.scrollTop = megtart ? g : 0;
   listaRajzol();
+}
+
+// ---------- Vonalnézet: tömör táblázat ----------
+// Minden sor egy állomás vagy egy szakasz; az oszlopok egymás alatt ugyanazt a fajta adatot mutatják.
+// Oszloponként: [fejléc a szakaszhoz, szakasz mező, fejléc az állomáshoz, [tábla, mező] az állomásnál]
+const VONAL_OSZLOPOK = [
+  ['', null, 'Típus', ['allomasok', 'tipus']],
+  ['Építés kezdete', 'epites_kezdete', 'Építés', ['allomasok', 'allomas_epites']],
+  ['Nyitás', 'nyitas', 'Nyitás', ['allomasok', 'allomas_nyitas']],
+  ['Villamosítás', 'villamositas', 'Itt nem állt meg', ['vonal_allomasok', 'bezaras_intervallum']],
+  ['Bezárás (időszakok)', 'bezarasok', 'Bezárás', ['allomasok', 'bezarasok']],
+  ['Elbontás', 'elbontas', '', null],
+  ['Forrás', 'forras', 'Forrás', ['allomasok', 'forras']],
+];
+const NYOMTAVOK = ['normál (1435)', 'keskeny (1000)', 'keskeny (760)', 'keskeny (600)', 'széles (1520)', 'egyéb'];
+const IKON_ALLOMAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 4l9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M2 20h20"/></svg>';
+const IKON_SIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v20M16 2v20"/><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg>';
+
+let HIBAK = [];   // a vonalnézet hibái a jobb oldali sávhoz
+function hibaFelvesz(cel, hol, szoveg, gombok = [], tovabbi = []) {
+  const h = { cel, hol, szoveg, gombok, mind: [cel, ...tovabbi].filter(Boolean) };
+  HIBAK.push(h);
+  for (const e of h.mind) {
+    e.classList.add('hibas');
+    e.addEventListener('mouseenter', () => h.elem?.classList.add('villan'));
+    e.addEventListener('mouseleave', () => h.elem?.classList.remove('villan'));
+  }
+}
+
+// Kis cella-mező: nincs címke, a hibát a jobb oldali sáv kapja.
+function cella(tabla, sor, nev, hol, opciok = {}) {
+  const ered = EIDX[tabla].get(KULCS[tabla](sor));
+  const inp = opciok.lista ? el('select') : el('input', { placeholder: opciok.ph || '' });
+  if (opciok.lista) [...new Set(['', sor[nev] || '', ...opciok.lista])].forEach(o => inp.append(el('option', { value: o }, o || '—')));
+  inp.value = sor[nev] || '';
+  inp.dataset.id = tabla + '|' + KULCS[tabla](sor) + '|' + nev;
+  inp.title = (opciok.cim || CIMKE[nev] || nev) + ((ered && (ered[nev] || '') !== (sor[nev] || '')) ? ' · eredeti: ' + (ered[nev] || '(üres)') : '');
+  if (ered && (ered[nev] || '') !== (sor[nev] || '')) inp.classList.add('valtozott');
+  if (opciok.felulirt) inp.classList.add('felulirt');
+  const formai = mezoHiba(tabla, nev, inp.value, sor);
+  const tartalmi = !formai && adatGond(tabla, nev, inp.value, sor);
+  // a végpont-eltérést a szakasz soránál egyszer jelezzük, a mező csak piros
+  if (tartalmi && tabla === 'szakaszok' && sor.megjegyzes && opciok.sorHibak) { inp.classList.add('hibas'); opciok.sorHibak.push(inp); }
+  else if (formai || tartalmi) hibaFelvesz(inp, hol + ' · ' + (opciok.cim || CIMKE[nev] || nev), formai || tartalmi);
+  inp.addEventListener('input', () => inp.classList.toggle('hibas', !!mezoHiba(tabla, nev, inp.value, { ...sor, [nev]: inp.value })));
+  inp.addEventListener('change', () => {
+    if (!SZERKESZTO) nevBeker();
+    (opciok.beallit || beallit)(tabla, sor, nev, inp.value.trim());
+    ujrarajzol();
+  });
+  return inp;
+}
+
+// Újrarajzolás úgy, hogy a görgetés és a fókusz megmaradjon (pl. Tab után).
+function ujrarajzol() {
+  setTimeout(() => {
+    const r = $('#reszlet'), g = r.scrollTop;
+    const akt = document.activeElement?.dataset?.id;
+    utvonal(true);
+    r.scrollTop = g;
+    if (akt) { const e = r.querySelector('[data-id="' + CSS.escape(akt) + '"]'); if (e) { e.focus(); e.select?.(); } }
+  }, 0);
+}
+
+// A vonal építését / nyitását átírja azokon a szakaszokon, amelyek üresek vagy a régi vonalértéket hordozzák.
+// A közös pályás szakaszokat kihagyja, hogy egy vonal ne írja át egy másik vonal pályáját.
+function vonalDatumBeallit(tabla, v, mezo, ertek) {
+  const regi = v[mezo] || '';
+  beallit(tabla, v, mezo, ertek);
+  let db = 0, kihagyott = 0;
+  for (const s of T.szakaszok) {
+    if (s.vonal_szam !== v.vonal_szam) continue;
+    if ((s[mezo] || '') !== '' && (s[mezo] || '') !== regi) continue;
+    if (kozosTarsai(s).length) { kihagyott++; continue; }
+    beallit('szakaszok', s, mezo, ertek); db++;
+  }
+  uzen(db + ' szakasz frissítve' + (kihagyott ? ', ' + kihagyott + ' közös pályás kimaradt (azt szakaszonként írd át)' : '') + '.');
 }
 
 function vonalNezet(vszam, fokuszKulcs) {
   const r = $('#reszlet');
   const v = IDX.vonal.get(vszam);
   const allomasok = IDX.vonalAllomasai.get(vszam) || [];
-  r.append(el('h2', {}, v.vonal_nev), el('div', { class: 'alcim' }, allomasok.length + ' állomás, ' + Math.max(0, allomasok.length - 1) + ' szakasz'));
-  r.append(el('div', { class: 'urlap' },
-    mezo('vonalak', v, 'vonal_nev', { szeles: true }),
-    mezo('vonalak', v, 'wikipedia_vonal_szam'),
-    mezo('vonalak', v, 'wikipedia_vonal_nev')));
+  HIBAK = [];
 
-  r.append(el('h3', {}, 'Állomások és szakaszok sorrendben'));
-  r.append(el('p', { class: 'alcim' }, 'A fehér kártyák (épület ikon) az állomások, a köztük lévő, sínnel jelölt dobozok a két állomás közötti pályaszakaszok. Az állomás nevére kattintva az állomás saját adatai nyílnak meg.'));
-  const sorozat = el('div', { class: 'sorozat' });
+  r.append(el('h2', {}, v.vonal_nev), el('div', { class: 'alcim' }, allomasok.length + ' állomás, ' + Math.max(0, allomasok.length - 1) + ' szakasz'));
+  const vh = 'Vonal';
+  r.append(el('div', { class: 'vonalfej' },
+    el('label', { class: 'szeles2' }, el('span', {}, 'Vonal neve'), cella('vonalak', v, 'vonal_nev', vh)),
+    el('label', {}, el('span', {}, 'Építés kezdete (vonal)'), cella('vonalak', v, 'epites_kezdete', vh, { ph: 'ÉÉÉÉ', cim: 'Építés kezdete (vonal)', beallit: vonalDatumBeallit })),
+    el('label', {}, el('span', {}, 'Nyitás (vonal)'), cella('vonalak', v, 'nyitas', vh, { ph: 'ÉÉÉÉ.HH.NN.', cim: 'Nyitás (vonal)', beallit: vonalDatumBeallit })),
+    el('label', {}, el('span', {}, 'Nyomtáv'), cella('vonalak', v, 'nyomtav', vh, { lista: NYOMTAVOK, cim: 'Nyomtáv' })),
+    el('label', {}, el('span', {}, 'Wikipédia vonalnév'), cella('vonalak', v, 'wikipedia_vonal_nev', vh)),
+    el('p', { class: 'sugo2' }, 'A vonal építése és nyitása minden szakaszra átíródik, amelyiknek nincs saját értéke. A szakasznál eltérő érték kék szegéllyel jelzi a felülírást.')));
+
+  const tabla = el('div', { class: 'vt' });
+  // kétsoros fejléc: fent a szakasz, lent az állomás oszlopnevei
+  tabla.append(el('div', { class: 'vt-fej' },
+    el('span', { class: 'vt-ikon kicsi', html: IKON_SIN }), el('span', {}, 'Szakasz'),
+    ...VONAL_OSZLOPOK.map(o => el('span', {}, o[0])), el('span')));
+  tabla.append(el('div', { class: 'vt-fej all' },
+    el('span', { class: 'vt-ikon kicsi', html: IKON_ALLOMAS }), el('span', {}, 'Állomás'),
+    ...VONAL_OSZLOPOK.map(o => el('span', {}, o[2])), el('span')));
+
   let fokuszEl = null;
   allomasok.forEach((va, i) => {
     if (i > 0) {
-      sorozat.append(beszuroGomb(vszam, i));
       const elozo = allomasok[i - 1];
       const sz = IDX.szakasz.get(vszam + '|' + elozo.allomas_id + '|' + va.allomas_id);
-      const e = szakaszDoboz(vszam, elozo, va, sz, fokuszKulcs);
-      if (sz && KULCS.szakaszok(sz) === fokuszKulcs) fokuszEl = e;
-      sorozat.append(e);
+      const sor = szakaszSor(vszam, v, elozo, va, sz, fokuszKulcs);
+      if (sz && KULCS.szakaszok(sz) === fokuszKulcs) fokuszEl = sor;
+      tabla.append(sor);
     }
-    const a = IDX.allomas.get(va.allomas_id) || { nev: va.allomas_nev };
-    sorozat.append(el('div', { class: 'all' },
-      el('span', { class: 'ikon', html: IKON_ALLOMAS, title: 'Állomás' }),
-      el('span', { class: 'nev' },
-        el('span', { class: 'tipuscimke' }, 'Állomás ' + (i + 1) + '.'),
-        el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev),
-        el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' · nincs koordináta') : a.koordinata_becsult === 'igen' ? el('span', { class: 'becsultjel' }, ' · becsült hely') : null)),
-      el('label', { class: 'kismezo' }, el('span', {}, 'Nyitás (állomás)'), el('span', { class: 'ertek' }, a.allomas_nyitas || '–')),
-      // a villamosítás a szakaszon szerkeszthető; itt csak az, hogy ezen a vonalon mikor nem állt meg a vonat
-      el('label', { class: 'kismezo', title: 'A pálya bezárását a szakasznál add meg. Ez csak azt jelzi, mikor nem állt meg itt a vonat ezen a vonalon.' }, el('span', {}, 'Itt nem állt meg (időszak)'), kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009')),
-      el('button', { class: 'kicsi', title: 'Állomás levétele erről a vonalról', onclick: () => allomasLevesz(vszam, va) }, '×')));
+    tabla.append(allomasSor(vszam, va, i));
   });
-  sorozat.append(beszuroGomb(vszam, allomasok.length));
-  r.append(sorozat);
-  if (fokuszEl) setTimeout(() => fokuszEl.scrollIntoView({ block: 'center' }), 0);
+  tabla.append(el('div', { class: 'vt-uj' }, el('button', { class: 'kicsi', onclick: () => allomasBeszur(vszam, allomasok.length) }, '+ állomás a vonal végére')));
+
+  const sav = hibaSav();
+  r.append(el('div', { class: 'vt-keret' }, el('div', { class: 'vt-gorget' }, tabla), sav));
+  if (fokuszEl && !r.dataset.megtart) setTimeout(() => fokuszEl.scrollIntoView({ block: 'center' }), 0);
 }
 
-function kisMezo(tabla, sor, nev, ph) {
-  const inp = el('input', { value: sor[nev] || '', placeholder: ph, title: CIMKE[nev] || nev });
-  const ered = EIDX[tabla].get(KULCS[tabla](sor));
-  const jelol = () => {
-    const h = mezoHiba(tabla, nev, inp.value, sor) || adatGond(tabla, nev, inp.value, sor);
-    inp.classList.toggle('hibas', !!h); inp.title = h || ((ered && (ered[nev] || '') !== inp.value) ? 'Eredeti: ' + (ered[nev] || '(üres)') : (CIMKE[nev] || nev));
-    inp.classList.toggle('valtozott', !!ered && (ered[nev] || '') !== (sor[nev] || ''));
-  };
-  inp.addEventListener('input', jelol);
-  inp.addEventListener('change', () => { if (!SZERKESZTO) nevBeker(); beallit(tabla, sor, nev, inp.value.trim()); jelol(); });
-  jelol();
-  return inp;
+function allomasSor(vszam, va, i) {
+  const a = IDX.allomas.get(va.allomas_id) || { nev: va.allomas_nev };
+  const hol = a.nev;
+  const nevCella = el('span', { class: 'vt-nev' },
+    el('button', { class: 'link', title: 'Az állomás összes adata', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev),
+    el('small', {}, (i + 1) + '. állomás'));
+  if (!a.szelesseg || !a.hosszusag) hibaFelvesz(nevCella, hol, 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.', [['Megnyitás', () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); }]]);
+  else if (a.koordinata_becsult === 'igen') nevCella.append(el('small', { class: 'becsultjel' }, 'becsült hely'));
+  const cellak = VONAL_OSZLOPOK.map(o => {
+    if (!o[3] || !IDX.allomas.has(va.allomas_id)) return el('span');
+    const [t, m] = o[3];
+    const s = t === 'allomasok' ? a : va;
+    return cella(t, s, m, hol, { cim: o[2], lista: m === 'tipus' ? TIPUSOK : null, ph: m === 'bezaras_intervallum' ? 'pl. 2007 - 2009' : '' });
+  });
+  return el('div', { class: 'vt-sor all' },
+    el('span', { class: 'vt-ikon', html: IKON_ALLOMAS }), nevCella, ...cellak,
+    el('span', { class: 'vt-muv' },
+      el('button', { class: 'kicsi', title: 'Új állomás beszúrása ez után', onclick: () => allomasBeszur(vszam, i + 1) }, '+'),
+      el('button', { class: 'kicsi', title: 'Állomás levétele erről a vonalról', onclick: () => allomasLevesz(vszam, va) }, '×')));
 }
 
-const IKON_ALLOMAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 4l9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M2 20h20"/></svg>';
-const IKON_SIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v20M16 2v20"/><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg>';
-function szakFej(a, b) {
-  return el('div', { class: 'szakfej' }, el('span', { class: 'ikon', html: IKON_SIN }), el('span', { class: 'tipuscimke' }, 'Szakasz'), el('span', {}, allomasNev(a.allomas_id) + ' → ' + allomasNev(b.allomas_id)));
-}
-// A szakasz feletti sáv: mely vonalak járnak ezen a pályán, közös-e az adat, és az eltérések.
-function palyaSav(sz) {
-  const tarsak = palyaTarsai(sz);
-  if (!tarsak.length) return null;
-  const mind = [sz, ...tarsak].sort((x, y) => vonalSzamRendez(x.vonal_szam, y.vonal_szam));
-  const kulon = sz.kulon_adat === 'igen';
-  const kozosDb = kulon ? 0 : kozosTarsai(sz).length;
-  const sav = el('div', { class: 'palyasav' + (kulon ? ' kulon' : '') },
-    el('span', {}, 'Ezen a pályán járó vonalak:'),
-    ...mind.map(x => x === sz
-      ? el('span', { class: 'vonalszam aktiv', title: 'Ez a vonal' }, x.vonal_szam)
-      : el('button', { class: 'vonalszam' + (x.kulon_adat === 'igen' ? ' kulon' : ''), title: 'Ugrás a(z) ' + x.vonal_szam + '. vonalra' + (x.kulon_adat === 'igen' ? ' (külön adattal)' : ''),
-          onclick: () => { location.hash = '#szakasz/' + encodeURIComponent(KULCS.szakaszok(x)); } }, x.vonal_szam)),
-    el('span', { class: 'allapotszoveg' }, kulon ? 'Ennél a vonalnál külön adat (kivétel).' : kozosDb ? 'Közös adat: amit itt átírsz, ' + (kozosDb + 1) + ' vonalon íródik át.' : 'A többi vonal külön adattal szerepel.'),
-    kulon
-      ? el('button', { class: 'kicsi', title: 'Újra a közös adatot követi', onclick: () => {
-          if (!SZERKESZTO) nevBeker();
-          beallit('szakaszok', sz, 'kulon_adat', '');
-          const minta = kozosTarsai(sz)[0];
-          if (minta && confirm('Átveszed a közös adatokat (a(z) ' + minta.vonal_szam + '. vonalról)? „Mégse” esetén ennek a vonalnak az adatai lesznek a közösek.')) {
-            for (const f of KOZOS_MEZOK) if ((sz[f] || '') !== (minta[f] || '')) { naploz('szakaszok', KULCS.szakaszok(sz), f, sz[f] || '', minta[f] || ''); sz[f] = minta[f] || ''; }
-          } else kozosreMasol(sz);
-          valtozott(); utvonal(); } }, 'Visszacsatolás a közöshöz')
-      : el('button', { class: 'kicsi', title: 'Csak akkor, ha ezen a vonalon tényleg más az adat', onclick: () => {
-          if (!confirm('Leválasztod ennél a vonalnál a szakasz adatait? Utána az itteni módosítás csak erre a vonalra vonatkozik, és a közös adat változása sem íródik ide.')) return;
-          if (!SZERKESZTO) nevBeker();
-          beallit('szakaszok', sz, 'kulon_adat', 'igen'); utvonal(); } }, 'Leválasztás (kivétel)'));
-  const elteres = kozosElteres(sz);
-  if (!elteres.length) return sav;
-  const tabla = el('table', { class: 'elteres' },
-    el('tr', {}, el('th', {}, 'Vonal'), ...elteres.map(f => el('th', {}, CIMKE[f] || f))),
-    ...[sz, ...kozosTarsai(sz)].map(x => el('tr', { class: x === sz ? 'aktiv' : '' }, el('td', {}, x.vonal_szam + '.'), ...elteres.map(f => el('td', {}, x[f] || '–')))));
-  return el('div', {}, sav, el('div', { class: 'elteresdoboz' },
-    el('div', {}, el('b', {}, 'A közös pálya adatai vonalanként eltérnek. '), 'Döntsd el, melyik a helyes, vagy válaszd le azt a vonalat, ahol valóban más.'),
-    tabla,
-    el('button', { class: 'kicsi', onclick: () => {
-      if (!confirm('A(z) ' + sz.vonal_szam + '. vonal adatai legyenek a közösek minden nem leválasztott vonalon?')) return;
-      if (!SZERKESZTO) nevBeker();
-      kozosreMasol(sz); valtozott(); utvonal(); } }, 'Ennek a vonalnak az adatai legyenek a közösek')));
-}
-
-function szakaszDoboz(vszam, a, b, sz, fokuszKulcs) {
+function szakaszSor(vszam, v, a, b, sz, fokuszKulcs) {
+  const hol = allomasNev(a.allomas_id) + ' → ' + allomasNev(b.allomas_id);
   if (!sz) {
-    return el('div', { class: 'szak jelolt' }, szakFej(a, b), el('div', { class: 'szakdoboz' },
-      el('div', { class: 'megj' }, 'Nincs szakasz-sor a két állomás között.',
-        el('button', { class: 'kicsi', onclick: () => { szakaszLetrehoz(vszam, a.allomas_id, b.allomas_id); utvonal(); } }, 'Létrehozás'))));
+    const s = el('div', { class: 'vt-sor szak jelolt' }, el('span', { class: 'vt-ikon', html: IKON_SIN }),
+      el('span', { class: 'vt-nev' }, 'Nincs szakasz-sor'), el('span', { class: 'vt-teljes' },
+        el('button', { class: 'kicsi', onclick: () => { szakaszLetrehoz(vszam, a.allomas_id, b.allomas_id); utvonal(true); } }, 'Szakasz létrehozása')));
+    hibaFelvesz(s, hol, 'Nincs szakasz-sor a két állomás között.');
+    return s;
   }
-  const kulcs = KULCS.szakaszok(sz);
+  const kesz = sz.ellenorzes_allapot === 'ellenorzott';
+  const tarsak = palyaTarsai(sz);
+  const nevCella = el('span', { class: 'vt-nev' }, el('small', {}, hol));
+  if (tarsak.length) {
+    const mind = [sz, ...tarsak].sort((x, y) => vonalSzamRendez(x.vonal_szam, y.vonal_szam));
+    nevCella.append(el('span', { class: 'vonalak' },
+      ...mind.map(x => x === sz ? el('span', { class: 'vonalszam aktiv', title: 'Ez a vonal' + (x.kulon_adat === 'igen' ? ' (külön adat)' : '') }, x.vonal_szam)
+        : el('button', { class: 'vonalszam' + (x.kulon_adat === 'igen' ? ' kulon' : ''), title: 'Ugrás a(z) ' + x.vonal_szam + '. vonalra' + (x.kulon_adat === 'igen' ? ' (külön adat)' : ''), onclick: () => { location.hash = '#szakasz/' + encodeURIComponent(KULCS.szakaszok(x)); } }, x.vonal_szam)),
+      sz.kulon_adat === 'igen'
+        ? el('button', { class: 'link kicsilink', title: 'Újra a közös adatot követi', onclick: () => visszacsatol(sz) }, 'visszacsatol')
+        : el('button', { class: 'link kicsilink', title: 'Csak akkor, ha ezen a vonalon tényleg más az adat', onclick: () => {
+            if (!confirm('Leválasztod ennél a vonalnál a szakasz adatait? Utána az itteni módosítás csak erre a vonalra vonatkozik.')) return;
+            if (!SZERKESZTO) nevBeker(); beallit('szakaszok', sz, 'kulon_adat', 'igen'); utvonal(true); } }, 'leválaszt')));
+  }
+  const sorHibak = [];
+  const cellak = VONAL_OSZLOPOK.map(o => {
+    if (!o[1]) return el('span');
+    const felulirt = (o[1] === 'epites_kezdete' || o[1] === 'nyitas') && v[o[1]] && sz[o[1]] && sz[o[1]] !== v[o[1]];
+    return cella('szakaszok', sz, o[1], hol, { cim: o[0], felulirt, sorHibak, ph: o[1] === 'bezarasok' ? 'pl. 1976 - 1980' : o[1] === 'villamositas' ? 'ÉÉÉÉ / nem' : o[1] === 'forras' ? 'könyv, oldal, link' : '' });
+  });
   const jelolt = szakaszJelolt(sz);
-  const doboz = el('div', { class: 'szakdoboz' },
-    mezo('szakaszok', sz, 'epites_kezdete'),
-    mezo('szakaszok', sz, 'nyitas'),
-    mezo('szakaszok', sz, 'villamositas', { placeholder: 'ÉÉÉÉ vagy nem' }),
-    mezo('szakaszok', sz, 'bezarasok', { placeholder: 'pl. 1976 - 1980' }),
-    mezo('szakaszok', sz, 'elbontas'),
-    el('div', { style: 'grid-column:1/-1' }, mezo('szakaszok', sz, 'forras', { placeholder: 'Könyv, oldalszám vagy link' })));
-  if (jelolt || sz.ellenorzes_allapot === 'ellenorzott') {
-    const kesz = sz.ellenorzes_allapot === 'ellenorzott';
-    const szoveg = (kesz ? '✓ Ellenőrizve' + (sz.ellenorizte ? ' (' + sz.ellenorizte + ')' : '') + '.'
-      : (sz.megjegyzes ? sz.megjegyzes + '.' : !sz.nyitas ? 'Nincs nyitási dátum.' : 'Módosítva, jóváhagyásra vár.') + ' A két állomás saját nyitása: ' + allomasDatum(a.allomas_id) + ' / ' + allomasDatum(b.allomas_id) + '.').replace(/\.\.+/g, '.');
-    doboz.append(el('div', { class: 'megj' + (kesz ? ' kesz' : '') }, el('span', {}, szoveg),
-      el('button', { class: 'kicsi', onclick: () => {
-        if (kesz) { beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzendo'); beallit('szakaszok', sz, 'ellenorizte', ''); }
-        else {
-          if (!sz.forras.trim()) { uzen('Előbb add meg a forrást (link vagy irodalom).'); doboz.querySelector('[data-mezo=forras]').focus(); return; }
-          if (!sz.nyitas.trim()) { uzen('Előbb add meg a nyitás dátumát.'); return; }
-          if (!SZERKESZTO) nevBeker();
-          beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzott'); beallit('szakaszok', sz, 'ellenorizte', SZERKESZTO);
-        }
-        utvonal(); } }, kesz ? 'Visszavonás' : 'Ellenőriztem, rendben')));
+  const sor = el('div', { class: 'vt-sor szak' + (jelolt ? ' jelolt' : '') + (kesz ? ' kesz' : '') + (KULCS.szakaszok(sz) === fokuszKulcs ? ' fokusz' : '') },
+    el('span', { class: 'vt-ikon', html: IKON_SIN }), nevCella, ...cellak,
+    el('span', { class: 'vt-muv' }, el('button', { class: 'kicsi pipa' + (kesz ? ' kesz' : ''), title: kesz ? 'Ellenőrizve' + (sz.ellenorizte ? ' (' + sz.ellenorizte + ')' : '') + '. Kattints a visszavonáshoz.' : 'Ellenőriztem, rendben (forrás kell)', onclick: () => jovahagy(sz, sor) }, '✓')));
+  // hibák a jobb oldali sávba
+  if (jelolt && sz.megjegyzes && !kozosElteres(sz).length)
+    hibaFelvesz(sor, hol, (sz.megjegyzes.replace(/\.*$/, '.') + ' Végpontok nyitása: ' + allomasDatum(a.allomas_id) + ' / ' + allomasDatum(b.allomas_id) + '.').replace(/\.\.+/g, '.'), [['Ellenőriztem, rendben', () => jovahagy(sz, sor)]], sorHibak);
+  const elteres = kozosElteres(sz);
+  if (elteres.length) {
+    const tarsai = kozosTarsai(sz);
+    hibaFelvesz(sor, hol, 'Közös pálya, eltérő adat: ' + elteres.map(f => (CIMKE[f] || f) + ' ' + [sz, ...tarsai].map(x => x.vonal_szam + '.: ' + (x[f] || '–')).join(', ')).join('; ') + '.',
+      [['Ennek a vonalnak az adatai legyenek a közösek', () => { if (!SZERKESZTO) nevBeker(); kozosreMasol(sz); valtozott(); utvonal(true); }]]);
   }
-  return el('div', { class: 'szak' + (jelolt ? ' jelolt' : '') + (kulcs === fokuszKulcs ? ' fokusz' : '') }, szakFej(a, b), palyaSav(sz), doboz);
+  return sor;
+}
+
+function jovahagy(sz, sor) {
+  if (sz.ellenorzes_allapot === 'ellenorzott') { beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzendo'); beallit('szakaszok', sz, 'ellenorizte', ''); utvonal(true); return; }
+  if (!(sz.forras || '').trim()) { uzen('Előbb add meg a forrást (link vagy irodalom).'); sor.querySelector('[data-id$="|forras"]')?.focus(); return; }
+  if (!(sz.nyitas || '').trim()) { uzen('Előbb add meg a nyitás dátumát.'); return; }
+  if (!SZERKESZTO) nevBeker();
+  beallit('szakaszok', sz, 'ellenorzes_allapot', 'ellenorzott'); beallit('szakaszok', sz, 'ellenorizte', SZERKESZTO);
+  utvonal(true);
+}
+
+function visszacsatol(sz) {
+  if (!SZERKESZTO) nevBeker();
+  beallit('szakaszok', sz, 'kulon_adat', '');
+  const minta = kozosTarsai(sz)[0];
+  if (minta && confirm('Átveszed a közös adatokat (a(z) ' + minta.vonal_szam + '. vonalról)? „Mégse” esetén ennek a vonalnak az adatai lesznek a közösek.')) {
+    for (const f of KOZOS_MEZOK) if ((sz[f] || '') !== (minta[f] || '')) { naploz('szakaszok', KULCS.szakaszok(sz), f, sz[f] || '', minta[f] || ''); sz[f] = minta[f] || ''; }
+  } else kozosreMasol(sz);
+  valtozott(); utvonal(true);
+}
+
+function hibaSav() {
+  const sav = el('aside', { class: 'hibasav' });
+  sav.append(el('h4', {}, HIBAK.length ? 'Teendők ezen a vonalon (' + HIBAK.length + ')' : 'Nincs teendő ezen a vonalon ✓'));
+  const lista = el('div', { class: 'hibalista' });
+  for (const h of HIBAK) {
+    h.elem = el('div', { class: 'hiba',
+      onmouseenter: () => h.mind.forEach(e => e.classList.add('villan')), onmouseleave: () => h.mind.forEach(e => e.classList.remove('villan')),
+      onclick: e => { if (e.target.tagName === 'BUTTON') return; h.cel?.scrollIntoView({ block: 'center', behavior: 'smooth' }); (h.cel?.matches('input,select') ? h.cel : h.cel?.querySelector('input'))?.focus({ preventScroll: true }); } },
+      el('div', { class: 'hol' }, h.hol), el('div', {}, h.szoveg),
+      h.gombok.length ? el('div', { class: 'sor' }, ...h.gombok.map(([c, f]) => el('button', { class: 'kicsi', onclick: f }, c))) : null);
+    lista.append(h.elem);
+  }
+  sav.append(lista);
+  return sav;
 }
 function allomasDatum(id) { return IDX.allomas.get(id)?.allomas_nyitas || '?'; }
-
-function beszuroGomb(vszam, hely) {
-  return el('div', { class: 'beszur' }, el('button', { onclick: () => allomasBeszur(vszam, hely) }, '+ állomás beszúrása ide'));
-}
 
 // ---------- Szerkezeti módosítások ----------
 function vonalSzakaszaiUjraszamoz(vszam) {
