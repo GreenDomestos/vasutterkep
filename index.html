@@ -3614,8 +3614,11 @@
                     processedSegments.add(segId);
                     let dist = getDistance(s1.coords[0], s1.coords[1], s2.coords[0], s2.coords[1]);
 
+                    // A pályadarab saját adatai (táblás módban a szakaszok táblából)
+                    const meta = buildSegmentMeta(line, i, s1, s2);
+
                     // Épített (Megnyitás)
-                    let maxOpen = Math.max(getAbsoluteMonths(s1.openDate), getAbsoluteMonths(s2.openDate));
+                    let maxOpen = meta.maxOpen;
                     if (maxOpen !== Infinity) {
                         let yOpen = Math.floor(maxOpen / 12);
                         if (!yearlyStats[yOpen]) yearlyStats[yOpen] = { built: 0, el: 0, closed: 0 };
@@ -3623,7 +3626,7 @@
                     }
 
                     // Villamosítás
-                    let maxEl = Math.max(getAbsoluteMonths(s1.electrifyDate), getAbsoluteMonths(s2.electrifyDate));
+                    let maxEl = meta.maxEl;
                     if (maxEl !== Infinity) {
                         let yEl = Math.floor(maxEl / 12);
                         if (!yearlyStats[yEl]) yearlyStats[yEl] = { built: 0, el: 0, closed: 0 };
@@ -3631,7 +3634,9 @@
                     }
 
                     // Bezárás
-                    let closeMonths = Math.min(getAbsoluteMonths(s1.closeDate), getAbsoluteMonths(s2.closeDate)); 
+                    let closeMonths = meta.szakasz
+                        ? Math.min(meta.szakaszElbontas, ...meta.szakaszBezarasok.map(c => getAbsoluteMonths(c.start)))
+                        : Math.min(getAbsoluteMonths(s1.closeDate), getAbsoluteMonths(s2.closeDate));
                     if (closeMonths !== Infinity) {
                         let yClose = Math.floor(closeMonths / 12);
                         if (!yearlyStats[yClose]) yearlyStats[yClose] = { built: 0, el: 0, closed: 0 };
