@@ -25,3 +25,12 @@ A módosítások a böngészőben piszkozatként megmaradnak. A **„Mentés a t
 Ehhez a szakembernek GitHub-fiók, közreműködői meghívás a tárolóba és egy `public_repo` jogú token kell (a szerkesztő GitHub-kapcsolat ablaka lépésenként leírja).
 Mentéskor a szerkesztő a GitHubon lévő legfrissebb táblákra teszi rá a saját módosításait, így más közben mentett munkáját nem írja felül.
 Kapcsolat nélkül a „Letöltés” gomb továbbra is CSV-ként adja a táblákat.
+## Előnézet összevonás előtt
+
+Minden pull requestnél (PR) automatikusan megjelenik egy megjegyzés „👀 Előnézet” címmel, két linkkel: **Térkép** és **Szerkesztő**.
+Ezek a PR változatát mutatják a GitHub Pages-en (`https://greendomestos.github.io/vasutterkep/elonezet/pr-<szám>/`),
+még az összevonás (merge) előtt. Az előnézeti oldalak alján narancssárga „ELŐNÉZET” sáv jelzi, hogy nem az élő oldalt látod.
+A PR minden új módosításakor az előnézet pár perc alatt magától frissül; a PR lezárása után eltűnik.
+
+A közzétételt a `.github/workflows/oldal.yml` végzi (a main ágat is ez teszi ki a főoldalra).
+Feltétele: **Settings → Pages → Build and deployment → Source: „GitHub Actions”**.

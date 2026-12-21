@@ -1,0 +1,110 @@
+# Az oldal közzététele GitHub Pages-re, PR-előnézetekkel.
+#
+# - A main ág tartalma kerül a főoldalra (ugyanúgy, mint eddig):
+#     https://greendomestos.github.io/vasutterkep/
+# - Minden nyitott pull request (PR) saját előnézetet kap, összevonás előtt:
+#     https://greendomestos.github.io/vasutterkep/elonezet/pr-<szám>/
+#   és a PR-ba egy megjegyzés kerül a linkekkel.
+# - Lezárt PR előnézete a következő közzétételkor eltűnik.
+#
+# Feltétel: Settings → Pages → Build and deployment → Source: „GitHub Actions”.
+#
+# A pull_request_target esemény a main ágon lévő folyamatot futtatja, ezért
+# a PR fájljait csak bemásolja, nem futtat belőlük semmit; forkból érkező
+# PR nem kap előnézetet.
+name: Oldal közzététele
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  kozzetetel:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Tároló letöltése
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+          path: repo
+
+      - name: Oldal összeállítása (main + nyitott PR-ok)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          git -C repo archive origin/main | tar -x -C _site
+
+          gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&per_page=100" \
+            --jq ".[] | select(.head.repo.full_name == \"${GITHUB_REPOSITORY}\") | .number" > prk.txt
+          echo "Nyitott PR-ok: $(tr '\n' ' ' < prk.txt)"
+
+          while read -r n; do
+            [ -n "$n" ] || continue
+            cel="_site/elonezet/pr-$n"
+            mkdir -p "$cel"
+            git -C repo fetch --quiet origin "pull/$n/head"
+            git -C repo archive FETCH_HEAD | tar -x -C "$cel"
+            # Feltűnő sáv az előnézet oldalain, hogy ne lehessen összekeverni az élő oldallal.
+            for f in "$cel/index.html" "$cel/szerkeszto/index.html"; do
+              [ -f "$f" ] && python3 repo/.github/elonezet_sav.py "$f" "$n" || true
+            done
+          done < prk.txt
+          touch _site/.nojekyll
+
+      - name: Feltöltés
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Közzététel
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Előnézeti link kiírása a PR-ba
+        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          OLDAL: ${{ steps.deploy.outputs.page_url }}
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const alap = process.env.OLDAL.replace(/\/?$/, '/') + `elonezet/pr-${pr.number}/`;
+            const jel = '<!-- pr-elonezet -->';
+            const most = new Date().toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' });
+            const szoveg = [
+              jel,
+              '### 👀 Előnézet – így néz ki a változás összevonás előtt',
+              '',
+              `- **Térkép:** ${alap}`,
+              `- **Szerkesztő:** ${alap}szerkeszto/`,
+              '',
+              `A linkek a PR legfrissebb állapotát mutatják (frissítve: ${most}, \`${pr.head.sha.slice(0, 7)}\`). ` +
+              'Új módosítás után ez a megjegyzés pár perc múlva magától frissül. Ha még a régit látod, frissítsd az oldalt (Ctrl+F5 / Cmd+Shift+R).',
+              '',
+              '⚠️ A szerkesztő „Mentés a térképre” gombja az előnézetben is az **élő** térképre ment, ezt itt ne használd.',
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const megj = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+            const regi = megj.find(m => m.user.type === 'Bot' && m.body.includes(jel));
+            if (regi) await github.rest.issues.updateComment({ owner, repo, comment_id: regi.id, body: szoveg });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: szoveg });
