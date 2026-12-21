@@ -3340,6 +3340,7 @@
 
             line.stations.push({
                 name, coords: coords || null, coordsInterpolated: false,
+                allomasId: row.allomas_id || null,
                 buildStart: lBuild, openDate: lOpen, electrifyDate: lElectrify,
                 closeDate: lClose, reopenDate: lReopen, closures: lClosures,
                 stationOpen: sOpen,
@@ -3560,11 +3561,35 @@
 
     updatePoliticalFilterLabels();
     if (location.hash === '#feltoltes') document.getElementById('csvLoadWrap').hidden = false;
-    if (typeof window.VASUT_CSV === 'string' && window.VASUT_CSV.length) {
-        beginCsvLoadFromText('Magyar vasúttörténeti adatbázis', window.VASUT_CSV, null);
-    } else {
-        tryRestoreCsvFromCache();
+    function loadEmbeddedCsv() {
+        if (typeof window.VASUT_CSV === 'string' && window.VASUT_CSV.length) {
+            beginCsvLoadFromText('Magyar vasúttörténeti adatbázis', window.VASUT_CSV, null);
+        } else {
+            tryRestoreCsvFromCache();
+        }
     }
+    /* Elsődleges adatforrás: az adatok/ mappa négy táblája; ha nem érhető el (pl. helyi fájlként
+       megnyitva) vagy a cím végén #regi áll, a beágyazott adatok.js. */
+    function startDataLoad() {
+        if (typeof window.VTT_tablakBetoltese !== 'function' || location.hash === '#regi') {
+            loadEmbeddedCsv();
+            return;
+        }
+        loadedCsvName = 'adattáblák';
+        updateCsvLoadStatus('Betöltés: adattáblák', null);
+        resetDataBeforeCsvLoad();
+        setLoading(true, 10, 'Adattáblák betöltése…');
+        window.VTT_tablakBetoltese().then(rows => {
+            setLoading(true, 15, 'Adatok feldolgozása…');
+            loadNewFormatCsv(rows);
+        }).catch(err => {
+            console.warn('Adattáblák nem tölthetők be, a beágyazott adat jön:', err);
+            loadEmbeddedCsv();
+        });
+    }
+    // A kiegészítő szkriptek (vtt-tablak.js) a fő szkript után töltődnek: a teljes HTML feldolgozása után indulunk
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startDataLoad);
+    else setTimeout(startDataLoad, 0);
 
     // --- GRAFIKON ADATOK GENERÁLÁSA (ÖSSZES) ---
     function generateChartData() {
@@ -3876,6 +3901,7 @@
     });
     scheduleUpdateMap(true);
 </script>
+<script src="vtt-tablak.js"></script>
 <script src="vtt-ui.js"></script>
 
 </body>

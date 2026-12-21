@@ -363,8 +363,8 @@
 23,23,nvse,cakl,Novo Selo Rok,Csáktornya laktanya,,1890.10.12.,
 23,24,cakl,cakb,Csáktornya laktanya,Čakovec-Buzovec,,1890.10.12.,
 23,25,cakb,csto,Čakovec-Buzovec,Csáktornya,,1890.10.12.,
-25,1,cell,nmko,Celldömölk,Nemeskocs,,1871.10.01.,nyitás: legalább az egyik végponton hiányzik
-25,2,nmko,boba,Nemeskocs,Boba,,1889.01.13.,nyitás: legalább az egyik végponton hiányzik
+25,1,cell,nmko,Celldömölk,Nemeskocs,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1871.10.01.)
+25,2,nmko,boba,Nemeskocs,Boba,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1889.01.13.)
 25,3,boba,kemp,Boba,Kemenespálfa,1880,1889.01.13.,
 25,4,kemp,jnhz,Kemenespálfa,Jánosháza,1880,1889.01.13.,
 25,5,jnhz,nmku,Jánosháza,Nemeskeresztúr,1880,1889.01.13.,
@@ -410,7 +410,7 @@
 25,45,mtdo,musz,Mátyásdomb,Musznya-Vaslak,,1907.06.26.,
 25,46,musz,batn,Musznya-Vaslak,Battyánd,,1907.06.26.,
 25,47,batn,mrso,Battyánd,Muraszombat,,1907.06.26.,
-25,48,mrso,bltc,Muraszombat,Belatinc,,1907.06.26.,nyitás: legalább az egyik végponton hiányzik
+25,48,mrso,bltc,Muraszombat,Belatinc,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1907.06.26.)
 25,49,bltc,mrhy,Belatinc,Murahely,,,nyitás: legalább az egyik végponton hiányzik
 26,1,tapo,lese,Tapolca,Lesencetomaj,,1891,
 26,2,lese,lesi,Lesencetomaj,Lesenceistvánd,,1891,
@@ -593,8 +593,8 @@
 37,11,blkr,blbe,Balatonkeresztúr,Balatonberény,,1893.10.24.,
 37,12,blbe,blsg,Balatonberény,Balatonszentgyörgy,,1893.10.24.,
 38,1,ngat,smso,Nagyatád,Somogyszob,,1890.09.17.,
-40,1,bude,bukf,Budapest-Déli,Budapest-Kelenföld,,1861.04.01.,nyitás: legalább az egyik végponton hiányzik
-40,2,bukf,bufb,Budapest-Kelenföld,Budafok,,1882,nyitás: legalább az egyik végponton hiányzik
+40,1,bude,bukf,Budapest-Déli,Budapest-Kelenföld,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1861.04.01.)
+40,2,bukf,bufb,Budapest-Kelenföld,Budafok,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1882)
 40,3,bufb,bufh,Budafok,Háros,,1882,
 40,4,bufh,bute,Háros,Budatétény,,1882,
 40,5,bute,bars,Budatétény,Barosstelep,,1882,
@@ -859,7 +859,7 @@
 70,25,gark,park,Garamkövesd,Párkánynána,,1850.12.16.,
 71,1,buny,rren,Budapest-Nyugati,Rákosrendező,,,nyitás: legalább az egyik végponton hiányzik
 71,2,rren,istv,Rákosrendező,Istvántelek,,,nyitás: legalább az egyik végponton hiányzik
-71,3,istv,rpuj,Istvántelek,Rákospalota-Újpest,1909,1911.09.02.,nyitás: legalább az egyik végponton hiányzik
+71,3,istv,rpuj,Istvántelek,Rákospalota-Újpest,1909,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1911.09.02.)
 71,4,rpuj,rpke,Rákospalota-Újpest,Rákospalota-Kertváros,1909,1911.09.02.,
 71,5,rpke,rpip,Rákospalota-Kertváros,Rákospalota-Iparvágány kiágazás,1909,1911.09.02.,
 71,6,rpip,algm,Rákospalota-Iparvágány kiágazás,Alagimajor,1909,1911.09.02.,
@@ -1492,8 +1492,8 @@
 117,22,nyte,fzbo,Nyírtelek,Füzesbokor,,1891.08.05.,
 117,23,fzbo,nyeh,Füzesbokor,Nyíregyháza,,1891.08.05.,
 120,1,bukl,bujo,Budapest-Keleti,Budapest-Józsefváros,,1884.07.15.,"nyitás: a két végpont eltér (1884.07.15. / 1867), a későbbi került be"
-120,2,bujo,kobf,Budapest-Józsefváros,Kőbánya felső,,1867,nyitás: legalább az egyik végponton hiányzik
-120,3,kobf,rkos,Kőbánya felső,Rákos,,1882.03.11.,nyitás: legalább az egyik végponton hiányzik
+120,2,bujo,kobf,Budapest-Józsefváros,Kőbánya felső,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1867)
+120,3,kobf,rkos,Kőbánya felső,Rákos,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1882.03.11.)
 120,4,rkos,rkhe,Rákos,Rákoshegy,,1882.03.11.,
 120,5,rkhe,rkke,Rákoshegy,Rákoskert,,1882.03.11.,
 120,6,rkke,ecse,Rákoskert,Ecser,,1882.03.11.,
@@ -1672,7 +1672,7 @@
 128,31,urmo,alom,Ürmöshát,Álomzúg,,1898.12.09.,
 128,32,alom,pplv,Álomzúg,Püspökladány-Vásártér,,1898.12.09.,
 128,33,pplv,ppla,Püspökladány-Vásártér,Püspökladány,,1898.12.09.,
-130,1,szol,szaj,Szolnok,Szajol,,1857.11.25.,nyitás: legalább az egyik végponton hiányzik
+130,1,szol,szaj,Szolnok,Szajol,,,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1857.11.25.)
 130,2,szaj,teny,Szajol,Tenyőszállás,,1858.10.25.,"nyitás: a két végpont eltér (1857.11.25. / 1858.10.25.), a későbbi került be"
 130,3,teny,tstn,Tenyőszállás,Tiszatenyő,,1885.05.17.,"nyitás: a két végpont eltér (1858.10.25. / 1885.05.17.), a későbbi került be"
 130,4,tstn,urge,Tiszatenyő,Ürgehát,,1885.05.17.,

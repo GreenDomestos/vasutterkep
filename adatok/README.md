@@ -1,0 +1,17 @@
+# Adattáblák
+
+A térkép az `adatok/` mappa négy táblájából dolgozik:
+
+- `allomasok.csv` – állomásonként egy sor (név, régi nevek, típus, koordináta, saját dátumok)
+- `vonalak.csv` – vonalanként egy sor
+- `vonal_allomasok.csv` – melyik állomás melyik vonalon, hányadikként; a vonalon érvényes villamosítás és bezárási időszakok
+- `szakaszok.csv` – két szomszédos állomás közti pályadarab: építés kezdete, nyitás, villamosítás, bezárások, elbontás
+
+Egy szakasz akkor jelenik meg, ha van nyitási dátuma. Ha a szakasznak saját bezárása vagy elbontása van, az dönti el,
+mikor piros; ha nincs, a térkép a régi módon a két végállomás bezárásaiból számol.
+
+Ha a táblák nem tölthetők be (pl. a fájlt helyben, böngészőben nyitod meg), vagy a cím végén `#regi` áll,
+a térkép a beágyazott `adatok.js`-t használja (a régi, egy táblás CSV).
+A táblákat eredetileg az `adatok/szetbontas.py` gyártotta a `vasut_adatok_javitott.csv`-ből.
+
+Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: ekkor megjelenik a CSV-feltöltő.

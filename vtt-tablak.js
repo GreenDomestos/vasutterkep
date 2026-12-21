@@ -1,0 +1,122 @@
+/* VTT – a négy adattábla (adatok/*.csv) betöltése a térképbe.
+   allomasok, vonalak, vonal_allomasok, szakaszok → a térkép régi, soronkénti formátuma,
+   a szakaszok saját dátumai (építés, nyitás, villamosítás, bezárások, elbontás) pedig
+   közvetlenül a pályadarabokra kerülnek. Ha a táblák nem tölthetők be, az adatok.js marad. */
+(function () {
+    'use strict';
+    const TABLAK = ['allomasok', 'vonalak', 'vonal_allomasok', 'szakaszok'];
+    const szakaszByKey = new Map();   // vonal_szam|honnan_id|hova_id → szakasz sor
+    const ures = (v) => v == null || String(v).trim() === '';
+
+    function parse(text) {
+        return Papa.parse(text.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true }).data;
+    }
+
+    async function betolt() {
+        const szovegek = await Promise.all(TABLAK.map(t =>
+            fetch('adatok/' + t + '.csv', { cache: 'no-cache' }).then(r => {
+                if (!r.ok) throw new Error(t + '.csv: ' + r.status);
+                return r.text();
+            })));
+        const [allomasok, vonalak, va, szakaszok] = szovegek.map(parse);
+        const allomas = new Map(allomasok.map(a => [a.allomas_id, a]));
+        const vonalSorrend = new Map(vonalak.map((v, i) => [v.vonal_szam, i]));
+        const vonal = new Map(vonalak.map(v => [v.vonal_szam, v]));
+
+        szakaszByKey.clear();
+        const szakaszokVonalon = new Map();
+        szakaszok.forEach(s => {
+            szakaszByKey.set(s.vonal_szam + '|' + s.honnan_id + '|' + s.hova_id, s);
+            szakaszByKey.set(s.vonal_szam + '|' + s.hova_id + '|' + s.honnan_id, s);
+            if (!szakaszokVonalon.has(s.vonal_szam)) szakaszokVonalon.set(s.vonal_szam, []);
+            szakaszokVonalon.get(s.vonal_szam).push(s);
+        });
+
+        const rendezett = va.slice().sort((a, b) =>
+            ((vonalSorrend.get(a.vonal_szam) ?? 1e9) - (vonalSorrend.get(b.vonal_szam) ?? 1e9))
+            || (parseFloat(a.sorrend) - parseFloat(b.sorrend)));
+
+        // Az állomássor a hozzá csatlakozó szakaszok közül a legkorábbi dátumot kapja
+        function legkorabbi(vszam, id, mezo) {
+            let best = '', bestM = Infinity;
+            (szakaszokVonalon.get(vszam) || []).forEach(s => {
+                if (s.honnan_id !== id && s.hova_id !== id) return;
+                const d = parseCustomDateExt(s[mezo]);
+                const m = getAbsoluteMonths(d);
+                if (m < bestM) { bestM = m; best = s[mezo]; }
+            });
+            return best;
+        }
+
+        return rendezett.map(r => {
+            const a = allomas.get(r.allomas_id) || {};
+            const v = vonal.get(r.vonal_szam) || {};
+            const bez = [r.bezaras_intervallum, a.bezarasok].filter(x => !ures(x)).join(' | ');
+            return {
+                vonal_szam: r.vonal_szam,
+                vonal_nev: v.vonal_nev || r.vonal_szam,
+                vonal_epites: legkorabbi(r.vonal_szam, r.allomas_id, 'epites_kezdete'),
+                vonal_nyitas: legkorabbi(r.vonal_szam, r.allomas_id, 'nyitas'),
+                vonal_bezaras_intervallum: bez,
+                allomas_id: r.allomas_id,
+                allomas_nev: a.nev || r.allomas_nev,
+                allomas_epites: a.allomas_epites || '',
+                allomas_nyitas: r.allomas_nyitas_ezen_a_vonalon || a.allomas_nyitas || '',
+                allomas_villamositas: r.villamositas || '',
+                alternativ_nyomvonalon: r.alternativ_nyomvonalon || '',
+                vonal_zar: r.vonal_zar || '',
+                allomas_koodrinata_szelesseg: a.szelesseg || '',
+                allomas_koodrinata_hosszusag: a.hosszusag || '',
+                allomas_megjegyzes: a.megjegyzes || '',
+                allomas_alternativ_nevek: a.alternativ_nevek || '',
+                allomas_tipus: a.tipus || '',
+                forras_link: a.forras_link || '',
+                wikipedia_vonal_szam: v.wikipedia_vonal_szam || '',
+                wikipedia_vonal_nev: v.wikipedia_vonal_nev || '',
+                wikipedia_allomas_cikk: a.wikipedia_cikk || '',
+                wikipedia_vonalok: a.wikipedia_vonalok || '',
+                wikipedia_vonal_szamok: a.wikipedia_vonal_szamok || ''
+            };
+        });
+    }
+
+    /* ---------- Szakaszszintű adatok a pályadarabokon ---------- */
+    const eredetiMeta = buildSegmentMeta;
+    window.buildSegmentMeta = function (line, segIndex, s1, s2, extra) {
+        const meta = eredetiMeta(line, segIndex, s1, s2, extra);
+        if (meta.isBridge || !s1.allomasId || !s2.allomasId) return meta;
+        const sz = szakaszByKey.get(line.key + '|' + s1.allomasId + '|' + s2.allomasId);
+        if (!sz) return meta;
+        meta.szakasz = sz;
+        const nyitas = getAbsoluteMonths(parseCustomDateExt(sz.nyitas));
+        const epites = getAbsoluteMonths(parseCustomDateExt(sz.epites_kezdete));
+        // A szakasztábla a mérvadó: nyitási dátum nélkül a szakasz nem jelenik meg
+        meta.maxOpen = nyitas;
+        meta.maxBuild = epites !== Infinity ? epites : (nyitas !== Infinity ? nyitas - 12 : Infinity);
+        const vill = String(sz.villamositas || '').trim();
+        if (/^nem$/i.test(vill)) meta.maxEl = Infinity;
+        else if (vill) {
+            const el = getAbsoluteMonths(parseCustomDateExt(vill));
+            if (el !== Infinity) meta.maxEl = el;
+        }
+        meta.szakaszBezarasok = parseClosureIntervals(String(sz.bezarasok || ''));
+        meta.szakaszElbontas = getAbsoluteMonths(parseCustomDateExt(sz.elbontas));
+        return meta;
+    };
+
+    const eredetiStatus = getSegmentStatus;
+    window.getSegmentStatus = function (meta, t) {
+        const sajat = meta.szakasz && (meta.szakaszBezarasok.length || meta.szakaszElbontas !== Infinity);
+        if (!sajat) return eredetiStatus(meta, t);
+        if (isSegmentOmitted(meta, t)) return 'none';
+        if (t < meta.maxOpen) {
+            if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
+            return 'none';
+        }
+        if (meta.szakaszElbontas !== Infinity && t >= meta.szakaszElbontas) return 'closed';
+        if (meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t))) return 'closed';
+        return 'open';
+    };
+
+    window.VTT_tablakBetoltese = betolt;
+})();

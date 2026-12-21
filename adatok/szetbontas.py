@@ -83,13 +83,14 @@ for k, rs in by_line.items():
         if oa and ob and oa != ob:
             notes.append(f'nyitás: a két végpont eltér ({oa} / {ob}), a későbbi került be')
         if not (oa and ob):
-            notes.append('nyitás: legalább az egyik végponton hiányzik')
+            # a térkép eddig sem rajzolta ki: üresen hagyjuk, a megjegyzés őrzi a meglévő értéket
+            notes.append('nyitás: legalább az egyik végponton hiányzik' + (f' (a másik végpont: {oa or ob})' if (oa or ob) else ''))
         def later(x, y):
             return max([x, y], key=lambda s: s.replace(' ', '')) if x and y else (x or y)
         sz.append({'vonal_szam': k, 'sorrend': i, 'honnan_id': sid(a), 'hova_id': sid(b),
                    'honnan': a['allomas_nev'], 'hova': b['allomas_nev'],
                    'epites_kezdete': later(a['vonal_epites'], b['vonal_epites']),
-                   'nyitas': later(oa, ob),
+                   'nyitas': later(oa, ob) if (oa and ob) else '',
                    'megjegyzes': '; '.join(notes)})
 
 os.makedirs(out, exist_ok=True)
