@@ -10,7 +10,7 @@ const TABLAK = ['allomasok', 'vonalak', 'vonal_allomasok', 'szakaszok'];
 const UJ_OSZLOPOK = {
   // az adatok/MODSZERTAN.md szerinti új mezők
   szakaszok: ['villamositas', 'bezarasok', 'elbontas', 'forras', 'ellenorzes_allapot', 'ellenorizte', 'modositva', 'kulon_adat'],
-  allomasok: ['bezarasok', 'uzemelteto'],
+  allomasok: ['bezarasok', 'uzemelteto', 'koordinata_becsult'],
 };
 const KULCS = {
   allomasok: r => r.allomas_id,
@@ -88,7 +88,7 @@ function mezoHiba(tabla, mezo, ertek, sor) {
         return 'Formátum: KEZDET - VÉGE, több időszak | jellel, pl. 1976.05.23. - 1980 | 2009.12.13. -';
     }
   }
-  if (mezo === 'tipus' && !TIPUSOK.includes(ertek)) return 'Nem szerepel a típuslistában. A „megszűnt” a bezárás dátumából adódik, a GySEV az üzemeltetőhöz kerül.';
+  if (mezo === 'tipus' && !TIPUSOK.includes(ertek.replace(/^megszűnt /, ''))) return 'Nem szerepel a típuslistában. A „megszűnt” a bezárás dátumából adódik, a GySEV az üzemeltetőhöz kerül.';
   if (mezo === 'szelesseg' && !(+ertek >= 44 && +ertek <= 50)) return '44 és 50 közötti szám kell (pl. 47.4979).';
   if (mezo === 'hosszusag' && !(+ertek >= 15 && +ertek <= 24)) return '15 és 24 közötti szám kell (pl. 19.0402).';
   if (sor && tabla === 'szakaszok') {
@@ -115,6 +115,7 @@ function adatGond(tabla, mezo, ertek, sor) {
   }
   if (tabla === 'allomasok') {
     if ((mezo === 'szelesseg' || mezo === 'hosszusag') && !ertek) return 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.';
+    if ((mezo === 'szelesseg' || mezo === 'hosszusag') && sor.koordinata_becsult === 'igen' && !modositott) return 'Becsült hely. Ha tudod a pontosat, írd be (a becslés jelzése ekkor törlődik).';
     if (mezo === 'tipus' && (!ertek || ertek === '&nbsp')) return 'Hiányzik a típus.';
   }
   return '';
@@ -377,6 +378,7 @@ function beallit(tabla, sor, mezo, ertek) {
     sor.modositva = new Date().toISOString().slice(0, 10).replace(/-/g, '.') + '.';
     if (sor.ellenorzes_allapot === 'ellenorzott') { sor.ellenorzes_allapot = 'ellenorzendo'; sor.ellenorizte = ''; }
   }
+  if (tabla === 'allomasok' && (mezo === 'szelesseg' || mezo === 'hosszusag') && sor.koordinata_becsult === 'igen') { naploz(tabla, KULCS[tabla](sor), 'koordinata_becsult', 'igen', ''); sor.koordinata_becsult = ''; }
   if (tabla === 'szakaszok' && KOZOS_MEZOK.includes(mezo)) kozosreMasol(sor, [mezo, 'modositva', 'ellenorzes_allapot', 'ellenorizte']);
   valtozott();
 }
@@ -466,6 +468,7 @@ function ellenorizendok() {
   }
   for (const a of T.allomasok) {
     if (!a.szelesseg || !a.hosszusag) tetelek.push({ tipus: 'allomas', ok: 'Nincs koordináta', sor: a });
+    else if (a.koordinata_becsult === 'igen') tetelek.push({ tipus: 'allomas', ok: 'Becsült koordináta', sor: a });
     else if (!a.tipus || a.tipus === '&nbsp') tetelek.push({ tipus: 'allomas', ok: 'Nincs típus', sor: a });
   }
   return tetelek;
@@ -580,7 +583,7 @@ function vonalNezet(vszam, fokuszKulcs) {
       el('span', { class: 'nev' },
         el('span', { class: 'tipuscimke' }, 'Állomás ' + (i + 1) + '.'),
         el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev),
-        el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' · nincs koordináta') : null)),
+        el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' · nincs koordináta') : a.koordinata_becsult === 'igen' ? el('span', { class: 'becsultjel' }, ' · becsült hely') : null)),
       el('label', { class: 'kismezo' }, el('span', {}, 'Nyitás (állomás)'), el('span', { class: 'ertek' }, a.allomas_nyitas || '–')),
       // a villamosítás a szakaszon szerkeszthető; itt csak az, hogy ezen a vonalon mikor nem állt meg a vonat
       el('label', { class: 'kismezo', title: 'A pálya bezárását a szakasznál add meg. Ez csak azt jelzi, mikor nem állt meg itt a vonat ezen a vonalon.' }, el('span', {}, 'Itt nem állt meg (időszak)'), kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009')),

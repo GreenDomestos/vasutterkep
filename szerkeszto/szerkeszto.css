@@ -103,3 +103,4 @@ dialog h3{margin-top:0}
 .elteres th,.elteres td{border:1px solid #f0c9c5;padding:2px 8px;text-align:left;font-weight:400}
 .elteres th{color:var(--muted);font-size:.75rem}
 .elteres tr.aktiv td{font-weight:600}
+.becsultjel{color:var(--warn);font-weight:600}
