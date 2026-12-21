@@ -9,31 +9,79 @@
 #
 # Feltétel: Settings → Pages → Build and deployment → Source: „GitHub Actions”.
 #
-# A pull_request_target esemény a main ágon lévő folyamatot futtatja, ezért
-# a PR fájljait csak bemásolja, nem futtat belőlük semmit; forkból érkező
-# PR nem kap előnézetet.
+# Két rész:
+# - „pr” feladat (PR nyitása/frissítése/lezárása): kiírja a linket a PR-ba, és
+#   elindítja a közzétételt a main ágon. (A Pages-re közvetlenül csak a main
+#   ágról lehet közzétenni, ezért nem PR-eseményből publikál.)
+# - „kozzetetel” feladat (main-re küldés vagy kézi indítás): összeállítja és
+#   kiteszi az oldalt. A PR-ok fájljait csak bemásolja, nem futtat belőlük
+#   semmit; forkból érkező PR nem kap előnézetet.
+# (A pull_request_target eseményt a GitHub nyilvános tárolóban alapból tiltja,
+# ezért a sima pull_request eseményt használjuk.)
 name: Oldal közzététele
 
 on:
   push:
     branches: [main]
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, closed]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-  pull-requests: write
-
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'kozzetetel' }}
   cancel-in-progress: false
 
 jobs:
-  kozzetetel:
+  pr:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      pull-requests: write
+    steps:
+      - name: Közzététel indítása a main ágon
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/oldal.yml/dispatches" -f ref=main
+
+      - name: Előnézeti link kiírása a PR-ba
+        if: github.event.action != 'closed'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+            const alap = `https://${owner.toLowerCase()}.github.io/${repo}/elonezet/pr-${pr.number}/`;
+            const jel = '<!-- pr-elonezet -->';
+            const most = new Date().toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' });
+            const szoveg = [
+              jel,
+              '### 👀 Előnézet – így néz ki a változás összevonás előtt',
+              '',
+              `- **Térkép:** ${alap}`,
+              `- **Szerkesztő:** ${alap}szerkeszto/`,
+              '',
+              `A linkek a PR legfrissebb állapotát mutatják (frissítve: ${most}, \`${pr.head.sha.slice(0, 7)}\`). ` +
+              'Új PR-nál vagy módosítás után 2–3 perc, mire elkészül; ha még nem látod vagy a régit látod, frissítsd az oldalt (Ctrl+F5 / Cmd+Shift+R).',
+              '',
+              '⚠️ A szerkesztő „Mentés a térképre” gombja az előnézetben is az **élő** térképre ment, ezt itt ne használd.',
+            ].join('\n');
+            const megj = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+            const regi = megj.find(m => m.user.type === 'Bot' && m.body.includes(jel));
+            if (regi) await github.rest.issues.updateComment({ owner, repo, comment_id: regi.id, body: szoveg });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: szoveg });
+
+  kozzetetel:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      pull-requests: read
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -80,31 +128,3 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v4
 
-      - name: Előnézeti link kiírása a PR-ba
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/github-script@v7
-        env:
-          OLDAL: ${{ steps.deploy.outputs.page_url }}
-        with:
-          script: |
-            const pr = context.payload.pull_request;
-            const alap = process.env.OLDAL.replace(/\/?$/, '/') + `elonezet/pr-${pr.number}/`;
-            const jel = '<!-- pr-elonezet -->';
-            const most = new Date().toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' });
-            const szoveg = [
-              jel,
-              '### 👀 Előnézet – így néz ki a változás összevonás előtt',
-              '',
-              `- **Térkép:** ${alap}`,
-              `- **Szerkesztő:** ${alap}szerkeszto/`,
-              '',
-              `A linkek a PR legfrissebb állapotát mutatják (frissítve: ${most}, \`${pr.head.sha.slice(0, 7)}\`). ` +
-              'Új módosítás után ez a megjegyzés pár perc múlva magától frissül. Ha még a régit látod, frissítsd az oldalt (Ctrl+F5 / Cmd+Shift+R).',
-              '',
-              '⚠️ A szerkesztő „Mentés a térképre” gombja az előnézetben is az **élő** térképre ment, ezt itt ne használd.',
-            ].join('\n');
-            const { owner, repo } = context.repo;
-            const megj = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
-            const regi = megj.find(m => m.user.type === 'Bot' && m.body.includes(jel));
-            if (regi) await github.rest.issues.updateComment({ owner, repo, comment_id: regi.id, body: szoveg });
-            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: szoveg });
