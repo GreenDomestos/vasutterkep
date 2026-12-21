@@ -45,24 +45,39 @@ nav .sugo{margin-top:auto;font-size:.8rem;color:var(--muted);padding:8px;line-he
 .ures{color:var(--muted);padding:60px 20px;text-align:center}
 .sor{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h3{font-size:1rem;margin:28px 0 10px}
-/* vonal nézet */
-.sorozat{max-width:980px}
-.all{display:grid;grid-template-columns:34px 1fr 150px 150px 190px 28px;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
-.all .ssz{color:var(--muted);font-size:.85rem;text-align:right}
-.all .nev{font-weight:500}
-.all .nev small{display:block;color:var(--muted);font-weight:400}
+/* vonal nézet: állomáskártyák és köztük sínnel jelölt szakaszok */
+.sorozat{max-width:1000px;--sin-x:39px}
+.ikon{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ikon svg{width:100%;height:100%}
+.tipuscimke{display:block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.all{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1.4fr) 110px 150px 190px 28px;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--acc);border-radius:12px;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.all .ikon{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;padding:9px}
+.all .tipuscimke{color:var(--acc)}
+.all .nev .link{font-weight:600;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.all .nev .link:hover{text-decoration:underline}
+.all .nev small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+.kismezo{display:flex;flex-direction:column;gap:2px;font-size:.7rem;color:var(--muted)}
+.kismezo .ertek{font-size:.88rem;color:var(--ink);padding:4px 0}
 .all input{padding:4px 6px;font-size:.88rem}
-.szak{margin:0 0 0 22px;border-left:3px solid var(--acc);padding:6px 0 6px 18px}
-.szak.jelolt{border-left-color:var(--warn)}
-.szak.fokusz .szakdoboz{outline:2px solid var(--warn)}
-.szakdoboz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 8px;background:#fbfaf7;border:1px dashed var(--line);border-radius:var(--radius);padding:8px}
+/* sín a kártyák között */
+.szak,.beszur{position:relative;margin-left:0;padding-left:64px}
+.szak::before,.beszur::before{content:'';position:absolute;left:calc(var(--sin-x) - 8px);top:0;bottom:0;width:16px;
+  background:linear-gradient(to right,transparent 2px,#6f7572 2px,#6f7572 4px,transparent 4px,transparent 12px,#6f7572 12px,#6f7572 14px,transparent 14px),
+  repeating-linear-gradient(to bottom,#b59e7e 0 3px,transparent 3px 10px)}
+.szak{padding-top:6px;padding-bottom:6px}
+.szakfej{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#5a5f5c;margin:2px 0 6px}
+.szakfej .ikon{width:22px;height:22px;color:#6f7572}
+.szakfej .tipuscimke{color:#6f7572}
+.szakdoboz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 8px;background:#efede6;border:1px solid #d8d4c8;border-radius:8px;padding:10px}
+.szak.jelolt .szakdoboz{border-color:var(--warn);background:#faf3ea}
+.szak.jelolt .szakfej .tipuscimke,.szak.jelolt .szakfej .ikon{color:var(--warn)}
+.szak.fokusz .szakdoboz{outline:3px solid var(--warn);outline-offset:1px}
 .szakdoboz .mezo label{font-size:.72rem}
 .szakdoboz input{padding:4px 6px;font-size:.88rem}
 .szakdoboz .megj{grid-column:1/-1;font-size:.82rem;color:var(--warn);background:var(--warnbg);padding:4px 8px;border-radius:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .szakdoboz .megj.kesz{color:var(--acc);background:var(--acc2)}
-.beszur{margin:2px 0 2px 22px;padding-left:18px;border-left:3px solid var(--acc)}
-.beszur button{font-size:.78rem;padding:1px 8px;color:var(--muted);border-style:dashed}
-.fejlec{display:grid;grid-template-columns:34px 1fr 150px 150px 190px 28px;gap:8px;font-size:.75rem;color:var(--muted);padding:0 8px 4px}
+.beszur{padding-top:4px;padding-bottom:4px}
+.beszur button{font-size:.78rem;padding:1px 8px;color:var(--muted);border-style:dashed;background:var(--bg)}
 .vissza{margin-bottom:10px}
 dialog{border:1px solid var(--line);border-radius:12px;padding:20px;max-width:520px;width:92vw}
 dialog::backdrop{background:rgba(0,0,0,.25)}
@@ -71,7 +86,7 @@ dialog h3{margin-top:0}
 .naplo div{padding:4px 0;border-bottom:1px solid #f0eee8}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1d2321;color:#fff;padding:8px 16px;border-radius:8px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.lat{opacity:1}
-@media (max-width:1000px){header{flex-wrap:wrap}header h1{flex-basis:100%}main{grid-template-columns:1fr}nav{flex-direction:row;overflow:auto;border-right:none;border-bottom:1px solid var(--line)}nav .sugo{display:none}#lista{max-height:40vh}.all,.fejlec{grid-template-columns:28px 1fr 110px 110px;}.all>:nth-child(5),.fejlec>:nth-child(5){display:none}.szakdoboz{grid-template-columns:repeat(2,minmax(0,1fr))}.urlap{grid-template-columns:1fr}}
+@media (max-width:1000px){header{flex-wrap:wrap}header h1{flex-basis:100%}main{grid-template-columns:1fr}nav{flex-direction:row;overflow:auto;border-right:none;border-bottom:1px solid var(--line)}nav .sugo{display:none}#lista{max-height:40vh}.all{grid-template-columns:36px 1fr 28px}.all .kismezo{grid-column:2/-1}.all .ikon{width:36px;height:36px;padding:7px}.sorozat{--sin-x:30px}.szak,.beszur{padding-left:48px}.szakdoboz{grid-template-columns:repeat(2,minmax(0,1fr))}.urlap{grid-template-columns:1fr}}
 .mezo.gond label{color:var(--err);font-weight:600}
 .mezo .hibauzenet{font-weight:500}
 .hianyjel{color:var(--err);font-weight:600}

@@ -394,9 +394,8 @@ function vonalNezet(vszam, fokuszKulcs) {
     mezo('vonalak', v, 'wikipedia_vonal_nev')));
 
   r.append(el('h3', {}, 'Állomások és szakaszok sorrendben'));
-  r.append(el('p', { class: 'alcim' }, 'Az állomássorok a vonalra vonatkozó adatokat tartalmazzák, a köztük lévő dobozok a két állomás közötti pályaszakaszt. Az állomás nevére kattintva az állomás saját adatai nyílnak meg.'));
+  r.append(el('p', { class: 'alcim' }, 'A fehér kártyák (épület ikon) az állomások, a köztük lévő, sínnel jelölt dobozok a két állomás közötti pályaszakaszok. Az állomás nevére kattintva az állomás saját adatai nyílnak meg.'));
   const sorozat = el('div', { class: 'sorozat' });
-  sorozat.append(el('div', { class: 'fejlec' }, el('span', {}, '#'), el('span', {}, 'Állomás'), el('span', {}, 'Villamosítás itt'), el('span', {}, 'Állomás nyitása'), el('span', {}, 'Bezárás ezen a vonalon'), el('span')));
   let fokuszEl = null;
   allomasok.forEach((va, i) => {
     if (i > 0) {
@@ -409,11 +408,14 @@ function vonalNezet(vszam, fokuszKulcs) {
     }
     const a = IDX.allomas.get(va.allomas_id) || { nev: va.allomas_nev };
     sorozat.append(el('div', { class: 'all' },
-      el('span', { class: 'ssz' }, String(i + 1)),
-      el('span', { class: 'nev' }, el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev), el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' nincs koordináta') : null)),
-      kisMezo('vonal_allomasok', va, 'villamositas', 'pl. 1932 vagy nem'),
-      el('span', { class: 'al', style: 'font-size:.85rem;color:var(--muted)' }, a.allomas_nyitas || '–'),
-      kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009'),
+      el('span', { class: 'ikon', html: IKON_ALLOMAS, title: 'Állomás' }),
+      el('span', { class: 'nev' },
+        el('span', { class: 'tipuscimke' }, 'Állomás ' + (i + 1) + '.'),
+        el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev),
+        el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' · nincs koordináta') : null)),
+      el('label', { class: 'kismezo' }, el('span', {}, 'Nyitás (állomás)'), el('span', { class: 'ertek' }, a.allomas_nyitas || '–')),
+      el('label', { class: 'kismezo' }, el('span', {}, 'Villamosítás itt'), kisMezo('vonal_allomasok', va, 'villamositas', 'pl. 1932 vagy nem')),
+      el('label', { class: 'kismezo' }, el('span', {}, 'Bezárás ezen a vonalon'), kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009')),
       el('button', { class: 'kicsi', title: 'Állomás levétele erről a vonalról', onclick: () => allomasLevesz(vszam, va) }, '×')));
   });
   sorozat.append(beszuroGomb(vszam, allomasok.length));
@@ -435,9 +437,14 @@ function kisMezo(tabla, sor, nev, ph) {
   return inp;
 }
 
+const IKON_ALLOMAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 4l9 6"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/><path d="M2 20h20"/></svg>';
+const IKON_SIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v20M16 2v20"/><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg>';
+function szakFej(a, b) {
+  return el('div', { class: 'szakfej' }, el('span', { class: 'ikon', html: IKON_SIN }), el('span', { class: 'tipuscimke' }, 'Szakasz'), el('span', {}, allomasNev(a.allomas_id) + ' → ' + allomasNev(b.allomas_id)));
+}
 function szakaszDoboz(vszam, a, b, sz, fokuszKulcs) {
   if (!sz) {
-    return el('div', { class: 'szak jelolt' }, el('div', { class: 'szakdoboz' },
+    return el('div', { class: 'szak jelolt' }, szakFej(a, b), el('div', { class: 'szakdoboz' },
       el('div', { class: 'megj' }, 'Nincs szakasz-sor a két állomás között.',
         el('button', { class: 'kicsi', onclick: () => { szakaszLetrehoz(vszam, a.allomas_id, b.allomas_id); utvonal(); } }, 'Létrehozás'))));
   }
@@ -465,7 +472,7 @@ function szakaszDoboz(vszam, a, b, sz, fokuszKulcs) {
         }
         utvonal(); } }, kesz ? 'Visszavonás' : 'Ellenőriztem, rendben')));
   }
-  return el('div', { class: 'szak' + (jelolt ? ' jelolt' : '') + (kulcs === fokuszKulcs ? ' fokusz' : '') }, doboz);
+  return el('div', { class: 'szak' + (jelolt ? ' jelolt' : '') + (kulcs === fokuszKulcs ? ' fokusz' : '') }, szakFej(a, b), doboz);
 }
 function allomasDatum(id) { return IDX.allomas.get(id)?.allomas_nyitas || '?'; }
 
