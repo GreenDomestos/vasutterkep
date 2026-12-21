@@ -1,0 +1,3875 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magyar Vasúttörténeti Térkép</title>
+    <meta name="description" content="Interaktív térkép a magyar vasúthálózat fejlődéséről 1846-tól napjainkig: vonalak, állomások, nyitások, villamosítások és bezárások évről évre.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root {
+            --controls-top: 12px;
+            --controls-pad-x: 24px;
+            --controls-pad-y: 16px;
+            --controls-max-w: 850px;
+            --sidebar-top: 135px;
+            --sidebar-bottom: 30px;
+            --sidebar-left-w: 340px;
+            --sidebar-right-w: 300px;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+        .ui-stat-km { color: #2ED573; font-weight: bold; font-size: 15px; }
+        .ui-stat-km-muted { color: #ffffff; font-weight: bold; font-size: 15px; }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; height: 100dvh;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a; color: #f0f0f0; overflow: hidden;
+        }
+        
+        /* FELSŐ VEZÉRLŐPULT */
+        #controls {
+            position: absolute;
+            top: calc(var(--controls-top) + var(--safe-top));
+            left: 50%; transform: translateX(-50%);
+            width: min(94vw, var(--controls-max-w));
+            max-width: calc(100vw - 16px - var(--safe-left) - var(--safe-right));
+            padding: 20px 30px 15px 30px;
+            box-sizing: border-box;
+            background: rgba(30, 30, 30, 0.85); backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; z-index: 1000; display: flex; flex-direction: column; gap: 10px;
+        }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 12px; }
+        h3 { margin: 0; font-weight: 700; color: #ffffff; font-size: 1.2rem; flex-shrink: 1; min-width: 0; }
+        .csv-load-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; max-width: 55%; }
+        input[type="file"]#csvFileInput { color: #ccc; font-size: 0.85rem; background: rgba(255,255,255,0.05); padding: 6px 8px; border-radius: 6px; border: 1px dashed rgba(255,255,255,0.2); cursor: pointer; transition: 0.2s; max-width: 100%; }
+        input[type="file"]#csvFileInput:hover { background: rgba(255,255,255,0.1); }
+        #csvLoadStatus { font-size: 11px; color: #888; text-align: right; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #csvLoadStatus.loaded { color: #2ED573; font-weight: 600; }
+        #csvLoadStatus.error { color: #ff4757; }
+        
+        .timeline-block { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+        .slider-row {
+            display: flex; align-items: center; gap: 8px; width: 100%;
+            flex-wrap: wrap;
+        }
+        .slider-row input[type="range"] { flex: 1; min-width: 0; }
+        .slider-step-group { display: flex; gap: 6px; flex-shrink: 0; }
+        .date-display-row {
+            display: flex; justify-content: center; align-items: center;
+            min-height: 3.4rem; width: 100%;
+        }
+        .time-step-btn {
+            background: rgba(255,255,255,0.1); color: #eee;
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
+            padding: 8px 11px; font-family: 'Montserrat', sans-serif;
+            font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s;
+            white-space: nowrap;
+        }
+        .time-step-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+        .time-step-btn:active { transform: scale(0.97); }
+        
+        /* Lejátszás Vezérlők */
+        #playBtn {
+            background: #2ED573; color: #111; border: none; padding: 8px 16px; border-radius: 6px;
+            font-weight: 700; font-family: 'Montserrat', sans-serif; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; justify-content: center; width: 50px;
+            box-shadow: 0 4px 10px rgba(46, 213, 115, 0.3);
+        }
+        #playBtn:hover { transform: scale(1.05); }
+        #playBtn.paused { background: #ff4757; color: white; box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3); }
+        
+        #speedSelect {
+            background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-weight: 600; cursor: pointer;
+        }
+        #speedSelect option { background: #333; color: white; }
+
+        input[type="range"] { -webkit-appearance: none; height: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; outline: none; }
+        input[type="range"]::-webkit-slider-thumb { 
+            -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; 
+            background: #2ED573; cursor: pointer; 
+            box-shadow: 0 0 0 5px rgba(46, 213, 115, 0.22), 0 2px 6px rgba(0,0,0,0.45); 
+            transition: 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(46, 213, 115, 0.3), 0 2px 6px rgba(0,0,0,0.5); }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px; height: 24px; border-radius: 50%; border: none;
+            background: #2ED573; cursor: pointer;
+            box-shadow: 0 0 0 5px rgba(46, 213, 115, 0.22), 0 2px 6px rgba(0,0,0,0.45);
+        }
+        
+        .date-display {
+            font-weight: 800; font-size: clamp(1.35rem, 6vw, 2.25rem); text-align: center;
+            color: #2ED573; text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            line-height: 1.1; width: 100%; max-width: 480px;
+            letter-spacing: 0.02em;
+        }
+        .time-step-btn .btn-label-short { display: none; }
+        
+        #statsDisplay { text-align: center; color: #aaa; font-size: 13px; font-weight: 500; margin-top: 5px; }
+
+        #politicalPanel.map-filter-group { padding: 0; overflow: hidden; }
+        #politicalPanelToggle {
+            width: 100%; background: transparent; color: #fff;
+            border: none; border-radius: 8px 8px 0 0;
+            padding: 12px 14px; font-family: 'Montserrat', sans-serif;
+            font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+            text-align: left; display: flex; align-items: center; justify-content: space-between;
+        }
+        #politicalPanelToggle:hover { background: rgba(255,255,255,0.06); }
+        #politicalPanelToggle .chevron { transition: transform 0.2s; font-size: 11px; color: #aaa; }
+        #politicalPanel.open #politicalPanelToggle .chevron { transform: rotate(180deg); }
+        #politicalPanelBody {
+            display: none; padding: 10px 12px 12px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            max-height: 280px; overflow-y: auto;
+        }
+        #politicalPanel.open #politicalPanelBody { display: block; }
+        #politicalPanelBody::-webkit-scrollbar { width: 4px; }
+        #politicalPanelBody::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+        .political-filter-option {
+            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;
+            font-size: 12px; line-height: 1.35; color: #ddd; cursor: pointer;
+        }
+        .political-filter-option:last-child { margin-bottom: 0; }
+        .political-filter-option input {
+            margin-top: 3px; accent-color: #ff4757; flex-shrink: 0; cursor: pointer;
+        }
+        .political-filter-option span { flex: 1; }
+        #politicalPanelHint {
+            font-size: 10px; color: #888; margin-top: 8px; line-height: 1.35;
+        }
+        .political-filter-meta {
+            display: block; font-size: 10px; font-weight: 500; color: #aaa; margin-top: 3px;
+        }
+        
+        #map { width: 100%; height: 100%; background-color: #0a0a0a; }
+
+        #leftPanelLegend {
+            overflow-y: auto; padding: 0;
+            font-size: 11px; color: #ccc; line-height: 1.35;
+        }
+        #leftPanelLegend::-webkit-scrollbar { width: 4px; }
+        #leftPanelLegend::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+        #legendPanelToggle {
+            width: 100%; background: rgba(255,255,255,0.06); color: #fff;
+            border: none; border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 14px; font-family: 'Montserrat', sans-serif;
+            font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+            text-align: left; display: flex; align-items: center; justify-content: space-between;
+            flex-shrink: 0;
+        }
+        #legendPanelToggle:hover { background: rgba(255,255,255,0.1); }
+        #legendPanelToggle .chevron { transition: transform 0.2s; font-size: 11px; color: #aaa; }
+        #leftPanelLegend.open #legendPanelToggle .chevron { transform: rotate(180deg); }
+        #legendPanelBody {
+            display: none; flex: 1; min-height: 0; overflow-y: auto;
+            padding: 12px 14px 14px;
+        }
+        #leftPanelLegend.open #legendPanelBody { display: block; }
+        .legend-panel-intro {
+            font-size: 10px; color: #888; line-height: 1.4; margin-bottom: 12px;
+        }
+        .legend-section { margin-bottom: 10px; }
+        .legend-section:last-child { margin-bottom: 0; }
+        .legend-section-title {
+            font-size: 10px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.04em; color: #888; margin-bottom: 6px;
+        }
+        .legend-item {
+            display: flex; align-items: flex-start; gap: 9px; margin-bottom: 5px;
+        }
+        .legend-item:last-child { margin-bottom: 0; }
+        .legend-label {
+            flex: 1; min-width: 0; display: inline-flex; align-items: center;
+            gap: 5px; flex-wrap: wrap; line-height: 1.35; padding-top: 1px;
+        }
+        .legend-info {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 14px; height: 14px; margin: 0; padding: 0; flex-shrink: 0;
+            border-radius: 50%; border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.1); color: #bbb;
+            font-size: 9px; font-weight: 800; font-style: italic;
+            font-family: Georgia, 'Times New Roman', serif; line-height: 1;
+            cursor: help; position: relative; vertical-align: middle;
+        }
+        .legend-info:hover,
+        .legend-info:focus-visible { background: rgba(255,255,255,0.2); color: #fff; outline: none; }
+        .legend-info::after {
+            content: attr(data-tip);
+            position: absolute; left: 50%; bottom: calc(100% + 7px);
+            transform: translateX(-50%); width: max-content; max-width: 210px;
+            padding: 7px 9px; border-radius: 6px; font-size: 10px; font-weight: 500;
+            font-style: normal; font-family: 'Montserrat', sans-serif; line-height: 1.4;
+            color: #eee; background: rgba(18, 18, 18, 0.96);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.15s, visibility 0.15s; z-index: 1100;
+            white-space: normal; text-align: left;
+        }
+        .legend-info:hover::after,
+        .legend-info:focus-visible::after {
+            opacity: 1; visibility: visible;
+        }
+        .legend-swatch-line {
+            flex-shrink: 0; width: 30px; height: 0; border-radius: 2px;
+            border-top-width: 4px; border-top-style: solid;
+        }
+        .legend-swatch-line--open { border-top-color: #2ED573; }
+        .legend-swatch-line--building { border-top-color: #FFA502; border-top-style: dashed; }
+        .legend-swatch-line--closed { border-top-color: #ff4757; }
+        .legend-swatch-line--future { border-top-color: #7a7a7a; border-top-style: dashed; opacity: 0.85; }
+        .legend-swatch-line--electrified {
+            position: relative; width: 30px; height: 8px; border: none;
+        }
+        .legend-swatch-line--electrified::before {
+            content: ''; position: absolute; left: 0; right: 0; top: 1px; height: 4px;
+            background: #2ED573; border-radius: 2px;
+        }
+        .legend-swatch-line--electrified::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px;
+            background: repeating-linear-gradient(90deg, #111 0 4px, transparent 4px 7px);
+        }
+        .legend-swatch-line--highlight { border-top-color: #e84393; }
+        .legend-marker {
+            flex-shrink: 0; width: 12px; height: 12px; border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.35); box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        .legend-marker--square { border-radius: 2px; }
+        .legend-marker--open { background: #2ED573; border-color: #1E904B; }
+        .legend-marker--never-existed { background: #fff; border-color: #1E904B; }
+        .legend-marker--building { background: #FFA502; border-color: #CC8400; }
+        .legend-marker--closed { background: #ff4757; border-color: #c0392b; }
+        .legend-marker--megszunt { background: #111; border-color: #1E904B; }
+        .legend-marker--gray { background: #6b6b6b; border-color: #4a4a4a; }
+        .legend-marker--selected { background: #e84393; border-color: #9c27b0; }
+        .legend-marker--electric { background: #2ED573; border: 3px solid #111; width: 13px; height: 13px; }
+
+        /* JOBB OLDALSÓ MENÜ (AKTÍV VONALAK) */
+        #sidebar {
+            position: absolute;
+            top: var(--sidebar-top); right: calc(-1 * var(--sidebar-right-w) - 20px);
+            width: var(--sidebar-right-w); bottom: calc(var(--sidebar-bottom) + var(--safe-bottom));
+            background: rgba(25, 25, 25, 0.95); backdrop-filter: blur(10px);
+            border-radius: 12px 0 0 12px; border: 1px solid rgba(255,255,255,0.05); border-right: none;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.4); z-index: 1000;
+            display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebar.open { right: 0; }
+        #sidebarToggle {
+            position: absolute; left: -40px; top: 20px; width: 40px; height: 40px;
+            background: rgba(25, 25, 25, 0.95); border: 1px solid rgba(255,255,255,0.05); border-right: none;
+            border-radius: 8px 0 0 8px; color: #fff; cursor: pointer; font-weight: bold; font-size: 18px;
+            display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+        }
+        #sidebarToggle:hover { background: #383838; }
+        
+        /* BAL OLDALSÓ MENÜ (GRAFIKONOK) */
+        #sidebarLeft {
+            position: absolute;
+            top: var(--sidebar-top); left: calc(-1 * var(--sidebar-left-w) - 20px);
+            width: var(--sidebar-left-w); bottom: calc(var(--sidebar-bottom) + var(--safe-bottom));
+            background: rgba(25, 25, 25, 0.95); backdrop-filter: blur(10px);
+            border-radius: 0 12px 12px 0; border: 1px solid rgba(255,255,255,0.05); border-left: none;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.4); z-index: 1000;
+            display: flex; flex-direction: column; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #sidebarLeft.open { left: 0; }
+        #sidebarLeftToggle {
+            position: absolute; right: -40px; top: 20px; width: 40px; height: 40px;
+            background: rgba(25, 25, 25, 0.95); border: 1px solid rgba(255,255,255,0.05); border-left: none;
+            border-radius: 0 8px 8px 0; color: #fff; cursor: pointer; font-weight: bold; font-size: 18px;
+            display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+        }
+        #sidebarLeftToggle:hover { background: #383838; }
+
+        .sidebar-header { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .sidebar-title { margin: 0 0 10px 0; font-size: 16px; color: #fff; }
+        .sort-controls { display: flex; gap: 5px; }
+        .sort-btn { flex: 1; background: #333; color: #aaa; border: none; padding: 6px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 600; text-transform: uppercase; transition: 0.2s; }
+        .sort-btn.active { background: #2ED573; color: #111; }
+        
+        #lineList { flex-grow: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
+        #lineList::-webkit-scrollbar { width: 4px; }
+        #lineList::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+
+        #chartsContainer { flex-grow: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 20px; }
+        #chartsContainer::-webkit-scrollbar { width: 4px; }
+        #chartsContainer::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+        .chart-wrapper { height: 200px; width: 100%; position: relative; }
+
+        .left-panel-tabs {
+            display: flex; gap: 5px; margin-bottom: 0; flex-wrap: wrap;
+        }
+        .left-tab {
+            flex: 1 1 30%; min-width: 0; background: #333; color: #aaa; border: none;
+            padding: 8px 6px; border-radius: 6px; cursor: pointer;
+            font-size: 10px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; transition: 0.2s;
+            letter-spacing: 0.02em;
+        }
+        .left-tab:hover { background: #3d3d3d; color: #eee; }
+        .left-tab.active { background: #e84393; color: #fff; }
+        .left-panel-pane {
+            display: none; flex-grow: 1; flex-direction: column;
+            min-height: 0; overflow: hidden;
+        }
+        .left-panel-pane.active { display: flex; }
+        #leftPanelFilters {
+            overflow-y: auto; padding: 15px;
+        }
+        #leftPanelFilters::-webkit-scrollbar { width: 4px; }
+        #leftPanelFilters::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+        .map-filter-group {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px; padding: 12px 14px; margin-bottom: 12px;
+        }
+        .map-filter-group:last-child { margin-bottom: 0; }
+        .map-filter-title {
+            font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 10px;
+        }
+        .map-filter-desc {
+            font-size: 11px; color: #888; line-height: 1.4; margin: -4px 0 10px;
+        }
+        .map-filter-option {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 8px; font-size: 12px; color: #ddd; cursor: pointer;
+        }
+        .map-filter-option:last-child { margin-bottom: 0; }
+        .map-filter-option input { accent-color: #e84393; cursor: pointer; flex-shrink: 0; }
+        .map-filter-option--highlight input { accent-color: #ff9ff3; }
+        #leftPanelFiltersHint {
+            font-size: 10px; color: #777; line-height: 1.45; margin-top: 14px;
+            padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        
+        /* Lista Dobozok */
+        .line-box {
+            padding: 12px; border-radius: 6px; border-left: 4px solid #444;
+            background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.2s;
+        }
+        .line-box:hover { background: rgba(255,255,255,0.06); transform: translateX(-2px); }
+        .line-box.building { border-left-color: #FFA502; }
+        .line-box.open { border-left-color: #2ED573; }
+        .line-box.electrified { border-left-color: #2ED573; } 
+        .line-box.closed { border-left-color: #ff4757; } 
+        .line-box.selected { background: rgba(232, 67, 147, 0.1); border-left-color: #e84393; }
+
+        .line-list-pinned {
+            flex-shrink: 0; padding-bottom: 12px; margin-bottom: 4px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .station-pin-label {
+            font-size: 13px; font-weight: 700; color: #e84393; margin-bottom: 8px;
+        }
+        .line-tabs-row { display: flex; flex-wrap: wrap; gap: 6px; }
+        .line-tab {
+            flex: 1 1 45%; min-width: 0; padding: 10px 8px; border-radius: 6px; cursor: pointer;
+            background: rgba(232, 67, 147, 0.12); border: 1px solid rgba(232, 67, 147, 0.45);
+            transition: all 0.2s; font-size: 11px; line-height: 1.3;
+        }
+        .line-tab:hover { background: rgba(232, 67, 147, 0.22); }
+        .line-tab.selected { background: rgba(232, 67, 147, 0.28); border-color: #e84393; box-shadow: 0 0 0 2px rgba(232, 67, 147, 0.25); }
+        .line-tab-name { font-weight: 700; margin-bottom: 3px; font-size: 11px; }
+        .line-tab-meta { font-size: 10px; color: #aaa; }
+
+        /* ÁLLOMÁS MARKEREK */
+        .custom-station-wrapper { transition: all 0.3s ease; }
+        .custom-station-marker { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .marker-inner {
+            width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .marker-inner.marker-shape-square { border-radius: 2px; }
+        .marker-inner.marker-shape-square.marker-green-dot::after,
+        .marker-inner.marker-shape-square.marker-megszunt-open-dot::after,
+        .marker-inner.marker-shape-square.marker-red-dot::after,
+        .marker-inner.marker-shape-square.marker-gray-dot::after,
+        .marker-inner.marker-shape-square.marker-electric-dot::after,
+        .marker-inner.marker-shape-square.marker-station-open-dot::after,
+        .marker-inner.marker-shape-square.marker-selected-dot::after { border-radius: 1px; }
+
+        .marker-orange { background-color: #FFA502; border: 2px solid #CC8400; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-green { background-color: #2ED573; border: 2px solid #1E904B; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-never-existed {
+            background-color: #ffffff; border: 2px solid #1E904B;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .marker-megszunt-open { background-color: #111; border: 2px solid #1E904B; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-megszunt-open-dot { background-color: #111; border: 2px solid #1E904B; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-megszunt-open-dot::after { content: ''; width: 40%; height: 40%; background-color: #ffffff; border-radius: 50%; }
+
+        .marker-electric { background-color: #2ED573; border: 3px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-electric-dot { background-color: #2ED573; border: 3px solid #111; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-electric-dot::after { content: ''; width: 40%; height: 40%; background-color: #ffffff; border-radius: 50%; }
+        .marker-station-open { background-color: #FFA502; border: 2px solid #CC8400; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-station-open-dot { background-color: #FFA502; border: 2px solid #CC8400; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-station-open-dot::after { content: ''; width: 40%; height: 40%; background-color: #ffffff; border-radius: 50%; }
+        
+        .marker-red { background-color: #ff4757; border: 2px solid #c0392b; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-red-dot { background-color: #ff4757; border: 2px solid #c0392b; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-red-dot::after { content: ''; width: 40%; height: 40%; background-color: #ffffff; border-radius: 50%; }
+
+        .marker-gray { background-color: #6b6b6b; border: 2px solid #4a4a4a; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-gray-dot { background-color: #6b6b6b; border: 2px solid #4a4a4a; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-gray-dot::after { content: ''; width: 40%; height: 40%; background-color: #c8c8c8; border-radius: 50%; }
+
+        .marker-selected { background-color: #e84393; border: 2px solid #9c27b0; box-shadow: 0 0 0 4px rgba(232, 67, 147, 0.3), 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-selected-dot { background-color: #e84393; border: 2px solid #9c27b0; box-shadow: 0 0 0 4px rgba(232, 67, 147, 0.3), 0 2px 4px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+        .marker-selected-dot::after { content: ''; width: 40%; height: 40%; background-color: #ffffff; border-radius: 50%; }
+
+        .zoomed-out .custom-station-wrapper { display: none !important; }
+        .zoomed-in .custom-station-wrapper { width: 20px !important; height: 20px !important; margin-left: -10px !important; margin-top: -10px !important; }
+        .zoomed-in .marker-inner { border-width: 2.5px !important; }
+
+        .animated-dash { stroke-dasharray: 10, 10 !important; animation: march 0.8s linear infinite; }
+        @keyframes march { to { stroke-dashoffset: -20; } }
+
+        .leaflet-tooltip {
+            background-color: rgba(25, 25, 25, 0.95); color: #fff; border: 1px solid rgba(255,255,255,0.05);
+            font-family: 'Montserrat', sans-serif; font-size: 13px; padding: 10px 15px; border-radius: 6px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+        }
+        .leaflet-tooltip-top:before { border-top-color: rgba(25, 25, 25, 0.95); }
+        /* Leaflet alapból nowrap — állomás tooltip: sortörés, soha ne legyen görgetős */
+        .leaflet-tooltip.station-tooltip,
+        .leaflet-tooltip-pane .leaflet-tooltip.station-tooltip {
+            pointer-events: none;
+            white-space: normal !important;
+            width: min(280px, calc(100vw - 32px)) !important;
+            max-width: min(300px, calc(100vw - 24px)) !important;
+            min-width: 0 !important;
+            max-height: none !important;
+            height: auto !important;
+            padding: 12px 14px;
+            box-sizing: border-box;
+            overflow: visible !important;
+            overflow-x: hidden !important;
+            overflow-y: visible !important;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .leaflet-tooltip.station-tooltip::-webkit-scrollbar,
+        .leaflet-tooltip-pane .leaflet-tooltip.station-tooltip::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        .leaflet-tooltip.station-tooltip *,
+        .leaflet-tooltip-pane .leaflet-tooltip.station-tooltip * {
+            max-height: none !important;
+            overflow-y: visible !important;
+        }
+        .station-tooltip .tt-root {
+            text-align: left; line-height: 1.4;
+            width: 100%; max-width: 100%; box-sizing: border-box;
+            overflow-wrap: anywhere; word-wrap: break-word; word-break: break-word;
+        }
+        .station-tooltip .tt-title {
+            text-align: center; font-size: 15px; font-weight: 800; margin: 0 0 10px;
+            padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);
+            line-height: 1.3; overflow-wrap: anywhere; word-break: break-word;
+        }
+        .station-tooltip .tt-section {
+            margin-bottom: 8px; width: 100%; max-width: 100%; box-sizing: border-box;
+        }
+        .station-tooltip .tt-section-title {
+            font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+            color: rgba(255,255,255,0.45); margin-bottom: 5px;
+        }
+        .station-tooltip .tt-row {
+            display: block;
+            font-size: 11px; padding: 4px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .station-tooltip .tt-row:last-child { border-bottom: none; }
+        .station-tooltip .tt-row-label {
+            display: block;
+            color: rgba(255,255,255,0.55); font-size: 10px; font-weight: 600;
+            margin-bottom: 2px; line-height: 1.3;
+            overflow-wrap: anywhere; word-break: break-word;
+        }
+        .station-tooltip .tt-val-green,
+        .station-tooltip .tt-val-orange,
+        .station-tooltip .tt-val-blue,
+        .station-tooltip .tt-val-red,
+        .station-tooltip .tt-val-muted {
+            display: block;
+            font-weight: 700; text-align: left; line-height: 1.35;
+            white-space: normal !important;
+            overflow-wrap: anywhere; word-wrap: break-word; word-break: break-word;
+        }
+        .station-tooltip .tt-val-green { color: #2ED573; }
+        .station-tooltip .tt-val-orange { color: #FFA502; }
+        .station-tooltip .tt-val-blue { color: #54a0ff; }
+        .station-tooltip .tt-val-red { color: #ff4757; }
+        .station-tooltip .tt-val-muted { color: #aaa; font-style: italic; }
+        .station-tooltip .tt-meg-item {
+            font-size: 11px; color: rgba(255,255,255,0.8); margin: 3px 0;
+            line-height: 1.4; overflow-wrap: anywhere; word-break: break-word;
+        }
+        .station-tooltip .tt-meg-label { color: rgba(255,255,255,0.5); }
+        .station-tooltip .tt-lines-divider {
+            height: 1px; background: rgba(255,255,255,0.1); margin: 10px 0 8px;
+        }
+        .station-tooltip .tt-line-block {
+            background: rgba(255,255,255,0.04); border-radius: 8px;
+            padding: 8px 10px; margin-bottom: 6px;
+            width: 100%; max-width: 100%; box-sizing: border-box;
+        }
+        .station-tooltip .tt-line-block:last-child { margin-bottom: 0; }
+        .station-tooltip .tt-line-title {
+            display: block;
+            margin-bottom: 6px; padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            width: 100%; max-width: 100%;
+            overflow: hidden;
+        }
+        .station-tooltip .tt-line-num {
+            float: left;
+            margin: 0 8px 2px 0;
+            min-width: 24px; height: 24px; line-height: 24px; text-align: center;
+            font-size: 12px; font-weight: 800; color: #111; background: rgba(255,255,255,0.92);
+            border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+        }
+        .station-tooltip .tt-line-name {
+            display: block;
+            overflow: hidden;
+            font-size: 11px; font-weight: 600; color: #eee;
+            line-height: 1.35; overflow-wrap: anywhere; word-break: break-word;
+        }
+
+        .line-building-tooltip { background-color: #FFA502 !important; color: #000 !important; font-weight: bold; border: none !important; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+        .line-closed-tooltip { background-color: #ff4757 !important; color: #fff !important; font-weight: bold; border: none !important; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+
+        #loadingOverlay {
+            position: fixed; inset: 0; z-index: 2000; display: none;
+            align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+            background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(4px);
+        }
+        #loadingOverlay.visible { display: flex; }
+        #loadingOverlay span { color: #ccc; font-size: 14px; font-weight: 600; }
+        #loadingBar {
+            width: min(280px, calc(100vw - 48px)); height: 4px;
+            background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+        }
+        #loadingBarFill { height: 100%; width: 0%; background: #2ED573; transition: width 0.15s ease; }
+
+        /* —— Reszponzív: tablet —— */
+        @media (max-width: 900px) {
+            :root {
+                --sidebar-left-w: min(320px, calc(100vw - 56px));
+                --sidebar-right-w: min(280px, calc(100vw - 56px));
+            }
+            .chart-wrapper { height: 170px; }
+        }
+
+        /* —— Reszponzív: mobil / keskeny —— */
+        @media (max-width: 768px) {
+            :root {
+                --controls-top: 8px;
+                --controls-pad-x: 14px;
+                --controls-pad-y: 12px;
+                --controls-max-w: 100%;
+                --sidebar-top: auto;
+                --sidebar-bottom: 10px;
+                --sidebar-left-w: min(100%, calc(100vw - 52px - var(--safe-left) - var(--safe-right)));
+                --sidebar-right-w: min(100%, calc(100vw - 52px - var(--safe-left) - var(--safe-right)));
+            }
+            #controls {
+                left: max(8px, var(--safe-left));
+                right: max(8px, var(--safe-right));
+                transform: none;
+                width: auto;
+                max-width: none;
+            }
+            .header-row {
+                flex-direction: column; align-items: stretch; gap: 10px;
+            }
+            .csv-load-wrap { max-width: 100%; align-items: stretch; }
+            #csvLoadStatus { text-align: left; }
+            .slider-row input[type="range"] {
+                flex: 1 1 100%; order: 10; min-width: 100%;
+            }
+            #playBtn, #speedSelect { flex-shrink: 0; }
+            .slider-step-group { flex: 1 1 auto; justify-content: center; }
+            .date-display-row { min-height: 2.6rem; }
+            #sidebarLeft, #sidebar {
+                top: auto;
+                height: min(52vh, 420px);
+                max-height: calc(100dvh - 200px - var(--safe-bottom));
+                border-radius: 12px;
+            }
+            #sidebarLeft { left: calc(-1 * var(--sidebar-left-w) - 12px); }
+            #sidebar { right: calc(-1 * var(--sidebar-right-w) - 12px); }
+            #sidebarLeft.open { left: max(8px, var(--safe-left)); }
+            #sidebar.open { right: max(8px, var(--safe-right)); }
+            #sidebarLeftToggle { right: -44px; }
+            #sidebarToggle { left: -44px; }
+            body:has(#sidebarLeft.open, #sidebar.open)::before {
+                content: '';
+                position: fixed; inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 999;
+                pointer-events: none;
+            }
+            .leaflet-bottom.leaflet-left {
+                left: auto;
+                right: max(12px, var(--safe-right));
+            }
+            .leaflet-control-zoom { margin-bottom: 4px; }
+        }
+
+        @media (max-width: 600px) {
+            .time-step-btn { padding: 8px 8px; font-size: 10px; }
+            .time-step-btn .btn-label-long { display: none; }
+            .time-step-btn .btn-label-short { display: inline; }
+            .left-tab { font-size: 9px; padding: 7px 4px; }
+            .sidebar-header { padding: 12px 14px; }
+            #leftPanelFilters { padding: 12px; }
+            input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; }
+        }
+
+        @media (max-width: 420px) {
+            :root { --controls-pad-x: 10px; }
+            #playBtn { width: 44px; min-width: 44px; }
+            #speedSelect { max-width: 72px; font-size: 11px; padding: 6px; }
+            .sort-controls { flex-wrap: wrap; }
+            .sort-btn { flex: 1 1 45%; }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            :root { --sidebar-top: 120px; }
+            #sidebarLeft, #sidebar {
+                height: min(70vh, 280px);
+                top: 110px;
+                bottom: auto;
+            }
+            #sidebarLeft.open { left: 0; }
+            #sidebar.open { right: 0; }
+            .date-display-row { min-height: 2rem; }
+            .chart-wrapper { height: 140px; }
+        }
+        #csvLoadWrap[hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="controls">
+    <div class="header-row">
+        <h3>Magyar Vasúttörténeti Térkép</h3>
+        <div class="csv-load-wrap" id="csvLoadWrap" hidden>
+            <input type="file" id="csvFileInput" accept=".csv" title="up_to_date_data5_final.csv vagy régi CSV" />
+            <span id="csvLoadStatus">Nincs CSV betöltve</span>
+        </div>
+    </div>
+    <div class="timeline-block">
+        <div class="slider-row">
+            <button id="playBtn">▶</button>
+            <select id="speedSelect">
+                <option value="300">0.5x</option>
+                <option value="100" selected>1x</option>
+                <option value="30">2x</option>
+                <option value="10">5x</option>
+            </select>
+            <div class="slider-step-group">
+                <button type="button" class="time-step-btn" id="stepYearBack" title="Egy évvel vissza"><span class="btn-label-long">« év</span><span class="btn-label-short">«</span></button>
+                <button type="button" class="time-step-btn" id="stepMonthBack" title="Egy hónappal vissza"><span class="btn-label-long">‹ hó</span><span class="btn-label-short">‹</span></button>
+            </div>
+            <input type="range" id="timeSlider" min="0" max="100" value="0" step="1">
+            <div class="slider-step-group">
+                <button type="button" class="time-step-btn" id="stepMonthFwd" title="Egy hónappal előre"><span class="btn-label-long">hó ›</span><span class="btn-label-short">›</span></button>
+                <button type="button" class="time-step-btn" id="stepYearFwd" title="Egy évvel előre"><span class="btn-label-long">év »</span><span class="btn-label-short">»</span></button>
+            </div>
+        </div>
+        <div class="date-display-row">
+            <span class="date-display" id="dateDisplay">1840. január</span>
+        </div>
+    </div>
+    <div id="statsDisplay">
+        <span id="statOpenLabel">Összesen kb.</span> <span id="totalKm" class="ui-stat-km">0</span> km,
+        <span id="statElecLabel">ebből villamosított</span> <span id="elecKm" class="ui-stat-km-muted">0</span> km
+        <span id="statClosedWrap" style="display:none;"> · <span id="statClosedLabel">Bezárva</span> <span id="closedKm" style="color:#ff4757; font-weight:bold; font-size: 15px;">0</span> km</span>
+    </div>
+</div>
+
+<div id="sidebar" class="open">
+    <div id="sidebarToggle">></div>
+    <div class="sidebar-header">
+        <h4 class="sidebar-title">Aktív Vonalak</h4>
+        <div class="sort-controls">
+            <button class="sort-btn active" id="sortTime">Idő szerint</button>
+            <button class="sort-btn" id="sortName">Név szerint</button>
+        </div>
+    </div>
+    <div id="lineList"></div>
+</div>
+
+<div id="sidebarLeft" class="open">
+    <div id="sidebarLeftToggle"><</div>
+    <div class="sidebar-header">
+        <div class="left-panel-tabs">
+            <button type="button" class="left-tab active" data-panel="stats" id="leftTabStats">Statisztika</button>
+            <button type="button" class="left-tab" data-panel="filters" id="leftTabFilters">Szűrők</button>
+            <button type="button" class="left-tab" data-panel="legend" id="leftTabLegend">Jelmagyarázat</button>
+        </div>
+    </div>
+    <div id="leftPanelStats" class="left-panel-pane active">
+        <div class="sidebar-header" style="border-bottom:none;padding-top:0;padding-bottom:8px;">
+            <h4 class="sidebar-title" style="margin:0;font-size:14px;">km / év</h4>
+        </div>
+        <div id="chartsContainer">
+            <div class="chart-wrapper"><canvas id="chartBuilt"></canvas></div>
+            <div class="chart-wrapper"><canvas id="chartElectrified"></canvas></div>
+            <div class="chart-wrapper"><canvas id="chartClosed"></canvas></div>
+        </div>
+    </div>
+    <div id="leftPanelFilters" class="left-panel-pane">
+        <div class="map-filter-group">
+            <div class="map-filter-title">Megszűnt vonalak és állomások</div>
+            <p class="map-filter-desc">Bezárt vonalszakaszok, bezárt és megszűnt típusú állomások (pl. „megszűnt megállóhely”, CSV: „megsz?nt”).</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterDiscontinuedShow" checked />
+                <span>Megjelenítés</span>
+            </label>
+            <label class="map-filter-option map-filter-option--highlight">
+                <input type="checkbox" id="filterDiscontinuedHighlight" />
+                <span>Kijelölés (rózsaszín)</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
+            <div class="map-filter-title">Sosem létezett</div>
+            <p class="map-filter-desc">Tervezett, de meg nem épült megálló/állomás – pl. „sosem létezett megállóhely” (CSV: „sosem l?tezett”).</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterNeverExistedShow" checked />
+                <span>Megjelenítés</span>
+            </label>
+            <label class="map-filter-option map-filter-option--highlight">
+                <input type="checkbox" id="filterNeverExistedHighlight" />
+                <span>Kijelölés (rózsaszín)</span>
+            </label>
+        </div>
+        <div id="politicalPanel" class="map-filter-group">
+            <button type="button" id="politicalPanelToggle">
+                Történelmi korszakok <span class="chevron">▼</span>
+            </button>
+            <div id="politicalPanelBody">
+                <label class="political-filter-option">
+                    <input type="checkbox" id="filterKingdom" data-period="kingdom" class="political-filter-cb" />
+                    <span id="labelKingdom">Kiegyezés előtt</span>
+                </label>
+                <label class="political-filter-option">
+                    <input type="checkbox" id="filterMonarchy" data-period="monarchy" class="political-filter-cb" />
+                    <span id="labelMonarchy">Osztrák–Magyar Monarchia</span>
+                </label>
+                <label class="political-filter-option">
+                    <input type="checkbox" id="filterHorthy" data-period="horthy" class="political-filter-cb" />
+                    <span id="labelHorthy">Horthy-korszak</span>
+                </label>
+                <label class="political-filter-option">
+                    <input type="checkbox" id="filterCommunism" data-period="communism" class="political-filter-cb" />
+                    <span id="labelCommunism">Szocializmus</span>
+                </label>
+                <label class="political-filter-option">
+                    <input type="checkbox" id="filterGyurcsany" data-period="gyurcsany" class="political-filter-cb" />
+                    <span id="labelGyurcsany">MSZP vezette kormányok</span>
+                </label>
+                <label class="political-filter-option">
+                    <input type="checkbox" id="filterOrban" data-period="orban" class="political-filter-cb" />
+                    <span id="labelOrban">Fidesz vezette kormányok</span>
+                </label>
+                <div id="politicalPanelHint">Zöld: pálya megnyitás · Narancs: új állomás (pálya nélkül) · Vastag zöld+pont: villamosítás · Piros: bezárás · Szürke: vonal többi része</div>
+            </div>
+        </div>
+        <div id="leftPanelFiltersHint">A „Megjelenítés” kapcsolja a réteget ki/be. A „Kijelölés” a szűrőnek megfelelő vonalakat és állomásokat rózsaszínnel emeli ki.</div>
+    </div>
+    <div id="leftPanelLegend" class="left-panel-pane open" aria-label="Jelmagyarázat">
+        <button type="button" id="legendPanelToggle">
+            <span id="legendPanelToggleLabel">Tartalom elrejtése</span> <span class="chevron">▼</span>
+        </button>
+        <div id="legendPanelBody">
+            <p class="legend-panel-intro">Vonalak és állomások színei az időcsúszka aktuális állapotában. Az „i” ikonra húzva további magyarázat.</p>
+    <div class="legend-section">
+        <div class="legend-section-title">Vonalak</div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--open"></span>
+            <span>Nyitott, járható szakasz</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--building"></span>
+            <span>Épülő szakasz (animált)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--closed"></span>
+            <span>Bezárt szakasz</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--electrified"></span>
+            <span>Villamosított nyitott szakasz</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--future"></span>
+            <span>Jövőbeli előnézet (kijelölt vonal)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--highlight"></span>
+            <span class="legend-label">Kijelölt vonal</span>
+        </div>
+    </div>
+    <div class="legend-section">
+        <div class="legend-section-title">Állomások</div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--open"></span>
+            <span class="legend-label">Aktív állomás</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--never-existed"></span>
+            <span>Sosem létezett (tervezett)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--building"></span>
+            <span>Épülő állomás</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--closed"></span>
+            <span>Bezárt állomás</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--megszunt"></span>
+            <span class="legend-label">Megszűnt állomás<button type="button" class="legend-info" aria-label="Megszűnt állomás – magyarázat" title="A megszűnés dátumát még nem tartalmazza az adatbázis, vagy ismeretlen." data-tip="A megszűnés dátumát még nem tartalmazza az adatbázis, vagy ismeretlen.">i</button></span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--gray"></span>
+            <span class="legend-label">Régi állomás<button type="button" class="legend-info" aria-label="Régi állomás – magyarázat" title="Olyan állomás, amely nyomvonal váltás vagy egyéb okok miatt áthelyezésre került." data-tip="Olyan állomás, amely nyomvonal váltás vagy egyéb okok miatt áthelyezésre került.">i</button></span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--selected"></span>
+            <span class="legend-label">Kijelölt vonal</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--square legend-marker--open"></span>
+            <span class="legend-label">Négyzet alak: Hiányos koordinátájú állomás</span>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+
+<div id="map"></div>
+
+<div id="loadingOverlay">
+    <div id="loadingBar"><div id="loadingBarFill"></div></div>
+    <span id="loadingText">CSV betöltése…</span>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="adatok.js"></script>
+
+<script>
+    const map = L.map('map', { zoomControl: false, preferCanvas: true }).setView([47.1625, 19.5033], 7);
+    const lineLayerGroup = L.layerGroup().addTo(map);
+    const stationLayerGroup = L.layerGroup().addTo(map);
+    L.control.zoom({ position: 'bottomleft' }).addTo(map);
+    
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map);
+    L.tileLayer('https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png', { maxZoom: 19, opacity: 0.20 }).addTo(map);
+
+    let selectedLineName = null;
+    let selectedStationName = null;
+    let selectedStationLines = null;
+    let sidebarScrollToTop = false;
+    let sortMode = 'time';
+    let politicalPanelOpen = false;
+    const POLITICAL_PERIOD_KEYS = ['kingdom', 'monarchy', 'horthy', 'communism', 'gyurcsany', 'orban'];
+    const POLITICAL_FILTER_IDS = {
+        kingdom: 'filterKingdom', monarchy: 'filterMonarchy', horthy: 'filterHorthy',
+        communism: 'filterCommunism', gyurcsany: 'filterGyurcsany', orban: 'filterOrban'
+    };
+    const POLITICAL_LABEL_IDS = {
+        kingdom: 'labelKingdom', monarchy: 'labelMonarchy', horthy: 'labelHorthy',
+        communism: 'labelCommunism', gyurcsany: 'labelGyurcsany', orban: 'labelOrban'
+    };
+    const politicalFilters = {};
+    POLITICAL_PERIOD_KEYS.forEach(k => { politicalFilters[k] = false; });
+    const POLITICAL_PERIODS = {
+        kingdom: { type: 'before', before: { year: 1867, month: 1 }, title: 'Kiegyezés előtt' },
+        monarchy: { start: { year: 1867, month: 1 }, end: { year: 1918, month: 12 }, title: 'Osztrák–Magyar Monarchia' },
+        horthy: { start: { year: 1920, month: 1 }, end: { year: 1945, month: 12 }, title: 'Horthy-korszak' },
+        communism: { start: { year: 1945, month: 1 }, end: { year: 1989, month: 12 }, title: 'Szocializmus' },
+        gyurcsany: {
+            title: 'MSZP vezette kormányok',
+            ranges: [
+                { start: { year: 1994, month: 1 }, end: { year: 1998, month: 12 } },
+                { start: { year: 2002, month: 1 }, end: { year: 2010, month: 12 } }
+            ]
+        },
+        orban: {
+            title: 'Fidesz vezette kormányok',
+            ranges: [
+                { start: { year: 1998, month: 4 }, end: { year: 2002, month: 4 } },
+                { start: { year: 2010, month: 4 }, end: { year: 2026, month: 4 } }
+            ]
+        }
+    };
+    let politicalKmByPeriod = {};
+    POLITICAL_PERIOD_KEYS.forEach(k => { politicalKmByPeriod[k] = { opened: 0, closed: 0, electrified: 0 }; });
+
+    function clearMapSelection() {
+        selectedLineName = null;
+        selectedStationName = null;
+        selectedStationLines = null;
+    }
+
+    function isLineHighlighted(lineName) {
+        if (selectedLineName && selectedLineName === lineName) return true;
+        return !!(selectedStationLines && selectedStationLines.has(lineName));
+    }
+
+    function isStationHighlighted(station) {
+        if (selectedStationName === station.name) return true;
+        if (selectedLineName && station.lineNames.has(selectedLineName)) return true;
+        if (selectedStationLines) {
+            for (const ln of station.lineNames) {
+                if (selectedStationLines.has(ln)) return true;
+            }
+        }
+        return false;
+    }
+
+    function selectStationFromMap(station, e) {
+        if (e) L.DomEvent.stopPropagation(e);
+        if (selectedStationName === station.name) {
+            clearMapSelection();
+            sidebarScrollToTop = false;
+        } else {
+            selectedStationName = station.name;
+            selectedStationLines = new Set(station.lineNames);
+            selectedLineName = null;
+            sidebarScrollToTop = true;
+        }
+        scheduleUpdateMap(true);
+    }
+
+    map.on('click', () => {
+        if (selectedLineName || selectedStationName) {
+            clearMapSelection();
+            scheduleUpdateMap(true);
+        }
+    });
+
+    const MQ_COMPACT = window.matchMedia('(max-width: 768px)');
+
+    function syncSidebarToggleButtons() {
+        const sidebar = document.getElementById('sidebar');
+        const sidebarLeft = document.getElementById('sidebarLeft');
+        const tR = document.getElementById('sidebarToggle');
+        const tL = document.getElementById('sidebarLeftToggle');
+        if (tR && sidebar) tR.innerText = sidebar.classList.contains('open') ? '>' : '<';
+        if (tL && sidebarLeft) tL.innerText = sidebarLeft.classList.contains('open') ? '<' : '>';
+    }
+
+    function applyCompactSidebarDefaults() {
+        if (!MQ_COMPACT.matches) return;
+        document.getElementById('sidebar')?.classList.remove('open');
+        document.getElementById('sidebarLeft')?.classList.remove('open');
+        syncSidebarToggleButtons();
+    }
+
+    let mapResizeTimer;
+    function scheduleMapResize() {
+        clearTimeout(mapResizeTimer);
+        mapResizeTimer = setTimeout(() => {
+            try { map.invalidateSize(true); } catch (_) { /* map még nem kész */ }
+        }, 120);
+    }
+
+    window.addEventListener('resize', scheduleMapResize);
+    if (typeof MQ_COMPACT.addEventListener === 'function') {
+        MQ_COMPACT.addEventListener('change', () => {
+            applyCompactSidebarDefaults();
+            scheduleMapResize();
+        });
+    } else if (typeof MQ_COMPACT.addListener === 'function') {
+        MQ_COMPACT.addListener(() => {
+            applyCompactSidebarDefaults();
+            scheduleMapResize();
+        });
+    }
+    applyCompactSidebarDefaults();
+    map.whenReady(scheduleMapResize);
+
+    document.getElementById('sidebarToggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('open');
+        if (MQ_COMPACT.matches && sidebar.classList.contains('open')) {
+            document.getElementById('sidebarLeft')?.classList.remove('open');
+        }
+        syncSidebarToggleButtons();
+        scheduleMapResize();
+    });
+
+    document.getElementById('sidebarLeftToggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sidebarLeft = document.getElementById('sidebarLeft');
+        sidebarLeft.classList.toggle('open');
+        if (MQ_COMPACT.matches && sidebarLeft.classList.contains('open')) {
+            document.getElementById('sidebar')?.classList.remove('open');
+        }
+        syncSidebarToggleButtons();
+        scheduleMapResize();
+    });
+
+    const mapDisplayFilters = {
+        discontinuedStations: { show: true, highlight: false },
+        neverExisted: { show: true, highlight: false }
+    };
+
+    function switchLeftPanel(panelId) {
+        document.querySelectorAll('.left-tab').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.panel === panelId);
+        });
+        document.getElementById('leftPanelStats').classList.toggle('active', panelId === 'stats');
+        document.getElementById('leftPanelFilters').classList.toggle('active', panelId === 'filters');
+        document.getElementById('leftPanelLegend').classList.toggle('active', panelId === 'legend');
+    }
+
+    document.querySelectorAll('.left-tab').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            switchLeftPanel(btn.dataset.panel);
+        });
+    });
+
+    const legendPanel = document.getElementById('leftPanelLegend');
+    const legendPanelToggle = document.getElementById('legendPanelToggle');
+    const legendPanelToggleLabel = document.getElementById('legendPanelToggleLabel');
+    if (legendPanel && legendPanelToggle && legendPanelToggleLabel) {
+        legendPanelToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = !legendPanel.classList.contains('open');
+            legendPanel.classList.toggle('open', willOpen);
+            legendPanelToggleLabel.textContent = willOpen ? 'Tartalom elrejtése' : 'Tartalom megjelenítése';
+        });
+        legendPanel.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    function bindMapDisplayFilter(id, key, prop) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+            mapDisplayFilters[key][prop] = el.checked;
+            scheduleUpdateMap(false);
+        });
+    }
+    bindMapDisplayFilter('filterDiscontinuedShow', 'discontinuedStations', 'show');
+    bindMapDisplayFilter('filterDiscontinuedHighlight', 'discontinuedStations', 'highlight');
+    bindMapDisplayFilter('filterNeverExistedShow', 'neverExisted', 'show');
+    bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
+
+    document.getElementById('sortTime').addEventListener('click', (e) => {
+        e.stopPropagation(); sortMode = 'time';
+        e.target.classList.add('active'); document.getElementById('sortName').classList.remove('active'); scheduleUpdateMap(true);
+    });
+    document.getElementById('sortName').addEventListener('click', (e) => {
+        e.stopPropagation(); sortMode = 'name';
+        e.target.classList.add('active'); document.getElementById('sortTime').classList.remove('active'); scheduleUpdateMap(true);
+    });
+
+    function handleZoom() {
+        const z = map.getZoom(); const mapEl = document.getElementById('map');
+        mapEl.classList.remove('zoomed-out', 'zoomed-in');
+        if (z < 9) mapEl.classList.add('zoomed-out');
+        else if (z >= 11) mapEl.classList.add('zoomed-in');
+    }
+    map.on('zoomend', () => { handleZoom(); scheduleUpdateMap(false); });
+    handleZoom();
+
+    let stationsMap = new Map(); 
+    let linesByKey = new Map();
+    let linesData = []; 
+    let segmentLayers = [];
+    let stationLayers = [];
+    let mapLayersBuilt = false;
+
+    const LINE_WEIGHT_NORMAL = 4;
+    const LINE_WEIGHT_ELECTRIFIED = 8;
+    const LINE_WEIGHT_ELECTRIFIED_DASH = 4;
+    const LINE_CAP_STYLE = 'butt';
+    const LINE_JOIN_STYLE = 'miter';
+
+    let updateRafId = null;
+    let updatePendingFull = false;
+    let lastSidebarUpdateMs = 0;
+    let lastChartUpdateMs = 0;
+    const SIDEBAR_THROTTLE_MS = 250;
+    const CHART_THROTTLE_MS = 400;
+
+    const startYear = 1840;
+    const endYear = new Date().getFullYear();
+    const totalMonths = (endYear - startYear) * 12 + 11; 
+    
+    const slider = document.getElementById('timeSlider');
+    const dateDisplay = document.getElementById('dateDisplay');
+    slider.max = totalMonths;
+
+    const HUNGARIAN_MONTH_NAMES = [
+        'január', 'február', 'március', 'április', 'május', 'június',
+        'július', 'augusztus', 'szeptember', 'október', 'november', 'december'
+    ];
+
+    function getMonthYearFromSliderValue(val) {
+        return { year: startYear + Math.floor(val / 12), month: (val % 12) + 1 };
+    }
+
+    function formatSliderDateDisplay(dateObj) {
+        const idx = (dateObj.month >= 1 && dateObj.month <= 12) ? dateObj.month - 1 : 0;
+        return `${dateObj.year}. ${HUNGARIAN_MONTH_NAMES[idx]}`;
+    }
+
+    dateDisplay.innerText = formatSliderDateDisplay(getMonthYearFromSliderValue(parseInt(slider.value, 10)));
+
+    // --- LEJÁTSZÁS VEZÉRLÉS ---
+    let isPlaying = false;
+    let playInterval;
+    const playBtn = document.getElementById('playBtn');
+    const speedSelect = document.getElementById('speedSelect');
+
+    function togglePlay() {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+            playBtn.innerHTML = '⏸'; playBtn.classList.add('paused'); startAutoPlay();
+        } else {
+            playBtn.innerHTML = '▶'; playBtn.classList.remove('paused'); stopAutoPlay();
+        }
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        let speed = parseInt(speedSelect.value);
+        if (parseInt(slider.value) >= parseInt(slider.max)) slider.value = 0;
+        playInterval = setInterval(() => {
+            let currentVal = parseInt(slider.value);
+            if (currentVal < parseInt(slider.max)) {
+                slider.value = currentVal + 1;
+                scheduleUpdateMap(false);
+            } else {
+                togglePlay(); 
+            }
+        }, speed);
+    }
+    function stopAutoPlay() {
+        if (playInterval) clearInterval(playInterval);
+        scheduleUpdateMap(true);
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    speedSelect.addEventListener('change', () => { if (isPlaying) startAutoPlay(); });
+    slider.addEventListener('mousedown', () => { if (isPlaying) togglePlay(); });
+    slider.addEventListener('input', () => {
+        const d = getMonthYearFromSliderValue(parseInt(slider.value, 10));
+        dateDisplay.innerText = formatSliderDateDisplay(d);
+    });
+
+    function stepTimeSlider(deltaMonths) {
+        if (isPlaying) togglePlay();
+        const max = parseInt(slider.max, 10);
+        const next = Math.max(0, Math.min(max, parseInt(slider.value, 10) + deltaMonths));
+        slider.value = String(next);
+        const d = getMonthYearFromSliderValue(next);
+        dateDisplay.innerText = formatSliderDateDisplay(d);
+        scheduleUpdateMap(false);
+    }
+    document.getElementById('stepMonthBack').addEventListener('click', () => stepTimeSlider(-1));
+    document.getElementById('stepMonthFwd').addEventListener('click', () => stepTimeSlider(1));
+    document.getElementById('stepYearBack').addEventListener('click', () => stepTimeSlider(-12));
+    document.getElementById('stepYearFwd').addEventListener('click', () => stepTimeSlider(12));
+
+    function isAnyPoliticalFilterActive() {
+        return POLITICAL_PERIOD_KEYS.some(k => politicalFilters[k]);
+    }
+
+    function isPoliticalPeriodActive(key) {
+        return !!politicalFilters[key];
+    }
+
+    function isPoliticalModeActive() {
+        return politicalPanelOpen || isAnyPoliticalFilterActive();
+    }
+
+    /** Csak aktív szűrőnél rögzítjük az időcsúszkát a jelenlegi időpontra. */
+    function isPoliticalTimeLocked() {
+        return isAnyPoliticalFilterActive();
+    }
+
+    function goToPresentTime() {
+        slider.value = String(slider.max);
+        const d = getMonthYearFromSliderValue(parseInt(slider.max, 10));
+        dateDisplay.innerText = formatSliderDateDisplay(d);
+    }
+
+    function isMonthInPoliticalPeriod(months, period) {
+        if (months === Infinity) return false;
+        if (period.type === 'before') {
+            return months < getAbsoluteMonths(period.before);
+        }
+        if (period.ranges && period.ranges.length) {
+            return period.ranges.some(r => {
+                const start = getAbsoluteMonths(r.start);
+                const end = getAbsoluteMonths(r.end);
+                return months >= start && months <= end;
+            });
+        }
+        if (period.start && period.end) {
+            const start = getAbsoluteMonths(period.start);
+            const end = getAbsoluteMonths(period.end);
+            return months >= start && months <= end;
+        }
+        return false;
+    }
+
+    function isMonthInPoliticalPeriodForKey(months, key) {
+        return isPoliticalPeriodActive(key) && isMonthInPoliticalPeriod(months, POLITICAL_PERIODS[key]);
+    }
+
+    function getClosureIntervalStartMonths(entry) {
+        return getEntryClosureIntervals(entry)
+            .map(iv => getAbsoluteMonths(iv.start))
+            .filter(m => m !== Infinity);
+    }
+
+    function getStationClosureMonthsOnLine(stationRec, line) {
+        const entry = getStationLineEntry(stationRec.name, line.key);
+        if (entry) return getClosureIntervalStartMonths(entry);
+        return getClosureIntervalStartMonths(stationRec);
+    }
+
+    function forEachStationInSegmentMeta(meta, fn) {
+        fn(meta.s1);
+        fn(meta.s2);
+        if (meta.isBridge && meta.skipIndex != null && meta.line.stations[meta.skipIndex]) {
+            fn(meta.line.stations[meta.skipIndex]);
+        }
+    }
+
+    function getSegmentCloseMonths(meta) {
+        let closeM = Infinity;
+        forEachStationInSegmentMeta(meta, (st) => {
+            if (!st) return;
+            for (const m of getStationClosureMonthsOnLine(st, meta.line)) {
+                closeM = Math.min(closeM, m);
+            }
+        });
+        return closeM;
+    }
+
+    function segmentHasCloseInPoliticalPeriod(meta, periodKey) {
+        let found = false;
+        forEachStationInSegmentMeta(meta, (st) => {
+            if (!st || found) return;
+            for (const m of getStationClosureMonthsOnLine(st, meta.line)) {
+                if (isMonthInPoliticalPeriodForKey(m, periodKey)) found = true;
+            }
+        });
+        return found;
+    }
+
+    function formatStationClosureOnLine(stationRec, line, formatter) {
+        const entry = getStationLineEntry(stationRec.name, line.key);
+        return formatClosureIntervalsText(entry || stationRec, formatter);
+    }
+
+    function formatPoliticalPeriodLabelsForMonth(months) {
+        if (months === Infinity) return '';
+        const labels = [];
+        POLITICAL_PERIOD_KEYS.forEach(key => {
+            if (isPoliticalPeriodActive(key) && isMonthInPoliticalPeriodForKey(months, key)) {
+                labels.push(formatPoliticalPeriodRange(POLITICAL_PERIODS[key]));
+            }
+        });
+        return labels.join('; ');
+    }
+
+    function resolveClosedStationForSegmentMeta(meta, currentTotalMonths) {
+        const line = meta.line;
+        const n = line.stations.length;
+        let closedSt = meta.s1;
+        if (meta.segIndex + 1 === n - 1 && isStationClosedForLine(meta.s2, line, currentTotalMonths)) {
+            closedSt = meta.s2;
+        } else if (isStationClosedForLine(meta.s1, line, currentTotalMonths)) {
+            closedSt = meta.s1;
+        } else if (isStationClosedForLine(meta.s2, line, currentTotalMonths)) {
+            closedSt = meta.s2;
+        } else if (meta.isBridge && meta.skipIndex != null
+            && isStationClosedForLine(line.stations[meta.skipIndex], line, currentTotalMonths)) {
+            closedSt = line.stations[meta.skipIndex];
+        }
+        return closedSt;
+    }
+
+    function formatPoliticalPeriodRange(period) {
+        const fmt = (d) => `${d.year}.${String(d.month).padStart(2, '0')}`;
+        if (period.type === 'before') {
+            return `${period.before.year} előtt`;
+        }
+        if (period.ranges && period.ranges.length) {
+            return period.ranges.map(r => `${fmt(r.start)} – ${fmt(r.end)}`).join('; ');
+        }
+        return `${fmt(period.start)} – ${fmt(period.end)}`;
+    }
+
+    function stationTrackOpenMonths(st) {
+        if (!st) return Infinity;
+        return getAbsoluteMonths(st.openDate);
+    }
+
+    function stationElectrifyMonths(st) {
+        if (!st) return Infinity;
+        return getAbsoluteMonths(st.electrifyDate);
+    }
+
+    function isStationOnlyOpenEntry(entry) {
+        if (!entry) return false;
+        const stationM = getAbsoluteMonths(entry.stationOpen);
+        if (!openMonthsMatchesActiveFilters(stationM)) return false;
+        const trackM = getAbsoluteMonths(entry.lineOpen || entry.openDate);
+        if (trackM === Infinity) return true;
+        return !openMonthsMatchesActiveFilters(trackM);
+    }
+
+    function isStationOnlyOpenOnRecord(st) {
+        if (!st) return false;
+        if (st.perLine) {
+            for (const [, entry] of st.perLine) {
+                if (isStationOnlyOpenEntry(entry)) return true;
+            }
+        }
+        const stationM = getAbsoluteMonths(st.stationOpen);
+        if (!openMonthsMatchesActiveFilters(stationM)) return false;
+        const trackM = getAbsoluteMonths(st.openDate || st.lineOpen);
+        if (trackM === Infinity) return true;
+        return !openMonthsMatchesActiveFilters(trackM);
+    }
+
+    function getSegmentTrackOpenMonths(meta) {
+        return Math.max(stationTrackOpenMonths(meta.s1), stationTrackOpenMonths(meta.s2));
+    }
+
+    function getSegmentElectrifyMonths(meta) {
+        return Math.max(stationElectrifyMonths(meta.s1), stationElectrifyMonths(meta.s2));
+    }
+
+    function monthsMatchesActivePoliticalFilters(months) {
+        if (months === Infinity) return false;
+        return POLITICAL_PERIOD_KEYS.some(k => isMonthInPoliticalPeriodForKey(months, k));
+    }
+
+    function closeMonthsMatchesActiveFilters(closeM) {
+        if (closeM === Infinity) return false;
+        return POLITICAL_PERIOD_KEYS.some(k => isMonthInPoliticalPeriodForKey(closeM, k));
+    }
+
+    function openMonthsMatchesActiveFilters(openM) {
+        if (openM === Infinity) return false;
+        return POLITICAL_PERIOD_KEYS.some(k => isMonthInPoliticalPeriodForKey(openM, k));
+    }
+
+    function segmentCloseMatchesPolitical(meta) {
+        let found = false;
+        forEachStationInSegmentMeta(meta, (st) => {
+            if (!st || found) return;
+            for (const m of getStationClosureMonthsOnLine(st, meta.line)) {
+                if (closeMonthsMatchesActiveFilters(m)) found = true;
+            }
+        });
+        return found;
+    }
+
+    function segmentTrackOpenMatchesPolitical(meta) {
+        return monthsMatchesActivePoliticalFilters(getSegmentTrackOpenMonths(meta));
+    }
+
+    function segmentElectrifyMatchesPolitical(meta) {
+        return monthsMatchesActivePoliticalFilters(getSegmentElectrifyMonths(meta));
+    }
+
+    /** Kompatibilitás: pálya-megnyitás (nem állomás-only). */
+    function segmentOpenMatchesPolitical(meta) {
+        return segmentTrackOpenMatchesPolitical(meta);
+    }
+
+    function stationTrackOpenMatchesActiveFilters(station) {
+        if (station.perLine) {
+            for (const [, entry] of station.perLine) {
+                const d = entry.lineOpen || entry.openDate;
+                if (d && monthsMatchesActivePoliticalFilters(getAbsoluteMonths(d))) return true;
+            }
+        }
+        const d = station.openDate || station.lineOpen;
+        return !!(d && monthsMatchesActivePoliticalFilters(getAbsoluteMonths(d)));
+    }
+
+    function stationOnlyOpenMatchesActiveFilters(station) {
+        return isStationOnlyOpenOnRecord(station);
+    }
+
+    function stationElectrifyMatchesActiveFilters(station) {
+        if (station.perLine) {
+            for (const [, entry] of station.perLine) {
+                if (entry.electrifyDate && monthsMatchesActivePoliticalFilters(getAbsoluteMonths(entry.electrifyDate))) return true;
+            }
+        }
+        return !!(station.electrifyDate && monthsMatchesActivePoliticalFilters(getAbsoluteMonths(station.electrifyDate)));
+    }
+
+    function stationCloseMatchesActiveFilters(station) {
+        if (station.perLine) {
+            for (const [, entry] of station.perLine) {
+                for (const m of getClosureIntervalStartMonths(entry)) {
+                    if (closeMonthsMatchesActiveFilters(m)) return true;
+                }
+            }
+        }
+        for (const m of getClosureIntervalStartMonths(station)) {
+            if (closeMonthsMatchesActiveFilters(m)) return true;
+        }
+        return false;
+    }
+
+    function stationOpenMatchesActiveFilters(station) {
+        return stationTrackOpenMatchesActiveFilters(station) || stationOnlyOpenMatchesActiveFilters(station);
+    }
+
+    function isLineAffectedByPoliticalFilter(line) {
+        if (!isAnyPoliticalFilterActive() || !line || !line.stations.length) return false;
+        for (let i = 0; i < line.stations.length - 1; i++) {
+            const meta = {
+                line, s1: line.stations[i], s2: line.stations[i + 1],
+                segIndex: i, isBridge: false
+            };
+            if (segmentCloseMatchesPolitical(meta)
+                || segmentTrackOpenMatchesPolitical(meta)
+                || segmentElectrifyMatchesPolitical(meta)) {
+                return true;
+            }
+        }
+        for (let i = 0; i < line.stations.length; i++) {
+            const st = line.stations[i];
+            if (stationCloseMatchesActiveFilters(st)
+                || stationTrackOpenMatchesActiveFilters(st)
+                || stationOnlyOpenMatchesActiveFilters(st)
+                || stationElectrifyMatchesActiveFilters(st)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function lineHasPoliticalActivity(line) {
+        return isLineAffectedByPoliticalFilter(line);
+    }
+
+    function findLineByDisplayName(lineName) {
+        return linesByKey.get(lineName) || linesData.find(l => l.name === lineName) || null;
+    }
+
+    function stationOnPoliticallyAffectedLine(station) {
+        if (!station.lineNames || !station.lineNames.size) return false;
+        for (const ln of station.lineNames) {
+            const line = findLineByDisplayName(ln);
+            if (line && isLineAffectedByPoliticalFilter(line)) return true;
+        }
+        return false;
+    }
+
+    function rebuildPoliticalKmStats() {
+        POLITICAL_PERIOD_KEYS.forEach(k => { politicalKmByPeriod[k] = { opened: 0, closed: 0, electrified: 0 }; });
+        if (!mapLayersBuilt) {
+            updatePoliticalFilterLabels();
+            return;
+        }
+        const countedOpen = {};
+        const countedClosed = {};
+        const countedElec = {};
+        POLITICAL_PERIOD_KEYS.forEach(k => {
+            countedOpen[k] = new Set();
+            countedClosed[k] = new Set();
+            countedElec[k] = new Set();
+        });
+        for (let i = 0; i < segmentLayers.length; i++) {
+            const meta = segmentLayers[i].meta;
+            const trackOpenM = getSegmentTrackOpenMonths(meta);
+            const elecM = getSegmentElectrifyMonths(meta);
+            POLITICAL_PERIOD_KEYS.forEach(key => {
+                if (segmentHasCloseInPoliticalPeriod(meta, key) && !countedClosed[key].has(meta.segId)) {
+                    countedClosed[key].add(meta.segId);
+                    politicalKmByPeriod[key].closed += meta.dist;
+                }
+                if (isMonthInPoliticalPeriodForKey(trackOpenM, key) && !countedOpen[key].has(meta.segId)) {
+                    countedOpen[key].add(meta.segId);
+                    politicalKmByPeriod[key].opened += meta.dist;
+                }
+                if (isMonthInPoliticalPeriodForKey(elecM, key) && !countedElec[key].has(meta.segId)) {
+                    countedElec[key].add(meta.segId);
+                    politicalKmByPeriod[key].electrified += meta.dist;
+                }
+            });
+        }
+        updatePoliticalFilterLabels();
+    }
+
+    function updatePoliticalFilterLabels() {
+        POLITICAL_PERIOD_KEYS.forEach(key => {
+            const el = document.getElementById(POLITICAL_LABEL_IDS[key]);
+            if (!el) return;
+            const p = POLITICAL_PERIODS[key];
+            const km = politicalKmByPeriod[key] || { opened: 0, closed: 0, electrified: 0 };
+            const opened = Math.round(km.opened || 0);
+            const closed = Math.round(km.closed || 0);
+            const electrified = Math.round(km.electrified || 0);
+            el.innerHTML =
+                `${p.title}<span class="political-filter-meta">${formatPoliticalPeriodRange(p)} · ` +
+                `${opened.toLocaleString('hu-HU')} km pálya · ${electrified.toLocaleString('hu-HU')} km vill. · ` +
+                `${closed.toLocaleString('hu-HU')} km bezárva</span>`;
+        });
+    }
+
+    function updateStatsDisplayLabels(politicalView) {
+        const closedWrap = document.getElementById('statClosedWrap');
+        if (closedWrap) closedWrap.style.display = politicalView ? 'inline' : 'none';
+        document.getElementById('statOpenLabel').textContent = politicalView ? 'Pálya megnyitva:' : 'Összesen kb.';
+        document.getElementById('statElecLabel').textContent = politicalView ? 'Villamosítva:' : 'ebből villamosított';
+        const totalKmEl = document.getElementById('totalKm');
+        const elecKmEl = document.getElementById('elecKm');
+        if (politicalView) {
+            document.getElementById('statClosedLabel').textContent = 'Bezárva:';
+            totalKmEl.className = 'ui-stat-km';
+            elecKmEl.className = 'ui-stat-km';
+        } else {
+            totalKmEl.className = 'ui-stat-km';
+            elecKmEl.className = 'ui-stat-km-muted';
+        }
+    }
+
+    const politicalPanel = document.getElementById('politicalPanel');
+    const politicalPanelToggle = document.getElementById('politicalPanelToggle');
+
+    function setPoliticalPanelOpen(open) {
+        politicalPanelOpen = !!open;
+        politicalPanel.classList.toggle('open', politicalPanelOpen);
+        if (!politicalPanelOpen && !isAnyPoliticalFilterActive()) {
+            scheduleUpdateMap(true);
+        }
+    }
+
+    function closePoliticalPanel() {
+        if (!politicalPanelOpen) return;
+        setPoliticalPanelOpen(false);
+    }
+
+    politicalPanel.addEventListener('click', (e) => e.stopPropagation());
+
+    politicalPanelToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !politicalPanelOpen;
+        setPoliticalPanelOpen(willOpen);
+        if (willOpen) {
+            switchLeftPanel('filters');
+            if (isPlaying) togglePlay();
+            goToPresentTime();
+            scheduleUpdateMap(true);
+        }
+    });
+
+    document.addEventListener('click', () => {
+        closePoliticalPanel();
+    });
+
+    function syncPoliticalFiltersFromDom() {
+        POLITICAL_PERIOD_KEYS.forEach(key => {
+            const el = document.getElementById(POLITICAL_FILTER_IDS[key]);
+            politicalFilters[key] = !!(el && el.checked);
+        });
+    }
+
+    function onPoliticalFilterChange() {
+        syncPoliticalFiltersFromDom();
+        if (isPlaying) togglePlay();
+        if (isAnyPoliticalFilterActive()) goToPresentTime();
+        rebuildPoliticalKmStats();
+        scheduleUpdateMap(true);
+    }
+
+    // --- CHART.JS INICIALIZÁLÁS (DINAMIKUS) — hiba esetén a térkép/CSV továbbra is működjön ---
+    let chartBuilt = null;
+    let chartElectrified = null;
+    let chartClosed = null;
+    try {
+        if (typeof Chart === 'undefined') throw new Error('Chart.js nem töltődött be');
+        Chart.defaults.color = '#aaa';
+        Chart.defaults.font.family = 'Montserrat';
+
+        const commonChartOptions = {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.05)' } },
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, beginAtZero: true }
+            },
+            interaction: { intersect: false, mode: 'index' }
+        };
+
+        chartBuilt = new Chart(document.getElementById('chartBuilt').getContext('2d'), {
+            type: 'line',
+            data: { labels: [], datasets: [{ label: 'Új pálya (km)', data: [], borderColor: '#2ED573', backgroundColor: 'rgba(46, 213, 115, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
+            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Átadott Pálya (km)', color: '#fff' } } }
+        });
+
+        chartElectrified = new Chart(document.getElementById('chartElectrified').getContext('2d'), {
+            type: 'line',
+            data: { labels: [], datasets: [{ label: 'Villamosított (km)', data: [], borderColor: '#00a8ff', backgroundColor: 'rgba(0, 168, 255, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
+            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Villamosított Pálya (km)', color: '#fff' } } }
+        });
+
+        chartClosed = new Chart(document.getElementById('chartClosed').getContext('2d'), {
+            type: 'line',
+            data: { labels: [], datasets: [{ label: 'Bezárt (km)', data: [], borderColor: '#ff4757', backgroundColor: 'rgba(255, 71, 87, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
+            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Bezárt Pálya (km)', color: '#fff' } } }
+        });
+    } catch (chartErr) {
+        console.error('Grafikon inicializálás sikertelen:', chartErr);
+    }
+
+    // Globális változó az ÖSSZES kiszámolt év grafikon adatának
+    let fullChartData = { labels: [], built: [], electrified: [], closed: [] };
+
+    // --- SEGÉDFÜGGVÉNYEK ---
+    function getAbsoluteMonths(dateObj) { return dateObj ? (dateObj.year * 12 + dateObj.month) : Infinity; }
+    function formatDate(d) { return d ? `${d.year}.${d.month.toString().padStart(2, '0')}.` : 'Ismeretlen'; }
+
+    function getEarliestDate(date1, date2) {
+        if (!date1) return date2;
+        if (!date2) return date1;
+        return getAbsoluteMonths(date1) < getAbsoluteMonths(date2) ? date1 : date2;
+    }
+
+    function getDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371; 
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    }
+
+    function parseCustomDateExt(dateStr) {
+        if (!dateStr || typeof dateStr !== 'string' || dateStr.toLowerCase().includes('ismeretlen') || dateStr.trim() === '' || dateStr === 'nan') return null;
+
+        const huMonths = {
+            'január': 1, 'januar': 1, 'jan': 1, 'február': 2, 'februar': 2, 'feb': 2,
+            'március': 3, 'marcius': 3, 'már': 3, 'mar': 3, 'április': 4, 'aprilis': 4, 'ápr': 4, 'apr': 4,
+            'május': 5, 'majus': 5, 'máj': 5, 'maj': 5, 'június': 6, 'junius': 6, 'jún': 6, 'jun': 6,
+            'július': 7, 'julius': 7, 'júl': 7, 'jul': 7, 'augusztus': 8, 'aug': 8,
+            'szeptember': 9, 'sze': 9, 'október': 10, 'okt': 10, 'november': 11, 'nov': 11, 'december': 12, 'dec': 12
+        };
+
+        const huMatch = dateStr.match(/(\d{4})\.\s*([a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]+)\.?\s*(\d{1,2})?/);
+        if (huMatch) {
+            const key = huMatch[2].toLowerCase();
+            for (const [name, num] of Object.entries(huMonths)) {
+                if (key.startsWith(name) || name.startsWith(key)) {
+                    return { year: parseInt(huMatch[1], 10), month: num };
+                }
+            }
+        }
+
+        const dotMatch = dateStr.match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);
+        if (dotMatch) {
+            const m = parseInt(dotMatch[2], 10);
+            return { year: parseInt(dotMatch[1], 10), month: (m >= 1 && m <= 12) ? m : 1 };
+        }
+
+        const yearMatch = dateStr.match(/(\d{4})/);
+        if (!yearMatch) return null;
+        let year = parseInt(yearMatch[1], 10);
+        let month = 1;
+        const lowerDate = dateStr.toLowerCase();
+        let foundMonthName = false;
+        for (const [mName, mNum] of Object.entries(huMonths)) {
+            if (lowerDate.includes(mName)) { month = mNum; foundMonthName = true; break; }
+        }
+        if (!foundMonthName) {
+            const monthMatch = dateStr.match(/\d{4}[^\dA-Za-z]+(\d{1,2})/);
+            if (monthMatch) { let m = parseInt(monthMatch[1], 10); if (m >= 1 && m <= 12) month = m; }
+        }
+        return { year: year, month: month };
+    }
+
+    /** Egy cella: „|” vagy vessző utáni új dátum szerint több bezárási esemény. */
+    function splitClosureSegments(str) {
+        if (!str || typeof str !== 'string' || !str.trim()) return [];
+        return str.split('|')
+            .flatMap(part => part.split(/,\s*(?=\d{4}|V[eé]gleg\s+megszűnt)/i))
+            .map(s => s.trim())
+            .filter(Boolean);
+    }
+
+    function parseClosureIntervalPart(part) {
+        const idx = part.indexOf(' - ');
+        if (idx === -1) {
+            const permanent = /végleg\s+megszűnt/i.test(part);
+            const clean = part.replace(/végleg\s+megszűnt/i, '').trim();
+            const start = parseCustomDateExt(clean);
+            if (!start) return null;
+            return { start, reopen: null, permanent };
+        }
+        const startStr = part.slice(0, idx).trim();
+        const endStr = part.slice(idx + 3).trim();
+        const permanent = /végleg\s+megszűnt/i.test(endStr);
+        const start = parseCustomDateExt(startStr);
+        if (!start) return null;
+        return {
+            start,
+            reopen: permanent ? null : parseCustomDateExt(endStr),
+            permanent
+        };
+    }
+
+    function parseClosureIntervals(str) {
+        if (!str || typeof str !== 'string' || !str.trim()) return [];
+        return splitClosureSegments(str)
+            .map(parseClosureIntervalPart)
+            .filter(c => c && c.start);
+    }
+
+    function primaryClosureFromIntervals(closures) {
+        if (!closures.length) return { close: null, reopen: null };
+        const permanent = closures.filter(c => c.permanent);
+        if (permanent.length) {
+            return { close: permanent[permanent.length - 1].start, reopen: null };
+        }
+        const last = closures[closures.length - 1];
+        return { close: last.start, reopen: last.reopen };
+    }
+
+    function parseClosureDates(dateStr) {
+        if (!dateStr || typeof dateStr !== 'string' || dateStr.toLowerCase().includes('ismeretlen') || dateStr.trim() === '') {
+            return { close: null, reopen: null, closures: [] };
+        }
+        const closures = parseClosureIntervals(dateStr);
+        const primary = primaryClosureFromIntervals(closures);
+        return { close: primary.close, reopen: primary.reopen, closures };
+    }
+
+    function getEntryClosureIntervals(entry) {
+        if (!entry) return [];
+        if (entry.closures && entry.closures.length) return entry.closures;
+        if (entry.closeDate) {
+            return [{ start: entry.closeDate, reopen: entry.reopenDate || null, permanent: !entry.reopenDate }];
+        }
+        return [];
+    }
+
+    function isClosedInClosureInterval(interval, totalMonths) {
+        const startM = getAbsoluteMonths(interval.start);
+        if (startM === Infinity) return false;
+        const reopenM = interval.reopen ? getAbsoluteMonths(interval.reopen) : Infinity;
+        return totalMonths >= startM && totalMonths < reopenM;
+    }
+
+    function formatClosureIntervalLabel(interval, formatter) {
+        const fmt = formatter || formatTooltipDate;
+        if (!interval || !interval.start) return '';
+        if (interval.reopen && !interval.permanent) {
+            return `${fmt(interval.start)} – ${fmt(interval.reopen)}`;
+        }
+        if (interval.permanent) {
+            return `${fmt(interval.start)} – (Végleg)`;
+        }
+        return `${fmt(interval.start)} – (Végleg)`;
+    }
+
+    function formatClosureIntervalsText(entry, formatter) {
+        const intervals = getEntryClosureIntervals(entry);
+        if (!intervals.length) return '';
+        return intervals.map(i => formatClosureIntervalLabel(i, formatter)).join('; ');
+    }
+
+    /** Megjegyzés mezők: allomas_alternativ_nevek, allomas_tipus oszlopok vagy régi összefűzött megjegyzés. */
+    function readStationNoteFieldsFromRow(row) {
+        let restMeg = String(row.allomas_megjegyzes ?? row['allomas_megjegyzes'] ?? '').trim();
+        let altNames = String(row.allomas_alternativ_nevek ?? row['allomas_alternativ_nevek'] ?? '').trim();
+        let tipus = String(row.allomas_tipus ?? row['allomas_tipus'] ?? '').trim();
+        if (!altNames && !tipus && restMeg) {
+            const parsed = parseMegjegyzesFields(restMeg);
+            if (parsed.altNames || parsed.tipus) {
+                altNames = parsed.altNames || altNames;
+                tipus = parsed.tipus || tipus;
+                restMeg = parsed.rest;
+            }
+        }
+        return { megjegyzes: restMeg, altNames, tipus };
+    }
+
+    function mergeNoteFieldText(a, b) {
+        const left = String(a || '').trim();
+        const right = String(b || '').trim();
+        if (!left) return right;
+        if (!right || left === right) return left;
+        return left + ' | ' + right;
+    }
+
+    /** Bezárás kizárólag a sor vonal_bezaras_intervallum mezőjéből (állomásonként). */
+    function parseStationClosureFromRow(row) {
+        const notes = readStationNoteFieldsFromRow(row);
+        const villRaw = String(row.allomas_villamositas ?? row['allomas_villamositas'] ?? row['Vonal villamositasa'] ?? '').trim();
+        const villDate = parseCustomDateExt(villRaw);
+        const rowClosureRaw = String(row.vonal_bezaras_intervallum ?? row['vonal_bezaras_intervallum'] ?? row['Vonal bezarasa'] ?? '').trim();
+        const rowClosures = parseClosureDates(rowClosureRaw);
+        return {
+            closeDate: rowClosures.close,
+            reopenDate: rowClosures.reopen,
+            closures: rowClosures.closures,
+            electrifyDate: villDate,
+            megjegyzes: notes.megjegyzes,
+            altNames: notes.altNames,
+            tipus: notes.tipus
+        };
+    }
+
+    function getStationLineEntry(stationName, lineKey) {
+        const st = stationsMap.get(stationName);
+        if (!st || !st.perLine) return null;
+        return st.perLine.get(lineKey) || null;
+    }
+
+    function isStationClosedOnLineEntry(entry, totalMonths) {
+        if (!entry) return false;
+        const closures = getEntryClosureIntervals(entry);
+        if (!closures.length) return false;
+        return closures.some(c => isClosedInClosureInterval(c, totalMonths));
+    }
+
+    function isStationOpenOnLineEntry(entry, totalMonths) {
+        if (!entry) return false;
+        if (isStationClosedOnLineEntry(entry, totalMonths)) return false;
+        const openM = getAbsoluteMonths(entry.stationOpen || entry.lineOpen);
+        if (openM !== Infinity) return totalMonths >= openM;
+        const buildM = getAbsoluteMonths(entry.lineBuild);
+        return buildM !== Infinity && totalMonths >= buildM;
+    }
+
+    /** Építés alatt: vonal/állomás építése elkezdődött, de a nyitási dátum még nem ért el. */
+    function isStationBuildingOnLineEntry(entry, totalMonths) {
+        if (!entry) return false;
+        if (isStationClosedOnLineEntry(entry, totalMonths)) return false;
+        if (isStationOpenOnLineEntry(entry, totalMonths)) return false;
+        const openM = getAbsoluteMonths(entry.stationOpen || entry.lineOpen);
+        let buildM = getAbsoluteMonths(entry.lineBuild);
+        if (buildM === Infinity && openM !== Infinity) buildM = openM - 12;
+        return buildM !== Infinity && totalMonths >= buildM;
+    }
+
+    /** Vonal szintű építési időszak: nincs egyéni nyitás, de a vonal még nem nyílt meg teljesen. */
+    function isStationBuildingOnLineSummary(stationName, lineKey, totalMonths) {
+        const line = linesByKey.get(lineKey);
+        const entry = getStationLineEntry(stationName, lineKey);
+        if (!line || !entry) return false;
+        if (isStationClosedOnLineEntry(entry, totalMonths)) return false;
+        if (isStationOpenOnLineEntry(entry, totalMonths)) return false;
+        if (getAbsoluteMonths(entry.stationOpen || entry.lineOpen) !== Infinity) return false;
+        const s = line.summary;
+        if (!s || s.minB === Infinity || s.maxO === -Infinity) return false;
+        return totalMonths >= s.minB && totalMonths < s.maxO;
+    }
+
+    function stationHasActiveCrossingLine(stationName, excludeLineKey, totalMonths) {
+        const st = stationsMap.get(stationName);
+        if (!st || !st.perLine) return false;
+        for (const [lineKey, entry] of st.perLine) {
+            if (excludeLineKey != null && lineKey === excludeLineKey) continue;
+            const line = linesByKey.get(lineKey);
+            if (!line) continue;
+            if (!isStationClosedOnLineEntry(entry, totalMonths) && isStationOpenOnLineEntry(entry, totalMonths)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Zárt, ha a sorában van vonal_bezaras_intervallum és aktív keresztező vonal nem tartja nyitva. */
+    function isStationClosedForLine(stationRec, line, totalMonths) {
+        const entry = getStationLineEntry(stationRec.name, line.key);
+        if (!entry || !getEntryClosureIntervals(entry).length) return false;
+        if (!isStationClosedOnLineEntry(entry, totalMonths)) return false;
+        if (stationHasActiveCrossingLine(stationRec.name, line.key, totalMonths)) return false;
+        return true;
+    }
+
+    function normalizeStationKey(name) {
+        return String(name || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]/g, '');
+    }
+
+    /** Vonalnév olvasási iránya: pl. „Celldömölk-Boba-…-Murahely” vagy „Budapest - Hegyeshalom”. */
+    function parseLineNameWaypoints(lineName) {
+        let s = String(lineName || '').replace(/^\d+\s+/, '').trim();
+        if (!s) return [];
+        if (/\s+-\s+/.test(s)) {
+            const out = [];
+            for (const part of s.split(/\s+-\s+/).map(p => p.trim()).filter(Boolean)) {
+                if (part.includes('-') && !/\s/.test(part)) {
+                    out.push(...part.split(/\s*-\s*/).map(p => p.trim()).filter(Boolean));
+                } else {
+                    out.push(part);
+                }
+            }
+            return out;
+        }
+        return s.split(/\s*-\s*/).map(p => p.trim()).filter(Boolean);
+    }
+
+    function findStationIndexForWaypoint(stations, waypoint) {
+        const wp = normalizeStationKey(waypoint);
+        if (!wp) return -1;
+        let best = -1, bestScore = 0;
+        for (let i = 0; i < stations.length; i++) {
+            const sn = normalizeStationKey(stations[i].name);
+            let score = 0;
+            if (sn === wp) score = 100;
+            else if (sn.startsWith(wp) || wp.startsWith(sn)) score = 60;
+            else if (sn.includes(wp) || wp.includes(sn)) score = 30;
+            if (score > bestScore) { bestScore = score; best = i; }
+        }
+        return bestScore >= 30 ? best : -1;
+    }
+
+    /** CSV sorrend igazítása a vonalnévben jelzett olvasási irányhoz. */
+    function alignStationsToLineNameOrder(line) {
+        const waypoints = parseLineNameWaypoints(line.name);
+        if (waypoints.length < 2 || line.stations.length < 2) return;
+
+        const iStart = findStationIndexForWaypoint(line.stations, waypoints[0]);
+        const iEnd = findStationIndexForWaypoint(line.stations, waypoints[waypoints.length - 1]);
+        if (iStart < 0 || iEnd < 0) return;
+
+        if (iStart > iEnd) {
+            line.stations.reverse();
+        }
+    }
+
+    /**
+     * Szakasz zárt, ha a két szomszédos állomás közül legalább egy bezárt:
+     * találkozásnál (zárt + nyitott) a köztük lévő szakasz mindig zárt.
+     */
+    function isSegmentClosedOnLine(line, segIndex, totalMonths) {
+        const n = line.stations.length;
+        if (segIndex < 0 || segIndex >= n - 1) return false;
+
+        const sFrom = line.stations[segIndex];
+        const sTo = line.stations[segIndex + 1];
+
+        return isStationClosedForLine(sFrom, line, totalMonths)
+            || isStationClosedForLine(sTo, line, totalMonths);
+    }
+
+    function hasActiveCloseOnLine(stationRec, line, totalMonths) {
+        const entry = getStationLineEntry(stationRec.name, line.key);
+        return !!(entry && getEntryClosureIntervals(entry).length && isStationClosedOnLineEntry(entry, totalMonths));
+    }
+
+    /** Megjegyzés szöveg kereséshez (ékezetek, CSV „?” / U+FFFD). */
+    function normalizeMegjegyzesForSearch(text) {
+        return String(text || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/\uFFFD/g, '?');
+    }
+
+    /**
+     * „megszűnt” szó / típus – pl. megszűnt állomás, megszűnt megállóhely, megsz?nt teherpályaudvar.
+     * A középső betű lehet ékezetes, hiányzó vagy „?” (hibás kódolás).
+     */
+    function textHasMegszuntToken(text) {
+        const n = normalizeMegjegyzesForSearch(text);
+        if (!n) return false;
+        if (/\bmegszunt\b/.test(n)) return true;
+        if (/\bmegsz[\W?]{0,3}nt\b/.test(n)) return true;
+        return /megsz.{0,5}nt/.test(n);
+    }
+
+    function extractTipusFromMegjegyzes(text) {
+        const raw = String(text || '').trim();
+        if (!raw) return '';
+        for (const line of raw.split(/\||\n/).map(s => s.trim()).filter(Boolean)) {
+            const norm = normalizeMegjegyzesForSearch(line).replace(/\?/g, '');
+            if (/^t.pus\s*:/.test(norm)) {
+                const loose = line.match(/^[^:]+:\s*(.+)$/);
+                if (loose) return loose[1].trim();
+            }
+            const m = line.match(/^t[ií\?]?pus\s*:\s*(.+)$/i)
+                || line.match(/^tipus\s*:\s*(.+)$/i);
+            if (m) return m[1].trim();
+        }
+        return '';
+    }
+
+    function forEachMegjegyzesText(station, fn) {
+        const seen = new Set();
+        const visit = (raw) => {
+            const text = String(raw || '').trim();
+            if (!text || seen.has(text)) return;
+            seen.add(text);
+            fn(text);
+        };
+        visit(station.megjegyzes);
+        visit(station.altNames);
+        visit(station.tipus);
+        if (station.perLine) {
+            for (const entry of station.perLine.values()) {
+                visit(entry.megjegyzes);
+                visit(entry.altNames);
+                visit(entry.tipus);
+            }
+        }
+        if (typeof linesData !== 'undefined' && linesData.length) {
+            for (const line of linesData) {
+                for (const s of line.stations) {
+                    if (s.name !== station.name) continue;
+                    visit(s.megjegyzes);
+                    visit(s.altNames);
+                    visit(s.tipus);
+                }
+            }
+        }
+    }
+
+    function stationMegjegyzesMatches(station, tokenTestFn) {
+        if (station.tipus && tokenTestFn(station.tipus)) return true;
+        if (station.altNames && tokenTestFn(station.altNames)) return true;
+        let found = false;
+        forEachMegjegyzesText(station, (text) => {
+            if (found) return;
+            if (tokenTestFn(text)) found = true;
+            else {
+                const tipus = extractTipusFromMegjegyzes(text);
+                if (tipus && tokenTestFn(tipus)) found = true;
+            }
+        });
+        return found;
+    }
+
+    function stationMegjegyzesHasMegszunt(station) {
+        return stationMegjegyzesMatches(station, textHasMegszuntToken);
+    }
+
+    /** Megjegyzés/típus szerint megszűnt (nem kell idővonal szerinti bezárás). */
+    function isMegszuntTypedStation(station) {
+        return stationMegjegyzesHasMegszunt(station);
+    }
+
+    /**
+     * „sosem létezett” – pl. sosem létezett megállóhely / állomás (CSV: sosem l?tezett meg?ll?hely).
+     */
+    function textHasSosemLetezettToken(text) {
+        const n = normalizeMegjegyzesForSearch(text);
+        if (!n) return false;
+        if (/\bsosem\s+letezett\b/.test(n)) return true;
+        return /\bsosem\s+l[\W?]{0,3}tezett\b/.test(n);
+    }
+
+    function stationHasNeverExistedType(station) {
+        return stationMegjegyzesMatches(station, textHasSosemLetezettToken);
+    }
+
+    /** Megszűnt típusú állomás (szűrőkhöz; bezárási dátum nem kötelező). */
+    function isDiscontinuedStation(station) {
+        return isMegszuntTypedStation(station);
+    }
+
+    function isClosedSegmentAtTime(meta, currentTotalMonths) {
+        return getSegmentStatus(meta, currentTotalMonths) === 'closed';
+    }
+
+    function isStationOpenOnLine(stationRec, line, totalMonths) {
+        const entry = getStationLineEntry(stationRec.name, line.key);
+        return !!(entry && isStationOpenOnLineEntry(entry, totalMonths));
+    }
+
+    function isStationBypassedOnAnyLine(station, totalMonths) {
+        for (let li = 0; li < linesData.length; li++) {
+            const line = linesData[li];
+            const idx = line.stations.findIndex(s => s.name === station.name);
+            if (idx < 0) continue;
+            if (isIsolatedClosedOnLine(line, idx, totalMonths)) return true;
+        }
+        return false;
+    }
+
+    function stationHasClosureOnLine(stationRec, line) {
+        const entry = getStationLineEntry(stationRec.name, line.key);
+        return !!(entry && getEntryClosureIntervals(entry).length);
+    }
+
+    /** „Régi” az állomás nevében vagy megjegyzésben (CSV: r?gi). */
+    function stationHasRegiLabel(station) {
+        const checkText = (text) => {
+            const raw = String(text || '');
+            if (!raw) return false;
+            if (/r[eéè]?gi/i.test(raw) || /r\?gi/i.test(raw)) return true;
+            return /\bregi\b/.test(normalizeMegjegyzesForSearch(raw));
+        };
+        if (checkText(station.name)) return true;
+        if (checkText(station.altNames)) return true;
+        let found = false;
+        forEachMegjegyzesText(station, (text) => {
+            if (found) return;
+            if (checkText(text)) { found = true; return; }
+            const altM = text.match(/^Alternat[ií\?]?v nevek:\s*(.+)$/i);
+            if (altM && checkText(altM[1])) found = true;
+        });
+        return found;
+    }
+
+    function stationHasAnyLineClosure(station) {
+        if (!station.perLine) return false;
+        for (const entry of station.perLine.values()) {
+            if (getEntryClosureIntervals(entry).length) return true;
+        }
+        return false;
+    }
+
+    /** A vonal piros szakaszán áll-e (szomszéd bezárása miatt is). */
+    function stationOnClosedLineAtTime(station, currentTotalMonths, useRenderStatus) {
+        for (let li = 0; li < linesData.length; li++) {
+            const line = linesData[li];
+            const idx = line.stations.findIndex(s => s.name === station.name);
+            if (idx < 0) continue;
+            const checkSeg = (segIdx) => {
+                if (segIdx < 0 || segIdx >= line.stations.length - 1) return false;
+                const s1 = line.stations[segIdx];
+                const s2 = line.stations[segIdx + 1];
+                if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) return false;
+                const meta = buildSegmentMeta(line, segIdx, s1, s2);
+                if (isSegmentOmitted(meta, currentTotalMonths)) return false;
+                if (useRenderStatus) {
+                    return getSegmentRenderStatus(meta, currentTotalMonths) === 'closed';
+                }
+                return getSegmentStatus(meta, currentTotalMonths) === 'closed';
+            };
+            if (checkSeg(idx - 1) || checkSeg(idx)) return true;
+        }
+        return false;
+    }
+
+    /** Bezárási dátummal: csak amíg a piros szakasz is látszik. */
+    function isStationClosedWithVisibleRedSegment(station, currentTotalMonths) {
+        for (let li = 0; li < linesData.length; li++) {
+            const line = linesData[li];
+            const idx = line.stations.findIndex(s => s.name === station.name);
+            if (idx < 0) continue;
+            const entry = getStationLineEntry(station.name, line.key);
+            if (!entry || !getEntryClosureIntervals(entry).length) continue;
+            if (!isStationClosedForLine(station, line, currentTotalMonths)) continue;
+            if (stationOnClosedLineAtTime(station, currentTotalMonths, true)) return true;
+        }
+        return false;
+    }
+
+    function isDiscontinuedMapContent(station, status) {
+        return isMegszuntTypedStation(station) || status === 'closed';
+    }
+
+    function shouldShowStationOnMap(station, currentTotalMonths) {
+        const { status } = getStationStatus(station, currentTotalMonths);
+        if (status === 'none') return false;
+
+        if (stationHasNeverExistedType(station)) {
+            return mapDisplayFilters.neverExisted.show;
+        }
+
+        if (isDiscontinuedMapContent(station, status) && !mapDisplayFilters.discontinuedStations.show) {
+            return false;
+        }
+
+        if (status === 'closed' && stationHasAnyLineClosure(station)) {
+            // Megszűnt / vonalból kikerült (híd megkerülés): maradjon látható a piros szakasz nélkül is.
+            if (isMegszuntTypedStation(station) || isStationBypassedOnAnyLine(station, currentTotalMonths)) {
+                return true;
+            }
+            return isStationClosedWithVisibleRedSegment(station, currentTotalMonths);
+        }
+
+        return true;
+    }
+
+    function isClosedSegmentFilterHighlight(meta, currentTotalMonths) {
+        return mapDisplayFilters.discontinuedStations.highlight
+            && mapDisplayFilters.discontinuedStations.show
+            && isClosedSegmentAtTime(meta, currentTotalMonths);
+    }
+
+    function isStationFilterHighlight(station, currentTotalMonths) {
+        const { status } = getStationStatus(station, currentTotalMonths);
+        if (status === 'none') return false;
+
+        if (stationHasNeverExistedType(station)) {
+            return mapDisplayFilters.neverExisted.highlight
+                && mapDisplayFilters.neverExisted.show;
+        }
+        if (!mapDisplayFilters.discontinuedStations.highlight || !mapDisplayFilters.discontinuedStations.show) {
+            return false;
+        }
+        return isDiscontinuedMapContent(station, status);
+    }
+
+    /** Bezárt állomás két nyitott szomszéd között: a rá csatlakozó szakaszok ne jelenjenek meg. */
+    function isIsolatedClosedOnLine(line, index, totalMonths) {
+        if (!hasActiveCloseOnLine(line.stations[index], line, totalMonths)) return false;
+        const n = line.stations.length;
+        const prevClosed = index > 0 && hasActiveCloseOnLine(line.stations[index - 1], line, totalMonths);
+        const nextClosed = index < n - 1 && hasActiveCloseOnLine(line.stations[index + 1], line, totalMonths);
+        return !prevClosed && !nextClosed;
+    }
+
+    function shouldOmitSegmentAtIsolatedClosed(line, segIndex, totalMonths) {
+        return isIsolatedClosedOnLine(line, segIndex, totalMonths)
+            || isIsolatedClosedOnLine(line, segIndex + 1, totalMonths);
+    }
+
+    function hasValidCoords(coords) {
+        return coords && coords.length === 2
+            && !isNaN(coords[0]) && !isNaN(coords[1]);
+    }
+
+    function averageCoords(c1, c2) {
+        return [(c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2];
+    }
+
+    /** Koordináta nélküli állomás: szomszédok közé (több menet, ha láncban több hiányzik). */
+    function interpolateMissingCoordsOnLine(line) {
+        const stations = line.stations;
+        if (stations.length < 2) return;
+        let changed = true;
+        let guard = 0;
+        while (changed && guard < stations.length + 2) {
+            guard++;
+            changed = false;
+            for (let i = 0; i < stations.length; i++) {
+                if (hasValidCoords(stations[i].coords)) continue;
+                let prev = -1;
+                let next = -1;
+                for (let j = i - 1; j >= 0; j--) {
+                    if (hasValidCoords(stations[j].coords)) { prev = j; break; }
+                }
+                for (let j = i + 1; j < stations.length; j++) {
+                    if (hasValidCoords(stations[j].coords)) { next = j; break; }
+                }
+                if (prev >= 0 && next >= 0) {
+                    stations[i].coords = averageCoords(stations[prev].coords, stations[next].coords);
+                    stations[i].coordsInterpolated = true;
+                    if (line.summary.bounds && line.summary.bounds.extend) {
+                        line.summary.bounds.extend(stations[i].coords);
+                    }
+                    changed = true;
+                }
+            }
+        }
+    }
+
+    function syncStationsMapCoordsFromLines() {
+        linesData.forEach(line => {
+            line.stations.forEach(s => {
+                if (!hasValidCoords(s.coords)) return;
+                const rec = stationsMap.get(s.name);
+                if (!rec) return;
+                if (!hasValidCoords(rec.coords)) {
+                    rec.coords = s.coords.slice();
+                    rec.coordsInterpolated = !!s.coordsInterpolated;
+                } else if (!rec.coordsInterpolated && s.coordsInterpolated) {
+                    /* Meglévő valós koordináta marad */
+                } else if (rec.coordsInterpolated && !s.coordsInterpolated) {
+                    rec.coords = s.coords.slice();
+                    rec.coordsInterpolated = false;
+                }
+            });
+        });
+    }
+
+    function makeStationIcon(innerClass, isSquare) {
+        const shape = isSquare ? 'marker-shape-square' : '';
+        return L.divIcon({
+            className: 'custom-station-wrapper',
+            html: `<div class="custom-station-marker"><div class="marker-inner ${innerClass} ${shape}"></div></div>`,
+            iconSize: [14, 14], iconAnchor: [7, 7]
+        });
+    }
+
+    function getEarliestLineDateForStation(station) {
+        let best = null;
+        if (station.perLine) {
+            station.perLine.forEach(entry => {
+                for (const d of [entry.lineBuild, entry.lineOpen]) {
+                    if (!d) continue;
+                    if (!best || getAbsoluteMonths(d) < getAbsoluteMonths(best)) best = d;
+                }
+            });
+        }
+        return best || station.lineBuild || station.lineOpen;
+    }
+
+    function formatTooltipDate(d) {
+        if (!d) return '';
+        if (!d.month || d.month <= 1) return String(d.year);
+        return `${d.year}.${String(d.month).padStart(2, '0')}`;
+    }
+
+    function parseLineNumbers(key, lineName) {
+        const nums = [];
+        const seen = new Set();
+        const push = (n) => {
+            const s = String(n).trim();
+            if (s && /^\d+$/.test(s) && !seen.has(s)) {
+                seen.add(s);
+                nums.push(s);
+            }
+        };
+        const k = String(key || '').trim();
+        if (/^\d+$/.test(k)) push(k);
+        let rest = String(lineName || '').trim();
+        for (let guard = 0; guard < 8 && rest; guard++) {
+            const m = rest.match(/^(\d+)(?:\s*[\s\/\-–,]\s*|\s+)/);
+            if (!m) break;
+            push(m[1]);
+            rest = rest.slice(m[0].length);
+        }
+        const slashPair = String(lineName || '').trim().match(/^(\d+)\s*[\/\-–]\s*(\d+)(?:\s|$)/);
+        if (slashPair) {
+            push(slashPair[1]);
+            push(slashPair[2]);
+        }
+        return nums.sort((a, b) => Number(a) - Number(b));
+    }
+
+    function stripLeadingLineNumbers(lineName) {
+        let rest = String(lineName || '').trim();
+        for (let guard = 0; guard < 8 && /^\d+/.test(rest); guard++) {
+            rest = rest.replace(/^\d+\s*[\s\/\-–,]?\s*/, '');
+        }
+        return rest.trim();
+    }
+
+    function formatLineTitleHtml(lineName, lineKey) {
+        const nums = parseLineNumbers(lineKey, lineName);
+        const route = stripLeadingLineNumbers(lineName).toLowerCase() || String(lineName || '').trim().toLowerCase();
+        const numHtml = nums.map(n => `<span class="tt-line-num">${escapeHtml(n)}</span>`).join('');
+        if (numHtml && route) {
+            return `<div class="tt-line-title">${numHtml}<span class="tt-line-name">${escapeHtml(route)}</span></div>`;
+        }
+        if (numHtml) return `<div class="tt-line-title">${numHtml}</div>`;
+        return `<div class="tt-line-title"><span class="tt-line-name">${escapeHtml(String(lineName || ''))}</span></div>`;
+    }
+
+    function ttRow(label, value, valueClass) {
+        if (!value) return '';
+        return `<div class="tt-row"><span class="tt-row-label">${label}</span>` +
+            `<span class="${valueClass}">${escapeHtml(String(value))}</span></div>`;
+    }
+
+    function parseMegjegyzesFields(text) {
+        const raw = String(text || '').trim();
+        if (!raw) return { altNames: '', tipus: '', rest: '' };
+        let altNames = '';
+        let tipus = '';
+        const rest = [];
+        raw.split(/\||\n/).map(s => s.trim()).filter(Boolean).forEach(line => {
+            const altM = line.match(/^Alternat[ií]v nevek:\s*(.+)$/i);
+            const tipM = line.match(/^T[ií]pus:\s*(.+)$/i);
+            if (altM) altNames = altM[1].trim();
+            else if (tipM) tipus = tipM[1].trim();
+            else rest.push(line);
+        });
+        return { altNames, tipus, rest: rest.join('<br>') };
+    }
+
+    function formatLineBlockHtml(entry) {
+        const buildVal = formatTooltipDate(entry.lineBuild);
+        const openVal = formatTooltipDate(entry.lineOpen);
+        const elecVal = formatTooltipDate(entry.electrifyDate);
+        const closeVal = formatClosureIntervalsText(entry);
+        return ttRow('Építés / tervezés', buildVal, 'tt-val-orange') +
+            ttRow('Megnyitás', openVal, 'tt-val-green') +
+            ttRow('Villamosítás', elecVal, 'tt-val-blue') +
+            ttRow('Bezárás', closeVal, 'tt-val-red');
+    }
+
+    function buildStationTooltipHtml(station) {
+        const globalOpenM = getAbsoluteMonths(station.stationOpen);
+        let openRows = '';
+        if (globalOpenM !== Infinity) {
+            openRows = ttRow('Állomás megnyitása', formatTooltipDate(station.stationOpen), 'tt-val-green');
+        } else {
+            const approx = getEarliestLineDateForStation(station);
+            if (approx) {
+                openRows = ttRow('Állomás megnyitása', 'Kb. ' + formatTooltipDate(approx), 'tt-val-muted');
+            }
+        }
+
+        let altNames = String(station.altNames || '').trim();
+        let tipus = String(station.tipus || '').trim();
+        let restMeg = String(station.megjegyzes || '').trim();
+        if (!altNames && !tipus && restMeg) {
+            const parsed = parseMegjegyzesFields(restMeg);
+            altNames = parsed.altNames || altNames;
+            tipus = parsed.tipus || tipus;
+            restMeg = parsed.rest;
+        }
+        let megHtml = '';
+        const hasMeg = altNames || tipus || restMeg;
+        if (hasMeg) {
+            megHtml = '<div class="tt-section"><div class="tt-section-title">Megjegyzés</div>';
+            if (altNames) {
+                megHtml += `<div class="tt-meg-item"><span class="tt-meg-label">Alternatív nevek: </span>${escapeHtml(altNames)}</div>`;
+            }
+            if (tipus) {
+                megHtml += `<div class="tt-meg-item"><span class="tt-meg-label">Típus: </span>${escapeHtml(tipus)}</div>`;
+            }
+            if (restMeg) megHtml += `<div class="tt-meg-item">${escapeHtml(restMeg).replace(/\|/g, '<br>')}</div>`;
+            megHtml += '</div>';
+        }
+
+        let linesHtml = '';
+        if (station.perLine && station.perLine.size) {
+            const sorted = Array.from(station.perLine.entries()).sort((a, b) =>
+                (a[1].lineName || a[0]).localeCompare(b[1].lineName || b[0], 'hu', { numeric: true }));
+            sorted.forEach(([lineKey, entry]) => {
+                const body = formatLineBlockHtml(entry);
+                linesHtml += `<div class="tt-line-block">${formatLineTitleHtml(entry.lineName, lineKey)}` +
+                    (body ? `<div>${body}</div>` : '') + `</div>`;
+            });
+        }
+
+        const linesSection = linesHtml
+            ? `<div class="tt-lines-divider"></div><div class="tt-section"><div class="tt-section-title">Vonalak</div>${linesHtml}</div>`
+            : '';
+
+        return `<div class="tt-root">` +
+            `<div class="tt-title">${escapeHtml(station.name)}</div>` +
+            (openRows ? `<div class="tt-section">${openRows}</div>` : '') +
+            megHtml + linesSection +
+            `</div>`;
+    }
+
+    const STATION_TOOLTIP_OPTS = {
+        direction: 'top', offset: [0, -10], opacity: 1,
+        sticky: false, permanent: false, interactive: false,
+        className: 'station-tooltip'
+    };
+
+    function applyStationTooltipNoScroll(marker) {
+        const tip = marker.getTooltip && marker.getTooltip();
+        if (!tip || !tip.getElement) return;
+        const el = tip.getElement();
+        if (!el) return;
+        el.style.setProperty('overflow', 'visible', 'important');
+        el.style.setProperty('overflow-y', 'visible', 'important');
+        el.style.setProperty('overflow-x', 'hidden', 'important');
+        el.style.setProperty('max-height', 'none', 'important');
+        el.style.setProperty('height', 'auto', 'important');
+    }
+
+    function bindStationTooltip(marker, station) {
+        marker.unbindTooltip();
+        marker.bindTooltip(buildStationTooltipHtml(station), STATION_TOOLTIP_OPTS);
+        marker.off('mouseover mouseout click tooltipopen');
+        marker.on('mouseover', function() {
+            this.openTooltip();
+            requestAnimationFrame(() => applyStationTooltipNoScroll(this));
+        });
+        marker.on('tooltipopen', function() { applyStationTooltipNoScroll(this); });
+        marker.on('mouseout', function() { this.closeTooltip(); });
+        marker.on('click', function(e) { selectStationFromMap(station, e); });
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function parseCoordinates(coordStr) {
+        if (!coordStr || coordStr.toLowerCase().includes('ismeretlen')) return null;
+        const parts = coordStr.split('. ');
+        if (parts.length === 2) return [parseFloat(parts[0]), parseFloat(parts[1])];
+        return null;
+    }
+
+    function parseCoordsFromRow(row) {
+        const latRaw = row.allomas_koodrinata_szelesseg ?? row['allomas_koodrinata_szelesseg'];
+        const lonRaw = row.allomas_koodrinata_hosszusag ?? row['allomas_koodrinata_hosszusag'];
+        if (latRaw != null && lonRaw != null && String(latRaw).trim() !== '' && String(lonRaw).trim() !== '') {
+            const lat = parseFloat(String(latRaw).replace(',', '.').trim());
+            const lon = parseFloat(String(lonRaw).replace(',', '.').trim());
+            if (!isNaN(lat) && !isNaN(lon)) return [lat, lon];
+        }
+        return parseCoordinates(row.Koordinata ?? row['Koordinata']);
+    }
+
+    function formatLineNameFromRow(row) {
+        const szam = String(row.vonal_szam ?? row['vonal_szam'] ?? '').trim();
+        let nev = String(row.vonal_nev ?? row['vonal_nev'] ?? '').trim();
+        if (!nev && !szam) return 'Ismeretlen vonal';
+        if (szam && nev.startsWith(szam)) return nev;
+        return szam ? `${szam} ${nev}` : nev;
+    }
+
+    function decodeCsvBuffer(buffer) {
+        const bytes = new Uint8Array(buffer);
+        if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+            return new TextDecoder('utf-8').decode(buffer.slice(3));
+        }
+        if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+            return new TextDecoder('utf-16le').decode(buffer);
+        }
+        if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+            return new TextDecoder('utf-16be').decode(buffer);
+        }
+        const huScore = (text) => (text.match(/[áéíóöőúüűÁÉÍÓÖŐÚÜŰ]/g) || []).length;
+        const candidates = [];
+        try { candidates.push({ enc: 'utf-8', text: new TextDecoder('utf-8').decode(buffer) }); } catch (_) { /* ignore */ }
+        try { candidates.push({ enc: 'win1250', text: new TextDecoder('windows-1250').decode(buffer) }); } catch (_) { /* ignore */ }
+        try { candidates.push({ enc: 'iso88592', text: new TextDecoder('iso-8859-2').decode(buffer) }); } catch (_) { /* ignore */ }
+        if (!candidates.length) {
+            return new TextDecoder('utf-8').decode(buffer);
+        }
+        let best = candidates[0];
+        for (const c of candidates) {
+            if (c.text.includes('\uFFFD')) continue;
+            if (huScore(c.text) > huScore(best.text)) best = c;
+        }
+        return best ? best.text : '';
+    }
+
+    function readCsvText(file, onLoad, onError) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            onLoad(decodeCsvBuffer(e.target.result));
+        };
+        reader.onerror = function() {
+            setLoading(false);
+            if (onError) onError(reader.error);
+            else console.error('CSV fájl olvasási hiba', reader.error);
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    let loadedCsvName = null;
+    let lastLoadedCsvText = null;
+    const CSV_CACHE_DB = 'vasuttortenet-csv-v1';
+    const CSV_CACHE_STORE = 'files';
+    const CSV_CACHE_KEY = 'main';
+
+    function updateCsvLoadStatus(message, state) {
+        const el = document.getElementById('csvLoadStatus');
+        if (!el) return;
+        el.textContent = message || '';
+        el.classList.remove('loaded', 'error');
+        if (state) el.classList.add(state);
+    }
+
+    function openCsvCacheDb() {
+        return new Promise(function(resolve, reject) {
+            if (!window.indexedDB) {
+                reject(new Error('IndexedDB nem elérhető'));
+                return;
+            }
+            const req = indexedDB.open(CSV_CACHE_DB, 1);
+            req.onerror = function() { reject(req.error); };
+            req.onupgradeneeded = function(e) {
+                e.target.result.createObjectStore(CSV_CACHE_STORE);
+            };
+            req.onsuccess = function() { resolve(req.result); };
+        });
+    }
+
+    function cacheCsvSave(name, text) {
+        if (!text) return Promise.resolve();
+        return openCsvCacheDb().then(function(db) {
+            return new Promise(function(resolve, reject) {
+                const tx = db.transaction(CSV_CACHE_STORE, 'readwrite');
+                tx.objectStore(CSV_CACHE_STORE).put({ name: name, text: text, savedAt: Date.now() }, CSV_CACHE_KEY);
+                tx.oncomplete = function() { db.close(); resolve(); };
+                tx.onerror = function() { db.close(); reject(tx.error); };
+            });
+        }).catch(function(err) {
+            console.warn('CSV gyorsítótár mentés:', err);
+        });
+    }
+
+    function cacheCsvLoad() {
+        return openCsvCacheDb().then(function(db) {
+            return new Promise(function(resolve, reject) {
+                const tx = db.transaction(CSV_CACHE_STORE, 'readonly');
+                const req = tx.objectStore(CSV_CACHE_STORE).get(CSV_CACHE_KEY);
+                req.onsuccess = function() { db.close(); resolve(req.result || null); };
+                req.onerror = function() { db.close(); reject(req.error); };
+            });
+        }).catch(function(err) {
+            console.warn('CSV gyorsítótár olvasás:', err);
+            return null;
+        });
+    }
+
+    function ingestCsvText(text, legacyFile) {
+        if (!text || !String(text).trim()) {
+            setLoading(false);
+            updateCsvLoadStatus('Üres CSV', 'error');
+            console.error('Üres CSV tartalom');
+            return;
+        }
+        lastLoadedCsvText = text;
+        const delimiter = text.includes('\t') ? '\t' : ',';
+        Papa.parse(text, {
+            header: true,
+            skipEmptyLines: true,
+            delimiter: delimiter,
+            error: function(err) {
+                setLoading(false);
+                updateCsvLoadStatus('CSV hiba', 'error');
+                console.error('CSV parse hiba:', err);
+            },
+            complete: function(results) {
+                if (isNewCsvFormat(results.data)) {
+                    loadNewFormatCsv(results.data);
+                } else if (legacyFile) {
+                    loadLegacyCsvFile(legacyFile, legacyFile.name.replace(/\.[^/.]+$/, '').replace(/_/g, ' - ').replace(/\s+/g, ' ').trim());
+                } else {
+                    setLoading(false);
+                    updateCsvLoadStatus('Ismeretlen formátum', 'error');
+                    console.error('Ismeretlen CSV formátum — várt: vonal_main_data.csv (vonal_szam, allomas_nev)');
+                }
+            }
+        });
+    }
+
+    function resetDataBeforeCsvLoad() {
+        clearMapLayers();
+        stationsMap.clear();
+        linesData = [];
+        linesByKey.clear();
+    }
+
+    function beginCsvLoadFromText(displayName, text, legacyFile) {
+        loadedCsvName = displayName || 'adat.csv';
+        updateCsvLoadStatus('Betöltés: ' + loadedCsvName, null);
+        resetDataBeforeCsvLoad();
+        setLoading(true, 15, 'CSV elemzése…');
+        ingestCsvText(text, legacyFile || null);
+    }
+
+    function beginCsvLoadFromFile(file) {
+        if (!file) return;
+        loadedCsvName = file.name || 'adat.csv';
+        updateCsvLoadStatus('Olvasás: ' + loadedCsvName, null);
+        resetDataBeforeCsvLoad();
+        setLoading(true, 5, 'CSV olvasása…');
+        readCsvText(file, function(text) {
+            setLoading(true, 15, 'CSV elemzése…');
+            ingestCsvText(text, file);
+        });
+    }
+
+    function tryRestoreCsvFromCache() {
+        cacheCsvLoad().then(function(row) {
+            if (!row || !row.text) return;
+            beginCsvLoadFromText(row.name || 'vonal_main_data.csv (mentve)', row.text, null);
+        });
+    }
+
+    function isNewCsvFormat(rows) {
+        if (!rows.length) return false;
+        const keys = Object.keys(rows[0]);
+        return keys.includes('vonal_szam') || keys.includes('allomas_nev');
+    }
+
+    function setLoading(visible, pct, text) {
+        const el = document.getElementById('loadingOverlay');
+        el.classList.toggle('visible', visible);
+        if (pct != null) document.getElementById('loadingBarFill').style.width = pct + '%';
+        if (text) document.getElementById('loadingText').textContent = text;
+    }
+
+    function finishCsvLoad() {
+        setLoading(true, 92, 'Térkép előkészítése…');
+        buildMapLayers(() => {
+            setLoading(false);
+            updateCsvLoadStatus('✓ ' + (loadedCsvName || 'CSV') + ' · ' + linesData.length + ' vonal', 'loaded');
+            setTimeout(function() {
+                try {
+                    generateChartData();
+                    rebuildPoliticalKmStats();
+                    scheduleUpdateMap(true);
+                    if (loadedCsvName && lastLoadedCsvText) {
+                        cacheCsvSave(loadedCsvName, lastLoadedCsvText);
+                    }
+                } catch (err) {
+                    console.error('Betöltés utáni feldolgozás hiba:', err);
+                    scheduleUpdateMap(true);
+                }
+            }, 0);
+        });
+    }
+
+    function clearMapLayers() {
+        lineLayerGroup.clearLayers();
+        stationLayerGroup.clearLayers();
+        segmentLayers = [];
+        stationLayers = [];
+        mapLayersBuilt = false;
+    }
+
+    function isSegmentOmitted(meta, currentTotalMonths) {
+        const line = meta.line;
+        if (meta.isBridge) {
+            return !isIsolatedClosedOnLine(line, meta.skipIndex, currentTotalMonths);
+        }
+        return shouldOmitSegmentAtIsolatedClosed(line, meta.segIndex, currentTotalMonths);
+    }
+
+    function isSegmentFutureAtTime(meta, currentTotalMonths) {
+        if (meta.maxOpen !== Infinity && currentTotalMonths < meta.maxOpen) return true;
+        if (meta.maxBuild !== Infinity && currentTotalMonths < meta.maxBuild) return true;
+        return false;
+    }
+
+    function getSegmentStatus(meta, currentTotalMonths) {
+        const line = meta.line;
+        if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
+        if (meta.isBridge) {
+            if (isStationClosedForLine(meta.s1, line, currentTotalMonths)
+                || isStationClosedForLine(meta.s2, line, currentTotalMonths)) return 'closed';
+        } else if (isSegmentClosedOnLine(line, meta.segIndex, currentTotalMonths)) {
+            return 'closed';
+        }
+        if (currentTotalMonths >= meta.maxOpen) return 'open';
+        if (meta.maxBuild !== Infinity && currentTotalMonths >= meta.maxBuild) {
+            if (meta.maxOpen === Infinity || currentTotalMonths < meta.maxOpen) return 'building';
+        }
+        return 'none';
+    }
+
+    /** Kijelölt vonal: még nem látható időben lévő szakasz szürke előnézetként. */
+    function getSegmentRenderStatus(meta, currentTotalMonths) {
+        if (isAnyPoliticalFilterActive()) {
+            if (!isLineAffectedByPoliticalFilter(meta.line)) return 'none';
+            if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
+            if (segmentCloseMatchesPolitical(meta)) return 'political-closed';
+            if (segmentElectrifyMatchesPolitical(meta)) return 'political-electrified';
+            if (segmentTrackOpenMatchesPolitical(meta)) return 'political-open';
+            return 'political-dim';
+        }
+        const status = getSegmentStatus(meta, currentTotalMonths);
+        if (status === 'closed' && !mapDisplayFilters.discontinuedStations.show) return 'none';
+        if (status !== 'none') return status;
+        if (!isLineHighlighted(meta.line.name)) return 'none';
+        if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
+        if (!isSegmentFutureAtTime(meta, currentTotalMonths)) return 'none';
+        return 'future';
+    }
+
+    function buildSegmentMeta(line, segIndex, s1, s2, extra) {
+        let maxBuild = Math.max(getAbsoluteMonths(s1.buildStart), getAbsoluteMonths(s2.buildStart));
+        const maxOpen = Math.max(getAbsoluteMonths(s1.openDate), getAbsoluteMonths(s2.openDate));
+        const maxEl = Math.max(getAbsoluteMonths(s1.electrifyDate), getAbsoluteMonths(s2.electrifyDate));
+        if (maxBuild === Infinity && maxOpen !== Infinity) maxBuild = maxOpen - 12;
+        return Object.assign({
+            line, segIndex, s1, s2,
+            maxBuild, maxOpen, maxEl,
+            dist: getDistance(s1.coords[0], s1.coords[1], s2.coords[0], s2.coords[1]),
+            segId: [s1.name, s2.name].sort().join('|'),
+            coords: [s1.coords, s2.coords]
+        }, extra || {});
+    }
+
+    function pushSegmentLayerFromMeta(meta) {
+        const baseLine = L.polyline(meta.coords, {
+            color: '#2ED573', weight: LINE_WEIGHT_NORMAL, opacity: 0.9, interactive: true,
+            lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE
+        });
+        segmentLayers.push({ meta, baseLine, overlay: null, visible: false, overlayVisible: false, lastStatus: null });
+    }
+
+    function ensureSegmentOverlay(layer) {
+        if (!layer.overlay) {
+            layer.overlay = L.polyline(layer.meta.coords, {
+                color: '#111', weight: LINE_WEIGHT_ELECTRIFIED_DASH, dashArray: '6, 7',
+                lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE,
+                opacity: 0.95, interactive: false
+            });
+        }
+        return layer.overlay;
+    }
+
+    /** Egy vonal szakasz-meta listája (Leaflet nélkül). */
+    function collectSegmentMetasForLine(line) {
+        const metas = [];
+        const n = line.stations.length;
+        for (let i = 0; i < n - 1; i++) {
+            const s1 = line.stations[i];
+            const s2 = line.stations[i + 1];
+            if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) continue;
+            metas.push(buildSegmentMeta(line, i, s1, s2));
+        }
+        if (n >= 3) {
+            for (let i = 1; i < n - 1; i++) {
+                if (!stationHasClosureOnLine(line.stations[i], line)) continue;
+                const s1 = line.stations[i - 1];
+                const s2 = line.stations[i + 1];
+                if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) continue;
+                metas.push(buildSegmentMeta(line, i - 1, s1, s2, {
+                    isBridge: true,
+                    skipIndex: i,
+                    segId: ['bridge', line.key, s1.name, s2.name].join('|')
+                }));
+            }
+        }
+        return metas;
+    }
+
+    function buildMapLayers(onDone) {
+        clearMapLayers();
+        const SEG_LAYER_CHUNK = 350;
+        const ST_CHUNK = 1500;
+        const pendingMetas = [];
+        for (let li = 0; li < linesData.length; li++) {
+            pendingMetas.push(...collectSegmentMetasForLine(linesData[li]));
+        }
+        let metaIdx = 0;
+        const stationEntries = Array.from(stationsMap.values());
+        let stIdx = 0;
+
+        function buildSegmentChunk() {
+            const end = Math.min(metaIdx + SEG_LAYER_CHUNK, pendingMetas.length);
+            for (; metaIdx < end; metaIdx++) {
+                pushSegmentLayerFromMeta(pendingMetas[metaIdx]);
+            }
+            const pct = pendingMetas.length
+                ? 92 + Math.min(6, Math.round((metaIdx / pendingMetas.length) * 6))
+                : 98;
+            setLoading(true, pct, `Szakaszok: ${metaIdx.toLocaleString('hu-HU')} / ${pendingMetas.length.toLocaleString('hu-HU')}…`);
+            if (metaIdx < pendingMetas.length) {
+                setTimeout(buildSegmentChunk, 0);
+            } else {
+                buildStationChunk();
+            }
+        }
+
+        function buildStationChunk() {
+            const end = Math.min(stIdx + ST_CHUNK, stationEntries.length);
+            for (; stIdx < end; stIdx++) {
+                const station = stationEntries[stIdx];
+                if (!hasValidCoords(station.coords)) continue;
+                const marker = L.marker(station.coords, {
+                    icon: makeStationIcon('marker-orange', !!station.coordsInterpolated),
+                    zIndexOffset: 1000
+                });
+                bindStationTooltip(marker, station);
+                stationLayers.push({
+                    station, marker, visible: false,
+                    lastInnerClass: 'marker-orange',
+                    lastSquare: !!station.coordsInterpolated
+                });
+            }
+            setLoading(true, 98, `Állomások: ${stIdx.toLocaleString('hu-HU')} / ${stationEntries.length.toLocaleString('hu-HU')}…`);
+            if (stIdx < stationEntries.length) {
+                setTimeout(buildStationChunk, 0);
+            } else {
+                mapLayersBuilt = true;
+                if (onDone) onDone();
+            }
+        }
+
+        if (!linesData.length && !stationEntries.length) {
+            mapLayersBuilt = true;
+            if (onDone) onDone();
+            return;
+        }
+        buildSegmentChunk();
+    }
+
+    function getStationStatus(station, currentTotalMonths) {
+        let hasActiveCrossing = false;
+        if (station.perLine) {
+            for (const [lineKey, entry] of station.perLine) {
+                if (isStationClosedOnLineEntry(entry, currentTotalMonths) &&
+                    stationHasActiveCrossingLine(station.name, lineKey, currentTotalMonths)) {
+                    hasActiveCrossing = true;
+                    break;
+                }
+            }
+        }
+        if (hasActiveCrossing) {
+            return { status: 'open' };
+        }
+
+        let anyClosed = false, anyOpen = false, anyBuilding = false;
+
+        if (station.perLine) {
+            station.perLine.forEach((entry, lineKey) => {
+                if (getEntryClosureIntervals(entry).length && isStationClosedOnLineEntry(entry, currentTotalMonths) &&
+                    !stationHasActiveCrossingLine(station.name, lineKey, currentTotalMonths)) {
+                    anyClosed = true;
+                } else if (isStationBuildingOnLineEntry(entry, currentTotalMonths)
+                    || isStationBuildingOnLineSummary(station.name, lineKey, currentTotalMonths)) {
+                    anyBuilding = true;
+                } else if (isStationOpenOnLineEntry(entry, currentTotalMonths)) {
+                    anyOpen = true;
+                }
+            });
+        }
+
+        let status = 'none';
+        if (anyOpen) status = 'open';
+        else if (anyClosed) status = 'closed';
+        else if (anyBuilding) status = 'building';
+
+        /* Piros szakaszon, de saját bezárási mező nélkül: ne maradjon zöld (anyOpen). */
+        if (status === 'open' && stationOnClosedLineAtTime(station, currentTotalMonths, false)) {
+            status = 'closed';
+        }
+        return { status };
+    }
+
+    function applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight) {
+        const rose = isSelected || isFilterHighlight;
+        let baseColor;
+        let opacity = rose ? 1 : 0.9;
+        let dashArray = null;
+        let weight = LINE_WEIGHT_NORMAL;
+        const showElectrifiedStyle = isElectrified && segStatus === 'open';
+
+        if (segStatus === 'political-closed') {
+            baseColor = '#ff4757';
+            opacity = 0.95;
+            weight = 5;
+        } else if (segStatus === 'political-open') {
+            baseColor = '#2ED573';
+            opacity = 0.95;
+            weight = 5;
+        } else if (segStatus === 'political-electrified') {
+            baseColor = '#2ED573';
+            opacity = 0.95;
+            weight = LINE_WEIGHT_ELECTRIFIED;
+        } else if (segStatus === 'political-dim') {
+            baseColor = '#6b6b6b';
+            opacity = 0.4;
+        } else if (segStatus === 'future') {
+            baseColor = '#7a7a7a';
+            opacity = 0.55;
+            dashArray = '8, 10';
+        } else if (segStatus === 'closed') {
+            baseColor = rose ? '#e84393' : '#ff4757';
+        } else if (segStatus === 'building') {
+            baseColor = rose ? '#e84393' : '#FFA502';
+        } else {
+            baseColor = rose ? '#e84393' : '#2ED573';
+            if (showElectrifiedStyle) weight = LINE_WEIGHT_ELECTRIFIED;
+        }
+
+        const dashClass = segStatus === 'building' ? 'animated-dash' : '';
+        layer.baseLine.setStyle({
+            color: baseColor, weight, opacity,
+            dashArray: dashArray || undefined,
+            lineCap: LINE_CAP_STYLE,
+            lineJoin: LINE_JOIN_STYLE,
+            className: dashClass
+        });
+        if (layer.overlayVisible) {
+            layer.overlay.setStyle({
+                color: '#111',
+                weight: LINE_WEIGHT_ELECTRIFIED_DASH,
+                opacity: 0.95,
+                dashArray: '6, 7',
+                lineCap: LINE_CAP_STYLE,
+                lineJoin: LINE_JOIN_STYLE
+            });
+        }
+    }
+
+    function setSegmentOnMap(layer, onMap) {
+        if (onMap && !layer.visible) {
+            lineLayerGroup.addLayer(layer.baseLine);
+            layer.visible = true;
+        } else if (!onMap && layer.visible) {
+            lineLayerGroup.removeLayer(layer.baseLine);
+            layer.visible = false;
+        }
+    }
+
+    function setElectrifiedDashOnMap(layer, onMap) {
+        if (onMap && !layer.overlayVisible) {
+            lineLayerGroup.addLayer(ensureSegmentOverlay(layer));
+            layer.overlayVisible = true;
+        } else if (!onMap && layer.overlayVisible) {
+            lineLayerGroup.removeLayer(layer.overlay);
+            layer.overlayVisible = false;
+        }
+    }
+
+    function updateSegmentTooltip(layer, segStatus, currentTotalMonths) {
+        const selKey = (selectedLineName || '') + '|' + (selectedStationName || '');
+        if (layer.lastStatus === segStatus && layer.lastTooltipSel === selKey) return;
+        layer.lastStatus = segStatus;
+        layer.lastTooltipSel = selKey;
+        const line = layer.meta.line;
+        const meta = layer.meta;
+        if (segStatus === 'building') {
+            const buildSpan = `${formatDate(line.summary.bObj)} - ${formatDate(line.summary.oObj)}`;
+            layer.baseLine.bindTooltip(`Épül: ${line.name}<br>${buildSpan}`, { sticky: true, className: 'line-building-tooltip' });
+        } else if (segStatus === 'closed') {
+            const n = line.stations.length;
+            let closedSt = meta.s1;
+            if (meta.segIndex + 1 === n - 1 && isStationClosedForLine(meta.s2, line, currentTotalMonths)) {
+                closedSt = meta.s2;
+            } else if (isStationClosedForLine(meta.s1, line, currentTotalMonths)) {
+                closedSt = meta.s1;
+            } else if (isStationClosedForLine(meta.s2, line, currentTotalMonths)) {
+                closedSt = meta.s2;
+            }
+            const closeSpan = formatStationClosureOnLine(closedSt, line, formatDate);
+            layer.baseLine.bindTooltip(
+                `Bezárt szakasz (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>${closedSt.name}: ${closeSpan}`,
+                { sticky: true, className: 'line-closed-tooltip' }
+            );
+        } else if (segStatus === 'political-closed') {
+            const closedSt = resolveClosedStationForSegmentMeta(meta, currentTotalMonths);
+            const closeSpan = formatStationClosureOnLine(closedSt, line, formatDate);
+            const closeM = getSegmentCloseMonths(meta);
+            const periodLabel = formatPoliticalPeriodLabelsForMonth(closeM);
+            const detail = closeSpan
+                ? `${closedSt.name}: ${closeSpan}${periodLabel ? '<br>Szűrő időszak: ' + periodLabel : ''}`
+                : (periodLabel ? 'Szűrő időszak: ' + periodLabel : '');
+            layer.baseLine.bindTooltip(
+                `Bezárás (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>${detail}`,
+                { sticky: true, className: 'line-closed-tooltip' }
+            );
+        } else if (segStatus === 'political-open') {
+            const openM = getSegmentTrackOpenMonths(meta);
+            const periodLabel = formatPoliticalPeriodLabelsForMonth(openM);
+            const openSpan = [formatDate(meta.s1.openDate), formatDate(meta.s2.openDate)]
+                .filter(d => d && d !== 'Ismeretlen')
+                .filter((d, i, arr) => arr.indexOf(d) === i)
+                .join('; ');
+            layer.baseLine.bindTooltip(
+                `Pálya megnyitás (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>` +
+                (openSpan ? `${openSpan}<br>` : '') +
+                (periodLabel ? `Szűrő időszak: ${periodLabel}` : ''),
+                { sticky: true, className: 'line-building-tooltip' }
+            );
+        } else if (segStatus === 'political-electrified') {
+            const elecM = getSegmentElectrifyMonths(meta);
+            const periodLabel = formatPoliticalPeriodLabelsForMonth(elecM);
+            const elecSpan = [formatDate(meta.s1.electrifyDate), formatDate(meta.s2.electrifyDate)]
+                .filter(d => d && d !== 'Ismeretlen')
+                .filter((d, i, arr) => arr.indexOf(d) === i)
+                .join('; ');
+            layer.baseLine.bindTooltip(
+                `Villamosítás (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>` +
+                (elecSpan ? `${elecSpan}<br>` : '') +
+                (periodLabel ? `Szűrő időszak: ${periodLabel}` : ''),
+                { sticky: true, className: 'line-building-tooltip' }
+            );
+        } else if (segStatus === 'future') {
+            const openM = meta.maxOpen;
+            const buildM = meta.maxBuild;
+            let when = '';
+            if (buildM !== Infinity && currentTotalMonths < buildM) {
+                const d = meta.s1.buildStart || meta.s2.buildStart;
+                when = d ? `Építés: ${formatDate(d)}` : 'Későbbi építés';
+            } else if (openM !== Infinity) {
+                const d = meta.s1.openDate || meta.s2.openDate;
+                when = d ? `Megnyitás: ${formatDate(d)}` : 'Későbbi megnyitás';
+            }
+            layer.baseLine.bindTooltip(
+                `Még nem látható (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>${when}`,
+                { sticky: true, className: 'station-tooltip' }
+            );
+        } else {
+            layer.baseLine.unbindTooltip();
+        }
+    }
+
+    function updateMapVisuals(currentTotalMonths) {
+        if (!mapLayersBuilt) return;
+
+        let globalTotalKm = 0;
+        let globalElectrifiedKm = 0;
+        const countedSegments = new Set();
+        const showStations = map.getZoom() >= 9;
+        const politicalView = isAnyPoliticalFilterActive();
+
+        linesData.forEach(line => {
+            line.currentKm = 0;
+            line.isCurrentlyElectrified = false;
+        });
+
+        for (let li = 0; li < segmentLayers.length; li++) {
+            const layer = segmentLayers[li];
+            const meta = layer.meta;
+            const line = meta.line;
+            const segStatus = getSegmentRenderStatus(meta, currentTotalMonths);
+
+            if (segStatus === 'none') {
+                setSegmentOnMap(layer, false);
+                setElectrifiedDashOnMap(layer, false);
+                layer.lastStatus = null;
+                continue;
+            }
+
+            const isElectrified = segStatus === 'open' && currentTotalMonths >= meta.maxEl;
+            const isSelected = isLineHighlighted(line.name);
+            const isFilterHighlight = isClosedSegmentFilterHighlight(meta, currentTotalMonths);
+            setSegmentOnMap(layer, true);
+            updateSegmentTooltip(layer, segStatus, currentTotalMonths);
+            applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight);
+
+            if (segStatus === 'open' && !politicalView) {
+                line.currentKm += meta.dist;
+                if (!countedSegments.has(meta.segId)) {
+                    globalTotalKm += meta.dist;
+                    if (isElectrified) globalElectrifiedKm += meta.dist;
+                    countedSegments.add(meta.segId);
+                }
+                if (isElectrified) line.isCurrentlyElectrified = true;
+            }
+            const showPoliticalElecDash = segStatus === 'political-electrified';
+            setElectrifiedDashOnMap(layer, showPoliticalElecDash || (isElectrified && !politicalView));
+        }
+
+        updateStatsDisplayLabels(politicalView);
+        if (politicalView) {
+            let openedKm = 0;
+            let closedKm = 0;
+            let elecKm = 0;
+            const openedSegs = new Set();
+            const closedSegs = new Set();
+            const elecSegs = new Set();
+            for (let li = 0; li < segmentLayers.length; li++) {
+                const meta = segmentLayers[li].meta;
+                if (segmentTrackOpenMatchesPolitical(meta) && !openedSegs.has(meta.segId)) {
+                    openedSegs.add(meta.segId);
+                    openedKm += meta.dist;
+                }
+                if (segmentCloseMatchesPolitical(meta) && !closedSegs.has(meta.segId)) {
+                    closedSegs.add(meta.segId);
+                    closedKm += meta.dist;
+                }
+                if (segmentElectrifyMatchesPolitical(meta) && !elecSegs.has(meta.segId)) {
+                    elecSegs.add(meta.segId);
+                    elecKm += meta.dist;
+                }
+            }
+            document.getElementById('totalKm').innerText = Math.round(openedKm);
+            document.getElementById('elecKm').innerText = Math.round(elecKm);
+            const closedKmEl = document.getElementById('closedKm');
+            if (closedKmEl) closedKmEl.innerText = Math.round(closedKm);
+        } else {
+            document.getElementById('totalKm').innerText = Math.round(globalTotalKm);
+            document.getElementById('elecKm').innerText = Math.round(globalElectrifiedKm);
+        }
+
+        if (showStations) {
+            for (let si = 0; si < stationLayers.length; si++) {
+                const sl = stationLayers[si];
+                const neverExisted = stationHasNeverExistedType(sl.station);
+                const megszuntTyped = isMegszuntTypedStation(sl.station);
+                const { status } = getStationStatus(sl.station, currentTotalMonths);
+                if (status === 'none' || !shouldShowStationOnMap(sl.station, currentTotalMonths)) {
+                    if (sl.visible) {
+                        stationLayerGroup.removeLayer(sl.marker);
+                        sl.visible = false;
+                    }
+                    continue;
+                }
+                const isFilterHighlight = isStationFilterHighlight(sl.station, currentTotalMonths);
+                const isSelected = isStationHighlighted(sl.station) || isFilterHighlight;
+                let innerClass = 'marker-orange';
+                if (politicalView) {
+                    if (!stationOnPoliticallyAffectedLine(sl.station)) {
+                        if (sl.visible) {
+                            stationLayerGroup.removeLayer(sl.marker);
+                            sl.visible = false;
+                        }
+                        continue;
+                    }
+                    if (stationCloseMatchesActiveFilters(sl.station)) {
+                        innerClass = 'marker-red';
+                    } else if (stationElectrifyMatchesActiveFilters(sl.station)) {
+                        innerClass = 'marker-electric';
+                    } else if (stationOnlyOpenMatchesActiveFilters(sl.station)) {
+                        innerClass = 'marker-station-open';
+                    } else if (stationTrackOpenMatchesActiveFilters(sl.station)) {
+                        innerClass = 'marker-green';
+                    } else {
+                        innerClass = 'marker-gray';
+                    }
+                } else if (isSelected || isFilterHighlight) {
+                    innerClass = 'marker-selected';
+                } else if (neverExisted) {
+                    innerClass = 'marker-never-existed';
+                } else if (status === 'closed') {
+                    innerClass = 'marker-red';
+                } else if (megszuntTyped) {
+                    innerClass = 'marker-megszunt-open';
+                } else if (status === 'building') {
+                    innerClass = 'marker-orange';
+                } else if (stationHasRegiLabel(sl.station)) {
+                    innerClass = 'marker-gray';
+                } else if (status === 'open') {
+                    innerClass = 'marker-green';
+                }
+
+                const useSquare = !!sl.station.coordsInterpolated;
+                if (sl.lastInnerClass !== innerClass || sl.lastSquare !== useSquare) {
+                    sl.marker.setIcon(makeStationIcon(innerClass, useSquare));
+                    sl.lastInnerClass = innerClass;
+                    sl.lastSquare = useSquare;
+                }
+                sl.marker.setZIndexOffset(isSelected ? 2000 : 1000);
+
+                if (!sl.visible) {
+                    stationLayerGroup.addLayer(sl.marker);
+                    sl.visible = true;
+                }
+            }
+        } else {
+            for (let si = 0; si < stationLayers.length; si++) {
+                const sl = stationLayers[si];
+                if (sl.visible) {
+                    stationLayerGroup.removeLayer(sl.marker);
+                    sl.visible = false;
+                }
+            }
+        }
+    }
+
+    function scheduleUpdateMap(fullUpdate) {
+        if (fullUpdate) updatePendingFull = true;
+        if (updateRafId != null) return;
+        updateRafId = requestAnimationFrame(() => {
+            updateRafId = null;
+            const full = updatePendingFull;
+            updatePendingFull = false;
+            updateMap(full);
+        });
+    }
+
+    function loadNewFormatCsv(rows) {
+        stationsMap.clear();
+        linesData = [];
+        linesByKey.clear();
+        const lineGroups = new Map();
+        const total = rows.length;
+        const CHUNK = 2500;
+        let index = 0;
+
+        function processRow(row) {
+            const name = (row.allomas_nev ?? row['allomas_nev'] ?? row['Allomas Neve'] ?? '').trim();
+            if (!name) return;
+            const coords = parseCoordsFromRow(row);
+
+            const lineKey = String(row.vonal_szam ?? row['vonal_szam'] ?? formatLineNameFromRow(row)).trim();
+            const lineName = formatLineNameFromRow(row);
+
+            const sOpen = parseCustomDateExt(row.allomas_nyitas ?? row['allomas_nyitas'] ?? row['Megnyitas Eve']);
+            const lBuild = parseCustomDateExt(row.vonal_epites ?? row['vonal_epites'] ?? row['Vonal epitese']);
+            let lOpen = parseCustomDateExt(row.vonal_nyitas ?? row['vonal_nyitas'] ?? row['Vonal megnyitasa']);
+            if (!lOpen) lOpen = sOpen;
+            const stationClosure = parseStationClosureFromRow(row);
+            const lElectrify = stationClosure.electrifyDate;
+            const lClose = stationClosure.closeDate;
+            const lReopen = stationClosure.reopenDate;
+            const lClosures = stationClosure.closures;
+
+            if (!lineGroups.has(lineKey)) {
+                lineGroups.set(lineKey, {
+                    key: lineKey,
+                    name: lineName,
+                    stations: [],
+                    summary: { minB: Infinity, maxO: -Infinity, bObj: null, oObj: null, bounds: L.latLngBounds() },
+                    currentKm: 0,
+                    isCurrentlyElectrified: false
+                });
+            }
+
+            const line = lineGroups.get(lineKey);
+
+            if (coords) line.summary.bounds.extend(coords);
+
+            let sBuildMonths = getAbsoluteMonths(lBuild);
+            let sOpenMonths = getAbsoluteMonths(lOpen);
+            if (sBuildMonths === Infinity && sOpenMonths !== Infinity) sBuildMonths = sOpenMonths - 12;
+
+            if (sBuildMonths < line.summary.minB) {
+                line.summary.minB = sBuildMonths;
+                line.summary.bObj = lBuild || { year: Math.floor(sBuildMonths / 12), month: sBuildMonths % 12 || 12 };
+            }
+            if (sOpenMonths !== Infinity && sOpenMonths > line.summary.maxO) {
+                line.summary.maxO = sOpenMonths;
+                line.summary.oObj = lOpen;
+            }
+
+            line.stations.push({
+                name, coords: coords || null, coordsInterpolated: false,
+                buildStart: lBuild, openDate: lOpen, electrifyDate: lElectrify,
+                closeDate: lClose, reopenDate: lReopen, closures: lClosures,
+                stationOpen: sOpen,
+                megjegyzes: stationClosure.megjegyzes,
+                altNames: stationClosure.altNames,
+                tipus: stationClosure.tipus
+            });
+
+            const perLineEntry = {
+                lineName, lineBuild: lBuild, lineOpen: lOpen, stationOpen: sOpen,
+                closeDate: lClose, reopenDate: lReopen, closures: lClosures,
+                electrifyDate: lElectrify,
+                megjegyzes: stationClosure.megjegyzes,
+                altNames: stationClosure.altNames,
+                tipus: stationClosure.tipus
+            };
+
+            if (stationsMap.has(name)) {
+                const existing = stationsMap.get(name);
+                if (coords && !hasValidCoords(existing.coords)) {
+                    existing.coords = coords;
+                    existing.coordsInterpolated = false;
+                }
+                existing.stationOpen = getEarliestDate(existing.stationOpen, sOpen);
+                existing.lineBuild = getEarliestDate(existing.lineBuild, lBuild);
+                existing.lineOpen = getEarliestDate(existing.lineOpen, lOpen);
+                existing.lineNames.add(lineName);
+                if (stationClosure.megjegyzes && !existing.megjegyzes) existing.megjegyzes = stationClosure.megjegyzes;
+                else if (stationClosure.megjegyzes && existing.megjegyzes !== stationClosure.megjegyzes) {
+                    existing.megjegyzes = mergeNoteFieldText(existing.megjegyzes, stationClosure.megjegyzes);
+                }
+                if (stationClosure.altNames && !existing.altNames) existing.altNames = stationClosure.altNames;
+                else if (stationClosure.altNames && existing.altNames !== stationClosure.altNames) {
+                    existing.altNames = mergeNoteFieldText(existing.altNames, stationClosure.altNames);
+                }
+                if (stationClosure.tipus && !existing.tipus) existing.tipus = stationClosure.tipus;
+                else if (stationClosure.tipus && existing.tipus !== stationClosure.tipus) {
+                    existing.tipus = mergeNoteFieldText(existing.tipus, stationClosure.tipus);
+                }
+                if (existing.perLine.has(lineKey)) {
+                    const prev = existing.perLine.get(lineKey);
+                    existing.perLine.set(lineKey, {
+                        lineName: prev.lineName || lineName,
+                        stationOpen: getEarliestDate(prev.stationOpen, sOpen),
+                        lineBuild: getEarliestDate(prev.lineBuild, lBuild),
+                        lineOpen: getEarliestDate(prev.lineOpen, lOpen),
+                        closeDate: lClose || prev.closeDate,
+                        reopenDate: lClose ? lReopen : prev.reopenDate,
+                        closures: (lClosures && lClosures.length) ? lClosures : prev.closures,
+                        electrifyDate: lElectrify || prev.electrifyDate,
+                        megjegyzes: prev.megjegyzes || stationClosure.megjegyzes,
+                        altNames: prev.altNames || stationClosure.altNames,
+                        tipus: prev.tipus || stationClosure.tipus
+                    });
+                } else {
+                    existing.perLine.set(lineKey, perLineEntry);
+                }
+            } else {
+                stationsMap.set(name, {
+                    name, coords: coords || null, coordsInterpolated: false,
+                    stationOpen: sOpen, lineBuild: lBuild, lineOpen: lOpen,
+                    lineNames: new Set([lineName]),
+                    megjegyzes: stationClosure.megjegyzes || '',
+                    altNames: stationClosure.altNames || '',
+                    tipus: stationClosure.tipus || '',
+                    perLine: new Map([[lineKey, perLineEntry]])
+                });
+            }
+        }
+
+        function finalizeLines() {
+            lineGroups.forEach(line => {
+                if (line.summary.maxO === -Infinity && line.stations.length) {
+                    line.stations.forEach(s => {
+                        const d = s.stationOpen || s.openDate;
+                        const m = getAbsoluteMonths(d);
+                        if (m !== Infinity && m > line.summary.maxO) {
+                            line.summary.maxO = m;
+                            line.summary.oObj = d;
+                        }
+                    });
+                }
+                if (line.summary.minB === Infinity && line.summary.maxO !== -Infinity) {
+                    line.summary.minB = line.summary.maxO - 12;
+                    line.summary.bObj = { year: Math.floor(line.summary.minB / 12), month: line.summary.minB % 12 || 12 };
+                }
+            });
+            linesByKey.clear();
+            lineGroups.forEach(line => {
+                if (line.stations.length >= 1) {
+                    alignStationsToLineNameOrder(line);
+                    interpolateMissingCoordsOnLine(line);
+                    linesData.push(line);
+                    linesByKey.set(line.key, line);
+                }
+            });
+            syncStationsMapCoordsFromLines();
+            finishCsvLoad();
+        }
+
+        function processChunk() {
+            const end = Math.min(index + CHUNK, total);
+            for (; index < end; index++) processRow(rows[index]);
+            const pct = total ? Math.round((index / total) * 90) : 90;
+            setLoading(true, pct, `CSV feldolgozása… ${index.toLocaleString('hu-HU')} / ${total.toLocaleString('hu-HU')}`);
+            if (index < total) {
+                setTimeout(processChunk, 0);
+            } else {
+                finalizeLines();
+            }
+        }
+
+        setLoading(true, 0, 'CSV feldolgozása…');
+        processChunk();
+    }
+
+    function loadLegacyCsvFile(file, lineName) {
+        Papa.parse(file, {
+            header: true, skipEmptyLines: true,
+            complete: function(results) {
+                let currentLineStations = [];
+                let minB = Infinity; let maxO = -Infinity;
+                let bObj = null; let oObj = null; let bounds = L.latLngBounds();
+                results.data.forEach(row => {
+                    let name = row['Allomas Neve']; if (!name) return; name = name.trim();
+                    const coords = parseCoordinates(row['Koordinata']);
+
+                    if (coords) bounds.extend(coords);
+
+                    let sOpen = parseCustomDateExt(row['Megnyitas Eve']);
+                    let lBuild = parseCustomDateExt(row['Vonal epitese']);
+                    let lOpen = parseCustomDateExt(row['Vonal megnyitasa']);
+                    const stationClosure = parseStationClosureFromRow({
+                        allomas_megjegyzes: '',
+                        allomas_nyitas: row['Megnyitas Eve'],
+                        allomas_villamositas: row['Vonal villamositasa'],
+                        vonal_bezaras_intervallum: row['Vonal bezarasa']
+                    });
+                    const lElectrify = stationClosure.electrifyDate;
+                    const lClose = stationClosure.closeDate;
+                    const lReopen = stationClosure.reopenDate;
+                    const lClosures = stationClosure.closures;
+
+                    let sBuildMonths = getAbsoluteMonths(lBuild);
+                    let sOpenMonths = getAbsoluteMonths(lOpen);
+                    if (sBuildMonths === Infinity && sOpenMonths !== Infinity) sBuildMonths = sOpenMonths - 12;
+
+                    if (sBuildMonths < minB) { minB = sBuildMonths; bObj = lBuild || {year: Math.floor(minB/12), month: minB%12 || 12}; }
+                    if (sOpenMonths !== Infinity && sOpenMonths > maxO) { maxO = sOpenMonths; oObj = lOpen; }
+
+                    const lineKey = lineName;
+                    currentLineStations.push({
+                        name, coords: coords || null, coordsInterpolated: false,
+                        buildStart: lBuild, openDate: lOpen,
+                        electrifyDate: lElectrify, closeDate: lClose, reopenDate: lReopen,
+                        closures: lClosures, stationOpen: sOpen, megjegyzes: stationClosure.megjegyzes
+                    });
+
+                    const perLineEntry = {
+                        lineName, lineBuild: lBuild, lineOpen: lOpen, stationOpen: sOpen,
+                        closeDate: lClose, reopenDate: lReopen, closures: lClosures,
+                        electrifyDate: lElectrify, megjegyzes: stationClosure.megjegyzes
+                    };
+
+                    if (stationsMap.has(name)) {
+                        let existing = stationsMap.get(name);
+                        if (coords && !hasValidCoords(existing.coords)) {
+                            existing.coords = coords;
+                            existing.coordsInterpolated = false;
+                        }
+                        existing.stationOpen = getEarliestDate(existing.stationOpen, sOpen);
+                        existing.lineBuild = getEarliestDate(existing.lineBuild, lBuild);
+                        existing.lineOpen = getEarliestDate(existing.lineOpen, lOpen);
+                        existing.lineNames.add(lineName);
+                        existing.perLine.set(lineKey, perLineEntry);
+                    } else {
+                        stationsMap.set(name, {
+                            name, coords: coords || null, coordsInterpolated: false,
+                            stationOpen: sOpen, lineBuild: lBuild, lineOpen: lOpen,
+                            lineNames: new Set([lineName]), megjegyzes: '',
+                            perLine: new Map([[lineKey, perLineEntry]])
+                        });
+                    }
+                });
+
+                const legacyLine = {
+                    key: lineName, name: lineName, stations: currentLineStations,
+                    summary: { minB, maxO, bObj, oObj, bounds },
+                    currentKm: 0, isCurrentlyElectrified: false
+                };
+                alignStationsToLineNameOrder(legacyLine);
+                interpolateMissingCoordsOnLine(legacyLine);
+                linesData.push(legacyLine);
+                linesByKey.set(legacyLine.key, legacyLine);
+                syncStationsMapCoordsFromLines();
+                finishCsvLoad();
+            }
+        });
+    }
+
+    document.getElementById('csvFileInput').addEventListener('change', function(e) {
+        const files = e.target.files;
+        if (!files.length) return;
+        beginCsvLoadFromFile(files[0]);
+    });
+
+    document.getElementById('politicalPanelBody').addEventListener('change', function(e) {
+        if (e.target && e.target.classList.contains('political-filter-cb')) {
+            onPoliticalFilterChange();
+        }
+    });
+
+    updatePoliticalFilterLabels();
+    if (location.hash === '#feltoltes') document.getElementById('csvLoadWrap').hidden = false;
+    if (typeof window.VASUT_CSV === 'string' && window.VASUT_CSV.length) {
+        beginCsvLoadFromText('Magyar vasúttörténeti adatbázis', window.VASUT_CSV, null);
+    } else {
+        tryRestoreCsvFromCache();
+    }
+
+    // --- GRAFIKON ADATOK GENERÁLÁSA (ÖSSZES) ---
+    function generateChartData() {
+        let yearlyStats = {};
+        let processedSegments = new Set();
+
+        linesData.forEach(line => {
+            for (let i = 0; i < line.stations.length - 1; i++) {
+                let s1 = line.stations[i]; let s2 = line.stations[i+1];
+                if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) continue;
+                let segId = [s1.name, s2.name].sort().join('|');
+
+                if (!processedSegments.has(segId)) {
+                    processedSegments.add(segId);
+                    let dist = getDistance(s1.coords[0], s1.coords[1], s2.coords[0], s2.coords[1]);
+
+                    // Épített (Megnyitás)
+                    let maxOpen = Math.max(getAbsoluteMonths(s1.openDate), getAbsoluteMonths(s2.openDate));
+                    if (maxOpen !== Infinity) {
+                        let yOpen = Math.floor(maxOpen / 12);
+                        if (!yearlyStats[yOpen]) yearlyStats[yOpen] = { built: 0, el: 0, closed: 0 };
+                        yearlyStats[yOpen].built += dist;
+                    }
+
+                    // Villamosítás
+                    let maxEl = Math.max(getAbsoluteMonths(s1.electrifyDate), getAbsoluteMonths(s2.electrifyDate));
+                    if (maxEl !== Infinity) {
+                        let yEl = Math.floor(maxEl / 12);
+                        if (!yearlyStats[yEl]) yearlyStats[yEl] = { built: 0, el: 0, closed: 0 };
+                        yearlyStats[yEl].el += dist;
+                    }
+
+                    // Bezárás
+                    let closeMonths = Math.min(getAbsoluteMonths(s1.closeDate), getAbsoluteMonths(s2.closeDate)); 
+                    if (closeMonths !== Infinity) {
+                        let yClose = Math.floor(closeMonths / 12);
+                        if (!yearlyStats[yClose]) yearlyStats[yClose] = { built: 0, el: 0, closed: 0 };
+                        yearlyStats[yClose].closed += dist;
+                    }
+                }
+            }
+        });
+
+        let years = Object.keys(yearlyStats).map(Number).sort((a,b)=>a-b);
+        fullChartData = { labels: [], built: [], electrified: [], closed: [] };
+
+        if (years.length > 0) {
+            let minY = years[0]; let maxY = years[years.length-1];
+            
+            // Feltöltjük az éveket és az értékeket, ahol nincs adat, ott 0
+            for(let y = minY; y <= maxY; y++) {
+                fullChartData.labels.push(y);
+                if(yearlyStats[y]) {
+                    fullChartData.built.push(yearlyStats[y].built.toFixed(1));
+                    fullChartData.electrified.push(yearlyStats[y].el.toFixed(1));
+                    fullChartData.closed.push(yearlyStats[y].closed.toFixed(1));
+                } else {
+                    fullChartData.built.push(0); fullChartData.electrified.push(0); fullChartData.closed.push(0);
+                }
+            }
+        }
+    }
+
+    // --- GRAFIKON ADATOK FRISSÍTÉSE A JELENLEGI ÉVIG ---
+    function updateChartsForCurrentYear(currentYear) {
+        if (!chartBuilt || !chartElectrified || !chartClosed) return;
+        if (!fullChartData.labels.length) return;
+
+        // Megkeressük, hol tartunk most
+        let sliceIndex = fullChartData.labels.findIndex(year => year > currentYear);
+        if (sliceIndex === -1) sliceIndex = fullChartData.labels.length; // Ha a csúszka végén vagyunk
+
+        // Levágjuk a tömböket a jelenlegi évig, és átadjuk a Chart.js-nek
+        chartBuilt.data.labels = fullChartData.labels.slice(0, sliceIndex);
+        chartBuilt.data.datasets[0].data = fullChartData.built.slice(0, sliceIndex);
+        chartBuilt.update('none');
+
+        chartElectrified.data.labels = fullChartData.labels.slice(0, sliceIndex);
+        chartElectrified.data.datasets[0].data = fullChartData.electrified.slice(0, sliceIndex);
+        chartElectrified.update('none');
+
+        chartClosed.data.labels = fullChartData.labels.slice(0, sliceIndex);
+        chartClosed.data.datasets[0].data = fullChartData.closed.slice(0, sliceIndex);
+        chartClosed.update('none');
+    }
+
+    function updateMap(fullUpdate) {
+        if (isPoliticalTimeLocked()) {
+            goToPresentTime();
+        }
+        const sliderVal = parseInt(slider.value, 10);
+        const currentDate = getMonthYearFromSliderValue(sliderVal);
+        const currentTotalMonths = getAbsoluteMonths(currentDate);
+        dateDisplay.innerText = formatSliderDateDisplay(currentDate);
+
+        updateMapVisuals(currentTotalMonths);
+
+        const now = performance.now();
+        const forceUi = fullUpdate === true;
+
+        if (forceUi || now - lastChartUpdateMs >= CHART_THROTTLE_MS) {
+            lastChartUpdateMs = now;
+            updateChartsForCurrentYear(currentDate.year);
+        }
+
+        if (forceUi || now - lastSidebarUpdateMs >= SIDEBAR_THROTTLE_MS) {
+            lastSidebarUpdateMs = now;
+            updateSidebar(currentTotalMonths);
+        }
+    }
+
+    function getLineSidebarMeta(l, currentTotalMonths) {
+        const hasOpenSegment = l.currentKm > 0;
+        let status;
+        if (hasOpenSegment) {
+            status = l.isCurrentlyElectrified ? 'electrified' : 'open';
+        } else if (currentTotalMonths >= l.summary.maxO) {
+            status = 'open';
+        } else {
+            status = 'building';
+        }
+        const statusText = status === 'building' ? 'Épül'
+            : status === 'closed' ? 'Bezárt'
+            : (status === 'electrified' ? 'Kész (Villamosított)' : 'Kész');
+        const statusColor = status === 'building' ? '#FFA502'
+            : status === 'closed' ? '#ff4757'
+            : '#2ED573';
+        let detailText = '';
+        if (status === 'closed') {
+            const closedSt = l.stations.find(s => getEntryClosureIntervals(s).length && isStationClosedOnLineEntry(s, currentTotalMonths));
+            detailText = closedSt
+                ? formatClosureIntervalsText(closedSt, formatDate)
+                : 'Részben bezárt';
+        } else if (status === 'building') {
+            detailText = `${formatDate(l.summary.bObj)} - ${formatDate(l.summary.oObj)}`;
+        } else {
+            detailText = `kb. ${Math.round(l.currentKm)} km aktív`;
+        }
+        return { status, statusText, statusColor, detailText };
+    }
+
+    function onSidebarLineClick(l, e, keepStationSelection) {
+        e.stopPropagation();
+        if (!keepStationSelection) {
+            selectedStationName = null;
+            selectedStationLines = null;
+            sidebarScrollToTop = false;
+        }
+        if (selectedLineName === l.name) {
+            selectedLineName = null;
+        } else {
+            selectedLineName = l.name;
+            if (l.summary.bounds.isValid()) {
+                map.fitBounds(l.summary.bounds, { padding: [50, 50], maxZoom: 10 });
+            }
+        }
+        scheduleUpdateMap(true);
+    }
+
+    function getLineSidebarMetaPolitical(l) {
+        let closedKm = 0;
+        let openedKm = 0;
+        let elecKm = 0;
+        let stationOnlyCount = 0;
+        const seenOpen = new Set();
+        const seenClosed = new Set();
+        const seenElec = new Set();
+        for (let i = 0; i < l.stations.length - 1; i++) {
+            const s1 = l.stations[i];
+            const s2 = l.stations[i + 1];
+            const meta = { line: l, s1, s2, segIndex: i, isBridge: false };
+            const segId = [s1.name, s2.name].sort().join('|');
+            const dist = getDistance(s1.coords[0], s1.coords[1], s2.coords[0], s2.coords[1]);
+            if (segmentTrackOpenMatchesPolitical(meta) && !seenOpen.has(segId)) {
+                seenOpen.add(segId);
+                openedKm += dist;
+            }
+            if (segmentCloseMatchesPolitical(meta) && !seenClosed.has(segId)) {
+                seenClosed.add(segId);
+                closedKm += dist;
+            }
+            if (segmentElectrifyMatchesPolitical(meta) && !seenElec.has(segId)) {
+                seenElec.add(segId);
+                elecKm += dist;
+            }
+        }
+        for (let i = 0; i < l.stations.length; i++) {
+            if (stationOnlyOpenMatchesActiveFilters(l.stations[i])) stationOnlyCount++;
+        }
+        const hasOpen = openedKm > 0 || stationOnlyCount > 0;
+        const hasElec = elecKm > 0;
+        let statusColor = '#888';
+        if (closedKm > 0) statusColor = '#ff4757';
+        else if (hasElec) statusColor = '#2ED573';
+        else if (hasOpen) statusColor = '#FFA502';
+        const stationPart = stationOnlyCount > 0 ? ` · ${stationOnlyCount} új áll.` : '';
+        return {
+            status: hasElec ? 'electrified' : (hasOpen ? 'open' : 'closed'),
+            statusText: 'Szűrő',
+            statusColor: statusColor,
+            detailText: `${Math.round(openedKm)} km pálya · ${Math.round(elecKm)} km vill.${stationPart} · ${Math.round(closedKm)} km zárva`
+        };
+    }
+
+    function appendLineBox(parent, l, currentTotalMonths, asTab) {
+        const meta = isAnyPoliticalFilterActive()
+            ? getLineSidebarMetaPolitical(l)
+            : getLineSidebarMeta(l, currentTotalMonths);
+        const isSelected = isLineHighlighted(l.name);
+        const el = document.createElement('div');
+        if (asTab) {
+            el.className = `line-tab ${isSelected ? 'selected' : ''}`;
+            el.dataset.lineName = l.name;
+            el.innerHTML = `<div class="line-tab-name">${escapeHtml(l.name)}</div>` +
+                `<div class="line-tab-meta"><span style="color:${meta.statusColor};font-weight:bold;">${meta.statusText}</span></div>`;
+            el.onclick = (e) => onSidebarLineClick(l, e, true);
+        } else {
+            el.className = `line-box ${meta.status} ${isSelected ? 'selected' : ''}`;
+            el.dataset.lineName = l.name;
+            el.innerHTML = `
+                <div style="font-weight:700; margin-bottom:4px; font-size:12px;">${escapeHtml(l.name)}</div>
+                <div style="font-size:10px; color:#aaa; display:flex; justify-content:space-between;">
+                    <span style="color:${meta.statusColor}; font-weight:bold;">${meta.statusText}</span>
+                    <span>${meta.detailText}</span>
+                </div>
+            `;
+            el.onclick = (e) => onSidebarLineClick(l, e, false);
+        }
+        parent.appendChild(el);
+        return el;
+    }
+
+    function updateSidebar(currentTotalMonths) {
+        let visibleLines = linesData.filter(l => currentTotalMonths >= l.summary.minB);
+
+        if (isAnyPoliticalFilterActive()) {
+            visibleLines = visibleLines.filter(l => lineHasPoliticalActivity(l));
+        }
+
+        if (sortMode === 'time') {
+            visibleLines.sort((a, b) => a.summary.minB - b.summary.minB);
+        } else {
+            visibleLines.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        }
+
+        const list = document.getElementById('lineList');
+        const frag = document.createDocumentFragment();
+        let scrollTarget = null;
+
+        if (selectedStationName && selectedStationLines && selectedStationLines.size) {
+            const pinned = document.createElement('div');
+            pinned.className = 'line-list-pinned';
+            pinned.id = 'lineListPinned';
+
+            const header = document.createElement('div');
+            header.className = 'station-pin-label';
+            header.textContent = selectedStationName;
+            pinned.appendChild(header);
+
+            const tabsRow = document.createElement('div');
+            tabsRow.className = 'line-tabs-row';
+
+            const pinnedLines = visibleLines
+                .filter(l => selectedStationLines.has(l.name))
+                .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+            pinnedLines.forEach(l => appendLineBox(tabsRow, l, currentTotalMonths, true));
+            pinned.appendChild(tabsRow);
+            frag.appendChild(pinned);
+            scrollTarget = pinned;
+        }
+
+        const mainLines = selectedStationLines
+            ? visibleLines.filter(l => !selectedStationLines.has(l.name))
+            : visibleLines;
+
+        mainLines.forEach(l => {
+            const box = appendLineBox(frag, l, currentTotalMonths, false);
+            if (!scrollTarget && selectedLineName === l.name) scrollTarget = box;
+        });
+
+        list.replaceChildren(frag);
+
+        requestAnimationFrame(() => {
+            if (sidebarScrollToTop) {
+                list.scrollTop = 0;
+                sidebarScrollToTop = false;
+            } else if (scrollTarget) {
+                scrollTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+        });
+    }
+
+    slider.addEventListener('input', () => {
+        if (isPoliticalTimeLocked()) {
+            goToPresentTime();
+            scheduleUpdateMap(true);
+            return;
+        }
+        scheduleUpdateMap(false);
+    });
+    slider.addEventListener('change', () => {
+        if (isPoliticalTimeLocked()) {
+            goToPresentTime();
+            scheduleUpdateMap(true);
+            return;
+        }
+        scheduleUpdateMap(true);
+    });
+    scheduleUpdateMap(true);
+</script>
+
+</body>
+</html>
