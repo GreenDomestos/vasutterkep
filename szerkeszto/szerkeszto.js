@@ -594,6 +594,23 @@ const IKON_ALLOMAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const IKON_SIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v20M16 2v20"/><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg>';
 
 let HIBAK = [];   // a vonalnézet hibái a jobb oldali sávhoz
+
+// Dátumszínezés a vonalon belül: az azonos dátumú szakaszok azonos árnyalatot kapnak,
+// a régebbi sötétebb, a frissebb világosabb. Építés: narancs, nyitás: zöld, villamosítás: kék.
+const SZIN_ARNYALAT = { epites_kezdete: 28, nyitas: 135, villamositas: 210 };
+let DATUMSZIN = {};
+function datumSzinek(szakaszok) {
+  DATUMSZIN = {};
+  for (const [mezo, hue] of Object.entries(SZIN_ARNYALAT)) {
+    const ertekek = [...new Set(szakaszok.map(s => (s[mezo] || '').trim()).filter(v => datumSzam(v.replace(/\?$/, ''))))]
+      .sort((a, b) => datumSzam(a.replace(/\?$/, '')) - datumSzam(b.replace(/\?$/, '')));
+    const n = ertekek.length;
+    DATUMSZIN[mezo] = new Map(ertekek.map((v, i) => {
+      const l = n === 1 ? 78 : 62 + Math.round(29 * i / (n - 1));    // 62% (legrégebbi) … 91% (legfrissebb)
+      return [v, 'hsl(' + hue + ' 65% ' + l + '%)'];
+    }));
+  }
+}
 function hibaFelvesz(cel, hol, szoveg, gombok = [], tovabbi = []) {
   const h = { cel, hol, szoveg, gombok, mind: [cel, ...tovabbi].filter(Boolean) };
   HIBAK.push(h);
@@ -614,6 +631,8 @@ function cella(tabla, sor, nev, hol, opciok = {}) {
   inp.title = (opciok.cim || CIMKE[nev] || nev) + ((ered && (ered[nev] || '') !== (sor[nev] || '')) ? ' · eredeti: ' + (ered[nev] || '(üres)') : '');
   if (ered && (ered[nev] || '') !== (sor[nev] || '')) inp.classList.add('valtozott');
   if (opciok.felulirt) inp.classList.add('felulirt');
+  const szin = tabla === 'szakaszok' && DATUMSZIN[nev]?.get((sor[nev] || '').trim());
+  if (szin) { inp.style.background = szin; inp.classList.add('szinezett'); }
   const formai = mezoHiba(tabla, nev, inp.value, sor);
   const tartalmi = !formai && adatGond(tabla, nev, inp.value, sor);
   // a végpont-eltérést a szakasz soránál egyszer jelezzük, a mező csak piros
@@ -670,6 +689,7 @@ function vonalNezet(vszam, fokuszKulcs) {
     el('label', {}, el('span', {}, 'Wikipédia vonalnév'), cella('vonalak', v, 'wikipedia_vonal_nev', vh)),
     el('p', { class: 'sugo2' }, 'A vonal építése és nyitása minden szakaszra átíródik, amelyiknek nincs saját értéke. A szakasznál eltérő érték kék szegéllyel jelzi a felülírást.')));
 
+  datumSzinek(T.szakaszok.filter(s => s.vonal_szam === vszam));
   const tabla = el('div', { class: 'vt', style: '--cols:' + oszlopSablon() });
   tabla.append(fejlecSor(tabla));
 

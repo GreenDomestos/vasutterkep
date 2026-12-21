@@ -150,3 +150,5 @@ dialog h3{margin-top:0}
 .idoszakablak .cim{font-weight:600;font-size:.85rem}
 .idoszaksor{display:grid;grid-template-columns:1fr 12px 1fr 28px;gap:4px;align-items:center}
 .idoszaksor input{padding:4px 6px;font-size:.85rem}
+input.szinezett{color:#1d2321;font-weight:500;border-color:rgba(0,0,0,.15)}
+input.szinezett.hibas{border-color:var(--err)!important;border-width:2px}
