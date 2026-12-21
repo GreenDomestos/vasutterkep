@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vasúttörténeti adatszerkesztő</title>
+<link rel="stylesheet" href="szerkeszto.css">
+</head>
+<body>
+<header>
+  <h1>Vasúttörténeti adatszerkesztő</h1>
+  <span class="szamlalo" id="szamlalo"></span>
+  <button id="nevGomb" title="Ki szerkeszt? A módosítási naplóba kerül.">Szerkesztő: <span id="szerkesztoNev"></span></button>
+  <button id="elvet">Elvetés</button>
+  <button id="letoltes" class="fo">Változások letöltése</button>
+</header>
+<main>
+  <nav>
+    <div id="fulek" style="display:contents"></div>
+    <div class="sugo">
+      A módosítások automatikusan megmaradnak ebben a böngészőben. Ha végeztél, a „Változások letöltése” gombbal mentsd le a táblákat, és küldd el őket.<br><br>
+      Dátum: <b>1884.07.15.</b>, ha nem ismert pontosan <b>1884.07.</b> vagy <b>1884</b>; bizonytalan: <b>1884?</b><br>Időszak: <b>1976.05.23. - 1980</b>, több időszak <b>|</b> jellel.<br><br>Egy szakaszt csak forrással lehet ellenőrzöttnek jelölni.
+    </div>
+  </nav>
+  <section id="lista">
+    <div class="kereso">
+      <input id="kereses" type="search" placeholder="Keresés: név, vonalszám, azonosító">
+      <button id="ujAllomasGomb" title="Új állomás felvétele">+ Állomás</button>
+    </div>
+    <div class="kereso" style="padding-top:0;border-bottom:none"><select id="szuro" hidden></select></div>
+    <ul id="listaElemek"></ul>
+  </section>
+  <section id="reszlet"><div class="ures">Betöltés…</div></section>
+</main>
+
+<dialog id="valasztoAblak">
+  <h3></h3>
+  <input type="search" placeholder="Állomás neve">
+  <ul style="list-style:none;padding:0;max-height:50vh;overflow:auto;cursor:pointer"></ul>
+  <form method="dialog" class="sor" style="justify-content:flex-end"><button>Mégse</button></form>
+</dialog>
+
+<dialog id="letoltoAblak">
+  <h3>Változások letöltése</h3>
+  <p>A módosított táblákat teljes egészében töltöd le. Ezeket kell kicserélni a GitHub-tároló <code>adatok/</code> mappájában (vagy elküldeni annak, aki ezt intézi). A napló azt mutatja, ki mit és mikor módosított.</p>
+  <div class="lista"></div>
+  <form method="dialog" class="sor" style="justify-content:flex-end;margin-top:16px">
+    <button type="button" class="naplobtn">Csak a napló</button>
+    <button type="button" class="mind fo">Mind letöltése</button>
+    <button>Bezárás</button>
+  </form>
+</dialog>
+<div class="toast" id="toast"></div>
+<script src="szerkeszto.js"></script>
+</body>
+</html>
