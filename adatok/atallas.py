@@ -114,7 +114,7 @@ def main():
     for uj, utana in (('koordinata_becsult', 'hosszusag'), ('uzemelteto', 'tipus'), ('bezarasok', 'allomas_epites'), ('forras', 'forras_link'),
                       ('ellenorzes_allapot', None), ('ellenorizte', None), ('modositva', None)):
         oszlop_be(fa, uj, utana)
-    for uj, utana in (('villamositas', 'nyitas'), ('bezarasok', 'villamositas'), ('elbontas', 'bezarasok'),
+    for uj, utana in (('villamositas', 'nyitas'), ('bezarasok', 'villamositas'), ('elbontas', 'bezarasok'), ('kulon_adat', 'elbontas'),
                       ('forras', 'megjegyzes'), ('ellenorzes_allapot', None), ('ellenorizte', None), ('modositva', None)):
         oszlop_be(fs, uj, utana)
     for fejlec, sorok in ((fa, allomasok), (fs, szakaszok)):
@@ -132,7 +132,7 @@ def main():
             a['megjegyzes'] = '; '.join(x for x in [a['megjegyzes'].strip(), f'nyitás: {m[2]}'] if x)
     tobb_villamositas = {}   # (vonal, állomás) → eredeti szöveg, ha a villamosítás közben megszűnt
     for r in va:
-        v = r['villamositas'].strip()
+        v = r.get('villamositas', '').strip()
         m = re.match(r'^(\d{4}\.\s*[a-záéíóöőúüű]+\s*\d{1,2})\.?\s*-\s*\d{4}', v, re.I)
         if m and datum(m[1]):
             tobb_villamositas[(r['vonal_szam'], r['allomas_id'])] = v
@@ -221,7 +221,7 @@ def main():
 
     parok = collections.defaultdict(set)
     for s in szakaszok:
-        parok[(s['honnan_id'], s['hova_id'])].add(s['vonal_szam'])
+        parok[tuple(sorted((s['honnan_id'], s['hova_id'])))].add(s['vonal_szam'])
     parok_mas_vonalon = collections.defaultdict(set)
     for p, vsz in parok.items():
         for v in vsz:
@@ -231,7 +231,7 @@ def main():
         kulcs = f"{s['vonal_szam']}:{s['honnan_id']}-{s['hova_id']}"
         ba, bb = bezaras_vegpont(s['vonal_szam'], s['honnan_id']), bezaras_vegpont(s['vonal_szam'], s['hova_id'])
         # közös pálya: ugyanez az állomáspár egy másik vonalon is szerepel → a pálya nem zárt, csak ez a vonal nem járt rajta
-        kozos = any(p in parok_mas_vonalon[s['vonal_szam']] for p in ((s['honnan_id'], s['hova_id']), (s['hova_id'], s['honnan_id'])))
+        kozos = tuple(sorted((s['honnan_id'], s['hova_id']))) in parok_mas_vonalon[s['vonal_szam']]
         if ba and ba == bb and not s['bezarasok'] and idoszakok(ba) is not None and not kozos:
             s['bezarasok'] = ba
             stat['szakaszbezárás a végpontokból'] += 1
@@ -341,6 +341,67 @@ def main():
             a['ellenorzes_allapot'], a['modositva'] = 'ellenorzendo', MA
             stat['koordináta becsülve'] += 1
             break
+
+    # --- 10. közös pálya: azonos állomáspár több vonalon = egy pálya, egy adat (a kulon_adat = igen sorok kivételek)
+    csoport = collections.defaultdict(list)
+    for s in szakaszok:
+        if s.get('kulon_adat', '').strip() != 'igen':
+            csoport[tuple(sorted((s['honnan_id'], s['hova_id'])))].append(s)
+    for ss in csoport.values():
+        if len(ss) < 2:
+            continue
+        def legkorabbi(m):
+            v = [x[m] for x in ss if x[m]]
+            return min(v, key=lambda d: (ev_ho(d) or (9999, 99), d)) if v else ''
+        def azonos(m):
+            v = {x[m] for x in ss}
+            return v.pop() if len(v) == 1 else ''
+        uj = {'epites_kezdete': legkorabbi('epites_kezdete'), 'nyitas': legkorabbi('nyitas'),
+              'villamositas': legkorabbi('villamositas'), 'bezarasok': azonos('bezarasok'), 'elbontas': azonos('elbontas'),
+              'forras': '; '.join(dict.fromkeys(x['forras'] for x in ss if x['forras']))}
+        if uj['epites_kezdete'] and uj['nyitas'] and ev_ho(uj['epites_kezdete']) > ev_ho(uj['nyitas']):
+            uj['epites_kezdete'] = ''
+        valtozott = any(x[m] != uj[m] for x in ss for m in uj)
+        allapot = 'ellenorzendo' if valtozott or any(x['ellenorzes_allapot'] == 'ellenorzendo' for x in ss) else azonos('ellenorzes_allapot') or 'nyers'
+        vonalak_ = ', '.join(x['vonal_szam'] for x in ss)
+        for x in ss:
+            regi = {m: x[m] for m in uj if x[m] != uj[m]}
+            x.update(uj)
+            x['ellenorzes_allapot'] = allapot
+            if regi:
+                x['modositva'] = MA
+                x['megjegyzes'] = '; '.join(y for y in [x['megjegyzes'].strip(), f'gépi javítás: közös pálya ({vonalak_}. vonal), adatok egyesítve; korábban: '
+                                            + ', '.join(f'{m} {v or "üres"}' for m, v in regi.items())] if y)
+        for x in ss:
+            x['ellenorizte'], x['modositva'] = azonos('ellenorizte'), max(y['modositva'] for y in ss)
+        if valtozott:
+            stat['közös pálya egyesítve'] += 1
+
+    # --- 11. egyvonalas állomás bezárása az állomásra (a pálya a szakasztáblából jön, nem zár be vele)
+    for a in allomasok:
+        rs = vonalai.get(a['allomas_id'], [])
+        if len(rs) == 1 and rs[0]['bezaras_intervallum']:
+            b = rs[0]['bezaras_intervallum']
+            if not a['bezarasok'] or a['bezarasok'] == b:
+                a['bezarasok'] = b
+                rs[0]['bezaras_intervallum'] = ''
+                stat['egyvonalas állomásbezárás az állomásra'] += 1
+            else:
+                kezi.append(('allomasok', a['allomas_id'], 'bezarasok', f"{a['bezarasok']} / {b}", 'az állomás és a vonal bezárása eltér'))
+
+    # --- 12. villamosítás csak a szakaszokon
+    if 'villamositas' in fva:
+        fva.remove('villamositas')
+        for r in va:
+            r.pop('villamositas', None)
+
+    # --- 13. ismeretlen típus
+    for a in allomasok:
+        t = a['tipus'].strip()
+        if t in ('', '&nbsp', '&nbsp;'):
+            a['tipus'] = 'ismeretlen'
+        elif t == 'megszűnt':
+            a['tipus'] = 'megszűnt ismeretlen'
 
     for a in allomasok:
         if not (a['szelesseg'].strip() and a['hosszusag'].strip()):

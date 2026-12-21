@@ -18,7 +18,8 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 DATUM = re.compile(r'^(\d{4})(?:\.(\d{2})(?:\.(\d{2}))?)?\.\??$')   # 1884.07.15.  1884.07.  1884.  (+ ? a végén)
 DATUM_EV = re.compile(r'^(\d{4})\??$')                                # 1884  vagy 1884? (pont nélkül is elfogadjuk)
 TIPUSOK = {'állomás', 'megállóhely', 'feltételes megállóhely', 'megálló-rakodóhely',
-           'szolgálati hely', 'teherpályaudvar'}
+           'szolgálati hely', 'teherpályaudvar', 'ismeretlen',
+           'sosem létezett megállóhely'}   # az utóbbi kivétel: terv volt, sosem épült meg
 ELLENORZES = {'', 'nyers', 'ellenorzendo', 'ellenorzott'}
 MAGYARORSZAG = (45.4, 48.9, 15.8, 23.2)   # tág keret a mai határok körül (déli, északi szélesség, nyugati, keleti hosszúság)
 TORTENETI = (44.0, 49.7, 13.5, 27.0)      # a történeti Magyarország tág kerete
@@ -139,7 +140,7 @@ def ellenoriz():
         if not a.get('nev', '').strip():
             r(HIBA, 'allomasok', k, 'nev', '', 'üres név')
         tip = a.get('tipus', '').strip()
-        if tip.startswith('megszűnt ') and tip[9:] in TIPUSOK and not a.get('bezarasok', '').strip():
+        if tip.startswith('megszűnt ') and tip[9:] in TIPUSOK and ' - ' in (a.get('bezarasok', '').split('|')[-1] or ' - '):
             tip = tip[9:]   # megszűnt, de a dátum nem ismert: megengedett (MODSZERTAN 4.6)
         if a.get('koordinata_becsult') == 'igen':
             r(FIGY, 'allomasok', k, 'koordinata_becsult', '', 'becsült hely (két szomszéd között): pontosítandó')
@@ -229,6 +230,17 @@ def ellenoriz():
             r(FIGY, 'szakaszok', k, 'ellenorzes_allapot', s['ellenorzes_allapot'], 'ismeretlen ellenőrzési állapot')
         if s.get('ellenorzes_allapot') == 'ellenorzott' and not s.get('forras', '').strip():
             r(HIBA, 'szakaszok', k, 'forras', '', 'ellenőrzöttnek jelölt szakasz forrás nélkül')
+    # --- közös pálya: azonos állomáspár több vonalon, a nem leválasztott sorok adatai egyezzenek
+    KOZOS = ('epites_kezdete', 'nyitas', 'villamositas', 'bezarasok', 'elbontas', 'forras', 'ellenorzes_allapot')
+    csoport = collections.defaultdict(list)
+    for s in sz or []:
+        if s.get('kulon_adat', '').strip() != 'igen':
+            csoport[tuple(sorted((s['honnan_id'], s['hova_id'])))].append(s)
+    for par, ss in csoport.items():
+        for m in KOZOS:
+            if len(ss) > 1 and m in ss[0] and len({x[m] for x in ss}) > 1:
+                r(FIGY, 'szakaszok', '-'.join(par), m, ' / '.join(f"{x['vonal_szam']}: {x[m] or 'üres'}" for x in ss),
+                  'közös pálya, de a vonalak adata eltér (egységesítsd, vagy jelöld kulon_adat = igen)')
     return r.sorok
 
 

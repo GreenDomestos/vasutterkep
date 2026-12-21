@@ -107,9 +107,10 @@
 
     const eredetiStatus = getSegmentStatus;
     window.getSegmentStatus = function (meta, t) {
-        const sajat = meta.szakasz && (meta.szakaszBezarasok.length || meta.szakaszElbontas !== Infinity);
-        if (!sajat) return eredetiStatus(meta, t);
-        if (isSegmentOmitted(meta, t)) return 'none';
+        // A szakasztábla a mérvadó (MODSZERTAN 5.3): a pálya állapota csak a szakasz saját dátumaiból jön,
+        // az állomás bezárása nem zárja le a pályát, ezért a bezárt állomást áthidaló vonalra sincs szükség.
+        if (meta.isBridge && szakaszByKey.size) return 'none';
+        if (!meta.szakasz) return eredetiStatus(meta, t);
         if (t < meta.maxOpen) {
             if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
             return 'none';
