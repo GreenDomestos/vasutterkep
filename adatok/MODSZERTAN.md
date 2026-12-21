@@ -377,38 +377,45 @@ python adatok/ellenorzes.py --csv hibak.csv  # minden tétel soronként, táblá
 - **HIBA:** a térkép rosszul vagy sehogy nem jelenítené meg (hiányzó hivatkozás, koordináta vagy nyitás, lehetetlen dátumsorrend, nem szomszédos szakasz). Ha van ilyen, a szkript hibakóddal áll le, így beküldés előtt javítani kell.
 - **FIGYELMEZTETÉS:** szabálytalan, de olvasható adat (régi dátumformátum, régi típusnév, gyanúsnak jelölt szakasz).
 
-A mostani adatokon (2026.12.21.) ezt találja:
+Az átállás után (2026.12.21.) ezt találja:
 
 | Szint | Darab | Mi |
 |---|---|---|
 | HIBA | 156 | állomás koordináta nélkül (nem jelenik meg a térképen) |
-| HIBA | 58 | szakasz, ahol az építés kezdete a nyitás után van. Jellemzően vonalanként évről évre léptetett, gépi kitöltésű építési dátumok (pl. 11-es vonal: 1897, 1898, 1899… a nyitás pedig 1896). |
-| HIBA | 3 | szakasz nyitási dátum nélkül |
-| FIGY. | 680 | régi típusnév („megszűnt megállóhely”, „állomás (GySEV)” stb.) |
-| FIGY. | 447 | bezárási időszak régi, szöveges formában („2009. december 13 - 2010. december 12”) |
-| FIGY. | 113 | a szétbontáskor megjelölt szakasz (a két végpont dátuma eltért vagy hiányzott) |
-| FIGY. | 13 + 7 | egyéb (üres típus, szabálytalan dátum) |
-
-A régi formátumú tételek (típusnevek, szöveges bezárási dátumok) nagy része gépi átalakítással javítható, ezt az átállás első lépése elvégzi. A koordináták, a hibás építési dátumok és a megjelölt szakaszok szakemberi munkát igényelnek.
+| HIBA | 12 | szakasz nyitási dátum nélkül (nem jelenik meg a térképen) |
+| FIGY. | 387 | régi típusnév, főleg „megszűnt …” bezárási dátum nélkül |
+| FIGY. | 139 | megjegyzéssel jelölt, ellenőrizendő szakasz (szétbontáskor vagy gépi javításkor jelölve) |
+| FIGY. | 33 | üres típus |
+| FIGY. | 13 | szabálytalan dátum vagy bezárás, amit a gép nem tudott átírni |
 
 ---
 
 ## 11. Átállás a régi mezőkről
 
-Javasolt sorrend. Az 1–3. lépés gépi, és a térkép képét nem változtatja meg; a 4–5. lépés szakemberi munka.
+Az átállást az `adatok/atallas.py` végezte el 2026.12.21-én. Egyszer kellett lefuttatni; újra futtatva már nem változtat semmin.
 
-1. **Új oszlopok felvétele** a ⏳ jelű mezőkkel, üresen; minden sor `ellenorzes_allapot = nyers`.
-2. **Gépi átalakítás:**
-   - dátumok `ÉÉÉÉ.HH.NN.` formára, a szöveges hónapnevek számmá;
-   - `tipus`: a „megszűnt” előtag és a „(GySEV)” utótag levágása, a GySEV az `uzemelteto` mezőbe; a „megszűnt: 1968” típusú értékekből a dátum a `bezarasok`-ba;
-   - `villamositas`: a `vonal_allomasok`-ból a szakaszokra, akkor, ha a két végpont egyezik; eltérés esetén a későbbi dátum, és `ellenorzendo`;
-   - `bezaras_intervallum`: ha egy vonalon több egymást követő állomásnál ugyanaz az időszak, a köztük lévő **szakaszok** `bezarasok` mezőjébe kerül; ha csak egy állomásnál, akkor a `vonal_allomasok.bezarasok`-ba, és `ellenorzendo`. A „Végleg megszűnt” üres végű időszak lesz.
-   - `vonal_zar` és `alternativ_nyomvonalon`: a megfelelő szakaszmezőkbe.
-3. **A térkép átállítása** az új táblákra, ugyanazzal a képpel (összehasonlítás évenként).
-4. **Hibák javítása** az ellenőrző szkript listája szerint.
-5. **Folyamatos átnézés** vonalanként, a `nyers` sorok `ellenorzott`-tá tétele.
+**Amit gépileg megcsinált:**
 
-A régi oszlopokat (`bezaras_intervallum`, `vonal_allomasok.villamositas`) az átállás után még egy kiadásig megtartjuk, utána törölhetők.
+- Felvette az új oszlopokat. Minden sor `ellenorzes_allapot = nyers`, a gépi javítással érintettek `ellenorzendo` állapotot és megjegyzést kaptak.
+- Dátumok `ÉÉÉÉ.HH.NN.` formára (1426 cella), bezárások `KEZDET - VÉGE | …` formára (468 cella). A „Végleg megszűnt” üres végű időszak lett.
+- Ha egy állomás minden vonalán ugyanaz a bezárás, az az állomás bezárása lett (`allomasok.bezarasok`, 361 állomás).
+- Típusok: a „(GySEV)” az `uzemelteto` mezőbe került. A „megszűnt …” előtag lekerült ott, ahol van máig tartó bezárási dátum (245 állomás). A „megszűnt: 1968” típusú értékekből a dátum a bezárásba került.
+- Szakaszbezárás: ha a két végpont bezárása azonos, és egyik végpont sem csomópont, a szakasz megkapta (303 szakasz).
+- Szakaszvillamosítás: ha mindkét végponton van dátum, a későbbi (813 szakasz).
+- Gépi kitöltési hibák: a vonalanként évről évre léptetett dátumsorok (11-es vonal építés, 30b nyitás) javítva, a nyitás utáni építési dátumok törölve (ilyenkor a térkép a nyitás előtti 12 hónapot veszi).
+
+**Ellenőrzés:** a régi és az új adatokkal évenként (1845–2026) összevetettük a térképen minden szakasz és állomás állapotát. Eltérés csak ott van, ahol szándékos: a három javított vonalon (11, 20, 30b) az építés és a nyitás, és néhány „megszűnt: évszám” típusú állomásnál, amely most a megadott évtől látszik bezártnak, nem végig.
+
+**Ami szakemberre vár** (kézi teendők listája, `kezi_teendok.csv`):
+
+- 378 megszűntként jelölt állomás, amelynek nincs bezárási dátuma;
+- 156 állomás koordináta nélkül, 12 szakasz nyitás nélkül;
+- 115 csomóponti szakasz, ahol a végpontok bezárása azonos, de a pálya közös lehet egy másik, nyitva maradt vonallal;
+- 41 szakasz, ahol a két végpont bezárása eltér (pálya zárt, vagy csak az állomás?);
+- 18 szakasz, ahol csak az egyik végponton van villamosítás;
+- 20 ismeretlen típus, 13 szabálytalan dátum vagy bezárás, és a két gépileg javított dátumsor forrásos ellenőrzése.
+
+Ahol a szakasznak még nincs saját bezárása vagy villamosítása, a térkép a régi módon, a végpontokból számol, ezért a `vonal_allomasok.villamositas` és `bezaras_intervallum` oszlop egyelőre marad. A `bezaras_intervallum` jelentése mostantól: ezen a vonalon nem áll meg itt a vonat (lásd [5.3](#53-állomás-bezárása-kontra-pálya-bezárása)).
 
 ---
 
