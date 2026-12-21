@@ -550,8 +550,8 @@ function vonalNezet(vszam, fokuszKulcs) {
         el('button', { class: 'link', onclick: () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); } }, a.nev),
         el('small', {}, a.tipus || '', (!a.szelesseg || !a.hosszusag) ? el('span', { class: 'hianyjel' }, ' · nincs koordináta') : null)),
       el('label', { class: 'kismezo' }, el('span', {}, 'Nyitás (állomás)'), el('span', { class: 'ertek' }, a.allomas_nyitas || '–')),
-      el('label', { class: 'kismezo' }, el('span', {}, 'Villamosítás itt'), kisMezo('vonal_allomasok', va, 'villamositas', 'pl. 1932 vagy nem')),
-      el('label', { class: 'kismezo' }, el('span', {}, 'Bezárás ezen a vonalon'), kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009')),
+      // a villamosítás a szakaszon szerkeszthető; itt csak az, hogy ezen a vonalon mikor nem állt meg a vonat
+      el('label', { class: 'kismezo', title: 'A pálya bezárását a szakasznál add meg. Ez csak azt jelzi, mikor nem állt meg itt a vonat ezen a vonalon.' }, el('span', {}, 'Itt nem állt meg (időszak)'), kisMezo('vonal_allomasok', va, 'bezaras_intervallum', 'pl. 2007 - 2009')),
       el('button', { class: 'kicsi', title: 'Állomás levétele erről a vonalról', onclick: () => allomasLevesz(vszam, va) }, '×')));
   });
   sorozat.append(beszuroGomb(vszam, allomasok.length));
