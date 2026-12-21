@@ -124,6 +124,13 @@ def main():
             if not s['ellenorzes_allapot']:
                 s['ellenorzes_allapot'] = 'nyers'
 
+    # --- 1b. a vonal alapértékét követő (üres) szakaszok kiírása; a végén újra kiszedjük (így az átállás újrafuttatható)
+    vonal_ertek = {v['vonal_szam']: v for v in vonalak}
+    for s in szakaszok:
+        for m in ('epites_kezdete', 'nyitas'):
+            if not s[m].strip() and vonal_ertek.get(s['vonal_szam'], {}).get(m, '').strip():
+                s[m] = vonal_ertek[s['vonal_szam']][m]
+
     # --- 2. dátumok
     for a in allomasok:
         m = re.match(r'^(\d{4}\.\d{2}\.\d{2})\.?\s*\((.+)\)$', a['allomas_nyitas'].strip())
@@ -416,9 +423,23 @@ def main():
         ss = vonalon.get(v['vonal_szam'], [])
         for m in ('epites_kezdete', 'nyitas'):
             gy = collections.Counter(x[m] for x in ss if x[m]).most_common(1)
-            if not v[m] and gy and gy[0][1] >= len(ss) / 2:
+            # az üres szakasz a vonal értékét örökli: építésnél ez csak akkor jó, ha nem esik a szakasz nyitása utánra
+            rossz = m == 'epites_kezdete' and gy and any(
+                not x[m] and x['nyitas'] and ev_ho(x['nyitas']) < ev_ho(gy[0][0]) for x in ss)
+            if not v[m] and gy and gy[0][1] >= len(ss) / 2 and not rossz:
                 v[m] = gy[0][0]
                 stat[f'vonalszintű {m}'] += 1
+
+    # --- 15. ami a vonal alapértékével azonos, az a szakaszról lekerül (a közös pályás szakaszok kiírva maradnak)
+    parszam = collections.Counter(tuple(sorted((x['honnan_id'], x['hova_id']))) for x in szakaszok)
+    for x in szakaszok:
+        if parszam[tuple(sorted((x['honnan_id'], x['hova_id'])))] > 1:
+            continue
+        vo = vonal_ertek.get(x['vonal_szam'], {})
+        for m in ('epites_kezdete', 'nyitas'):
+            if vo.get(m) and x[m] == vo[m]:
+                x[m] = ''
+                stat[f'szakasz {m} a vonalra áthelyezve'] += 1
 
     save('allomasok', fa, allomasok)
     save('vonal_allomasok', fva, va)

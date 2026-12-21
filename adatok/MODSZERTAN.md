@@ -97,10 +97,10 @@ A táblázatokban a **Kötelező** oszlop jelentése: **igen** = enélkül a sor
 | `vonal_szam` | igen | A vonal száma, ahogy a forrás használja. Betű is lehet benne. | `1`, `8a` |
 | `vonal_nev` | igen | A vonal neve a számmal együtt, végpontokkal. | `1 Budapest - Hegyeshalom - Bruck-Királyhida` |
 | `nyomtav` | nem | A vonal nyomtávja: `normál (1435)`, `keskeny (1000)`, `keskeny (760)`, `keskeny (600)`, `széles (1520)`, `egyéb`. Üres = normál. | |
-| `epites_kezdete`, `nyitas` | nem | A vonal szakaszainak **alapértéke**. A szerkesztőben a vonalnál egyszer beírod, és a szerkesztő minden olyan szakaszra kiírja, amelyik üres, vagy a régi vonalértéket hordozta. Ahol egy szakasz más dátumot kapott, az felülírás, és megmarad. A közös pályás szakaszokat a szerkesztő ilyenkor kihagyja, hogy egy vonal ne írja át egy másik vonal pályáját. | `1884.07.15.` |
+| `epites_kezdete`, `nyitas` | nem | A vonal szakaszainak **alapértéke**. Ami a szakaszon üres, azt a vonal értékét követi (öröklés); ha a szakaszon van érték, az a felülírás. Egy vonal alapértékét tehát egyszer, a vonalnál kell megadni, és nem kell minden szakaszra kiírni. Kivétel: a közös pályás szakaszok (lásd [2. fejezet](#2-a-négy-tábla-és-kapcsolataik)) kiírva maradnak, mert azokat több vonal osztja, és ott a vonalak értéke eltérhet. | `1884.07.15.` |
 | `wikipedia_vonal_szam`, `wikipedia_vonal_nev` | nem | A mai MÁV-szám és a Wikipédia-cikk címe. | `1`, `Budapest–Hegyeshalom–Rajka-vasútvonal` |
 
-A térkép a szakaszok kiírt dátumaiból dolgozik, a vonalszintű érték csak a szerkesztést könnyíti. „A vonal nyitása” a panelen = a legkorábbi szakasz nyitása, „a vonal teljes átadása” = a legkésőbbi.
+A térkép és az ellenőrzés a szakasz **tényleges** értékét használja: a szakasz saját értékét, ha van, különben a vonalét. „A vonal nyitása” a panelen = a legkorábbi szakasz nyitása, „a vonal teljes átadása” = a legkésőbbi.
 
 ### 3.3 `vonal_allomasok`
 
@@ -125,8 +125,8 @@ A térkép a szakaszok kiírt dátumaiból dolgozik, a vonalszintű érték csak
 | `honnan_id`, `hova_id` | igen | A két végpont; a `vonal_allomasok` szerint szomszédosnak kell lenniük. | `bukf`, `koer` |
 | `honnan`, `hova` | nem | A nevek, csak olvashatóság miatt. | |
 | `tervezes` ⏳ | nem | Az első hivatalos terv vagy engedély dátuma. Csak akkor, ha a térképen tervezettként is meg kell jelennie. | `1880.` |
-| `epites_kezdete` | ha van | Az építés kezdete (első kapavágás). Üres = a térkép a nyitás előtti 12 hónapot veszi. | `1882.` |
-| `nyitas` | igen | A forgalom megindulása. | `1884.07.15.` |
+| `epites_kezdete` | ha van | Az építés kezdete (első kapavágás). Üres = a vonal alapértékét követi; ha a vonalnak sincs, a térkép a nyitás előtti 12 hónapot veszi. Csak akkor írd ide, ha eltér a vonaltól. | `1882.` |
+| `nyitas` | igen | A forgalom megindulása. Üres = a vonal alapértékét követi. Csak akkor írd ide, ha eltér a vonaltól (vagy a szakasz közös pályás). | `1884.07.15.` |
 | `villamositas` ⏳ | ha van | A villamos üzem kezdete. Üres = nem villamosított. | `1932.09.12.` |
 | `bezarasok` ⏳ | ha van | Időszakok, amikor a pályán nincs forgalom (szünetel), lásd [4.3](#43-időszakok). | `2009.12.13. - 2010.12.12.` |
 | `elbontas` ⏳ | ha van | A sínek felszedése. Ettől kezdve a pálya „elbontott”. | `1972.` |
@@ -414,7 +414,7 @@ Az átállást az `adatok/atallas.py` végezte el 2026.12.21-én. Egyszer kellet
 - Szakaszvillamosítás: ha mindkét végponton van dátum, a későbbi (819 szakasz); ha csak az egyiken, az (17 szakasz, ellenőrzendő).
 - Közös pálya (91 állomáspár): a vonalak adata egyesítve. Nyitás, építés és villamosítás a legkorábbi, bezárás és elbontás csak akkor, ha minden vonalon azonos volt, különben üres, mert a pálya addig nyitva volt, amíg valamelyik vonal használta. A korábbi értékeket a megjegyzés őrzi.
 - Egyvonalas állomások bezárása az állomásra került, a `vonal_allomasok.villamositas` oszlop törölve.
-- Vonalszintű alapérték: a `vonalak.nyitas` (99 vonal) és `epites_kezdete` (23 vonal) a vonal szakaszain leggyakoribb dátum lett, ha az a szakaszok legalább felénél szerepelt. Új oszlop a `vonalak.nyomtav` (mind üres = normál).
+- Vonalszintű alapérték: a `vonalak.nyitas` (99 vonal) és `epites_kezdete` (18 vonal) a vonal szakaszain leggyakoribb dátum lett, ha az a szakaszok legalább felénél szerepelt. A vele azonos szakaszértékek lekerültek a szakaszról (1399 nyitás, 385 építés), a közös pályás szakaszok kivételével. Ahol a szakasz építése üres volt, ott most a vonal építése érvényes (12 szakasz a 70-es vonalon, 1 az 1-esen). Új oszlop a `vonalak.nyomtav` (mind üres = normál).
 - Típus: az üres és a hibás (`&nbsp`) típus `ismeretlen` lett, a csak „megszűnt” jelölésű `megszűnt ismeretlen`.
 - Nyitás nélküli szakaszok (12): a más vonalon szereplő azonos pálya legkorábbi nyitása, ha nincs ilyen, a legközelebbi szakaszé (nem korábbi az építésnél).
 - Koordináta nélküli állomások (153): a vonal két legközelebbi ismert helyű szomszédja közé, egyenlő távolságra, `koordinata_becsult = igen` jelöléssel.

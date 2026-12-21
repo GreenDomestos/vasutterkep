@@ -23,6 +23,11 @@
         const vonalSorrend = new Map(vonalak.map((v, i) => [v.vonal_szam, i]));
         const vonal = new Map(vonalak.map(v => [v.vonal_szam, v]));
 
+        // Az üres építés / nyitás a vonal alapértékét követi (adatok/MODSZERTAN.md 3.2)
+        szakaszok.forEach(s => ['epites_kezdete', 'nyitas'].forEach(m => {
+            if (ures(s[m]) && vonal.get(s.vonal_szam) && !ures(vonal.get(s.vonal_szam)[m])) s[m] = vonal.get(s.vonal_szam)[m];
+        }));
+
         szakaszByKey.clear();
         const szakaszokVonalon = new Map();
         szakaszok.forEach(s => {

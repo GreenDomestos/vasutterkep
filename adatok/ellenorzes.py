@@ -199,7 +199,12 @@ def ellenoriz():
         if nums != list(range(1, len(nums) + 1)):
             r(HIBA, 'vonal_allomasok', vsz, 'sorrend', '', 'a sorrend nem 1-től folyamatos')
 
-    # --- szakaszok
+    # --- szakaszok (az üres építés / nyitás a vonal alapértékét követi)
+    vonal_ertek = {v['vonal_szam']: v for v in vonalak or []}
+    for s in sz or []:
+        for m in ('epites_kezdete', 'nyitas'):
+            if not s.get(m, '').strip() and vonal_ertek.get(s['vonal_szam'], {}).get(m, '').strip():
+                s[m] = vonal_ertek[s['vonal_szam']][m]
     seen = set()
     # szomszédos párok nyomvonalanként: a fő vonal a közös (üres) állomásokon át, egy nyomvonal a közös és a sajátjain át
     szomszedok = collections.defaultdict(set)
