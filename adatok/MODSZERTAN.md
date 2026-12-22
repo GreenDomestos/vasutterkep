@@ -448,3 +448,4 @@ A `vonal_allomasok.bezaras_intervallum` csak a több vonalon szereplő állomás
 - Az összes „megszűnt …” típus egyetlen `megszűnt` típus lett (375 állomás). A korábbi állomás/megállóhely megkülönböztetés a git-előzményekben megvan.
 - A nyitott végű bezárások egységesen `DÁTUM -` alakot kaptak.
 - A szerkesztő a piszkozatot csak akkor tölti be, ha ugyanezekre a táblákra épül; különben félreteszi.
+- A szerkesztőben megszűnt az „Itt nem állt meg” oszlop: az állomások sorában a Bezárás oszlop mutatja a dátumot. Ha az állomás több vonalon szerepel és csak az egyiken szűnt meg, az adat továbbra is a `vonal_allomasok.bezaras_intervallum` mezőben van (a térkép így tudja, hogy a másik vonalon működik tovább); egyedül Zalalövő került át az állomás saját bezárásába.
