@@ -257,6 +257,26 @@ def ellenoriz():
             if len(ss) > 1 and m in ss[0] and len({x[m] for x in ss}) > 1:
                 r(FIGY, 'szakaszok', '-'.join(par), m, ' / '.join(f"{x['vonal_szam']}: {x[m] or 'üres'}" for x in ss),
                   'közös pálya, de a vonalak adata eltér (egységesítsd, vagy jelöld kulon_adat = igen)')
+    # --- dátumváltozatok (a szerkesztő választója): létező sorra, létező forrásra, szabályos dátummal
+    if os.path.exists(os.path.join(DIR, 'datum_valtozatok.csv')):
+        kulcsok = {
+            'allomasok': {a['allomas_id'] for a in allomasok or []},
+            'vonal_allomasok': {x['vonal_szam'] + '|' + x['allomas_id'] for x in va or []},
+            'szakaszok': {'|'.join((s['vonal_szam'], s['honnan_id'], s['hova_id'])) for s in sz or []},
+        }
+        forras_id = {f['id'] for f in load('valtozat_forrasok') or []}
+        for x in load('datum_valtozatok'):
+            t, k = 'datum_valtozatok', f"{x['tabla']}|{x['kulcs']}"
+            if x['kulcs'] not in kulcsok.get(x['tabla'], ()):
+                r(FIGY, t, k, x['mezo'], x['ertek'], 'nincs ilyen sor a fő táblában (azóta törölték vagy átnevezték)')
+            if x['eredet'] not in ('eredeti', 'ai_kereses'):
+                r(HIBA, t, k, 'eredet', x['eredet'], 'ismeretlen eredet')
+            if set(filter(None, x['forrasok'].split(';'))) - forras_id:
+                r(HIBA, t, k, 'forrasok', x['forrasok'], 'hiányzó forrás-azonosító')
+            if x['eredet'] == 'ai_kereses' and x['mezo'] != 'tipus':
+                for d in filter(None, re.split(r'\s*\|\s*|\s+-\s*', x['ertek'])):
+                    if d != 'nem' and datum(d) is None:
+                        r(HIBA, t, k, x['mezo'], x['ertek'], 'nem szabályos dátum')
     return r.sorok
 
 

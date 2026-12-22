@@ -283,6 +283,14 @@ A vonalnak nincs saját állapota. A panelen megjelenő összesítők a szakaszo
 
 Becsült adatot (pl. a nyitási évből visszaszámolt építési kezdet) csak `?`-lel lehet beírni, és a `megjegyzes` mezőben jelezni kell, miből becsülted. Automatikusan kitöltött, minden sorban egyformán léptetett dátum (pl. minden szakasz +1 év) nem forrás: az ilyen sorokat javítani kell.
 
+### 6.4 Az AI által keresett adatok
+
+- **Mit jelent:** a dátumot AI kereste nyilvános webes forrásokból, a forrása meg van adva, de szakember még nem ellenőrizte. A szerkesztőben lila „AI” jel mutatja. A jel akkor tűnik el, ha valaki más dátumot választ vagy ír be, szakasznál akkor is elhalványul, ha ellenőrzöttnek jelölik.
+- **Hol van:** a fő táblákban mindig egyetlen, érvényes érték áll, a térkép ezt rajzolja. Mellette a `datum_valtozatok.csv` tárolja, milyen dátumok közül lehet választani: `tabla`, `kulcs` (szakasznál `vonal|honnan_id|hova_id`), `mezo`, `ertek`, `eredet` (`eredeti` vagy `ai_kereses`), `biztossag`, `indoklas`, `forrasok` (azonosítók a `valtozat_forrasok.csv`-ből). Az üres `ertek` azt jelenti: nem volt ilyen esemény.
+- **Biztosság:** `biztos` = legalább két forrás alátámasztja; `valószínű` = egy forrás; `ellentmondó` = a források nem egyeznek.
+- **Mikor lesz érvényes AI-dátum:** ha `biztos`, vagy ha a mező eredetileg üres volt (az ellentmondó ilyenkor `?`-lel). Ahol volt eredeti dátum, a bizonytalan találat nem írja felül, csak választható. Ezek az „AI más dátumot talált” szűrővel listázhatók.
+- **Választás:** a mező melletti ▾ gombbal az eredeti, az AI által keresett vagy saját dátum adható meg. A választással a `forras` mező hozzá tartozó része is cserélődik, közös pályán a többi vonalon is.
+
 ---
 
 ## 7. Szerkesztési és jóváhagyási folyamat
@@ -455,3 +463,4 @@ A `vonal_allomasok.bezaras_intervallum` csak a több vonalon szereplő állomás
 - **Több dátum:** ha egy szakasz két végpontjánál más dátum szerepel (nyitás, építés, villamosítás), mindig a legrégebbi kerül be, a másik a megjegyzésben marad. A gépi átállás korábban a későbbit írta be; ezt 2026.12.22-én javítottuk (60 nyitás, 30 villamosítás, 4 építés szakasz, közös pályáknál a társak is; 8 szakasznál a legrégebbi nyitás az építés elé esett volna, ott a későbbi maradt, kézi döntésre).
 - **A „mindig a legrégebbi” szabály javítása:** a forrásellenőrzés szerint a két végpont eltérése többnyire vonalhatárt jelent, nem ellentmondó forrást, ezért ott a legrégebbi dátum gyakran hibás. A legrégebbi dátum csak akkor az alap, ha a források tényleg vitatkoznak (lásd [6.2](#62-ellentmondó-források)). A legalább két forrással megerősített nyitási dátumok bekerültek a `szakaszok` táblába, a forrással és a korábbi dátummal együtt. A még el nem döntött szakaszok „Több dátum” jelzése megmaradt.
 - **Bezárások, villamosítás és megszűnt állomások ellenőrzése (2026.12.22.):** a két végpontból számolt dátum a lezárt vagy villamosított szakaszok szélén rendszeresen hibás volt: a nyitott csomópont melletti első és utolsó szakaszról lemaradt a bezárás, a villamosítás határán pedig a következő szakasz is a korábbi dátumot kapta. Csak a legalább két oldallal alátámasztott adat került be, a forrása a `forras` mezőben `bezarasok:` és `villamositas:` kezdettel áll. Az ellentmondó, az egy forrásból ismert és a felszedési (`elbontas`) dátumok döntésre várnak, a táblákban a régi érték maradt.
+- **Az AI által keresett adatok külön jelölve (2026.12.22.):** az összes talált dátum bekerült az adatbázisba (`datum_valtozatok.csv`), az eredeti adatokkal együtt; az eddig üres mezők (53 szakaszbezárás, 45 állomásbezárás, 17 elbontás, 2 villamosítás) kitöltve. Szabály: [6.4](#64-az-ai-által-keresett-adatok).

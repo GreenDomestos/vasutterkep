@@ -1064,3 +1064,165 @@ ido,ki,tabla,kulcs,mezo,regi,uj
 2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,egti,bezarasok,,1986. -
 2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,egti,tipus,megszűnt,állomás
 2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngcc,bezarasok,2023.08.01. - 2026.09.01.,2016.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,89|tspa|tsuj,bezarasok,,2013.12.15. -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|rren|vsmu,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|vsmu|buan,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|buan|ujpe,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|ujpe|aqui,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|aqui|obud,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|obud|arav,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|arav|buur,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|buur|solm,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|solm|pemu,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|pemu|mkru,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|mkru|plvo,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plvo|szli,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|szli|orhg,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|orhg|pazm,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|pazm|klot,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|klot|plca,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plca|magv,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|magv|plja,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plja|plcv,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plcv|lean,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|lean|doro,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|doro|eszk,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|eszk|eszb,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|eszb|eszt,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|soro|sort,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|sort|dnhr,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dnhr|dnha,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dnha|taks,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|taks|dnva,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dnva|dele,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dele|apor,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|apor|kskl,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|kskl|doms,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|doms|knta,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|knta|bosz,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|bosz|szsa,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|szsa|fulo,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|fulo|sols,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|sols|csgd,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|csgd|tabd,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|tabd|ksko,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|ksko|fekh,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|fekh|solv,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|solv|pirs,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|pirs|pirt,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|pirt|kskh,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|kskh|balo,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|balo|kssa,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|kssa|tmpa,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|tmpa|kele,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,117|fzbo|nyeh,villamositas,,1966.12.17.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,120|bujo|kobf,villamositas,,1956.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|domv|ngko,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|ngko|dalm,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|dalm|kocl,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|kocl|ngky,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|ngky|pari,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|pari|tama,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|tama|fore,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|fore|furg,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|furg|fenk,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|fenk|mzhi,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|mzhi|pszm,elbontas,,2007.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|pszm|kabo,elbontas,,2007.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|kabo|enyi,elbontas,,2007.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,13|ugod|nggy,elbontas,,2022.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,13|nggy|pgyi,elbontas,,2022.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,13|pgyi|papa,elbontas,,2022.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,23|redi|lenh,elbontas,,1947.
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srpe,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srpe,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srse,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srse,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csor,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csor,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,inot,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,inot,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,haju,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,haju,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kada,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kada,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kolo,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kolo,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kili,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kili,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mgsh,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mgsh,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,lese,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,lese,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nyla,bezarasok,,2019.12.15. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nyla,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,banv,bezarasok,,2020.12.13. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,banv,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrka,bezarasok,,2016.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrka,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bagy,bezarasok,,2016.12.11.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bagy,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,dor_,bezarasok,,2016.12.11.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,dor_,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,balf,bezarasok,,2016.12.11.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,balf,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pere,bezarasok,,2012.12.09.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pere,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmkr,bezarasok,,2012.12.09.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmkr,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kppu,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kppu,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,atta,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,atta,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csrs,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csrs,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bate,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bate,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kpho,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kpho,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tasz,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tasz,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mtve,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mtve,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,abas,bezarasok,,2021.04.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,abas,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,cegs,bezarasok,,2021.12.12. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,cegs,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mohr,bezarasok,,2012.04.15. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mohr,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmvi,bezarasok,,1973.06.03. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmvi,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,miko,bezarasok,,1982.10.10. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,miko,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,beck,bezarasok,,1980. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,beck,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,olaf,bezarasok,,1978. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,olaf,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,loku,bezarasok,,1978. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,loku,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksme,bezarasok,,1978. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksme,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fega,bezarasok,,2001.06.10. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fega,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ongu,bezarasok,,2009. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ongu,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,zili,bezarasok,,2009. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,zili,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksku,bezarasok,,2003. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksku,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tofu,bezarasok,,2011. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tofu,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrve,bezarasok,,1997. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrve,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,brta,bezarasok,,2006. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,brta,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pszk,bezarasok,,2006. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pszk,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,rkku,bezarasok,,1985.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,rkku,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fekb,bezarasok,,1995.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fekb,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrsa,bezarasok,,1975.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrsa,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,4|eszb|eszk,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,4|eszt|eszb,bezarasok,,2012.06.16.? - 2013.12.15.?
