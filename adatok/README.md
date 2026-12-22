@@ -5,7 +5,12 @@ A térkép az `adatok/` mappa négy táblájából dolgozik:
 - `allomasok.csv` – állomásonként egy sor (név, régi nevek, típus, koordináta, saját dátumok)
 - `vonalak.csv` – vonalanként egy sor
 - `vonal_allomasok.csv` – melyik állomás melyik vonalon, hányadikként; a vonalon érvényes villamosítás és bezárási időszakok
-- `szakaszok.csv` – két szomszédos állomás közti pályadarab: építés kezdete, nyitás, villamosítás, bezárások, elbontás
+- `szakaszok.csv` – két szomszédos állomás közti pályadarab: építés kezdete, nyitás, villamosítás, bezárások, teher- és turisztikai forgalom (kivételek a bezárások között), elbontás
+
+Mellettük két segédtábla van, ezeket a térkép nem olvassa, csak a szerkesztő:
+
+- `datum_valtozatok.csv` – az eredeti és az AI által keresett dátumok egymás mellett, biztossággal és indoklással; ebből választ a szerkesztő ▾ gombja
+- `valtozat_forrasok.csv` – a változatokhoz tartozó webes források
 
 Egy szakasz akkor jelenik meg, ha van nyitási dátuma. Ha a szakasznak saját bezárása vagy elbontása van, az dönti el,
 mikor piros; ha nincs, a térkép a régi módon a két végállomás bezárásaiból számol.

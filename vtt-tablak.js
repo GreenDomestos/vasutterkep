@@ -68,7 +68,8 @@
                 allomas_epites: a.allomas_epites || '',
                 allomas_nyitas: r.allomas_nyitas_ezen_a_vonalon || a.allomas_nyitas || '',
                 allomas_villamositas: r.villamositas || '',
-                alternativ_nyomvonalon: r.alternativ_nyomvonalon || '',
+                alternativ_nyomvonalon: (r.nyomvonal || r.alternativ_nyomvonalon) ? 'igen' : '',
+                nyomvonal: String(r.nyomvonal || '').trim(),
                 vonal_zar: r.vonal_zar || '',
                 allomas_koodrinata_szelesseg: a.szelesseg || '',
                 allomas_koodrinata_hosszusag: a.hosszusag || '',
@@ -85,6 +86,37 @@
             };
         });
     }
+
+    /* ---------- Nyomvonalak (MODSZERTAN 3.5) ----------
+       A fő vonal csak az üres nyomvonalú állomásokon fut végig, egymás után. Minden alternatív
+       nyomvonal (pl. „régi”) az üres és a saját nevét viselő állomásokon. Pályadarab csak ott van,
+       ahol a szakaszok tábla az állomáspárt ismeri: amit még nem vittek fel, az nem rajzolódik ki. */
+    const eredetiParok = getLineSegmentPairs;
+    window.getLineSegmentPairs = function (line) {
+        if (!szakaszByKey.size) return eredetiParok(line);
+        const st = line.stations;
+        const parok = [];
+        const latott = new Set();
+        const utvonal = (nev) => {
+            let elozo = -1;
+            st.forEach((s, i) => {
+                if (s.nyomvonal && s.nyomvonal !== nev) return;
+                if (elozo >= 0) {
+                    const a = st[elozo], b = st[i];
+                    const kulcs = [a.allomasId || a.name, b.allomasId || b.name].sort().join('|');
+                    if (!latott.has(kulcs) && (!a.allomasId || !b.allomasId
+                        || szakaszByKey.has(line.key + '|' + a.allomasId + '|' + b.allomasId))) {
+                        latott.add(kulcs);
+                        parok.push([elozo, i]);
+                    }
+                }
+                elozo = i;
+            });
+        };
+        utvonal('');
+        new Set(st.map(s => s.nyomvonal).filter(Boolean)).forEach(utvonal);
+        return parok;
+    };
 
     /* ---------- Szakaszszintű adatok a pályadarabokon ---------- */
     const eredetiMeta = buildSegmentMeta;
@@ -107,6 +139,9 @@
         }
         meta.szakaszBezarasok = parseClosureIntervals(String(sz.bezarasok || ''));
         meta.szakaszElbontas = getAbsoluteMonths(parseCustomDateExt(sz.elbontas));
+        // Teher- és turisztikai forgalom: a személyforgalom szempontjából bezárt szakaszon belül érvényes időszakok
+        meta.szakaszTeher = parseClosureIntervals(String(sz.teher || ''));
+        meta.szakaszTurisztikai = parseClosureIntervals(String(sz.turisztikai || ''));
         return meta;
     };
 
@@ -120,8 +155,13 @@
             if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
             return 'none';
         }
-        if (meta.szakaszElbontas !== Infinity && t >= meta.szakaszElbontas) return 'closed';
-        if (meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t))) return 'closed';
+        // Sorrend: felszedett pálya > turisztikai > teher > bezárt (nincs forgalom) > nyitott (személyforgalom)
+        if (meta.szakaszElbontas !== Infinity && t >= meta.szakaszElbontas) return 'removed';
+        if (meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t))) {
+            if (meta.szakaszTurisztikai.some(c => isClosedInClosureInterval(c, t))) return 'tourist';
+            if (meta.szakaszTeher.some(c => isClosedInClosureInterval(c, t))) return 'freight';
+            return 'closed';
+        }
         return 'open';
     };
 

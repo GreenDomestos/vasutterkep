@@ -1064,3 +1064,1347 @@ ido,ki,tabla,kulcs,mezo,regi,uj
 2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,egti,bezarasok,,1986. -
 2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,egti,tipus,megszűnt,állomás
 2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngcc,bezarasok,2023.08.01. - 2026.09.01.,2016.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,89|tspa|tsuj,bezarasok,,2013.12.15. -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|rren|vsmu,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|vsmu|buan,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|buan|ujpe,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|ujpe|aqui,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|aqui|obud,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|obud|arav,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|arav|buur,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|buur|solm,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|solm|pemu,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|pemu|mkru,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|mkru|plvo,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plvo|szli,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|szli|orhg,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|orhg|pazm,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|pazm|klot,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|klot|plca,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plca|magv,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|magv|plja,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plja|plcv,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|plcv|lean,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|lean|doro,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|doro|eszk,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|eszk|eszb,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,2|eszb|eszt,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|soro|sort,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|sort|dnhr,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dnhr|dnha,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dnha|taks,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|taks|dnva,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dnva|dele,bezarasok,,2022.05.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|dele|apor,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|apor|kskl,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|kskl|doms,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|doms|knta,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|knta|bosz,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|bosz|szsa,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|szsa|fulo,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|fulo|sols,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|sols|csgd,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|csgd|tabd,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|tabd|ksko,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|ksko|fekh,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|fekh|solv,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|solv|pirs,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|pirs|pirt,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|pirt|kskh,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|kskh|balo,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|balo|kssa,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|kssa|tmpa,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,150|tmpa|kele,bezarasok,,2022.02.01.? -
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,117|fzbo|nyeh,villamositas,,1966.12.17.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,120|bujo|kobf,villamositas,,1956.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|domv|ngko,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|ngko|dalm,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|dalm|kocl,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|kocl|ngky,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|ngky|pari,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|pari|tama,elbontas,,1998.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|tama|fore,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|fore|furg,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|furg|fenk,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|fenk|mzhi,elbontas,,1999.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|mzhi|pszm,elbontas,,2007.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|pszm|kabo,elbontas,,2007.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,49|kabo|enyi,elbontas,,2007.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,13|ugod|nggy,elbontas,,2022.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,13|nggy|pgyi,elbontas,,2022.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,13|pgyi|papa,elbontas,,2022.
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,23|redi|lenh,elbontas,,1947.
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srpe,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srpe,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srse,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,srse,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csor,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csor,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,inot,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,inot,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,haju,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,haju,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kada,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kada,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kolo,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kolo,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kili,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kili,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mgsh,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mgsh,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,lese,bezarasok,,2012.12.09. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,lese,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nyla,bezarasok,,2019.12.15. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nyla,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,banv,bezarasok,,2020.12.13. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,banv,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrka,bezarasok,,2016.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrka,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bagy,bezarasok,,2016.12.11.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bagy,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,dor_,bezarasok,,2016.12.11.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,dor_,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,balf,bezarasok,,2016.12.11.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,balf,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pere,bezarasok,,2012.12.09.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pere,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmkr,bezarasok,,2012.12.09.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmkr,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kppu,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kppu,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,atta,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,atta,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csrs,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,csrs,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bate,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,bate,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kpho,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,kpho,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tasz,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tasz,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mtve,bezarasok,,2022.12.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mtve,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,abas,bezarasok,,2021.04.11. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,abas,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,cegs,bezarasok,,2021.12.12. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,cegs,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mohr,bezarasok,,2012.04.15. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,mohr,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmvi,bezarasok,,1973.06.03. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,nmvi,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,miko,bezarasok,,1982.10.10. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,miko,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,beck,bezarasok,,1980. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,beck,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,olaf,bezarasok,,1978. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,olaf,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,loku,bezarasok,,1978. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,loku,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksme,bezarasok,,1978. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksme,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fega,bezarasok,,2001.06.10. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fega,tipus,megszűnt,állomás
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ongu,bezarasok,,2009. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ongu,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,zili,bezarasok,,2009. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,zili,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksku,bezarasok,,2003. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,ksku,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tofu,bezarasok,,2011. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,tofu,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrve,bezarasok,,1997. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrve,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,brta,bezarasok,,2006. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,brta,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pszk,bezarasok,,2006. -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,pszk,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,rkku,bezarasok,,1985.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,rkku,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fekb,bezarasok,,1995.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,fekb,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrsa,bezarasok,,1975.? -
+2026. 12. 22. 9:50:00,AI-keresés,allomasok,hrsa,tipus,megszűnt,megállóhely
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,4|eszb|eszk,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 9:50:00,AI-keresés,szakaszok,4|eszt|eszb,bezarasok,,2012.06.16.? - 2013.12.15.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,12|tatb|bhid,nyitas,1896.,1902.09.12.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,12|tatb|bhid,megjegyzes,"nyitás: a két végpont eltér (1884.07.15. / 1896), a későbbi maradt (a legrégebbi az építés elé esne), a másik: 1896",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,12|tatb|bhid,megjegyzes,,forrásellenőrzés: a nyitás korábban 1896. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,13|tatb|bhid,nyitas,1896.,1902.09.12.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,13|tatb|bhid,megjegyzes,"nyitás: a két végpont eltér (1884.07.15. / 1902.09.12.), a későbbi került be; gépi javítás: közös pálya (12, 13. vonal), adatok egyesítve; korábban: epites_kezdete 1902., nyitas 1902.09.12., villamositas üres","gépi javítás: közös pálya (12, 13. vonal), adatok egyesítve; korábban: epites_kezdete 1902., nyitas 1902.09.12., villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,13|tatb|bhid,megjegyzes,"gépi javítás: közös pálya (12, 13. vonal), adatok egyesítve; korábban: epites_kezdete 1902., nyitas 1902.09.12., villamositas üres","gépi javítás: közös pálya (12, 13. vonal), adatok egyesítve; korábban: epites_kezdete 1902., nyitas 1902.09.12., villamositas üres; forrásellenőrzés: a nyitás korábban 1896. volt (a két végpontból számolva)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,14|papa|ihas,nyitas,1895.08.01.,1896.08.01.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,14|papa|ihas,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; építés: a két végpont eltér (1895 / 1896), a legrégebbi került be, korábban a későbbi: 1896; nyitás: a két végpont eltér (1895.08.01. / 1896.08.01.), a legrégebbi került be, korábban a későbbi: 1896.08.01.","forrásellenőrzés: a bezárás korábban üres volt; építés: a két végpont eltér (1895 / 1896), a legrégebbi került be, korábban a későbbi: 1896"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,14|papa|ihas,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; építés: a két végpont eltér (1895 / 1896), a legrégebbi került be, korábban a későbbi: 1896","forrásellenőrzés: a bezárás korábban üres volt; építés: a két végpont eltér (1895 / 1896), a legrégebbi került be, korábban a későbbi: 1896; forrásellenőrzés: a nyitás korábban 1895.08.01. volt (a két végpontból számolva)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|ukk_|dabr,nyitas,1889.01.13.,1890.10.12.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|ukk_|dabr,megjegyzes,"nyitás: a két végpont eltér (1889.01.13. / 1890.10.12.), a legrégebbi került be, korábban a későbbi: 1890.10.12.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|ukk_|dabr,megjegyzes,,forrásellenőrzés: a nyitás korábban 1889.01.13. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|salw|ptht,nyitas,1906.12.24.,1907.06.26.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|salw|ptht,megjegyzes,"nyitás: a két végpont eltér (1906.12.24. / 1907.06.26.), a legrégebbi került be, korábban a későbbi: 1907.06.26.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|salw|ptht,megjegyzes,,forrásellenőrzés: a nyitás korábban 1906.12.24. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|mrso|bltc,nyitas,1907.06.26.,1924.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|mrso|bltc,megjegyzes,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1907.06.26.); gépi javítás: nyitás átvéve a szomszédos szakaszról (Battyánd–Muraszombat),gépi javítás: nyitás átvéve a szomszédos szakaszról (Battyánd–Muraszombat)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|mrso|bltc,megjegyzes,gépi javítás: nyitás átvéve a szomszédos szakaszról (Battyánd–Muraszombat),gépi javítás: nyitás átvéve a szomszédos szakaszról (Battyánd–Muraszombat); forrásellenőrzés: a nyitás korábban 1907.06.26. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|bltc|mrhy,nyitas,1907.06.26.,1924.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|bltc|mrhy,megjegyzes,nyitás: legalább az egyik végponton hiányzik; gépi javítás: nyitás átvéve a szomszédos szakaszról (Muraszombat–Belatinc),gépi javítás: nyitás átvéve a szomszédos szakaszról (Muraszombat–Belatinc)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|bltc|mrhy,megjegyzes,gépi javítás: nyitás átvéve a szomszédos szakaszról (Muraszombat–Belatinc),gépi javítás: nyitás átvéve a szomszédos szakaszról (Muraszombat–Belatinc); forrásellenőrzés: a nyitás korábban 1907.06.26. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,62|sikl|nghr,nyitas,1910.,1910.07.31.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,62|sikl|nghr,megjegyzes,"nyitás: a két végpont eltér (1912.11.06. / 1910), a legrégebbi került be, korábban a későbbi: 1912.11.06.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,62|sikl|nghr,megjegyzes,,forrásellenőrzés: a nyitás korábban 1910. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,62|berm|vile,nyitas,1870.12.20.,1969.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,62|berm|vile,megjegyzes,"nyitás: a két végpont eltér (1910 / 1870.12.20.), a legrégebbi került be, korábban a későbbi: 1910",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,62|berm|vile,megjegyzes,,forrásellenőrzés: a nyitás korábban 1870.12.20. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,71|vere|erdk,nyitas,1911.09.02.,1911.10.04.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,71|vere|erdk,megjegyzes,"forrásellenőrzés: a villamosítás korábban üres volt; nyitás: a két végpont eltér (1911.09.02. / 1911.10.04.), a legrégebbi került be, korábban a későbbi: 1911.10.04.",forrásellenőrzés: a villamosítás korábban üres volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,71|vere|erdk,megjegyzes,forrásellenőrzés: a villamosítás korábban üres volt,forrásellenőrzés: a villamosítás korábban üres volt; forrásellenőrzés: a nyitás korábban 1911.09.02. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,78|bala|orhr,nyitas,1896.09.13.,1896.12.01.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,78|bala|orhr,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; nyitás: a két végpont eltér (1896.09.13. / 1896.12.01.), a legrégebbi került be, korábban a későbbi: 1896.12.01.",forrásellenőrzés: a bezárás korábban üres volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,78|bala|orhr,megjegyzes,forrásellenőrzés: a bezárás korábban üres volt,forrásellenőrzés: a bezárás korábban üres volt; forrásellenőrzés: a nyitás korábban 1896.09.13. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|ohtv|hatw,nyitas,1867.04.02.,1870.01.09.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|ohtv|hatw,megjegyzes,"nyitás: a két végpont eltér (1867.04.02. / 1870), a legrégebbi került be, korábban a későbbi: 1870",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|ohtv|hatw,megjegyzes,,forrásellenőrzés: a nyitás korábban 1867.04.02. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|kstj|msre,nyitas,1859.,1870.01.09.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|kstj|msre,megjegyzes,"forrásellenőrzés: a villamosítás korábban 1962. volt; nyitás: a két végpont eltér (1870 / 1859), a legrégebbi került be, korábban a későbbi: 1870",forrásellenőrzés: a villamosítás korábban 1962. volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|kstj|msre,megjegyzes,forrásellenőrzés: a villamosítás korábban 1962. volt,forrásellenőrzés: a villamosítás korábban 1962. volt; forrásellenőrzés: a nyitás korábban 1859. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,86|szbe|ujsa,nyitas,1873.,1885.06.21.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,86|szbe|ujsa,megjegyzes,"nyitás: a két végpont eltér (1909 / 1873), a legrégebbi került be, korábban a későbbi: 1909; gépi javítás: villamosítás: csak az egyik végponton volt megadva (1975.)",gépi javítás: villamosítás: csak az egyik végponton volt megadva (1975.)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,86|szbe|ujsa,megjegyzes,gépi javítás: villamosítás: csak az egyik végponton volt megadva (1975.),gépi javítás: villamosítás: csak az egyik végponton volt megadva (1975.); forrásellenőrzés: a nyitás korábban 1873. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|bukl|bujo,nyitas,1882.12.05.,1884.08.16.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|bukl|bujo,megjegyzes,"nyitás: a két végpont eltér (1884.07.15. / 1867), a későbbi került be; gépi javítás: közös pálya (120, 150. vonal), adatok egyesítve; korábban: epites_kezdete üres, nyitas 1884.07.15., villamositas üres","gépi javítás: közös pálya (120, 150. vonal), adatok egyesítve; korábban: epites_kezdete üres, nyitas 1884.07.15., villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|bukl|bujo,megjegyzes,"gépi javítás: közös pálya (120, 150. vonal), adatok egyesítve; korábban: epites_kezdete üres, nyitas 1884.07.15., villamositas üres","gépi javítás: közös pálya (120, 150. vonal), adatok egyesítve; korábban: epites_kezdete üres, nyitas 1884.07.15., villamositas üres; forrásellenőrzés: a nyitás korábban 1882.12.05. volt (a két végpontból számolva)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,150|bukl|bujo,nyitas,1882.12.05.,1884.08.16.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,150|bukl|bujo,megjegyzes,,forrásellenőrzés: a nyitás korábban 1882.12.05. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|bujo|kobf,nyitas,1884.07.15.,1867.04.02.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|bujo|kobf,megjegyzes,nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1867); gépi javítás: nyitás átvéve a szomszédos szakaszról (Budapest-Keleti–Budapest-Józsefváros),gépi javítás: nyitás átvéve a szomszédos szakaszról (Budapest-Keleti–Budapest-Józsefváros)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|bujo|kobf,megjegyzes,gépi javítás: nyitás átvéve a szomszédos szakaszról (Budapest-Keleti–Budapest-Józsefváros),gépi javítás: nyitás átvéve a szomszédos szakaszról (Budapest-Keleti–Budapest-Józsefváros); forrásellenőrzés: a nyitás korábban 1884.07.15. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|poko|ujsa,nyitas,1873.03.10.,1882.03.11.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|poko|ujsa,megjegyzes,"forrásellenőrzés: a villamosítás korábban 1974. volt; nyitás: a két végpont eltér (1882.03.11. / 1873.03.10.), a legrégebbi került be, korábban a későbbi: 1882.03.11.",forrásellenőrzés: a villamosítás korábban 1974. volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|poko|ujsa,megjegyzes,forrásellenőrzés: a villamosítás korábban 1974. volt,forrásellenőrzés: a villamosítás korábban 1974. volt; forrásellenőrzés: a nyitás korábban 1873.03.10. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,121|make|mako,nyitas,1883.01.05.,1883.05.20.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,121|make|mako,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; nyitás: a két végpont eltér (1883.05.20. / 1883.01.05.), a legrégebbi került be, korábban a későbbi: 1883.05.20.",forrásellenőrzés: a bezárás korábban üres volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,121|make|mako,megjegyzes,forrásellenőrzés: a bezárás korábban üres volt,forrásellenőrzés: a bezárás korábban üres volt; forrásellenőrzés: a nyitás korábban 1883.01.05. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,130|make|mako,nyitas,1883.01.05.,1883.05.20.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,130|make|mako,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; gépi javítás: közös pálya (121, 130. vonal), adatok egyesítve; korábban: nyitas 1903.04.25.","forrásellenőrzés: a bezárás korábban üres volt; gépi javítás: közös pálya (121, 130. vonal), adatok egyesítve; korábban: nyitas 1903.04.25.; forrásellenőrzés: a nyitás korábban 1883.01.05. volt (a két végpontból számolva)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,121|sguj|szrg,nyitas,1857.,1882.11.05.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,121|sguj|szrg,megjegyzes,"nyitás: a két végpont eltér (1882.11.05. / 1857), a legrégebbi került be, korábban a későbbi: 1882.11.05.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,121|sguj|szrg,megjegyzes,,forrásellenőrzés: a nyitás korábban 1857. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,127|deva|ktha,nyitas,1889.09.10.,1891.06.29.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,127|deva|ktha,megjegyzes,"nyitás: a két végpont eltér (1889.09.10. / 1891.06.29.), a legrégebbi került be, korábban a későbbi: 1891.06.29.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,127|deva|ktha,megjegyzes,,forrásellenőrzés: a nyitás korábban 1889.09.10. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,127|vszt|kotp,nyitas,1887.11.01.,1891.06.29.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,127|vszt|kotp,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; nyitás: a két végpont eltér (1891.06.29. / 1887.11.01.), a legrégebbi került be, korábban a későbbi: 1891.06.29.",forrásellenőrzés: a bezárás korábban üres volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,127|vszt|kotp,megjegyzes,forrásellenőrzés: a bezárás korábban üres volt,forrásellenőrzés: a bezárás korábban üres volt; forrásellenőrzés: a nyitás korábban 1887.11.01. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,128|kote|mehk,nyitas,1871.09.14.,1899.06.09.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,128|kote|mehk,megjegyzes,"nyitás: a két végpont eltér (1871.09.14. / 1899.06.09.), a legrégebbi került be, korábban a későbbi: 1899.06.09.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,128|kote|mehk,megjegyzes,,forrásellenőrzés: a nyitás korábban 1871.09.14. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,154|bajp|baja,nyitas,1885.01.08.,1909.08.26.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,154|bajp|baja,megjegyzes,"nyitás: a két végpont eltér (1909.08.26. / 1885.01.08.), a legrégebbi került be, korábban a későbbi: 1909.08.26.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,154|bajp|baja,megjegyzes,,forrásellenőrzés: a nyitás korábban 1885.01.08. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,1|hgyh|mikh,villamositas,1933.,1976.05.22.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,1|hgyh|mikh,megjegyzes,"gépi javítás: villamosítás: a két végpont eltért (1933. / 1953.10.03.), a legrégebbi került be, korábban a későbbi: 1953.10.03.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,1|hgyh|mikh,megjegyzes,,forrásellenőrzés: a villamosítás korábban 1933. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,20|varp|petf,villamositas,1999.,2000.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,20|varp|petf,megjegyzes,"gépi javítás: villamosítás: a két végpont eltért (1999. / 2000.), a legrégebbi került be, korábban a későbbi: 2000.; gépi javítás: építés törölve (1971.), mert a nyitás (1872.08.09.) utánra esett","gépi javítás: építés törölve (1971.), mert a nyitás (1872.08.09.) utánra esett"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,20|varp|petf,megjegyzes,"gépi javítás: építés törölve (1971.), mert a nyitás (1872.08.09.) utánra esett","gépi javítás: építés törölve (1971.), mert a nyitás (1872.08.09.) utánra esett; forrásellenőrzés: a villamosítás korábban 1999. volt (a két végpontból számolva)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30|szba|kscp,villamositas,1987.,1988.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30|szba|kscp,megjegyzes,"forrásellenőrzés: a nyitás korábban 1861. volt; gépi javítás: villamosítás: a két végpont eltért (1987. / 1988.), a legrégebbi került be, korábban a későbbi: 1988.",forrásellenőrzés: a nyitás korábban 1861. volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30|szba|kscp,megjegyzes,forrásellenőrzés: a nyitás korábban 1861. volt,forrásellenőrzés: a nyitás korábban 1861. volt; forrásellenőrzés: a villamosítás korábban 1987. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30|siof|blsf,villamositas,1988.,1989.11.24.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30|siof|blsf,megjegyzes,"forrásellenőrzés: a nyitás korábban 1861. volt; gépi javítás: villamosítás: a két végpont eltért (1988. / 1989.), a legrégebbi került be, korábban a későbbi: 1989.",forrásellenőrzés: a nyitás korábban 1861. volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30|siof|blsf,megjegyzes,forrásellenőrzés: a nyitás korábban 1861. volt,forrásellenőrzés: a nyitás korábban 1861. volt; forrásellenőrzés: a villamosítás korábban 1988. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,60|gyek|gola,villamositas,1995.,
+2026. 12. 22. 14:00:00,takarítás,szakaszok,60|gyek|gola,megjegyzes,gépi javítás: villamosítás: csak az egyik végponton volt megadva (1995.),
+2026. 12. 22. 14:00:00,takarítás,szakaszok,60|gyek|gola,megjegyzes,,forrásellenőrzés: a villamosítás korábban 1995. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,40|stlo|bcsd,villamositas,1985.,1985.11.29.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,40|stlo|bcsd,megjegyzes,"gépi javítás: közös pálya (40, 60. vonal), adatok egyesítve; korábban: nyitas 1883.","gépi javítás: közös pálya (40, 60. vonal), adatok egyesítve; korábban: nyitas 1883.; forrásellenőrzés: a villamosítás korábban 1985. volt (a két végpontból számolva)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,60|stlo|bcsd,villamositas,1985.,1985.11.29.
+2026. 12. 22. 14:00:00,takarítás,szakaszok,60|stlo|bcsd,megjegyzes,gépi javítás: villamosítás: csak az egyik végponton volt megadva (1985.),
+2026. 12. 22. 14:00:00,takarítás,szakaszok,60|stlo|bcsd,megjegyzes,,forrásellenőrzés: a villamosítás korábban 1985. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,65|pcbr|pcuu,villamositas,1985.?,
+2026. 12. 22. 14:00:00,takarítás,szakaszok,65|pcbr|pcuu,megjegyzes,forrásellenőrzés: a nyitás korábban 1854. volt; gépi javítás: villamosítás: csak az egyik végponton volt megadva (1985.?),forrásellenőrzés: a nyitás korábban 1854. volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,65|pcbr|pcuu,megjegyzes,forrásellenőrzés: a nyitás korábban 1854. volt,forrásellenőrzés: a nyitás korábban 1854. volt; forrásellenőrzés: a villamosítás korábban 1985.? volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|hatv|ohtv,villamositas,1956.,1961.?
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|hatv|ohtv,megjegyzes,"gépi javítás: villamosítás: a két végpont eltért (1956. / 1961.), a legrégebbi került be, korábban a későbbi: 1961.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,80|hatv|ohtv,megjegyzes,,forrásellenőrzés: a villamosítás korábban 1956. volt (a két végpontból számolva)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|gyor|gygy,megjegyzes,"forrásellenőrzés: a villamosítás korábban 1933. volt; forrásellenőrzés: a nyitás korábban 1855.12.24. volt; építés: a két végpont eltér (1895.04.01. / 1896.04.01.), a későbbi került be; gépi javítás: építés törölve (1896.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.); gépi javítás: közös pálya (1, 10, 11. vonal), adatok egyesítve; korábban: epites_kezdete üres, nyitas 1896.08.11., villamositas üres","forrásellenőrzés: a villamosítás korábban 1933. volt; forrásellenőrzés: a nyitás korábban 1855.12.24. volt; gépi javítás: építés törölve (1896.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.); gépi javítás: közös pálya (1, 10, 11. vonal), adatok egyesítve; korábban: epites_kezdete üres, nyitas 1896.08.11., villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|gygy|gysa,megjegyzes,"építés: a két végpont eltér (1896.04.01. / 1897.04.01.), a későbbi került be; gépi javítás: építés törölve (1897.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.); gépi javítás: közös pálya (10, 11. vonal), adatok egyesítve; korábban: nyitas 1896.08.11.","gépi javítás: építés törölve (1897.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.); gépi javítás: közös pálya (10, 11. vonal), adatok egyesítve; korábban: nyitas 1896.08.11."
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|gysa|ksme,megjegyzes,"építés: a két végpont eltér (1897.04.01. / 1898.04.01.), a későbbi került be; gépi javítás: építés törölve (1898.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1898.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|ksme|nyul,megjegyzes,"építés: a két végpont eltér (1898.04.01. / 1899.04.01.), a későbbi került be; gépi javítás: építés törölve (1899.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1899.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|nyul|ecs_,megjegyzes,"építés: a két végpont eltér (1899.04.01. / 1900.04.01.), a későbbi került be; gépi javítás: építés törölve (1900.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1900.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|ecs_|pann,megjegyzes,"építés: a két végpont eltér (1900.04.01. / 1901.04.01.), a későbbi került be; gépi javítás: építés törölve (1901.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1901.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|pann|rava,megjegyzes,"építés: a két végpont eltér (1901.04.01. / 1902.04.01.), a későbbi került be; gépi javítás: építés törölve (1902.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1902.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|rava|tarj,megjegyzes,"építés: a két végpont eltér (1902.04.01. / 1903.04.01.), a későbbi került be; gépi javítás: építés törölve (1903.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1903.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|tarj|gyas,megjegyzes,"építés: a két végpont eltér (1903.04.01. / 1904.04.01.), a későbbi került be; gépi javítás: építés törölve (1904.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1904.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|gyas|bkpe,megjegyzes,"építés: a két végpont eltér (1904.04.01. / 1905.04.01.), a későbbi került be; gépi javítás: építés törölve (1905.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1905.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|bkpe|vszv,megjegyzes,"építés: a két végpont eltér (1905.04.01. / 1906.04.01.), a későbbi került be; gépi javítás: építés törölve (1906.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1906.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|vszv|bkgy,megjegyzes,"építés: a két végpont eltér (1906.04.01. / 1907.04.01.), a későbbi került be; gépi javítás: építés törölve (1907.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1907.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|bkgy|bkla,megjegyzes,"építés: a két végpont eltér (1907.04.01. / 1908.04.01.), a későbbi került be; gépi javítás: építés törölve (1908.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1908.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|bkla|viny,megjegyzes,"forrásellenőrzés: a nyitás korábban 1896.08.11. volt; építés: a két végpont eltér (1908.04.01. / 1909.04.01.), a későbbi került be; gépi javítás: építés törölve (1909.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","forrásellenőrzés: a nyitás korábban 1896.08.11. volt; gépi javítás: építés törölve (1909.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|viny|porv,megjegyzes,"építés: a két végpont eltér (1909.04.01. / 1910.04.01.), a későbbi került be; gépi javítás: építés törölve (1910.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1910.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|porv|zirc,megjegyzes,"építés: a két végpont eltér (1910.04.01. / 1911.04.01.), a későbbi került be; gépi javítás: építés törölve (1911.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1911.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|zirc|olaf,megjegyzes,"építés: a két végpont eltér (1911.04.01. / 1912.04.01.), a későbbi került be; gépi javítás: építés törölve (1912.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1912.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|olaf|loku,megjegyzes,"építés: a két végpont eltér (1912.04.01. / 1913.04.01.), a későbbi került be; gépi javítás: építés törölve (1913.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1913.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|loku|eple,megjegyzes,"építés: a két végpont eltér (1913.04.01. / 1914.04.01.), a későbbi került be; gépi javítás: építés törölve (1914.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1914.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,11|eple|vszp,megjegyzes,"építés: a két végpont eltér (1914.04.01. / 1915.04.01.), a későbbi került be; gépi javítás: építés törölve (1915.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)","gépi javítás: építés törölve (1915.04.01.): évről évre léptetett, gépi kitöltésű sor (1896.04.01.–1915.04.01.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,14|rbpo|csrn,megjegyzes,"forrásellenőrzés: a bezárás korábban üres volt; építés: a két végpont eltér (1896 / 1897), a legrégebbi került be, korábban a későbbi: 1897; nyitás: a két végpont eltér (1896.08.01. / 1897.08.01.), a legrégebbi került be, korábban a későbbi: 1897.08.01.","forrásellenőrzés: a bezárás korábban üres volt; építés: a két végpont eltér (1896 / 1897), a legrégebbi került be, korábban a későbbi: 1897"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|cell|nmko,megjegyzes,forrásellenőrzés: a nyitás korábban 1889.01.13. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1871.10.01.); gépi javítás: nyitás átvéve a szomszédos szakaszról (Boba–Kemenespálfa),forrásellenőrzés: a nyitás korábban 1889.01.13. volt; gépi javítás: nyitás átvéve a szomszédos szakaszról (Boba–Kemenespálfa)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,25|nmko|boba,megjegyzes,"nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1889.01.13.); gépi javítás: villamosítás: csak az egyik végponton volt megadva (2010.05.18.); gépi javítás: nyitás átvéve a 20. vonal azonos szakaszáról; gépi javítás: közös pálya (20, 25. vonal), adatok egyesítve; korábban: villamositas 2010.05.18.","gépi javítás: villamosítás: csak az egyik végponton volt megadva (2010.05.18.); gépi javítás: nyitás átvéve a 20. vonal azonos szakaszáról; gépi javítás: közös pálya (20, 25. vonal), adatok egyesítve; korábban: villamositas 2010.05.18."
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|kszr|agye,megjegyzes,"nyitás: a két végpont eltér (1890.09.27. / 1903.07.07.), a későbbi maradt (a legrégebbi az építés elé esne), a másik: 1903.07.07.",
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|agye|gyen,megjegyzes,"nyitás: a két végpont eltér (1903.07.07. / 1904.07.07.), a későbbi került be; gépi javítás: nyitás 1904.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1904.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|gyen|vony,megjegyzes,"nyitás: a két végpont eltér (1904.07.07. / 1905.07.07.), a későbbi került be; gépi javítás: nyitás 1905.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1905.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|vony|blsm,megjegyzes,"nyitás: a két végpont eltér (1905.07.07. / 1906.07.07.), a későbbi került be; gépi javítás: nyitás 1906.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1906.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|blsm|blgy,megjegyzes,"nyitás: a két végpont eltér (1906.07.07. / 1907.07.07.), a későbbi került be; gépi javítás: nyitás 1907.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1907.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|blgy|bece,megjegyzes,"nyitás: a két végpont eltér (1907.07.07. / 1908.07.07.), a későbbi került be; gépi javítás: nyitás 1908.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1908.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|bece|bler,megjegyzes,"nyitás: a két végpont eltér (1908.07.07. / 1909.07.07.), a későbbi került be; gépi javítás: nyitás 1909.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1909.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|bler|bled,megjegyzes,"nyitás: a két végpont eltér (1909.07.07. / 1910.07.07.), a későbbi került be; gépi javítás: nyitás 1910.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1910.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|bled|nmvi,megjegyzes,"nyitás: a két végpont eltér (1910.07.07. / 1911.07.07.), a későbbi került be; gépi javítás: nyitás 1911.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1911.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|nmvi|rapo,megjegyzes,"nyitás: a két végpont eltér (1911.07.07. / 1912.07.07.), a későbbi került be; gépi javítás: nyitás 1912.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1912.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,30b|rapo|tapo,megjegyzes,"nyitás: a két végpont eltér (1912.07.07. / 1913.07.07.), a későbbi került be; gépi javítás: nyitás 1913.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)","gépi javítás: nyitás 1913.07.07. → 1903.07.07.: évről évre léptetett, gépi kitöltésű sor (1903.07.07.–1913.07.07.)"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,40|bude|bukf,megjegyzes,"forrásellenőrzés: a villamosítás korábban 1932. volt; forrásellenőrzés: a nyitás korábban 1861. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1861.04.01.); gépi javítás: nyitás átvéve a 30. vonal azonos szakaszáról; gépi javítás: közös pálya (1, 30, 40. vonal), adatok egyesítve; korábban: epites_kezdete üres, villamositas üres","forrásellenőrzés: a villamosítás korábban 1932. volt; forrásellenőrzés: a nyitás korábban 1861. volt; gépi javítás: nyitás átvéve a 30. vonal azonos szakaszáról; gépi javítás: közös pálya (1, 30, 40. vonal), adatok egyesítve; korábban: epites_kezdete üres, villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,40|bukf|bufb,megjegyzes,forrásellenőrzés: a villamosítás megerősítve; forrásellenőrzés: a nyitás korábban 1861. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1882); gépi javítás: nyitás átvéve a szomszédos szakaszról (Budapest-Déli–Budapest-Kelenföld),forrásellenőrzés: a villamosítás megerősítve; forrásellenőrzés: a nyitás korábban 1861. volt; gépi javítás: nyitás átvéve a szomszédos szakaszról (Budapest-Déli–Budapest-Kelenföld)
+2026. 12. 22. 14:00:00,takarítás,szakaszok,40|sarb|srsm,megjegyzes,"forrásellenőrzés: a nyitás korábban 1882. volt; gépi javítás: villamosítás: a két végpont eltért (1983. / 1984.), a legrégebbi került be, korábban a későbbi: 1984.",forrásellenőrzés: a nyitás korábban 1882. volt
+2026. 12. 22. 14:00:00,takarítás,szakaszok,71|buny|rren,megjegyzes,"nyitás: legalább az egyik végponton hiányzik; gépi javítás: nyitás átvéve a 70. vonal azonos szakaszáról; gépi javítás: közös pálya (2, 70, 71. vonal), adatok egyesítve; korábban: epites_kezdete üres, villamositas üres","gépi javítás: nyitás átvéve a 70. vonal azonos szakaszáról; gépi javítás: közös pálya (2, 70, 71. vonal), adatok egyesítve; korábban: epites_kezdete üres, villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,71|rren|istv,megjegyzes,"nyitás: legalább az egyik végponton hiányzik; gépi javítás: nyitás átvéve a 70. vonal azonos szakaszáról; gépi javítás: közös pálya (70, 71. vonal), adatok egyesítve; korábban: epites_kezdete üres, villamositas üres","gépi javítás: nyitás átvéve a 70. vonal azonos szakaszáról; gépi javítás: közös pálya (70, 71. vonal), adatok egyesítve; korábban: epites_kezdete üres, villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,71|istv|rpuj,megjegyzes,"nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1911.09.02.); gépi javítás: nyitás átvéve a szomszédos szakaszról (Rákospalota-Újpest–Rákospalota-Kertváros); gépi javítás: közös pálya (70, 71. vonal), adatok egyesítve; korábban: epites_kezdete 1909., nyitas 1911.09.02., villamositas üres","gépi javítás: nyitás átvéve a szomszédos szakaszról (Rákospalota-Újpest–Rákospalota-Kertváros); gépi javítás: közös pálya (70, 71. vonal), adatok egyesítve; korábban: epites_kezdete 1909., nyitas 1911.09.02., villamositas üres"
+2026. 12. 22. 14:00:00,takarítás,szakaszok,120|kobf|rkos,megjegyzes,"forrásellenőrzés: a villamosítás korábban 1956. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1882.03.11.); gépi javítás: nyitás átvéve a 80. vonal azonos szakaszáról; gépi javítás: közös pálya (80, 120. vonal), adatok egyesítve; korábban: villamositas 1974.","forrásellenőrzés: a villamosítás korábban 1956. volt; gépi javítás: nyitás átvéve a 80. vonal azonos szakaszáról; gépi javítás: közös pálya (80, 120. vonal), adatok egyesítve; korábban: villamositas 1974."
+2026. 12. 22. 14:00:00,takarítás,szakaszok,128|vszt|magm,megjegyzes,"nyitás: a két végpont eltér (1899.06.09. / 1891.06.29.), a későbbi került be; gépi javítás: közös pálya (127, 128. vonal), adatok egyesítve; korábban: nyitas 1899.06.09.","gépi javítás: közös pálya (127, 128. vonal), adatok egyesítve; korábban: nyitas 1899.06.09."
+2026. 12. 22. 14:00:00,takarítás,szakaszok,130|szol|szaj,megjegyzes,forrásellenőrzés: a villamosítás korábban üres volt; forrásellenőrzés: a nyitás korábban 1858.10.25. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1857.11.25.); gépi javítás: nyitás átvéve a szomszédos szakaszról (Szajol–Tenyőszállás),forrásellenőrzés: a villamosítás korábban üres volt; forrásellenőrzés: a nyitás korábban 1858.10.25. volt; gépi javítás: nyitás átvéve a szomszédos szakaszról (Szajol–Tenyőszállás)
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,szelesseg,47.456277,47.455302
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,hosszusag,18.993231,18.990085
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,megjegyzes,"hely becsült: Budapest-Kelenföld és Budaörs között, egyenlő távolságra (1. vonal)","hely becsült: AI kereste, a(z) „Kőérberek” helynév vonalhoz legközelebbi pontja (1. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,forras,,hely: OpenStreetMap: Kőérberek https://www.openstreetmap.org/relation/2714089
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,szelesseg,47.406713,47.401101
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,hosszusag,18.145960,18.152408
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,megjegyzes,"hely becsült: Mór és Bakonysárkány között, egyenlő távolságra (5. vonal)","hely becsült: AI kereste, a(z) „Mór, Sövénykút” helynév vonalhoz legközelebbi pontja (5. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,forras,,"hely: OpenStreetMap: Mór, Sövénykút https://www.openstreetmap.org/node/2925278915"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,szelesseg,47.371709,47.383158
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,hosszusag,17.417862,17.402702
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,megjegyzes,"hely becsült: Pápa és Nemesgörzsöny között, egyenlő távolságra (14. vonal)","hely becsült: AI kereste, a(z) „Ihász” helynév vonalhoz legközelebbi pontja (14. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,forras,,hely: OpenStreetMap: Ihász https://www.openstreetmap.org/node/1145307112
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,szelesseg,47.643749,47.658511
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,hosszusag,17.241732,17.239048
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,megjegyzes,"hely becsült: Bősárkány és Csorna között, egyenlő távolságra (16. vonal)","hely becsült: AI kereste, a(z) „Csatárimajor” helynév vonalhoz legközelebbi pontja (16. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,forras,,hely: OpenStreetMap: Csatárimajor https://www.openstreetmap.org/node/994585021
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,szelesseg,46.964445,46.964507
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,hosszusag,16.330281,16.314310
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,megjegyzes,"hely becsült: Alsórönök és Haris között, egyenlő távolságra (21. vonal)","hely becsült: AI kereste, a(z) „Máriaújfalu” helynév vonalhoz legközelebbi pontja (21. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,forras,,hely: Wikidata: Máriaújfalu https://www.wikidata.org/wiki/Q25452213
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,szelesseg,46.805771,46.811124
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,hosszusag,16.850858,16.850363
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,megjegyzes,"hely becsült: Zalaegerszeg és Bocfölde között, egyenlő távolságra (23. vonal)","hely becsült: AI kereste, a(z) „Zalabesenyő” helynév vonalhoz legközelebbi pontja (23. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,forras,,hely: OpenStreetMap: Zalabesenyő https://www.openstreetmap.org/node/990019150
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,szelesseg,46.451496,46.442247
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,hosszusag,16.455017,16.455642
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,megjegyzes,"hely becsült: Murasiklós és Novo Selo Rok között, egyenlő távolságra (23. vonal)","hely becsült: AI kereste, a(z) „Krištanovec” helynév vonalhoz legközelebbi pontja (23. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,forras,,hely: OpenStreetMap: Krištanovec https://www.openstreetmap.org/relation/19023603
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,szelesseg,46.896638,46.890522
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,hosszusag,16.927643,16.914929
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,megjegyzes,"hely becsült: Kemendollár és Zalaszentiván között, egyenlő távolságra (25. vonal)","hely becsült: AI kereste, a(z) „Alibánfa” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,forras,,hely: OpenStreetMap: Alibánfa https://www.openstreetmap.org/relation/1357192
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,szelesseg,46.853260,46.869354
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,hosszusag,16.862183,16.873359
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,megjegyzes,"hely becsült: Pózva régi és Zalaegerszeg között, egyenlő távolságra (25. vonal)","hely becsült: AI kereste, a(z) „Zala Megyei Kórház, Pózvai telephely” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,forras,,"hely: OpenStreetMap: Zala Megyei Kórház, Pózvai telephely https://www.openstreetmap.org/way/286414998"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,szelesseg,46.772429,46.793007
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,hosszusag,16.208983,16.194785
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,megjegyzes,"hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","hely becsült: AI kereste, a(z) „Stanjevci” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,forras,,hely: OpenStreetMap: Stanjevci https://www.openstreetmap.org/node/1278879951
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,szelesseg,46.744172,46.783195
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,hosszusag,16.199643,16.164704
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,megjegyzes,"hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,forras,,hely: OpenStreetMap: Mačkovci https://www.openstreetmap.org/node/620742882
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,musz,szelesseg,46.715916,46.743258
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,musz,hosszusag,16.190302,16.159192
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,musz,megjegyzes,"hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,szelesseg,46.687659,46.703322
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,hosszusag,16.180962,16.153680
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,megjegyzes,"Proga 41 Ormož–Hodoš–državna meja; hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","Proga 41 Ormož–Hodoš–državna meja; hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,forras,,hely: OpenStreetMap: Puconci https://www.openstreetmap.org/node/1867239041
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,szelesseg,,46.623338
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,hosszusag,,16.211378
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,megjegyzes,Ormož–Hodoš,"Ormož–Hodoš; hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,forras,,hely: OpenStreetMap: Lipovci https://www.openstreetmap.org/node/364926662
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,szelesseg,,46.596154
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,hosszusag,,16.195151
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,koordinata_becsult,,igen
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,megjegyzes,,"hely becsült: AI kereste, a(z) „Dokležovje” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,forras,,hely: OpenStreetMap: Dokležovje https://www.openstreetmap.org/node/1390588295
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,szelesseg,46.887031,46.879099
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,hosszusag,17.362048,17.373785
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,megjegyzes,"hely becsült: Lesencetomaj és Uzsabánya alsó között, egyenlő távolságra (26. vonal)","hely becsült: AI kereste, a(z) „Lesenceistvánd” helynév vonalhoz legközelebbi pontja (26. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,forras,,hely: OpenStreetMap: Lesenceistvánd https://www.openstreetmap.org/relation/1078644
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,szelesseg,46.940770,46.938406
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,hosszusag,17.857789,17.855543
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,megjegyzes,"hely becsült: Balatonfüred és Aszófő között, egyenlő távolságra (29. vonal)","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,forras,,hely: OpenStreetMap: Balatonfüred-Hajógyár https://www.openstreetmap.org/node/1215928688
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,szelesseg,47.406030,47.390900
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,hosszusag,19.008014,18.990200
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,megjegyzes,"hely becsült: Budafok és Nagytétény között, egyenlő távolságra (30. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,forras,,hely: Wikidata: Kastélypark megállóhely https://www.wikidata.org/wiki/Q16508021
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,szelesseg,46.948971,46.950549
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,hosszusag,18.138045,18.140113
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,megjegyzes,"hely becsült: Balatonvilágos és Szabadisóstó között, egyenlő távolságra (30. vonal)","hely becsült: AI kereste, a(z) „Gamásza” helynév vonalhoz legközelebbi pontja (30. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,forras,,hely: OpenStreetMap: Gamásza https://www.openstreetmap.org/node/1271934939
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,szelesseg,46.912740,46.915739
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,hosszusag,18.067885,18.076225
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,megjegyzes,"hely becsült: Siófok-Tisztviselőtelep és Siófok között, egyenlő távolságra (30. vonal)","hely becsült: AI kereste, a(z) „Aranypart” helynév vonalhoz legközelebbi pontja (30. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,forras,,hely: OpenStreetMap: Aranypart https://www.openstreetmap.org/node/6598790702
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,szelesseg,46.718918,46.718150
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,hosszusag,17.499485,17.497057
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,megjegyzes,"hely becsült: Alsóbélatelep és Balatonfenyves között, egyenlő távolságra (30. vonal)","hely becsült: AI kereste, a(z) „Balatonfenyves, Felső” helynév vonalhoz legközelebbi pontja (30. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,forras,,"hely: OpenStreetMap: Balatonfenyves, Felső https://www.openstreetmap.org/node/13905877699"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,szelesseg,46.704568,46.702730
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,hosszusag,17.405054,17.411676
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,megjegyzes,"hely becsült: Máriahullámtelep és Balatonmáriafürdő között, egyenlő távolságra (30. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,forras,,hely: Wikidata: Máriaszőlőtelep megállóhely https://www.wikidata.org/wiki/Q49477991
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,szelesseg,46.374860,46.356222
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,hosszusag,17.375507,17.378750
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,megjegyzes,"hely becsült: Segesd és Böhönye között, egyenlő távolságra (37. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,forras,,hely: Wikidata: Felsőbogátpuszta megállóhely https://www.wikidata.org/wiki/Q57315248
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,szelesseg,46.974443,46.977502
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,hosszusag,18.574386,18.569608
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,megjegyzes,"hely becsült: Sárkeresztúr és Felsőkörtvélyes között, egyenlő távolságra (45. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,forras,,hely: Wikidata: Sárszentágota megállóhely https://www.wikidata.org/wiki/Q116978727
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,szelesseg,46.664799,46.683524
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,hosszusag,18.648863,18.650696
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,megjegyzes,"hely becsült: Vajta és Nagydorog között, egyenlő távolságra (46. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,forras,,hely: Wikidata: Bikács megállóhely https://www.wikidata.org/wiki/Q135785268
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,szelesseg,46.064866,46.065283
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,hosszusag,17.290977,17.290388
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,megjegyzes,"hely becsült: Vízvár és Babócsa között, egyenlő távolságra (60. vonal)","hely becsült: AI kereste, a(z) „Heresznye” helynév vonalhoz legközelebbi pontja (60. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,forras,,hely: OpenStreetMap: Heresznye https://www.openstreetmap.org/relation/1367941
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,szelesseg,46.011249,46.014035
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,hosszusag,17.981468,17.982645
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,megjegyzes,"hely becsült: Szentlőrinc és Királyegyháza-Rigópuszta között, egyenlő távolságra (61. vonal)","hely becsült: AI kereste, a(z) „Királyegyháza, Cementgyár” helynév vonalhoz legközelebbi pontja (61. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,forras,,"hely: OpenStreetMap: Királyegyháza, Cementgyár https://www.openstreetmap.org/node/13338861759"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,szelesseg,45.800313,45.795816
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,hosszusag,18.543397,18.550237
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,megjegyzes,"hely becsült: Magyarbóly és Baranyavár-Pélmonostor között, egyenlő távolságra (66. vonal)","hely becsült: AI kereste, a(z) „Lőcs” helynév vonalhoz legközelebbi pontja (66. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,forras,,hely: Wikidata: Lőcs https://www.wikidata.org/wiki/Q3436277
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,szelesseg,47.744228,47.739808
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,hosszusag,19.180286,19.188883
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,megjegyzes,"hely becsült: Csörög és Máriaudvar között, egyenlő távolságra (71. vonal)","hely becsült: AI kereste, a(z) „Csörögi szőlők” helynév vonalhoz legközelebbi pontja (71. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,forras,,hely: OpenStreetMap: Csörögi szőlők https://www.openstreetmap.org/node/3456375512
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,szelesseg,48.062938,48.056460
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,hosszusag,19.258730,19.255841
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,megjegyzes,"hely becsült: Ipolyszög és Balassagyarmat között, egyenlő távolságra (75. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,forras,,hely: Wikidata: Égerláp megállóhely https://www.wikidata.org/wiki/Q96178553
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,szelesseg,47.486904,47.485833
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,hosszusag,19.226628,19.222778
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,megjegyzes,"hely becsült: Budapest-Városszéli telep és Rákoskeresztúr között, egyenlő távolságra (80. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,forras,,hely: Wikidata: Akadémiaújtelep megállóhely https://www.wikidata.org/wiki/Q61268570
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,szelesseg,47.825771,47.831870
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,hosszusag,20.629712,20.642264
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,megjegyzes,"hely becsült: Mezőkövesd felső és Mezőkeresztes-Mezőnyárád között, egyenlő távolságra (80. vonal)","hely becsült: AI kereste, a(z) „Klementina” helynév vonalhoz legközelebbi pontja (80. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,forras,,hely: OpenStreetMap: Klementina https://www.openstreetmap.org/way/487141133
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,szelesseg,47.823575,47.817019
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,hosszusag,20.403987,20.404252
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,megjegyzes,"hely becsült: Maklár és Andornaktálya alsó között, egyenlő távolságra (87a. vonal)","hely becsült: AI kereste, a(z) „Nagytálya” helynév vonalhoz legközelebbi pontja (87a. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,forras,,hely: OpenStreetMap: Nagytálya https://www.openstreetmap.org/relation/1418117
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,szelesseg,48.308400,48.303103
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,hosszusag,21.085624,21.076742
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,megjegyzes,"hely becsült: Ináncs és Forró-Encs között, egyenlő távolságra (90. vonal)","hely becsült: AI kereste, a(z) „Hernádszentandrás” helynév vonalhoz legközelebbi pontja (90. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,forras,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal | hely: OpenStreetMap: Hernádszentandrás https://www.openstreetmap.org/relation/1317769
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,szelesseg,48.445315,48.437279
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,hosszusag,21.191901,21.187701
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,megjegyzes,"hely becsült: Novajidrány és Hernádszurdok között, egyenlő távolságra (90. vonal)","hely becsült: AI kereste, a(z) „Hernádvécse” helynév vonalhoz legközelebbi pontja (90. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,forras,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal | hely: OpenStreetMap: Hernádvécse https://www.openstreetmap.org/relation/1317838
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,szelesseg,48.526336,48.522247
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,hosszusag,21.252936,21.247667
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,megjegyzes,"hely becsült: Hidasnémeti és Kenyhec között, egyenlő távolságra (90. vonal)","hely becsült: AI kereste, a(z) „Tornyosnémeti” helynév vonalhoz legközelebbi pontja (90. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,forras,,hely: OpenStreetMap: Tornyosnémeti https://www.openstreetmap.org/relation/1280995
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,szelesseg,47.177728,47.177497
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,hosszusag,19.911480,19.916796
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,megjegyzes,"hely becsült: Cegléd és Abony között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Kecskéscsárda” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,forras,,hely: OpenStreetMap: Kecskéscsárda https://www.openstreetmap.org/way/223051048
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,szelesseg,47.176406,47.175895
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,hosszusag,20.096100,20.093232
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,megjegyzes,"hely becsült: Abony és Szolnok között, egyenlő távolságra (100. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,forras,,hely: Wikidata: Paládicspuszta megállóhely https://www.wikidata.org/wiki/Q22050856
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,szelesseg,47.187731,47.187534
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,hosszusag,20.518050,20.516884
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,megjegyzes,"hely becsült: Barta és Fegyvernek-Örményes között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Pusztaszakállas” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,forras,bezarasok: Wikipédia: Budapest–Záhony https://hu.wikipedia.org/wiki/Budapest%E2%80%93Z%C3%A1hony-vas%C3%BAtvonal,bezarasok: Wikipédia: Budapest–Záhony https://hu.wikipedia.org/wiki/Budapest%E2%80%93Z%C3%A1hony-vas%C3%BAtvonal | hely: OpenStreetMap: Pusztaszakállas https://www.openstreetmap.org/node/2979351094
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,szelesseg,47.209161,47.211963
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,hosszusag,20.654370,20.672740
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,megjegyzes,"hely becsült: Fegyvernek-Örményes és Kisújszállás között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Babó-Turgony” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,forras,,hely: OpenStreetMap: Babó-Turgony https://www.openstreetmap.org/node/1224509421
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,szelesseg,47.764684,47.759549
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,hosszusag,21.695670,21.694559
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,megjegyzes,"hely becsült: Téglás és Újfehértó között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Kismicske” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,forras,,hely: OpenStreetMap: Kismicske https://www.openstreetmap.org/way/307199750
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,szelesseg,,48.432800
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,hosszusag,,22.205617
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,megjegyzes,,"hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,forras,,hely: Wikidata: Csap vasútállomás https://www.wikidata.org/wiki/Q16723406
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,szelesseg,48.094038,48.101325
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,hosszusag,21.500467,21.493313
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,megjegyzes,"hely becsült: Rakamaz és Virányos között, egyenlő távolságra (100c. vonal)","hely becsült: AI kereste, a(z) „Tiszanagyfalu” helynév vonalhoz legközelebbi pontja (100c. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,forras,,hely: Wikidata: Tiszanagyfalu https://www.wikidata.org/wiki/Q1028269
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,szelesseg,48.022264,48.020562
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,hosszusag,21.585830,21.588793
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,megjegyzes,"hely becsült: Görögszállás és Nyírtelek között, egyenlő távolságra (100c. vonal)","hely becsült: AI kereste, a(z) „Ferenctanya” helynév vonalhoz legközelebbi pontja (100c. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,forras,,hely: OpenStreetMap: Ferenctanya https://www.openstreetmap.org/node/7018028149
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,szelesseg,47.125620,47.128953
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,hosszusag,21.777341,21.758639
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,megjegyzes,"hely becsült: Biharkeresztes és Bors között, egyenlő távolságra (101. vonal)","hely becsült: AI kereste, a(z) „Ártánd” helynév vonalhoz legközelebbi pontja (101. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,forras,,hely: OpenStreetMap: Ártánd https://www.openstreetmap.org/relation/1444152
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,szelesseg,47.585627,47.590495
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,hosszusag,20.732671,20.733391
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,megjegyzes,"hely becsült: Tiszaszőlős és Tiszafüred-Gyártelep között, egyenlő távolságra (103. vonal)","hely becsült: AI kereste, a(z) „Pusztadomaháza” helynév vonalhoz legközelebbi pontja (103. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,forras,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: 2023-as magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2023-as_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Privátbankár: az újranyitott vasútvonalak https://privatbankar.hu/cikkek/migracio/c_vaganyon_mit_tudnak_az_ujranyitott_vasutvonalak-235629.html; Wikipédia: Karcag–Tiszafüred https://hu.wikipedia.org/wiki/Karcag%E2%80%93Tiszaf%C3%BCred-vas%C3%BAtvonal,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: 2023-as magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2023-as_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Privátbankár: az újranyitott vasútvonalak https://privatbankar.hu/cikkek/migracio/c_vaganyon_mit_tudnak_az_ujranyitott_vasutvonalak-235629.html; Wikipédia: Karcag–Tiszafüred https://hu.wikipedia.org/wiki/Karcag%E2%80%93Tiszaf%C3%BCred-vas%C3%BAtvonal | hely: OpenStreetMap: Pusztadomaháza https://www.openstreetmap.org/node/5662732907
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,szelesseg,47.499158,47.502713
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,hosszusag,21.626386,21.608300
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,megjegyzes,"hely becsült: Debrecen és Mikepércs között, egyenlő távolságra (106. vonal)","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,forras,,hely: OpenStreetMap: Debrecen-Tégláskert https://www.openstreetmap.org/node/13195654241
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,szelesseg,47.478114,47.478341
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,hosszusag,21.624246,21.598626
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,megjegyzes,"hely becsült: Debrecen és Mikepércs között, egyenlő távolságra (106. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,forras,,hely: Wikidata: Szepeshalom megállóhely https://www.wikidata.org/wiki/Q116978741
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,szelesseg,47.457069,47.453767
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,hosszusag,21.622107,21.612592
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,megjegyzes,"hely becsült: Debrecen és Mikepércs között, egyenlő távolságra (106. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,forras,,hely: Wikidata: Szepes megállóhely https://www.wikidata.org/wiki/Q116978742
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,szelesseg,47.597545,47.603777
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,hosszusag,21.396808,21.378166
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,megjegyzes,"hely becsült: Nagyhát és Balmazújváros között, egyenlő távolságra (108. vonal)","hely becsült: AI kereste, a(z) „Telekföld Vízmű telep” helynév vonalhoz legközelebbi pontja (108. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,forras,,hely: OpenStreetMap: Telekföld Vízmű telep https://www.openstreetmap.org/way/334672712
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,szelesseg,47.564843,47.561837
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,hosszusag,21.586676,21.586845
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,megjegyzes,"hely becsült: Tócóvölgy és Józsa között, egyenlő távolságra (109. vonal)","hely becsült: AI kereste, a(z) „Nyulas” helynév vonalhoz legközelebbi pontja (109. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,forras,,hely: OpenStreetMap: Nyulas https://www.openstreetmap.org/node/968712525
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,szelesseg,47.718213,47.713272
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,hosszusag,21.930650,21.923405
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,megjegyzes,"hely becsült: Nyíradony és Nyírmihálydi között, egyenlő távolságra (110. vonal)","hely becsült: AI kereste, a(z) „Szakolykert” helynév vonalhoz legközelebbi pontja (110. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,forras,,hely: OpenStreetMap: Szakolykert https://www.openstreetmap.org/node/1362636472
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,szelesseg,47.772077,47.754877
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,hosszusag,22.027530,21.995332
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,megjegyzes,"hely becsült: Nyírgelse és Nyírbogát között, egyenlő távolságra (110. vonal)","hely becsült: AI kereste, a(z) „Szalmadpuszta” helynév vonalhoz legközelebbi pontja (110. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,forras,,hely: OpenStreetMap: Szalmadpuszta https://www.openstreetmap.org/node/4307074591
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,szelesseg,47.847766,47.846444
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,hosszusag,22.075395,22.089803
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,megjegyzes,"nyitás: táblás megállóként; hely becsült: Máriapócs és Nyírbátor között, egyenlő távolságra (113. vonal)","nyitás: táblás megállóként; hely becsült: AI kereste, a(z) „Györgyliget” helynév vonalhoz legközelebbi pontja (113. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,forras,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Nyíregyháza–Mátészalka–Zajta https://hu.wikipedia.org/wiki/Ny%C3%ADregyh%C3%A1za%E2%80%93M%C3%A1t%C3%A9szalka%E2%80%93Zajta-vas%C3%BAtvonal,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Nyíregyháza–Mátészalka–Zajta https://hu.wikipedia.org/wiki/Ny%C3%ADregyh%C3%A1za%E2%80%93M%C3%A1t%C3%A9szalka%E2%80%93Zajta-vas%C3%BAtvonal | hely: OpenStreetMap: Györgyliget https://www.openstreetmap.org/way/318773212
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,szelesseg,47.867073,47.882444
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,hosszusag,22.827908,22.813959
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,megjegyzes,"hely becsült: Zajta és Szatmárnémeti között, egyenlő távolságra (113. vonal)","hely becsült: AI kereste, a(z) „Nagypeleske” helynév vonalhoz legközelebbi pontja (113. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,forras,,hely: Wikidata: Nagypeleske https://www.wikidata.org/wiki/Q723049
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,szelesseg,47.831164,47.844943
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,hosszusag,22.860496,22.847991
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,megjegyzes,"hely becsült: Zajta és Szatmárnémeti között, egyenlő távolságra (113. vonal)","hely becsült: AI kereste, a(z) „Lazuri” helynév vonalhoz legközelebbi pontja (113. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,forras,,hely: OpenStreetMap: Lazuri https://www.openstreetmap.org/node/463186758
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,szelesseg,47.446019,47.449088
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,hosszusag,19.589971,19.569940
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,megjegyzes,"hely becsült: Szőlősnyaraló és Tápiószecső között, egyenlő távolságra (120. vonal)","hely becsült: AI kereste, a(z) „Magdolnatelep” helynév vonalhoz legközelebbi pontja (120. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,forras,,hely: OpenStreetMap: Magdolnatelep https://www.openstreetmap.org/node/2313702328
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,szelesseg,46.992216,46.977983
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,hosszusag,21.548659,21.537881
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,megjegyzes,"hely becsült: Komádi és Körösszakál között, egyenlő távolságra (127. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,forras,,hely: Wikidata: Nagytótipuszta https://www.wikidata.org/wiki/Q1215164
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,szelesseg,46.442796,46.433249
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,hosszusag,20.262085,20.270202
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,megjegyzes,"hely becsült: Mártély és Tarjáni út között, egyenlő távolságra (130. vonal)","hely becsült: AI kereste, a(z) „Tiszai út” helynév vonalhoz legközelebbi pontja (130. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,forras,,hely: OpenStreetMap: Tiszai út https://www.openstreetmap.org/way/573074620
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,szelesseg,46.272497,46.244299
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,hosszusag,20.492126,20.486884
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,megjegyzes,"hely becsült: Földeák és Makó-Újváros között, egyenlő távolságra (130. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,forras,,hely: Wikidata: Hagymás megállóhely https://www.wikidata.org/wiki/Q119265765
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,szelesseg,46.216940,46.222683
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,hosszusag,20.087997,20.080438
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,megjegyzes,"hely becsült: Szeged és Röszke között, egyenlő távolságra (136. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte; a 2015-ös megálló helye, a régi kb. 600 méterrel délnyugatra volt"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,forras,bezarasok: Wikipédia: Szeged–Szabadka https://hu.wikipedia.org/wiki/Szeged%E2%80%93Szabadka-vas%C3%BAtvonal; Wikipédia: Magyarország megszűnt vasútvonalainak listája https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_megsz%C5%B1nt_vas%C3%BAtvonalainak_list%C3%A1ja; MÁV: 8 év után indul újra https://www.mavcsoport.hu/node/133353,bezarasok: Wikipédia: Szeged–Szabadka https://hu.wikipedia.org/wiki/Szeged%E2%80%93Szabadka-vas%C3%BAtvonal; Wikipédia: Magyarország megszűnt vasútvonalainak listája https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_megsz%C5%B1nt_vas%C3%BAtvonalainak_list%C3%A1ja; MÁV: 8 év után indul újra https://www.mavcsoport.hu/node/133353 | hely: Wikidata: Szentmihálytelek megállóhely https://www.wikidata.org/wiki/Q115121167
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,szelesseg,47.000715,47.000008
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,hosszusag,19.739574,19.739186
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,megjegyzes,"hely becsült: Nagykőrös és Katonatelep között, egyenlő távolságra (140. vonal)","hely becsült: AI kereste, a(z) „Nagykőrös, Állami Gazdaság, Fekete üzemegység” helynév vonalhoz legközelebbi pontja (140. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,forras,,"hely: OpenStreetMap: Nagykőrös, Állami Gazdaság, Fekete üzemegység https://www.openstreetmap.org/node/8250050522"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrka,szelesseg,46.909394,46.909092
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrka,hosszusag,19.645795,19.646910
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrka,megjegyzes,"hely becsült: Miklóstelep és Kecskemét-Máriaváros között, egyenlő távolságra (142. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (142. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,szelesseg,46.905339,46.904736
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,hosszusag,19.660779,19.663008
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,megjegyzes,"hely becsült: Miklóstelep és Kecskemét-Máriaváros között, egyenlő távolságra (142. vonal)","hely becsült: AI kereste, a(z) „Széktó” helynév vonalhoz legközelebbi pontja (142. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,forras,,hely: OpenStreetMap: Széktó https://www.openstreetmap.org/relation/286983
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,szelesseg,47.219275,47.228528
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,hosszusag,19.052225,19.054361
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,megjegyzes,"hely becsült: Délegyháza és Kiskunlacháza között, egyenlő távolságra (150. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,forras,,hely: Wikidata: Áporka megállóhely https://www.wikidata.org/wiki/Q22827383
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,szelesseg,46.173538,46.169409
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,hosszusag,19.354459,19.352785
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,megjegyzes,"hely becsült: Rudics és Mélykút között, egyenlő távolságra (154. vonal)","hely becsült: AI kereste, a(z) „Bácsalmási tanyák” helynév vonalhoz legközelebbi pontja (154. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,forras,,hely: Wikidata: Bácsalmási tanyák https://www.wikidata.org/wiki/Q12642318
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,szelesseg,46.505432,46.513028
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,hosszusag,19.692822,19.702669
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,megjegyzes,"hely becsült: Tajó és Kiskunmajsa között, egyenlő távolságra (155. vonal)","hely becsült: AI kereste, a(z) „Konyhadűlő” helynév vonalhoz legközelebbi pontja (155. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,forras,,hely: OpenStreetMap: Konyhadűlő https://www.openstreetmap.org/node/5307928261
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,szelesseg,47.526597,47.516416
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,hosszusag,18.263085,18.271341
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,megjegyzes,"hely becsült: Kecskéd és Dad között, egyenlő távolságra (13. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,forras,,hely: Wikidata: Bokod megállóhely https://www.wikidata.org/wiki/Q26833729
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,szelesseg,47.470852,47.477222
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,hosszusag,17.874677,17.867500
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,megjegyzes,"hely becsült: Bakonybánk és Lázi között, egyenlő távolságra (13. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,forras,,hely: Wikidata: Tápszentmiklós megállóhely https://www.wikidata.org/wiki/Q26833621
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,szelesseg,47.920832,47.920922
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,hosszusag,19.222827,19.214670
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,megjegyzes,"hely becsült: Bánk és Romhány között, egyenlő távolságra (76. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,forras,,hely: Wikidata: Világospuszta megállóhely https://www.wikidata.org/wiki/Q97656478
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,szelesseg,48.011206,48.019283
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,hosszusag,19.947858,19.953128
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,megjegyzes,"hely becsült: Mátramindszent és Homokterenye között, egyenlő távolságra (83. vonal)","hely becsült: AI kereste, a(z) „Nádújfalu” helynév vonalhoz legközelebbi pontja (83. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,forras,,hely: OpenStreetMap: Nádújfalu https://www.openstreetmap.org/node/911846763
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ravl,szelesseg,48.007671,48.007047
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ravl,hosszusag,19.855297,19.862886
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ravl,megjegyzes,"hely becsült: Kisterenye és Nemti között, egyenlő távolságra (84. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (84. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,szelesseg,48.005749,48.004501
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,hosszusag,19.878660,19.893837
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,megjegyzes,"hely becsült: Kisterenye és Nemti között, egyenlő távolságra (84. vonal)","hely becsült: AI kereste, a(z) „Nemti, Ilonabánya” helynév vonalhoz legközelebbi pontja (84. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,forras,bezarasok: Index: Egyenes kiesés https://index.hu/belfold/vonal9698/; Wikipédia: 2007-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2007-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Kisterenye–Kál-Kápolna https://hu.wikipedia.org/wiki/Kisterenye%E2%80%93K%C3%A1l-K%C3%A1polna-vas%C3%BAtvonal,"bezarasok: Index: Egyenes kiesés https://index.hu/belfold/vonal9698/; Wikipédia: 2007-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2007-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Kisterenye–Kál-Kápolna https://hu.wikipedia.org/wiki/Kisterenye%E2%80%93K%C3%A1l-K%C3%A1polna-vas%C3%BAtvonal | hely: OpenStreetMap: Nemti, Ilonabánya https://www.openstreetmap.org/node/3470061719"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,szelesseg,46.816482,46.804306
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,hosszusag,19.294193,19.297389
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,megjegyzes,"hely becsült: Fülöpszállás és Izsák között, egyenlő távolságra (152. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,forras,,hely: Wikidata: Uzovicstelep megállóhely https://www.wikidata.org/wiki/Q102242726
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,szelesseg,46.873773,46.868425
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,hosszusag,19.641446,19.633838
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,megjegyzes,"hely becsült: Helvécia és Korhánköz között, egyenlő távolságra (152. vonal)","hely becsült: AI kereste, a(z) „Beretvás telep” helynév vonalhoz legközelebbi pontja (152. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,forras,,hely: OpenStreetMap: Beretvás telep https://www.openstreetmap.org/node/1306536264
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,szelesseg,46.542860,46.521913
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,hosszusag,19.200665,19.194591
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,megjegyzes,"hely becsült: Kecel és Öregcsertő között, egyenlő távolságra (153. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,forras,,hely: Wikidata: Kecel-Szilos megállóhely https://www.wikidata.org/wiki/Q116337072
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,orje,szelesseg,46.533252,46.522778
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,orje,hosszusag,19.159263,19.156226
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,orje,megjegyzes,"hely becsült: Kecel és Öregcsertő között, egyenlő távolságra (153. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (153. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,szelesseg,46.529247,46.526055
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,hosszusag,19.056309,19.069720
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,megjegyzes,"hely becsült: Öregcsertő és Kalocsa között, egyenlő távolságra (153. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,forras,,hely: Wikidata: Szakmár megállóhely https://www.wikidata.org/wiki/Q114985232
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,bezarasok,,1969.06.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,forras,hely: OpenStreetMap: Kecskéscsárda https://www.openstreetmap.org/way/223051048,hely: OpenStreetMap: Kecskéscsárda https://www.openstreetmap.org/way/223051048 | bezarasok: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,koer,bezarasok,,1921.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,koer,forras,hely: OpenStreetMap: Kőérberek https://www.openstreetmap.org/relation/2714089,hely: OpenStreetMap: Kőérberek https://www.openstreetmap.org/relation/2714089 | bezarasok: Vasútállomások.hu: Kőérberek https://vasutallomasok.hu/allomas.php?az=koer
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,koer,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szrr,bezarasok,,1979.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szrr,forras,,bezarasok: Vasútállomások.hu: Szár régi https://vasutallomasok.hu/allomas.php?az=szrr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szrr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,eszb,bezarasok,,1971.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,eszb,forras,,bezarasok: Vasútállomások.hu: Esztergomi tábor https://vasutallomasok.hu/allomas.php?az=eszb
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,eszb,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,moha,bezarasok,,2009.12.13. - 2010.07.04. | 2012.04.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,moha,forras,,bezarasok: Vasútállomások.hu: Moha https://vasutallomasok.hu/allomas.php?az=moha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,moha,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,aszr,bezarasok,,2009.12.13. - 2010.07.04. | 2012.04.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,aszr,forras,,bezarasok: Vasútállomások.hu: Ászár https://vasutallomasok.hu/allomas.php?az=aszr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,aszr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,aszk,bezarasok,,2009.12.13. - 2010.07.04. | 2012.04.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,aszk,forras,,bezarasok: Vasútállomások.hu: Ászár-Keményítőgyár https://vasutallomasok.hu/allomas.php?az=aszk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,aszk,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tark,bezarasok,,2009.12.13. - 2010.07.04. | 2012.04.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tark,forras,,bezarasok: Vasútállomások.hu: Tárkány-Csép https://vasutallomasok.hu/allomas.php?az=tark
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tark,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csem,bezarasok,,2009.12.13. - 2010.07.04. | 2012.04.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csem,forras,,bezarasok: Vasútállomások.hu: Csémpuszta https://vasutallomasok.hu/allomas.php?az=csem
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csem,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fehc,bezarasok,,2009.12.13. - 2010.07.04. | 2011.12.17.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fehc,forras,,bezarasok: Vasútállomások.hu: Fehérvárcsurgó https://vasutallomasok.hu/allomas.php?az=fehc
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fehc,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hegk,bezarasok,,1979.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hegk,forras,,bezarasok: Vasútállomások.hu: Hegykő https://vasutallomasok.hu/allomas.php?az=hegk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hegk,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,spmr,bezarasok,,1945.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,spmr,forras,,bezarasok: Vasútállomások.hu: Sopron-Marhapályaudvar https://vasutallomasok.hu/allomas.php?az=spmr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,spmr,tipus,megszűnt,teherpályaudvar
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gor_,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gor_,forras,,bezarasok: Vasútállomások.hu: Gór https://vasutallomasok.hu/allomas.php?az=gor_
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gor_,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pzuv,bezarasok,,1962.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pzuv,forras,,bezarasok: Vasútállomások.hu: Pozsony-Újváros https://vasutallomasok.hu/allomas.php?az=pzuv
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pzuv,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szbp,bezarasok,,1983.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szbp,forras,,bezarasok: Vasútállomások.hu: Szombathely-Repülőtér https://vasutallomasok.hu/allomas.php?az=szbp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szbp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,stga,bezarasok,2024.12.11. - 2026.05.30.,2012.12.09. - 2013.01.02. | 2022.12.11. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,stga,forras,"bezarasok: MÁV közlemény, 2024. december https://www.mavcsoport.hu/node/147514; MÁV közlemény, 2026. május https://www.mavcsoport.hu/node/193482",bezarasok: Vasútállomások.hu: Szentgál https://vasutallomasok.hu/allomas.php?az=stga
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,stga,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,toso,bezarasok,,1989.05.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,toso,forras,,bezarasok: Vasútállomások.hu: Tósokberénd https://vasutallomasok.hu/allomas.php?az=toso
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,toso,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bajt,bezarasok,,1975.05.31. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bajt,forras,,bezarasok: Vasútállomások.hu: Bajti-elágazás https://vasutallomasok.hu/allomas.php?az=bajt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bajt,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mruf,bezarasok,,1970.05.31. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mruf,forras,hely: Wikidata: Máriaújfalu https://www.wikidata.org/wiki/Q25452213,hely: Wikidata: Máriaújfalu https://www.wikidata.org/wiki/Q25452213 | bezarasok: Vasútállomások.hu: Máriaújfalu https://vasutallomasok.hu/allomas.php?az=mruf
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mruf,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrhe,bezarasok,,1943.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrhe,forras,,bezarasok: Vasútállomások.hu: Murahíd északi hídfő https://vasutallomasok.hu/allomas.php?az=mrhe
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrhe,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zlik,bezarasok,,1960.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zlik,forras,,bezarasok: Vasútállomások.hu: Zalaszentiván-Kisfaludpuszta https://vasutallomasok.hu/allomas.php?az=zlik
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zlik,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zleo,bezarasok,,2009.06.26. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zleo,forras,,bezarasok: Vasútállomások.hu: Zalaegerszeg-Ola régi https://vasutallomasok.hu/allomas.php?az=zleo
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zleo,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,anhi,bezarasok,,2009.06.25. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,anhi,forras,,bezarasok: Vasútállomások.hu: Andráshida régi https://vasutallomasok.hu/allomas.php?az=anhi
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,anhi,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,cscs,bezarasok,,2009.06.25. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,cscs,forras,,bezarasok: Vasútállomások.hu: Csurgaszi csárda https://vasutallomasok.hu/allomas.php?az=cscs
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,cscs,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,asom,bezarasok,,1947.03.15. - 1950.03.15. | 1960.03.31. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,asom,forras,,bezarasok: Vasútállomások.hu: Alsósomlyó https://vasutallomasok.hu/allomas.php?az=asom
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,asom,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,viri,bezarasok,,1961.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,viri,forras,,bezarasok: Vasútállomások.hu: Balatonszepezd felső https://vasutallomasok.hu/allomas.php?az=viri
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,viri,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,diny,bezarasok,,2010.05.29. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,diny,forras,,bezarasok: Vasútállomások.hu: Ódinnyés https://vasutallomasok.hu/allomas.php?az=diny
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,diny,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gama,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gama,forras,hely: OpenStreetMap: Gamásza https://www.openstreetmap.org/node/1271934939,hely: OpenStreetMap: Gamásza https://www.openstreetmap.org/node/1271934939 | bezarasok: Vasútállomások.hu: Gamásza https://vasutallomasok.hu/allomas.php?az=gama
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gama,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,siot,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,siot,forras,,bezarasok: Vasútállomások.hu: Siófok-Tisztviselőtelep https://vasutallomasok.hu/allomas.php?az=siot
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,siot,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blfy,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blfy,forras,"hely: OpenStreetMap: Balatonfenyves, Felső https://www.openstreetmap.org/node/13905877699","hely: OpenStreetMap: Balatonfenyves, Felső https://www.openstreetmap.org/node/13905877699 | bezarasok: Vasútállomások.hu: Balatonfenyves felső https://vasutallomasok.hu/allomas.php?az=blfy"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blfy,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jant,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jant,forras,,bezarasok: Vasútállomások.hu: Jankovich-telep https://vasutallomasok.hu/allomas.php?az=jant
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jant,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,savt,bezarasok,,1983.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,savt,forras,,bezarasok: Vasútállomások.hu: Sávoly-Tőzegtelep https://vasutallomasok.hu/allomas.php?az=savt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,savt,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blsm,bezarasok,,1954.06.20. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blsm,forras,,bezarasok: Vasútállomások.hu: Balatonszentmihály https://vasutallomasok.hu/allomas.php?az=blsm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blsm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bler,bezarasok,,1975.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bler,forras,,bezarasok: Vasútállomások.hu: Balatonederics régi https://vasutallomasok.hu/allomas.php?az=bler
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bler,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,smjr,bezarasok,,1965.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,smjr,forras,,bezarasok: Vasútállomások.hu: Somogyjád régi https://vasutallomasok.hu/allomas.php?az=smjr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,smjr,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srsm,bezarasok,,1983.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srsm,forras,,bezarasok: Vasútállomások.hu: Sárszentmiklós https://vasutallomasok.hu/allomas.php?az=srsm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srsm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngve,bezarasok,,1953.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngve,forras,,bezarasok: Vasútállomások.hu: Nagyvenyim https://vasutallomasok.hu/allomas.php?az=ngve
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngve,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngkw,bezarasok,,1995.05.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngkw,forras,,bezarasok: Vasútállomások.hu: Nagykarácsony régi https://vasutallomasok.hu/allomas.php?az=ngkw
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngkw,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bodf,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bodf,forras,,bezarasok: Vasútállomások.hu: Bodakajtor-Felsőszentiván https://vasutallomasok.hu/allomas.php?az=bodf
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bodf,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srku,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srku,forras,,bezarasok: Vasútállomások.hu: Sárkeresztúr https://vasutallomasok.hu/allomas.php?az=srku
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srku,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srsa,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srsa,forras,hely: Wikidata: Sárszentágota megállóhely https://www.wikidata.org/wiki/Q116978727,hely: Wikidata: Sárszentágota megállóhely https://www.wikidata.org/wiki/Q116978727 | bezarasok: Vasútállomások.hu: Sárszentágota https://vasutallomasok.hu/allomas.php?az=srsa
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,srsa,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,feko,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,feko,forras,,bezarasok: Vasútállomások.hu: Felsőkörtvélyes https://vasutallomasok.hu/allomas.php?az=feko
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,feko,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kajd,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kajd,forras,,bezarasok: Vasútállomások.hu: Kajdacs https://vasutallomasok.hu/allomas.php?az=kajd
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kajd,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kole,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kole,forras,,bezarasok: Vasútállomások.hu: Kölesd-Alsótengelic https://vasutallomasok.hu/allomas.php?az=kole
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kole,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szed,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szed,forras,,bezarasok: Vasútállomások.hu: Szedres https://vasutallomasok.hu/allomas.php?az=szed
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szed,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,benr,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,benr,forras,,bezarasok: Vasútállomások.hu: Belsőnyír https://vasutallomasok.hu/allomas.php?az=benr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,benr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,turg,bezarasok,,2002.12.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,turg,forras,hely: OpenStreetMap: Babó-Turgony https://www.openstreetmap.org/node/1224509421,hely: OpenStreetMap: Babó-Turgony https://www.openstreetmap.org/node/1224509421 | bezarasok: Vasútállomások.hu: Turgony https://vasutallomasok.hu/allomas.php?az=turg
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,turg,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,karp,bezarasok,,2002.12.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,karp,forras,,bezarasok: Vasútállomások.hu: Karcagi puszta https://vasutallomasok.hu/allomas.php?az=karp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,karp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,apav,bezarasok,,2002.12.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,apav,forras,,bezarasok: Vasútállomások.hu: Apavára https://vasutallomasok.hu/allomas.php?az=apav
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,apav,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kmic,bezarasok,,1994.05.29. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kmic,forras,hely: OpenStreetMap: Kismicske https://www.openstreetmap.org/way/307199750,hely: OpenStreetMap: Kismicske https://www.openstreetmap.org/way/307199750 | bezarasok: Vasútállomások.hu: Kismicske https://vasutallomasok.hu/allomas.php?az=kmic
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kmic,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fekt,bezarasok,,1972.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fekt,forras,"hely: OpenStreetMap: Nagykőrös, Állami Gazdaság, Fekete üzemegység https://www.openstreetmap.org/node/8250050522","hely: OpenStreetMap: Nagykőrös, Állami Gazdaság, Fekete üzemegység https://www.openstreetmap.org/node/8250050522 | bezarasok: Vasútállomások.hu: Fekete https://vasutallomasok.hu/allomas.php?az=fekt"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fekt,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyug,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyug,forras,,bezarasok: Vasútállomások.hu: Gyügér https://vasutallomasok.hu/allomas.php?az=gyug
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyug,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,horj,bezarasok,,1987.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,horj,forras,,bezarasok: Vasútállomások.hu: Horvátjárfalu https://vasutallomasok.hu/allomas.php?az=horj
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,horj,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kani,bezarasok,,1968.01.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kani,forras,,bezarasok: Vasútállomások.hu: Kanizsavár https://vasutallomasok.hu/allomas.php?az=kani
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kani,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mece,bezarasok,,2000.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mece,forras,,bezarasok: Vasútállomások.hu: Mece https://vasutallomasok.hu/allomas.php?az=mece
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mece,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnkm,bezarasok,,1947.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnkm,forras,,bezarasok: Vasútállomások.hu: Dunakeszi megálló https://vasutallomasok.hu/allomas.php?az=dnkm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnkm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hele,bezarasok,,2011.05.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hele,forras,,bezarasok: Vasútállomások.hu: Helemba https://vasutallomasok.hu/allomas.php?az=hele
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hele,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gark,bezarasok,,2011.03.06. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gark,forras,,bezarasok: Vasútállomások.hu: Garamkövesd https://vasutallomasok.hu/allomas.php?az=gark
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gark,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csro,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csro,forras,hely: OpenStreetMap: Csörögi szőlők https://www.openstreetmap.org/node/3456375512,hely: OpenStreetMap: Csörögi szőlők https://www.openstreetmap.org/node/3456375512 | bezarasok: Vasútállomások.hu: Csörögi szőlők https://vasutallomasok.hu/allomas.php?az=csro
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csro,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksne,forras,,bezarasok: Vasútállomások.hu: Kisnémedi https://vasutallomasok.hu/allomas.php?az=ksne
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksne,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrbn,bezarasok,,1936.06.02. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrbn,forras,,bezarasok: Vasútállomások.hu: Máriabesnyő régi https://vasutallomasok.hu/allomas.php?az=mrbn
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrbn,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrbk,bezarasok,,1936.06.02. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrbk,forras,,bezarasok: Vasútállomások.hu: Máriabesnyői kolostor https://vasutallomasok.hu/allomas.php?az=mrbk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrbk,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kstj,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kstj,forras,,bezarasok: Vasútállomások.hu: Kistokaj https://vasutallomasok.hu/allomas.php?az=kstj
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kstj,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vizs,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vizs,forras,,bezarasok: Vasútállomások.hu: Vizslás https://vasutallomasok.hu/allomas.php?az=vizs
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vizs,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,halr,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,halr,forras,,bezarasok: Vasútállomások.hu: Halászaranyos https://vasutallomasok.hu/allomas.php?az=halr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,halr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngha,bezarasok,,1985.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngha,forras,,bezarasok: Vasútállomások.hu: Nagyhalom https://vasutallomasok.hu/allomas.php?az=ngha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngha,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pkur,bezarasok,,1976.05.30. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pkur,forras,,bezarasok: Vasútállomások.hu: Pusztakürt https://vasutallomasok.hu/allomas.php?az=pkur
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pkur,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,trne,bezarasok,,1962.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,trne,forras,hely: OpenStreetMap: Tornyosnémeti https://www.openstreetmap.org/relation/1280995,hely: OpenStreetMap: Tornyosnémeti https://www.openstreetmap.org/relation/1280995 | bezarasok: Vasútállomások.hu: Tornyosnémeti https://vasutallomasok.hu/allomas.php?az=trne
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,trne,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,cent,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,cent,forras,,bezarasok: Vasútállomások.hu: Center https://vasutallomasok.hu/allomas.php?az=cent
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,cent,tipus,megszűnt,teherpályaudvar
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fjlt,bezarasok,,1940.05.19. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fjlt,forras,,bezarasok: Vasútállomások.hu: Ferencz József laktanya https://vasutallomasok.hu/allomas.php?az=fjlt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fjlt,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,palp,bezarasok,,1969.06.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,palp,forras,hely: Wikidata: Paládicspuszta megállóhely https://www.wikidata.org/wiki/Q22050856,hely: Wikidata: Paládicspuszta megállóhely https://www.wikidata.org/wiki/Q22050856 | bezarasok: Vasútállomások.hu: Paládicspuszta https://vasutallomasok.hu/allomas.php?az=palp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,palp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pszu,bezarasok,,1983.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pszu,forras,,bezarasok: Vasútállomások.hu: Pusztaszuri https://vasutallomasok.hu/allomas.php?az=pszu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pszu,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,keln,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,keln,forras,,bezarasok: Vasútállomások.hu: Kelenc https://vasutallomasok.hu/allomas.php?az=keln
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,keln,tipus,megszűnt,megálló-rakodóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,verv,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,verv,forras,,bezarasok: Vasútállomások.hu: Vérvölgy https://vasutallomasok.hu/allomas.php?az=verv
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,verv,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ondd,bezarasok,,1979.05.27. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ondd,forras,,bezarasok: Vasútállomások.hu: Ondód https://vasutallomasok.hu/allomas.php?az=ondd
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ondd,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pall,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pall,forras,,bezarasok: Vasútállomások.hu: Pallagpusztai major https://vasutallomasok.hu/allomas.php?az=pall
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pall,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tsnf,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tsnf,forras,hely: Wikidata: Tiszanagyfalu https://www.wikidata.org/wiki/Q1028269,hely: Wikidata: Tiszanagyfalu https://www.wikidata.org/wiki/Q1028269 | bezarasok: Vasútállomások.hu: Tiszanagyfalu https://vasutallomasok.hu/allomas.php?az=tsnf
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tsnf,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fnta,bezarasok,,2009.04.10. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fnta,forras,,bezarasok: Vasútállomások.hu: Feketenagytanya https://vasutallomasok.hu/allomas.php?az=fnta
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fnta,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,arta,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,arta,forras,hely: OpenStreetMap: Ártánd https://www.openstreetmap.org/relation/1444152,hely: OpenStreetMap: Ártánd https://www.openstreetmap.org/relation/1444152 | bezarasok: Vasútállomások.hu: Ártánd https://vasutallomasok.hu/allomas.php?az=arta
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,arta,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brs_,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brs_,forras,,bezarasok: Vasútállomások.hu: Bors https://vasutallomasok.hu/allomas.php?az=brs_
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brs_,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rakh,bezarasok,,2008.12.14. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rakh,forras,,bezarasok: Vasútállomások.hu: Rákhát https://vasutallomasok.hu/allomas.php?az=rakh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rakh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debu,bezarasok,,1927.05.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debu,forras,,bezarasok: Vasútállomások.hu: Debrecen-Újföld https://vasutallomasok.hu/allomas.php?az=debu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debu,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dbvs,bezarasok,,1991.06.02. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dbvs,forras,,bezarasok: Vasútállomások.hu: Debrecen-Vásártér https://vasutallomasok.hu/allomas.php?az=dbvs
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dbvs,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debm,bezarasok,,1947.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debm,forras,,bezarasok: Vasútállomások.hu: Debrecen marhavásártér https://vasutallomasok.hu/allomas.php?az=debm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debm,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksmc,bezarasok,,2002.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksmc,forras,,bezarasok: Vasútállomások.hu: Kismacs régi https://vasutallomasok.hu/allomas.php?az=ksmc
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksmc,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,macs,bezarasok,,2010.12.12. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,macs,forras,,bezarasok: Vasútállomások.hu: Nagymacs https://vasutallomasok.hu/allomas.php?az=macs
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,macs,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mike,bezarasok,,2008.12.14. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mike,forras,,bezarasok: Vasútállomások.hu: Mikepércs https://vasutallomasok.hu/allomas.php?az=mike
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mike,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyok,bezarasok,,2011.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyok,forras,,bezarasok: Vasútállomások.hu: Gyökérkút https://vasutallomasok.hu/allomas.php?az=gyok
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyok,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,toha,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,toha,forras,,bezarasok: Vasútállomások.hu: Tóhát https://vasutallomasok.hu/allomas.php?az=toha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,toha,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,bezarasok,,1991.06.02. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,forras,,bezarasok: Vasútállomások.hu: Debrecen-Kertváros https://vasutallomasok.hu/allomas.php?az=debv
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,barh,bezarasok,,1948.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,barh,forras,,bezarasok: Vasútállomások.hu: Barantóhegy https://vasutallomasok.hu/allomas.php?az=barh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,barh,tipus,megszűnt,ismeretlen
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orsu,bezarasok,,1974.05.26. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orsu,forras,,bezarasok: Vasútállomások.hu: Országút https://vasutallomasok.hu/allomas.php?az=orsu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orsu,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,poko,bezarasok,,1979.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,poko,forras,,bezarasok: Vasútállomások.hu: Pokoltanya https://vasutallomasok.hu/allomas.php?az=poko
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,poko,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zsur,bezarasok,,1962.05.27. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zsur,forras,,bezarasok: Vasútállomások.hu: Zsurk https://vasutallomasok.hu/allomas.php?az=zsur
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zsur,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,teny,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,teny,forras,,bezarasok: Vasútállomások.hu: Tenyőszállás https://vasutallomasok.hu/allomas.php?az=teny
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,teny,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ujme,bezarasok,,1998.05.24. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ujme,forras,,bezarasok: Vasútállomások.hu: Újmezőhegyes https://vasutallomasok.hu/allomas.php?az=ujme
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ujme,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pitr,bezarasok,,2006.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pitr,forras,,bezarasok: Vasútállomások.hu: Pitvaros régi https://vasutallomasok.hu/allomas.php?az=pitr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pitr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,istf,bezarasok,,1931.05.15. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,istf,forras,,bezarasok: Vasútállomások.hu: Istvánfürdő https://vasutallomasok.hu/allomas.php?az=istf
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,istf,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hjst,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hjst,forras,,bezarasok: Vasútállomások.hu: Hajdúsámsoni tanyák https://vasutallomasok.hu/allomas.php?az=hjst
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hjst,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szky,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szky,forras,hely: OpenStreetMap: Szakolykert https://www.openstreetmap.org/node/1362636472,hely: OpenStreetMap: Szakolykert https://www.openstreetmap.org/node/1362636472 | bezarasok: Vasútállomások.hu: Szakolykert https://vasutallomasok.hu/allomas.php?az=szky
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szky,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tsma,bezarasok,,1985.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tsma,forras,,bezarasok: Vasútállomások.hu: Tiszaszentmárton https://vasutallomasok.hu/allomas.php?az=tsma
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tsma,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,matr,bezarasok,,1905.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,matr,forras,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Nyíregyháza–Mátészalka–Zajta https://hu.wikipedia.org/wiki/Ny%C3%ADregyh%C3%A1za%E2%80%93M%C3%A1t%C3%A9szalka%E2%80%93Zajta-vas%C3%BAtvonal,bezarasok: Vasútállomások.hu: Mátészalka régi https://vasutallomasok.hu/allomas.php?az=matr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,matr,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bujo,bezarasok,,2005.12.11. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bujo,forras,,bezarasok: Vasútállomások.hu: Budapest-Józsefváros https://vasutallomasok.hu/allomas.php?az=bujo
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bujo,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyoe,bezarasok,,1963.08.22.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyoe,forras,,bezarasok: Vasútállomások.hu: Gyomai elágazás https://vasutallomasok.hu/allomas.php?az=gyoe
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyoe,tipus,megszűnt,szolgálati hely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mezm,bezarasok,,1980.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mezm,forras,,bezarasok: Vasútállomások.hu: Mezőmegyer https://vasutallomasok.hu/allomas.php?az=mezm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mezm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szki,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szki,forras,,bezarasok: Vasútállomások.hu: Szabadkígyós https://vasutallomasok.hu/allomas.php?az=szki
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szki,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mgbu,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mgbu,forras,,bezarasok: Vasútállomások.hu: Magyarbánhegyes-Újtelep https://vasutallomasok.hu/allomas.php?az=mgbu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mgbu,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,telb,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,telb,forras,,bezarasok: Vasútállomások.hu: Telbisztanya https://vasutallomasok.hu/allomas.php?az=telb
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,telb,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,palm,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,palm,forras,,bezarasok: Vasútállomások.hu: Pálmatér https://vasutallomasok.hu/allomas.php?az=palm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,palm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hjvo,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hjvo,forras,,bezarasok: Vasútállomások.hu: Hajdúvölgy https://vasutallomasok.hu/allomas.php?az=hjvo
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hjvo,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pszt,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pszt,forras,,bezarasok: Vasútállomások.hu: Pusztaszenttornya https://vasutallomasok.hu/allomas.php?az=pszt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pszt,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orha,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orha,forras,,bezarasok: Vasútállomások.hu: Orosháza alsó https://vasutallomasok.hu/allomas.php?az=orha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orha,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,boga,bezarasok,,2007.12.09. - 2008.12.14. | 2011.12.11. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,boga,forras,,bezarasok: Vasútállomások.hu: Bogárzó https://vasutallomasok.hu/allomas.php?az=boga
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,boga,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyum,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyum,forras,,bezarasok: Vasútállomások.hu: Gyulamező https://vasutallomasok.hu/allomas.php?az=gyum
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyum,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ozed,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ozed,forras,,bezarasok: Vasútállomások.hu: Őzedmajor https://vasutallomasok.hu/allomas.php?az=ozed
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ozed,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ktha,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ktha,forras,,bezarasok: Vasútállomások.hu: Kéthalom https://vasutallomasok.hu/allomas.php?az=ktha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ktha,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magr,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magr,forras,,bezarasok: Vasútállomások.hu: Mágorpuszta https://vasutallomasok.hu/allomas.php?az=magr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngtp,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngtp,forras,hely: Wikidata: Nagytótipuszta https://www.wikidata.org/wiki/Q1215164,hely: Wikidata: Nagytótipuszta https://www.wikidata.org/wiki/Q1215164 | bezarasok: Vasútállomások.hu: Nagytótipuszta https://vasutallomasok.hu/allomas.php?az=ngtp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngtp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krnr,bezarasok,,1971.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krnr,forras,,bezarasok: Vasútállomások.hu: Körösnagyharsány régi https://vasutallomasok.hu/allomas.php?az=krnr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krnr,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vizg,bezarasok,,2013.08.21.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vizg,forras,,bezarasok: Vasútállomások.hu: Vizesgyán régi https://vasutallomasok.hu/allomas.php?az=vizg
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vizg,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fnys,bezarasok,,1997.06.23. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fnys,forras,,bezarasok: Vasútállomások.hu: Fényesi szőlők https://vasutallomasok.hu/allomas.php?az=fnys
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fnys,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyuj,bezarasok,,1998.05.24. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyuj,forras,,bezarasok: Vasútállomások.hu: Gyula-Jánoszug https://vasutallomasok.hu/allomas.php?az=gyuj
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyuj,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,reme,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,reme,forras,,bezarasok: Vasútállomások.hu: Remete https://vasutallomasok.hu/allomas.php?az=reme
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,reme,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,nggn,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,nggn,forras,,bezarasok: Vasútállomások.hu: Nagygyanté https://vasutallomasok.hu/allomas.php?az=nggn
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,nggn,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzgt,bezarasok,,1987.05.31. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzgt,forras,,bezarasok: Vasútállomások.hu: Füzesgyarmat-Téglagyár https://vasutallomasok.hu/allomas.php?az=fzgt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzgt,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzgm,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzgm,forras,,bezarasok: Vasútállomások.hu: Füzesgyarmat-Macskás https://vasutallomasok.hu/allomas.php?az=fzgm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzgm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksha,bezarasok,,1962.05.27. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksha,forras,,bezarasok: Vasútállomások.hu: Kishagymás https://vasutallomasok.hu/allomas.php?az=ksha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksha,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csta,bezarasok,,1979.01.08. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csta,forras,,bezarasok: Vasútállomások.hu: Csillagtanya https://vasutallomasok.hu/allomas.php?az=csta
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csta,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,urmo,bezarasok,,2007.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,urmo,forras,,bezarasok: Vasútállomások.hu: Ürmöshát https://vasutallomasok.hu/allomas.php?az=urmo
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,urmo,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szal,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szal,forras,,bezarasok: Vasútállomások.hu: Szolnok-Alcsi régi https://vasutallomasok.hu/allomas.php?az=szal
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szal,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,alom,bezarasok,,1962.05.27. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,alom,forras,,bezarasok: Vasútállomások.hu: Álomzúg https://vasutallomasok.hu/allomas.php?az=alom
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,alom,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,urge,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,urge,forras,,bezarasok: Vasútállomások.hu: Ürgehát https://vasutallomasok.hu/allomas.php?az=urge
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,urge,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,marh,bezarasok,,1949.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,marh,forras,,bezarasok: Vasútállomások.hu: Mariházi rakodó https://vasutallomasok.hu/allomas.php?az=marh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,marh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,knsp,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,knsp,forras,,bezarasok: Vasútállomások.hu: Kunszentmárton-Érpart https://vasutallomasok.hu/allomas.php?az=knsp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,knsp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jaks,bezarasok,,1976.05.30. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jaks,forras,,bezarasok: Vasútállomások.hu: Jaksorpart https://vasutallomasok.hu/allomas.php?az=jaks
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jaks,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brkh,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brkh,forras,,bezarasok: Vasútállomások.hu: Berekhát https://vasutallomasok.hu/allomas.php?az=brkh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brkh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tiut,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tiut,forras,hely: OpenStreetMap: Tiszai út https://www.openstreetmap.org/way/573074620,hely: OpenStreetMap: Tiszai út https://www.openstreetmap.org/way/573074620 | bezarasok: Vasútállomások.hu: Tiszai út https://vasutallomasok.hu/allomas.php?az=tiut
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tiut,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blfh,bezarasok,,1961.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blfh,forras,hely: OpenStreetMap: Balatonfüred-Hajógyár https://www.openstreetmap.org/node/1215928688,hely: OpenStreetMap: Balatonfüred-Hajógyár https://www.openstreetmap.org/node/1215928688 | bezarasok: Vasútállomások.hu: Balatonfüred-Hajógyár https://vasutallomasok.hu/allomas.php?az=blfh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blfh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,buta,bezarasok,,1961.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,buta,forras,,bezarasok: Vasútállomások.hu: Vörösberény-Budatava https://vasutallomasok.hu/allomas.php?az=buta
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,buta,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzfu,bezarasok,,1960.04.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzfu,forras,,bezarasok: Vasútállomások.hu: Fűzfőfürdő https://vasutallomasok.hu/allomas.php?az=fzfu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fzfu,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gola,bezarasok,,1951.06.18. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gola,forras,,bezarasok: Vasútállomások.hu: Góla https://vasutallomasok.hu/allomas.php?az=gola
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gola,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyrl,bezarasok,,1962.05.27. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyrl,forras,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Nyíregyháza–Mátészalka–Zajta https://hu.wikipedia.org/wiki/Ny%C3%ADregyh%C3%A1za%E2%80%93M%C3%A1t%C3%A9szalka%E2%80%93Zajta-vas%C3%BAtvonal | hely: OpenStreetMap: Györgyliget https://www.openstreetmap.org/way/318773212,hely: OpenStreetMap: Györgyliget https://www.openstreetmap.org/way/318773212 | bezarasok: Vasútállomások.hu: Györgyliget https://vasutallomasok.hu/allomas.php?az=gyrl
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyrl,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngch,bezarasok,,1987.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngch,forras,,bezarasok: Vasútállomások.hu: Nagycenk-Hidegség https://vasutallomasok.hu/allomas.php?az=ngch
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngch,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bena,bezarasok,,2011.05.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bena,forras,,bezarasok: Vasútállomások.hu: Béna https://vasutallomasok.hu/allomas.php?az=bena
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bena,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ragy,bezarasok,,2011.05.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ragy,forras,,bezarasok: Vasútállomások.hu: Ragyolc https://vasutallomasok.hu/allomas.php?az=ragy
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ragy,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,satb,bezarasok,,2011.05.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,satb,forras,,bezarasok: Vasútállomások.hu: Sátorosbánya https://vasutallomasok.hu/allomas.php?az=satb
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,satb,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krko,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krko,forras,,bezarasok: Vasútállomások.hu: Kárász-Köblény https://vasutallomasok.hu/allomas.php?az=krko
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krko,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mral,bezarasok,,2009.12.13. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mral,forras,,bezarasok: Vasútállomások.hu: Mórágy-Alsónána https://vasutallomasok.hu/allomas.php?az=mral
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mral,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bkto,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bkto,forras,,bezarasok: Vasútállomások.hu: Baktó https://vasutallomasok.hu/allomas.php?az=bkto
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bkto,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sart,bezarasok,,1974.05.26. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sart,forras,,bezarasok: Vasútállomások.hu: Sártó https://vasutallomasok.hu/allomas.php?az=sart
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sart,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vajh,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vajh,forras,,bezarasok: Vasútállomások.hu: Vajhát https://vasutallomasok.hu/allomas.php?az=vajh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vajh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksho,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksho,forras,,bezarasok: Vasútállomások.hu: Kishomok https://vasutallomasok.hu/allomas.php?az=ksho
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksho,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rars,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rars,forras,,bezarasok: Vasútállomások.hu: Rárós https://vasutallomasok.hu/allomas.php?az=rars
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rars,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sosh,bezarasok,,2001.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sosh,forras,,bezarasok: Vasútállomások.hu: Sóshalom https://vasutallomasok.hu/allomas.php?az=sosh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sosh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kutp,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kutp,forras,,bezarasok: Vasútállomások.hu: Kutasi puszta https://vasutallomasok.hu/allomas.php?az=kutp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kutp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szoh,bezarasok,,1971.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szoh,forras,,bezarasok: Vasútállomások.hu: Szőkehalom https://vasutallomasok.hu/allomas.php?az=szoh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szoh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kaka,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kaka,forras,,bezarasok: Vasútállomások.hu: Kakasszék https://vasutallomasok.hu/allomas.php?az=kaka
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kaka,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,posa,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,posa,forras,,bezarasok: Vasútállomások.hu: Pósahalom https://vasutallomasok.hu/allomas.php?az=posa
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,posa,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mont,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mont,forras,,bezarasok: Vasútállomások.hu: Monori tanyák https://vasutallomasok.hu/allomas.php?az=mont
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mont,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kckp,bezarasok,,2004.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kckp,forras,,bezarasok: Vasútállomások.hu: Kecskemét-Parasztfőiskola https://vasutallomasok.hu/allomas.php?az=kckp
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kckp,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szga,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szga,forras,,bezarasok: Vasútállomások.hu: Szegedi halastó https://vasutallomasok.hu/allomas.php?az=szga
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szga,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,inas,bezarasok,,1969.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,inas,forras,,bezarasok: Vasútállomások.hu: Inárcsi szőlőtelep https://vasutallomasok.hu/allomas.php?az=inas
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,inas,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csmr,bezarasok,,1977.05.22. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csmr,forras,,bezarasok: Vasútállomások.hu: Csomorkány https://vasutallomasok.hu/allomas.php?az=csmr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csmr,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,muke,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,muke,forras,,bezarasok: Vasútállomások.hu: Műkert https://vasutallomasok.hu/allomas.php?az=muke
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,muke,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kohk,bezarasok,,1947.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kohk,forras,,bezarasok: Vasútállomások.hu: Kohárykertek https://vasutallomasok.hu/allomas.php?az=kohk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kohk,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kkhu,bezarasok,,1955.05.01. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kkhu,forras,,bezarasok: Vasútállomások.hu: Kiskunfélegyházi határút https://vasutallomasok.hu/allomas.php?az=kkhu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kkhu,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tshi,bezarasok,,1978.05.28. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tshi,forras,,bezarasok: Vasútállomások.hu: Tiszahídfő https://vasutallomasok.hu/allomas.php?az=tshi
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tshi,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vrfo,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vrfo,forras,,bezarasok: Vasútállomások.hu: Várfok https://vasutallomasok.hu/allomas.php?az=vrfo
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vrfo,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kant,bezarasok,,1979.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kant,forras,,bezarasok: Vasútállomások.hu: Kántorhalom https://vasutallomasok.hu/allomas.php?az=kant
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kant,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,lapi,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,lapi,forras,,bezarasok: Vasútállomások.hu: Lapistó https://vasutallomasok.hu/allomas.php?az=lapi
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,lapi,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,korg,bezarasok,,1978.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,korg,forras,,bezarasok: Vasútállomások.hu: Kórógy https://vasutallomasok.hu/allomas.php?az=korg
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,korg,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csmk,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csmk,forras,,bezarasok: Vasútállomások.hu: Csemetekert https://vasutallomasok.hu/allomas.php?az=csmk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,csmk,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,almk,bezarasok,,1999.05.30. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,almk,forras,,bezarasok: Vasútállomások.hu: Almáskert https://vasutallomasok.hu/allomas.php?az=almk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,almk,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jure,bezarasok,,1967.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jure,forras,,bezarasok: Vasútállomások.hu: Jurenák-major https://vasutallomasok.hu/allomas.php?az=jure
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,jure,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,eotm,bezarasok,,1948.11. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,eotm,forras,,bezarasok: Vasútállomások.hu: Eötvös major https://vasutallomasok.hu/allomas.php?az=eotm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,eotm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyps,bezarasok,,1943.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyps,forras,,bezarasok: Vasútállomások.hu: Gyopárosi szőlők https://vasutallomasok.hu/allomas.php?az=gyps
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyps,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bonu,bezarasok,,1963.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bonu,forras,,bezarasok: Vasútállomások.hu: Bonum https://vasutallomasok.hu/allomas.php?az=bonu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bonu,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,apor,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,apor,forras,hely: Wikidata: Áporka megállóhely https://www.wikidata.org/wiki/Q22827383,hely: Wikidata: Áporka megállóhely https://www.wikidata.org/wiki/Q22827383 | bezarasok: Vasútállomások.hu: Áporka https://vasutallomasok.hu/allomas.php?az=apor
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,apor,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fekh,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fekh,forras,,bezarasok: Vasútállomások.hu: Feketehalom https://vasutallomasok.hu/allomas.php?az=fekh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fekh,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bajs,bezarasok,,2007.12.09. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bajs,forras,,bezarasok: Vasútállomások.hu: Bajai szőlők https://vasutallomasok.hu/allomas.php?az=bajs
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bajs,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,oalm,bezarasok,,1998.05.24. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,oalm,forras,,bezarasok: Vasútállomások.hu: Óalmás https://vasutallomasok.hu/allomas.php?az=oalm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,oalm,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rudi,bezarasok,,1979.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rudi,forras,,bezarasok: Vasútállomások.hu: Rudics https://vasutallomasok.hu/allomas.php?az=rudi
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,rudi,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,terz,bezarasok,,2000.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,terz,forras,,bezarasok: Vasútállomások.hu: Terézhalom https://vasutallomasok.hu/allomas.php?az=terz
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,terz,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kply,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kply,forras,,bezarasok: Vasútállomások.hu: Kopolya https://vasutallomasok.hu/allomas.php?az=kply
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kply,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,halt,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,halt,forras,,bezarasok: Vasútállomások.hu: Halasi tanyák https://vasutallomasok.hu/allomas.php?az=halt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,halt,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,knyd,bezarasok,,1984.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,knyd,forras,hely: OpenStreetMap: Konyhadűlő https://www.openstreetmap.org/node/5307928261,hely: OpenStreetMap: Konyhadűlő https://www.openstreetmap.org/node/5307928261 | bezarasok: Vasútállomások.hu: Konyhadűlő https://vasutallomasok.hu/allomas.php?az=knyd
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,knyd,tipus,megszűnt,megállóhely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mtmi,bezarasok,,2007.03.04. -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mtmi,forras,,bezarasok: Vasútállomások.hu: Mátramindszent https://vasutallomasok.hu/allomas.php?az=mtmi
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mtmi,tipus,megszűnt,állomás
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,make,bezarasok,,1969.01.? -
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,make,forras,,bezarasok: Vasútállomások.hu: Makó elágazás https://vasutallomasok.hu/allomas.php?az=make
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,make,tipus,megszűnt,szolgálati hely
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sovk,megjegyzes,"hely becsült: AI kereste, a(z) „Mór, Sövénykút” helynév vonalhoz legközelebbi pontja (5. vonal)","hely becsült: AI kereste, a(z) „Mór, Sövénykút” helynév vonalhoz legközelebbi pontja (5. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sarr,megjegyzes,,"a bezárás ideje nem ismert, 1983-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,frul,megjegyzes,,"a bezárás ideje nem ismert, 1983-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,vejk,megjegyzes,"hely becsült: Pereszteg és Sopronkövesd között, egyenlő távolságra (15. vonal)","hely becsült: Pereszteg és Sopronkövesd között, egyenlő távolságra (15. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mogb,megjegyzes,,"a bezárás ideje nem ismert, 1993-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zlbs,megjegyzes,"hely becsült: AI kereste, a(z) „Zalabesenyő” helynév vonalhoz legközelebbi pontja (23. vonal)","hely becsült: AI kereste, a(z) „Zalabesenyő” helynév vonalhoz legközelebbi pontja (23. vonal); a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,lesi,megjegyzes,"hely becsült: AI kereste, a(z) „Lesenceistvánd” helynév vonalhoz legközelebbi pontja (26. vonal)","hely becsült: AI kereste, a(z) „Lesenceistvánd” helynév vonalhoz legközelebbi pontja (26. vonal); a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,alib,megjegyzes,"hely becsült: AI kereste, a(z) „Alibánfa” helynév vonalhoz legközelebbi pontja (25. vonal)","hely becsült: AI kereste, a(z) „Alibánfa” helynév vonalhoz legközelebbi pontja (25. vonal); a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pozv,megjegyzes,,"a bezárás ideje nem ismert, 1983-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,zlek,megjegyzes,"hely becsült: AI kereste, a(z) „Zala Megyei Kórház, Pózvai telephely” helynév vonalhoz legközelebbi pontja (25. vonal)","hely becsült: AI kereste, a(z) „Zala Megyei Kórház, Pózvai telephely” helynév vonalhoz legközelebbi pontja (25. vonal); a bezárás ideje nem ismert, 1943-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,blbf,megjegyzes,"hely becsült: Balatonlelle és Balatonboglár között, egyenlő távolságra (30. vonal)","hely becsült: Balatonlelle és Balatonboglár között, egyenlő távolságra (30. vonal); a bezárás ideje nem ismert, 1933-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnpe,megjegyzes,,"a bezárás ideje nem ismert, 1950-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bika,megjegyzes,"hely: AI által keresett (Wikidata), szakember még nem ellenőrizte","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte; a bezárás ideje nem ismert, 1983-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tpmj,megjegyzes,"hely becsült: Jászboldogháza-Jánoshida és Újszász között, egyenlő távolságra (82. vonal)","hely becsült: Jászboldogháza-Jánoshida és Újszász között, egyenlő távolságra (82. vonal); a bezárás ideje nem ismert, 1975-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mzko,megjegyzes,"hely becsült: Szihalom és Mezőkövesd között, egyenlő távolságra (80. vonal)","hely becsült: Szihalom és Mezőkövesd között, egyenlő távolságra (80. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tnor,megjegyzes,,"a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngta,megjegyzes,"hely becsült: AI kereste, a(z) „Nagytálya” helynév vonalhoz legközelebbi pontja (87a. vonal)","hely becsült: AI kereste, a(z) „Nagytálya” helynév vonalhoz legközelebbi pontja (87a. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,anda,megjegyzes,,"a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,msrp,megjegyzes,,"a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bene,megjegyzes,"hely becsült: Kaba és Hajdúszoboszló között, egyenlő távolságra (100. vonal)","hely becsült: Kaba és Hajdúszoboszló között, egyenlő távolságra (100. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,frta,megjegyzes,"hely becsült: AI kereste, a(z) „Ferenctanya” helynév vonalhoz legközelebbi pontja (100c. vonal)","hely becsült: AI kereste, a(z) „Ferenctanya” helynév vonalhoz legközelebbi pontja (100c. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,stko,megjegyzes,,"a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bazs,megjegyzes,"hely becsült: Erdőtelek és Heves között, egyenlő távolságra (102. vonal)","hely becsült: Erdőtelek és Heves között, egyenlő távolságra (102. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hevs,megjegyzes,"hely becsült: Erdőtelek és Heves között, egyenlő távolságra (102. vonal)","hely becsült: Erdőtelek és Heves között, egyenlő távolságra (102. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,buvt,megjegyzes,,"a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,biar,megjegyzes,,"a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,fulp,megjegyzes,"hely becsült: Bánhalma-Halastó és Kenderes között, egyenlő távolságra (102. vonal)","hely becsült: Bánhalma-Halastó és Kenderes között, egyenlő távolságra (102. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debt,megjegyzes,"hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte; a bezárás ideje nem ismert, 1980-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szph,megjegyzes,"hely: AI által keresett (Wikidata), szakember még nem ellenőrizte","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte; a bezárás ideje nem ismert, 2003-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,nyls,megjegyzes,"hely becsült: AI kereste, a(z) „Nyulas” helynév vonalhoz legközelebbi pontja (109. vonal)","hely becsült: AI kereste, a(z) „Nyulas” helynév vonalhoz legközelebbi pontja (109. vonal); a bezárás ideje nem ismert, 1963-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szlm,megjegyzes,"hely becsült: AI kereste, a(z) „Szalmadpuszta” helynév vonalhoz legközelebbi pontja (110. vonal)","hely becsült: AI kereste, a(z) „Szalmadpuszta” helynév vonalhoz legközelebbi pontja (110. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kopo,megjegyzes,"hely becsült: Vásárosnamény külső és Vásárosnamény között, egyenlő távolságra (116. vonal)","hely becsült: Vásárosnamény külső és Vásárosnamény között, egyenlő távolságra (116. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szlr,megjegyzes,,"a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magd,megjegyzes,"hely becsült: AI kereste, a(z) „Magdolnatelep” helynév vonalhoz legközelebbi pontja (120. vonal)","hely becsült: AI kereste, a(z) „Magdolnatelep” helynév vonalhoz legközelebbi pontja (120. vonal); a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyrt,megjegyzes,,"a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ktet,megjegyzes,,"a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bhma,megjegyzes,,"a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngal,megjegyzes,,"a bezárás ideje nem ismert, 1983-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szgf,megjegyzes,,"a bezárás ideje nem ismert, 1967-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,trut,megjegyzes,,"a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,mrka,megjegyzes,"hely becsült: két szomszédja között, egyenlő távolságra (142. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (142. vonal); a bezárás ideje nem ismert, 1943-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szto,megjegyzes,"hely becsült: AI kereste, a(z) „Széktó” helynév vonalhoz legközelebbi pontja (142. vonal)","hely becsült: AI kereste, a(z) „Széktó” helynév vonalhoz legközelebbi pontja (142. vonal); a bezárás ideje nem ismert, 1943-ban még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,porf,megjegyzes,"hely becsült: Pörböly és Baja-Dunafürdő között, egyenlő távolságra (154. vonal)","hely becsült: Pörböly és Baja-Dunafürdő között, egyenlő távolságra (154. vonal); a bezárás ideje nem ismert, 1971-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,melk,megjegyzes,"hely becsült: Mélykút és Jánoshalma között, egyenlő távolságra (154. vonal)","hely becsült: Mélykút és Jánoshalma között, egyenlő távolságra (154. vonal); a bezárás ideje nem ismert, 1967-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,otfa,megjegyzes,,"a bezárás ideje nem ismert, 1984-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ilon,megjegyzes,,"a bezárás ideje nem ismert, 1984-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,hale,megjegyzes,,"a bezárás ideje nem ismert, 1984-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bcst,megjegyzes,"hely becsült: AI kereste, a(z) „Bácsalmási tanyák” helynév vonalhoz legközelebbi pontja (154. vonal)","hely becsült: AI kereste, a(z) „Bácsalmási tanyák” helynév vonalhoz legközelebbi pontja (154. vonal); a bezárás ideje nem ismert, 1984-ben még működött (vasutallomasok.hu)"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,remr,szelesseg,46.589326,46.590181
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,remr,hosszusag,19.269745,19.279109
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,remr,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,remr,megjegyzes,"hely becsült: Kiskőrös és Kecel között, egyenlő távolságra (153. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,remr,forras,,hely: Vasútállomások.hu: Remerenció https://vasutallomasok.hu/allomas.php?az=remr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,melk,allomas_nyitas,,1955.05.22.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,melk,forras,,allomas_nyitas: Vasútállomások.hu: Mélykúti tanyák https://vasutallomasok.hu/allomas.php?az=melk
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magd,szelesseg,47.449088,47.447720
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magd,hosszusag,19.569940,19.569880
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magd,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magd,megjegyzes,"hely becsült: AI kereste, a(z) „Magdolnatelep” helynév vonalhoz legközelebbi pontja (120. vonal); a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu)","a bezárás ideje nem ismert, 1947-ben még működött (vasutallomasok.hu); hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,magd,forras,hely: OpenStreetMap: Magdolnatelep https://www.openstreetmap.org/node/2313702328,hely: Vasútállomások.hu: Magdolnatelep https://vasutallomasok.hu/allomas.php?az=magd
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksha,allomas_nyitas,,1926.07.05.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ksha,forras,bezarasok: Vasútállomások.hu: Kishagymás https://vasutallomasok.hu/allomas.php?az=ksha,bezarasok: Vasútállomások.hu: Kishagymás https://vasutallomasok.hu/allomas.php?az=ksha | allomas_nyitas: Vasútállomások.hu: Kishagymás https://vasutallomasok.hu/allomas.php?az=ksha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tnor,allomas_nyitas,,1909.07.31.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tnor,forras,,allomas_nyitas: Vasútállomások.hu: Tarnaörs https://vasutallomasok.hu/allomas.php?az=tnor
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyug,allomas_nyitas,,1936.07.01.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyug,forras,bezarasok: Vasútállomások.hu: Gyügér https://vasutallomasok.hu/allomas.php?az=gyug,bezarasok: Vasútállomások.hu: Gyügér https://vasutallomasok.hu/allomas.php?az=gyug | allomas_nyitas: Vasútállomások.hu: Gyügér https://vasutallomasok.hu/allomas.php?az=gyug
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krnr,allomas_nyitas,,1911.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,krnr,forras,bezarasok: Vasútállomások.hu: Körösnagyharsány régi https://vasutallomasok.hu/allomas.php?az=krnr,bezarasok: Vasútállomások.hu: Körösnagyharsány régi https://vasutallomasok.hu/allomas.php?az=krnr | allomas_nyitas: Vasútállomások.hu: Körösnagyharsány régi https://vasutallomasok.hu/allomas.php?az=krnr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyoe,allomas_nyitas,,1889.09.10.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyoe,forras,bezarasok: Vasútállomások.hu: Gyomai elágazás https://vasutallomasok.hu/allomas.php?az=gyoe,bezarasok: Vasútállomások.hu: Gyomai elágazás https://vasutallomasok.hu/allomas.php?az=gyoe | allomas_nyitas: Vasútállomások.hu: Gyomai elágazás https://vasutallomasok.hu/allomas.php?az=gyoe
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bcst,szelesseg,46.169409,46.162783
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bcst,hosszusag,19.352785,19.363183
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bcst,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bcst,megjegyzes,"hely becsült: AI kereste, a(z) „Bácsalmási tanyák” helynév vonalhoz legközelebbi pontja (154. vonal); a bezárás ideje nem ismert, 1984-ben még működött (vasutallomasok.hu)","a bezárás ideje nem ismert, 1984-ben még működött (vasutallomasok.hu); hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bcst,forras,hely: Wikidata: Bácsalmási tanyák https://www.wikidata.org/wiki/Q12642318,hely: Vasútállomások.hu: Bácsalmási tanyák https://vasutallomasok.hu/allomas.php?az=bcst
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kszt,allomas_nyitas,,1948.12.15.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kszt,forras,,allomas_nyitas: Vasútállomások.hu: Kősziget https://vasutallomasok.hu/allomas.php?az=kszt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,marh,allomas_nyitas,,1925.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,marh,forras,bezarasok: Vasútállomások.hu: Mariházi rakodó https://vasutallomasok.hu/allomas.php?az=marh,bezarasok: Vasútállomások.hu: Mariházi rakodó https://vasutallomasok.hu/allomas.php?az=marh | allomas_nyitas: Vasútállomások.hu: Mariházi rakodó https://vasutallomasok.hu/allomas.php?az=marh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bert,szelesseg,46.868425,46.867685
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bert,hosszusag,19.633838,19.633972
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bert,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bert,megjegyzes,"hely becsült: AI kereste, a(z) „Beretvás telep” helynév vonalhoz legközelebbi pontja (152. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,bert,forras,hely: OpenStreetMap: Beretvás telep https://www.openstreetmap.org/node/1306536264,hely: Vasútállomások.hu: Beretvástelep https://vasutallomasok.hu/allomas.php?az=bert
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ujme,allomas_nyitas,,1955.01.16.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ujme,forras,bezarasok: Vasútállomások.hu: Újmezőhegyes https://vasutallomasok.hu/allomas.php?az=ujme,bezarasok: Vasútállomások.hu: Újmezőhegyes https://vasutallomasok.hu/allomas.php?az=ujme | allomas_nyitas: Vasútállomások.hu: Újmezőhegyes https://vasutallomasok.hu/allomas.php?az=ujme
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szgf,allomas_nyitas,,1930.01.10.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,szgf,forras,,allomas_nyitas: Vasútállomások.hu: Szegfű https://vasutallomasok.hu/allomas.php?az=szgf
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,galh,szelesseg,46.848501,46.851280
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,galh,hosszusag,19.488284,19.493268
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,galh,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,galh,megjegyzes,"hely becsült: Ágasegyháza és Köncsög között, egyenlő távolságra (152. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,galh,forras,,hely: Vasútállomások.hu: Galambház https://vasutallomasok.hu/allomas.php?az=galh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debu,allomas_nyitas,,1910.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debu,forras,bezarasok: Vasútállomások.hu: Debrecen-Újföld https://vasutallomasok.hu/allomas.php?az=debu,bezarasok: Vasútállomások.hu: Debrecen-Újföld https://vasutallomasok.hu/allomas.php?az=debu | allomas_nyitas: Vasútállomások.hu: Debrecen-Újföld https://vasutallomasok.hu/allomas.php?az=debu
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,oalm,allomas_nyitas,,1910.05.01.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,oalm,forras,bezarasok: Vasútállomások.hu: Óalmás https://vasutallomasok.hu/allomas.php?az=oalm,bezarasok: Vasútállomások.hu: Óalmás https://vasutallomasok.hu/allomas.php?az=oalm | allomas_nyitas: Vasútállomások.hu: Óalmás https://vasutallomasok.hu/allomas.php?az=oalm
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,viri,allomas_nyitas,,1913.05.01.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,viri,forras,bezarasok: Vasútállomások.hu: Balatonszepezd felső https://vasutallomasok.hu/allomas.php?az=viri,bezarasok: Vasútállomások.hu: Balatonszepezd felső https://vasutallomasok.hu/allomas.php?az=viri | allomas_nyitas: Vasútállomások.hu: Balatonszepezd felső https://vasutallomasok.hu/allomas.php?az=viri
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngha,allomas_nyitas,,1909.07.31.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngha,forras,bezarasok: Vasútállomások.hu: Nagyhalom https://vasutallomasok.hu/allomas.php?az=ngha,bezarasok: Vasútállomások.hu: Nagyhalom https://vasutallomasok.hu/allomas.php?az=ngha | allomas_nyitas: Vasútállomások.hu: Nagyhalom https://vasutallomasok.hu/allomas.php?az=ngha
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orje,szelesseg,46.522778,46.519716
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orje,hosszusag,19.156226,19.161783
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orje,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orje,megjegyzes,"hely becsült: két szomszédja között, egyenlő távolságra (153. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,orje,forras,,hely: Vasútállomások.hu: Örjeg https://vasutallomasok.hu/allomas.php?az=orje
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyuj,allomas_nyitas,,1955.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,gyuj,forras,bezarasok: Vasútállomások.hu: Gyula-Jánoszug https://vasutallomasok.hu/allomas.php?az=gyuj,bezarasok: Vasútállomások.hu: Gyula-Jánoszug https://vasutallomasok.hu/allomas.php?az=gyuj | allomas_nyitas: Vasútállomások.hu: Gyula-Jánoszug https://vasutallomasok.hu/allomas.php?az=gyuj
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brkh,allomas_nyitas,,1911.02.05.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,brkh,forras,bezarasok: Vasútállomások.hu: Berekhát https://vasutallomasok.hu/allomas.php?az=brkh,bezarasok: Vasútállomások.hu: Berekhát https://vasutallomasok.hu/allomas.php?az=brkh | allomas_nyitas: Vasútállomások.hu: Berekhát https://vasutallomasok.hu/allomas.php?az=brkh
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pozr,allomas_nyitas,,1949.10.02.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,pozr,forras,,allomas_nyitas: Vasútállomások.hu: Pózva régi https://vasutallomasok.hu/allomas.php?az=pozr
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnte,szelesseg,46.759826,46.741752
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnte,hosszusag,19.035014,19.065430
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnte,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnte,megjegyzes,"hely becsült: Solt és Állampuszta között, egyenlő távolságra (151. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,dnte,forras,,hely: Vasútállomások.hu: Dunatetétlen https://vasutallomasok.hu/allomas.php?az=dnte
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ihas,szelesseg,47.383158,47.381425
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ihas,hosszusag,17.402702,17.400579
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ihas,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ihas,megjegyzes,"hely becsült: AI kereste, a(z) „Ihász” helynév vonalhoz legközelebbi pontja (14. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ihas,forras,hely: OpenStreetMap: Ihász https://www.openstreetmap.org/node/1145307112,hely: Vasútállomások.hu: Ihász https://vasutallomasok.hu/allomas.php?az=ihas
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sste,allomas_nyitas,,1929.05.15.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,sste,forras,,allomas_nyitas: Vasútállomások.hu: Sóstelep https://vasutallomasok.hu/allomas.php?az=sste
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debt,allomas_nyitas,,1941.06.10.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debt,forras,hely: OpenStreetMap: Debrecen-Tégláskert https://www.openstreetmap.org/node/13195654241,hely: OpenStreetMap: Debrecen-Tégláskert https://www.openstreetmap.org/node/13195654241 | allomas_nyitas: Vasútállomások.hu: Debrecen-Tégláskert https://vasutallomasok.hu/allomas.php?az=debt
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,szelesseg,47.528910,47.542572
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,hosszusag,21.600481,21.600710
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,megjegyzes,"hely becsült: Debrecen-Vásártér és Tócóvölgy között, egyenlő távolságra (109. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,debv,forras,bezarasok: Vasútállomások.hu: Debrecen-Kertváros https://vasutallomasok.hu/allomas.php?az=debv,bezarasok: Vasútállomások.hu: Debrecen-Kertváros https://vasutallomasok.hu/allomas.php?az=debv | hely: Vasútállomások.hu: Debrecen-Kertváros https://vasutallomasok.hu/allomas.php?az=debv
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kove,allomas_nyitas,,1949.02.20.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kove,forras,,allomas_nyitas: Vasútállomások.hu: Kővágóér https://vasutallomasok.hu/allomas.php?az=kove
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngal,allomas_nyitas,,1940.10.12.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,ngal,forras,,allomas_nyitas: Vasútállomások.hu: Nagyállás https://vasutallomasok.hu/allomas.php?az=ngal
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tabd,allomas_nyitas,,1949.10.02.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,tabd,forras,,allomas_nyitas: Vasútállomások.hu: Tabdi https://vasutallomasok.hu/allomas.php?az=tabd
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,alom,allomas_nyitas,,1898.
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,alom,forras,bezarasok: Vasútállomások.hu: Álomzúg https://vasutallomasok.hu/allomas.php?az=alom,bezarasok: Vasútállomások.hu: Álomzúg https://vasutallomasok.hu/allomas.php?az=alom | allomas_nyitas: Vasútállomások.hu: Álomzúg https://vasutallomasok.hu/allomas.php?az=alom
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,szelesseg,47.177497,47.182181
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,hosszusag,19.916796,19.916394
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,koordinata_becsult,igen,
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,megjegyzes,"hely becsült: AI kereste, a(z) „Kecskéscsárda” helynév vonalhoz legközelebbi pontja (100. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
+2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,forras,hely: OpenStreetMap: Kecskéscsárda https://www.openstreetmap.org/way/223051048 | bezarasok: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc,bezarasok: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc | hely: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc
