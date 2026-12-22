@@ -1485,9 +1485,9 @@
 
     function isLineAffectedByPoliticalFilter(line) {
         if (!isAnyPoliticalFilterActive() || !line || !line.stations.length) return false;
-        for (let i = 0; i < line.stations.length - 1; i++) {
+        for (const [i, j] of getLineSegmentPairs(line)) {
             const meta = {
-                line, s1: line.stations[i], s2: line.stations[i + 1],
+                line, s1: line.stations[i], s2: line.stations[j],
                 segIndex: i, isBridge: false
             };
             if (segmentCloseMatchesPolitical(meta)
@@ -2888,13 +2888,23 @@
         return layer.overlay;
     }
 
+    /**
+     * Egy vonal pályadarabjai állomás-indexpárokként: alapból az egymást követő állomások.
+     * A táblás betöltő (vtt-tablak.js) nyomvonalak szerint felülírja (MODSZERTAN 3.5).
+     */
+    function getLineSegmentPairs(line) {
+        const pairs = [];
+        for (let i = 0; i < line.stations.length - 1; i++) pairs.push([i, i + 1]);
+        return pairs;
+    }
+
     /** Egy vonal szakasz-meta listája (Leaflet nélkül). */
     function collectSegmentMetasForLine(line) {
         const metas = [];
         const n = line.stations.length;
-        for (let i = 0; i < n - 1; i++) {
+        for (const [i, j] of getLineSegmentPairs(line)) {
             const s1 = line.stations[i];
-            const s2 = line.stations[i + 1];
+            const s2 = line.stations[j];
             if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) continue;
             metas.push(buildSegmentMeta(line, i, s1, s2));
         }
@@ -3461,6 +3471,7 @@
             line.stations.push({
                 name, coords: coords || null, coordsInterpolated: coordsEstimated,
                 allomasId: row.allomas_id || null,
+                nyomvonal: String(row.nyomvonal || '').trim(),
                 buildStart: lBuild, openDate: lOpen, electrifyDate: lElectrify,
                 closeDate: lClose, reopenDate: lReopen, closures: lClosures,
                 stationOpen: sOpen,
@@ -3733,8 +3744,8 @@
         let processedSegments = new Set();
 
         linesData.forEach(line => {
-            for (let i = 0; i < line.stations.length - 1; i++) {
-                let s1 = line.stations[i]; let s2 = line.stations[i+1];
+            for (const [i, j] of getLineSegmentPairs(line)) {
+                let s1 = line.stations[i]; let s2 = line.stations[j];
                 if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) continue;
                 let segId = [s1.name, s2.name].sort().join('|');
 
@@ -3742,8 +3753,11 @@
                     processedSegments.add(segId);
                     let dist = getDistance(s1.coords[0], s1.coords[1], s2.coords[0], s2.coords[1]);
 
+                    // A pályadarab saját adatai (táblás módban a szakaszok táblából)
+                    const meta = buildSegmentMeta(line, i, s1, s2);
+
                     // Épített (Megnyitás)
-                    let maxOpen = Math.max(getAbsoluteMonths(s1.openDate), getAbsoluteMonths(s2.openDate));
+                    let maxOpen = meta.maxOpen;
                     if (maxOpen !== Infinity) {
                         let yOpen = Math.floor(maxOpen / 12);
                         if (!yearlyStats[yOpen]) yearlyStats[yOpen] = { built: 0, el: 0, closed: 0 };
@@ -3751,7 +3765,7 @@
                     }
 
                     // Villamosítás
-                    let maxEl = Math.max(getAbsoluteMonths(s1.electrifyDate), getAbsoluteMonths(s2.electrifyDate));
+                    let maxEl = meta.maxEl;
                     if (maxEl !== Infinity) {
                         let yEl = Math.floor(maxEl / 12);
                         if (!yearlyStats[yEl]) yearlyStats[yEl] = { built: 0, el: 0, closed: 0 };
@@ -3759,7 +3773,9 @@
                     }
 
                     // Bezárás
-                    let closeMonths = Math.min(getAbsoluteMonths(s1.closeDate), getAbsoluteMonths(s2.closeDate)); 
+                    let closeMonths = meta.szakasz
+                        ? Math.min(meta.szakaszElbontas, ...meta.szakaszBezarasok.map(c => getAbsoluteMonths(c.start)))
+                        : Math.min(getAbsoluteMonths(s1.closeDate), getAbsoluteMonths(s2.closeDate));
                     if (closeMonths !== Infinity) {
                         let yClose = Math.floor(closeMonths / 12);
                         if (!yearlyStats[yClose]) yearlyStats[yClose] = { built: 0, el: 0, closed: 0 };
@@ -3893,9 +3909,9 @@
         const seenOpen = new Set();
         const seenClosed = new Set();
         const seenElec = new Set();
-        for (let i = 0; i < l.stations.length - 1; i++) {
+        for (const [i, j] of getLineSegmentPairs(l)) {
             const s1 = l.stations[i];
-            const s2 = l.stations[i + 1];
+            const s2 = l.stations[j];
             const meta = { line: l, s1, s2, segIndex: i, isBridge: false };
             const segId = [s1.name, s2.name].sort().join('|');
             const dist = getDistance(s1.coords[0], s1.coords[1], s2.coords[0], s2.coords[1]);
