@@ -728,9 +728,9 @@ const OSZLOP_DEF = {
   tipus:     { szak: null, all: ['Típus', 'allomasok', 'tipus'], w: 112 },
   epites:    { szak: ['Építés kezdete', 'epites_kezdete'], all: ['Építés', 'allomasok', 'allomas_epites'], w: 84 },
   nyitas:    { szak: ['Nyitás', 'nyitas'], all: ['Nyitás', 'allomasok', 'allomas_nyitas'], w: 92 },
-  vill:      { szak: ['Villamosítás', 'villamositas'], all: ['Itt nem állt meg', 'vonal_allomasok', 'bezaras_intervallum'], w: 100,
-    tipp: 'Szakasznál: villamosítás. Állomásnál: „itt nem állt meg”, vagyis ezen a vonalon ebben az időszakban nem álltak meg itt a vonatok, de az állomás más vonalon működött. Az állomás saját megszűnése a Bezárás oszlopba kerül.' },
-  bezaras:   { szak: ['Bezárás', 'bezarasok'], all: ['Bezárás', 'allomasok', 'bezarasok'], w: 130 },
+  vill:      { szak: ['Villamosítás', 'villamositas'], all: null, w: 100 },
+  bezaras:   { szak: ['Bezárás', 'bezarasok'], all: ['Bezárás', 'allomasok', 'bezarasok'], w: 130,
+    tipp: 'Állomásnál: mikortól szűnt meg. Ha az állomást több vonal is érinti, és csak ezen a vonalon szűnt meg, a dátum ehhez a vonalhoz tartozik (a másik vonalon az állomás működik tovább).' },
   elbontas:  { szak: ['Elbontás', 'elbontas'], all: null, w: 84 },
   forras:    { szak: ['Forrás', 'forras'], all: ['Forrás', 'allomasok', 'forras'], w: 110 },
   uzemelteto:{ szak: null, all: ['Üzemeltető', 'allomasok', 'uzemelteto'], w: 100 },
@@ -889,6 +889,7 @@ function allomasSor(vszam, va, i) {
     const [cim, t, m] = o;
     const s = t === 'allomasok' ? a : va;
     if (m === 'koord') return el('span', { class: 'koordcella' }, cella(t, s, 'szelesseg', hol, { cim: 'Szélesség' }), cella(t, s, 'hosszusag', hol, { cim: 'Hosszúság' }));
+    if (m === 'bezarasok') { const h = bezarasHely(a, va); return idoszakCella(h.tabla, h.sor, h.mezo, hol, h.tabla === 'allomasok' ? cim : cim + ' (csak ezen a vonalon)'); }
     if (IDOSZAK_CELLAK.has(m)) return idoszakCella(t, s, m, hol, cim);
     return cella(t, s, m, hol, { cim, lista: m === 'tipus' ? TIPUSOK : null });
   });
@@ -1115,7 +1116,18 @@ function kijeloltSorok() {
   }
   return lista;
 }
-function tomegCel(s, f) { return s.sz || (f.tabla === 'allomasok' ? s.a : s.va); }
+// Hol van az állomás bezárása? Ha az állomásnak van saját bezárása, vagy csak egy vonalon szerepel: az állomásnál.
+// Ha több vonalon szerepel és csak ezen a vonalon szűnt meg: a vonal–állomás sornál (a többi vonalon működik tovább).
+function bezarasHely(a, va) {
+  const tobbVonal = new Set((IDX.allomasVonalai.get(a.allomas_id) || []).map(x => x.vonal_szam)).size > 1;
+  return (a.bezarasok || !tobbVonal) ? { tabla: 'allomasok', sor: a, mezo: 'bezarasok' } : { tabla: 'vonal_allomasok', sor: va, mezo: 'bezaras_intervallum' };
+}
+function tomegHely(s, f) {
+  if (f.k === 'bezaras' && s.a) return bezarasHely(s.a, s.va);
+  return { tabla: f.tabla, sor: s.sz || (f.tabla === 'allomasok' ? s.a : s.va), mezo: f.mezo };
+}
+function tomegCel(s, f) { return tomegHely(s, f).sor; }
+function tomegErtek(s, f) { const h = tomegHely(s, f); return h.sor[h.mezo] || ''; }
 function tomegSorNev(s) { return s.sz ? s.sz.honnan + ' – ' + s.sz.hova : s.a.nev; }
 
 function sorKattint(e, tabla) {
@@ -1142,14 +1154,14 @@ function sorKattint(e, tabla) {
 function tomegAlkalmaz(f, sorok, ertekek) {
   if (!SZERKESZTO) nevBeker();
   let db = 0;
-  sorok.forEach((s, i) => { const o = tomegCel(s, f); if ((o[f.mezo] || '') !== ertekek[i]) { beallit(f.tabla, o, f.mezo, ertekek[i]); db++; } });
+  sorok.forEach((s, i) => { const h = tomegHely(s, f); if ((h.sor[h.mezo] || '') !== ertekek[i]) { beallit(h.tabla, h.sor, h.mezo, ertekek[i]); db++; } });
   return db;
 }
 
 function tomegMasol() {
   const sorok = kijeloltSorok();
   if (sorok.length !== 1) { uzen('Másoláshoz pontosan egy sort jelölj ki.'); return; }
-  CLIP = { fajta: SEL.fajta, honnan: tomegSorNev(sorok[0]), ertekek: tomegMezok(SEL.fajta).map(f => ({ f, ertek: tomegCel(sorok[0], f)[f.mezo] || '' })) };
+  CLIP = { fajta: SEL.fajta, honnan: tomegSorNev(sorok[0]), ertekek: tomegMezok(SEL.fajta).map(f => ({ f, ertek: tomegErtek(sorok[0], f) })) };
   uzen('Másolva: ' + CLIP.honnan + '. Jelölj ki más sorokat, és illeszd be (Ctrl+V).');
   tomegRajzol();
 }
@@ -1195,7 +1207,7 @@ function tomegRajzol() {
     el('button', { class: 'kicsi', disabled: !CLIP || CLIP.fajta !== SEL.fajta, title: CLIP ? 'Beillesztés innen: ' + CLIP.honnan + ' (Ctrl+V)' : 'Előbb másolj egy sort', onclick: beillesztAblak }, 'Beillesztés…')));
   if (CLIP && CLIP.fajta === SEL.fajta) hely.append(el('div', { class: 'tomegforras' }, 'Másolva: ' + CLIP.honnan));
   for (const f of tomegMezok(SEL.fajta)) {
-    const ertekek = sorok.map(s => tomegCel(s, f)[f.mezo] || '');
+    const ertekek = sorok.map(s => tomegErtek(s, f));
     const vegyes = ertekek.some(x => x !== ertekek[0]);
     if (IDOSZAK_CELLAK.has(f.mezo)) {
       // időszak-mező: ugyanaz a „tól – ig” ablak, mint egy soronál; a beállított időszak minden kijelölt sorra kerül
