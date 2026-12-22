@@ -317,6 +317,7 @@
         }
         panels.classList.toggle('m-line', !!ui.mobileLine || !$('vttStation').classList.contains('open'));
         if (anyOpen && !ui.panelsWereOpen) $('sidebarLeft').classList.remove('open');
+        if (anyOpen && !ui.panelsWereOpen && window.matchMedia('(max-width: 768px)').matches) $('sidebar').classList.remove('open');
         ui.panelsWereOpen = anyOpen;
     }
 

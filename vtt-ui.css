@@ -103,3 +103,134 @@
 
 /* A teljes képernyős oldal soha ne görgessen el (mobilon elcsúszhatott) */
 html, body { overflow: clip; }
+
+/* ================================================================
+   Letisztított, érintésbarát felület (csak kinézet és elrendezés)
+   ================================================================ */
+:root { --sidebar-top: 144px; --ui-radius: 14px; --controls-max-w: 980px; }
+
+/* —— Felső vezérlősáv: kompakt, két sor ——
+   1. sor: cím + összesítő | dátum | frissítés   2. sor: lejátszás és csúszka */
+#controls {
+    display: grid; align-items: center; row-gap: 8px; column-gap: 12px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+        "title date refresh"
+        "stats date refresh"
+        "slider slider slider";
+    padding: 12px 20px 14px; border-radius: var(--ui-radius);
+    background: rgba(24, 24, 24, 0.82);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+#controls .header-row, #controls .timeline-block { display: contents; }
+#controls h3 { grid-area: title; font-size: 1rem; align-self: end; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#controls #statsDisplay { grid-area: stats; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; margin: 0; font-size: 12px; line-height: 1.35; color: #9a9a9a; align-self: start; }
+#controls .ui-stat-km, #controls .ui-stat-km-muted { font-size: 13px; }
+#controls .date-display-row { grid-area: date; min-height: 0; width: auto; }
+#controls .date-display { font-size: clamp(1.4rem, 4.5vw, 2rem); white-space: nowrap; width: auto; }
+#controls .refresh-btn { grid-area: refresh; justify-self: end; margin: 0; }
+#controls .csv-load-wrap { grid-area: refresh; }
+#controls .slider-row { grid-area: slider; flex-wrap: nowrap; gap: 8px; }
+#controls .slider-step-group { gap: 4px; }
+
+.refresh-btn, .time-step-btn, #speedSelect, #playBtn { min-height: 38px; box-sizing: border-box; }
+.refresh-btn { padding: 0 12px; border-radius: 8px; font-size: 12px; color: #ccc; border-color: rgba(255,255,255,.18); }
+.refresh-btn:hover { color: #fff; border-color: #2ED573; }
+.time-step-btn { border-radius: 8px; padding: 0 12px; }
+#speedSelect { border-radius: 8px; padding: 0 8px; }
+#playBtn { border-radius: 8px; width: 54px; }
+
+/* —— Oldalsó panelek —— */
+#sidebar, #sidebarLeft { border-radius: var(--ui-radius); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+#sidebar { border-radius: var(--ui-radius) 0 0 var(--ui-radius); }
+#sidebarLeft { border-radius: 0 var(--ui-radius) var(--ui-radius) 0; }
+#sidebarToggle, #sidebarLeftToggle { width: 40px; height: 44px; }
+.sidebar-header { padding: 14px 16px; }
+.sidebar-title { font-size: 15px; letter-spacing: .01em; }
+.sort-btn, .left-tab {
+    text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600;
+    min-height: 36px; border-radius: 8px;
+}
+.left-panel-tabs { flex-wrap: nowrap; }
+.left-tab { flex: 1 1 0; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sort-btn.active, .left-tab.active { box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+#lineList { gap: 6px; }
+
+/* —— Tablet álló: a fejléc egymás alá rendeződik —— */
+@media (max-width: 900px) {
+    :root { --sidebar-top: 186px; }
+    #controls {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "title refresh" "date date" "stats stats" "slider slider";
+        row-gap: 6px;
+    }
+    #controls h3 { align-self: center; overflow: visible; }
+    #controls .date-display { font-size: 1.9rem; text-align: center; }
+    #controls .date-display-row { justify-content: center; }
+    #controls #statsDisplay { text-align: center; font-size: 12px; align-self: center; }
+}
+
+/* —— Telefon és kis tablet —— */
+@media (max-width: 768px) {
+    :root { --sidebar-top: auto; --controls-max-w: 100%; }
+    .sidebar-header { flex: none; }
+    #controls {
+        padding: 10px 12px 12px; row-gap: 6px; column-gap: 10px;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "title refresh"
+            "date date"
+            "stats stats"
+            "slider slider";
+        border-radius: 14px;
+    }
+    #controls h3 { font-size: .9rem; align-self: center; grid-column: 1 / 2; overflow: visible; }
+    #controls .refresh-btn { font-size: 0; width: 38px; min-width: 38px; padding: 0; justify-self: end; }
+    #controls .refresh-btn::before { content: "↻"; font-size: 18px; line-height: 1; }
+    #controls .date-display { font-size: 1.7rem; text-align: center; }
+    #controls #statsDisplay { text-align: center; font-size: 11.5px; align-self: center; }
+    #controls .date-display-row { justify-content: center; }
+    #controls #statClosedWrap { display: none !important; }
+    #controls .refresh-btn { min-height: 38px; }
+    #controls .slider-row { flex-wrap: wrap; row-gap: 4px; }
+    #controls .slider-row input[type="range"] { order: 10; flex: 1 1 100%; margin: 2px 0 0; height: 8px; }
+    #controls .slider-row .slider-step-group { flex: 0 0 auto; justify-content: flex-start; }
+    #controls .slider-row .slider-step-group:first-of-type { margin-left: auto; }
+    .refresh-btn, .time-step-btn, #speedSelect, #playBtn { min-height: 42px; }
+    .time-step-btn { min-width: 42px; padding: 0 10px; font-size: 14px; }
+    #playBtn { width: 52px; min-width: 52px; }
+
+    /* A két panel nyitógombja: nagy, feliratos „pirula” a képernyő alján */
+    #sidebarToggle, #sidebarLeftToggle {
+        font-size: 0; width: auto; height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.14);
+        border-radius: 22px; background: rgba(24,24,24,.92); box-shadow: 0 4px 14px rgba(0,0,0,.45);
+        top: auto; bottom: 34px; white-space: nowrap;
+    }
+    #sidebarToggle::before, #sidebarLeftToggle::before { font: 700 13px 'Montserrat', sans-serif; color: #fff; }
+    /* zárt állapot: a panel a képernyőn kívül van, a gomb mégis látszik */
+    #sidebarLeft:not(.open) #sidebarLeftToggle { left: calc(100% + 12px + max(10px, var(--safe-left))); right: auto; }
+    #sidebarLeft:not(.open) #sidebarLeftToggle::before { content: "📊 Statisztika"; }
+    #sidebar:not(.open) #sidebarToggle { left: auto; right: calc(100% + 12px + max(10px, var(--safe-right))); }
+    #sidebar:not(.open) #sidebarToggle::before { content: "🚆 Vonalak"; }
+    /* nyitott állapot: a panel jobb felső sarkában „Bezár” */
+    #sidebarLeft.open #sidebarLeftToggle, #sidebar.open #sidebarToggle {
+        top: 8px; bottom: auto; left: auto; right: 8px; height: 36px; padding: 0 12px;
+        background: rgba(255,255,255,.08); box-shadow: none; border: 0;
+    }
+    #sidebarLeft.open #sidebarLeftToggle::before, #sidebar.open #sidebarToggle::before { content: "Bezár ✕"; font-size: 12px; }
+    #sidebarLeft, #sidebar { width: min(100%, calc(100vw - 16px - var(--safe-left) - var(--safe-right))); height: min(62dvh, 520px); }
+    #sidebarLeft { --sidebar-left-w: calc(100vw - 16px); }
+    #sidebar { --sidebar-right-w: calc(100vw - 16px); }
+    #sidebar > .sidebar-header { padding: 54px 14px 10px; }
+    #sidebar .sidebar-title { position: absolute; top: 20px; left: 16px; margin: 0; font-size: 16px; }
+    #leftPanelStats > .sidebar-header { padding: 4px 16px 0 !important; }
+    #sidebar.open ~ #sidebarLeft:not(.open) #sidebarLeftToggle { display: none; }
+    body:has(#sidebarLeft.open) #sidebar:not(.open) #sidebarToggle { display: none; }
+    #sidebarLeft .left-panel-tabs { gap: 4px; }
+    #sidebarLeft > #sidebarLeftToggle + .sidebar-header { padding: 54px 14px 10px; min-height: 0; }
+    .left-tab { min-height: 40px; font-size: 12px; }
+    .sort-btn { min-height: 40px; }
+    .leaflet-control-zoom { display: none; }
+    .leaflet-bottom.leaflet-right { right: auto; left: 0; max-width: 100%; }
+    .leaflet-control-attribution { font-size: 9px; max-width: 100%; white-space: normal; }
+}
