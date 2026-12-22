@@ -202,3 +202,15 @@ header button:disabled{opacity:.45;cursor:default}
 .szuro summary{font-size:.9rem}
 .szuro label.csoport{font-weight:600;margin-top:6px}
 .szuro label.tetel{padding-left:22px}
+
+/* kis térkép a szerkesztő mellett */
+#terkepPanel{display:none;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);min-height:0;min-width:0}
+body.terkep-nyitva #terkepPanel{display:flex}
+body.terkep-nyitva main{grid-template-columns:190px 380px minmax(0,1fr) 420px}
+body.terkep-nyitva.vonalmod main{grid-template-columns:170px minmax(0,1fr) 420px}
+body.terkep-nyitva.vonalmod.lista-lat main{grid-template-columns:170px 340px minmax(0,1fr) 420px}
+.terkepfej{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.terkepfej #terkepCim{color:var(--muted);font-size:.85rem;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#terkepDiv{flex:1;min-height:200px}
+.terkepsugo{margin:0;padding:8px 12px;font-size:.75rem;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:1000px){body.terkep-nyitva main{grid-template-columns:1fr}#terkepPanel{min-height:50vh}}

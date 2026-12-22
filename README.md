@@ -19,6 +19,7 @@ az `adatok/` mappa négy táblájának szerkesztéséhez:
 - **Vonalak:** a vonal állomásai és a köztük lévő szakaszok sorrendben, közvetlenül szerkeszthető dátumokkal; állomás beszúrható vagy levehető.
 - **Állomások**, **Szakaszok:** kereshető listák.
 
+A fejléc **Térkép** gombja egy kis térképet nyit a szerkesztő mellé: a szerkesztett vonalat (zöld), szakaszt vagy állomást (narancs) mutatja, és a térképre kattintva a szerkesztő odaugrik.
 A dátumokat és időszakokat a felület ellenőrzi. Egy szakasz csak forrás megadásával jelölhető ellenőrzöttnek.
 A módosítások a böngészőben piszkozatként megmaradnak. A **„Mentés a térképre”** gomb közvetlenül a `main` ágra menti őket
 (egy commit a módosított `adatok/*.csv` táblákkal és az `adatok/modositasi_naplo.csv` naplóval), így a nyilvános térkép 1–2 perc múlva frissül.
