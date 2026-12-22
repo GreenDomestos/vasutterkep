@@ -50,7 +50,7 @@ body.vonalmod main{grid-template-columns:170px minmax(0,1fr)}
 body.vonalmod #lista{display:none}
 body.vonalmod.lista-lat main{grid-template-columns:170px 340px minmax(0,1fr)}
 body.vonalmod.lista-lat #lista{display:flex}
-.listagomb{float:right;margin-left:8px}
+.listagomb{float:left;margin:0 10px 6px 0}
 #reszlet{padding:16px 20px 60px}
 .vonalfej{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.5fr;gap:6px 10px;margin-bottom:14px;max-width:1100px}
 .vonalfej label{display:flex;flex-direction:column;gap:2px;font-size:.72rem;color:var(--muted)}
@@ -196,3 +196,7 @@ dialog.beillesztes{max-width:460px}
 /* tömeges időszak-gomb */
 .tomegmezo button.idoszak{flex:1;min-height:30px;text-align:left}
 header button:disabled{opacity:.45;cursor:default}
+.szuro label{text-align:left;line-height:1.25}
+.szuro label input[type=checkbox]{width:auto;flex:none;margin:0;padding:0}
+.szuro label .db{flex:none;min-width:2.2em;text-align:right}
+.szuro summary{font-size:.9rem}
