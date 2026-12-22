@@ -390,11 +390,10 @@
         .line-tab-meta { font-size: 10px; color: #aaa; }
 
         /* ÁLLOMÁS MARKEREK */
-        .custom-station-wrapper { transition: all 0.3s ease; }
+        .custom-station-wrapper { }
         .custom-station-marker { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
         .marker-inner {
             width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
-            transition: all 0.3s ease;
         }
         .marker-inner.marker-shape-square { border-radius: 2px; }
         .marker-inner.marker-shape-square.marker-green-dot::after,
@@ -1124,6 +1123,7 @@
         else if (z >= 11) mapEl.classList.add('zoomed-in');
     }
     map.on('zoomend', () => { handleZoom(); scheduleUpdateMap(false); });
+    map.on('moveend', () => { if (lastStationMonths != null) updateStationMarkers(lastStationMonths); });
     handleZoom();
 
     let stationsMap = new Map(); 
@@ -1131,6 +1131,8 @@
     let linesData = []; 
     let segmentLayers = [];
     let stationLayers = [];
+    let lastStationMonths = null;
+    let terminalStationNames = null;
     let mapLayersBuilt = false;
 
     const LINE_WEIGHT_NORMAL = 4;
@@ -2059,11 +2061,18 @@
     }
 
     function forEachMegjegyzesText(station, fn) {
+        /* A szövegek listája az adatok betöltése után nem változik: állomásonként egyszer gyűjtjük össze. */
+        if (mapLayersBuilt && station._megjegyzesTexts) {
+            station._megjegyzesTexts.forEach(fn);
+            return;
+        }
+        const collect = mapLayersBuilt ? [] : null;
         const seen = new Set();
         const visit = (raw) => {
             const text = String(raw || '').trim();
             if (!text || seen.has(text)) return;
             seen.add(text);
+            if (collect) collect.push(text);
             fn(text);
         };
         visit(station.megjegyzes);
@@ -2086,6 +2095,7 @@
                 }
             }
         }
+        if (collect) station._megjegyzesTexts = collect;
     }
 
     function stationMegjegyzesMatches(station, tokenTestFn) {
@@ -2103,8 +2113,12 @@
         return found;
     }
 
+    /* A megjegyzés-keresés lassú (minden vonalat végignéz), az eredmény pedig az adatok betöltése után nem változik,
+       ezért a térkép felépülése után állomásonként megjegyezzük. */
     function stationMegjegyzesHasMegszunt(station) {
-        return stationMegjegyzesMatches(station, textHasMegszuntToken);
+        if (!mapLayersBuilt) return stationMegjegyzesMatches(station, textHasMegszuntToken);
+        if (station._megszuntCache === undefined) station._megszuntCache = stationMegjegyzesMatches(station, textHasMegszuntToken);
+        return station._megszuntCache;
     }
 
     /** Megjegyzés/típus szerint megszűnt (nem kell idővonal szerinti bezárás). */
@@ -2123,7 +2137,9 @@
     }
 
     function stationHasNeverExistedType(station) {
-        return stationMegjegyzesMatches(station, textHasSosemLetezettToken);
+        if (!mapLayersBuilt) return stationMegjegyzesMatches(station, textHasSosemLetezettToken);
+        if (station._neverExistedCache === undefined) station._neverExistedCache = stationMegjegyzesMatches(station, textHasSosemLetezettToken);
+        return station._neverExistedCache;
     }
 
     /** Megszűnt típusú állomás (szűrőkhöz; bezárási dátum nem kötelező). */
@@ -2345,7 +2361,17 @@
         });
     }
 
+    const stationIconCache = new Map();
     function makeStationIcon(innerClass, isSquare) {
+        const cacheKey = innerClass + (isSquare ? '|sq' : '');
+        let icon = stationIconCache.get(cacheKey);
+        if (!icon) {
+            icon = makeStationIconUncached(innerClass, isSquare);
+            stationIconCache.set(cacheKey, icon);
+        }
+        return icon;
+    }
+    function makeStationIconUncached(innerClass, isSquare) {
         const shape = isSquare ? 'marker-shape-square' : '';
         return L.divIcon({
             className: 'custom-station-wrapper',
@@ -2776,6 +2802,7 @@
         stationLayerGroup.clearLayers();
         segmentLayers = [];
         stationLayers = [];
+        terminalStationNames = null;
         mapLayersBuilt = false;
     }
 
@@ -3033,14 +3060,20 @@
         }
 
         const dashClass = segStatus === 'building' ? 'blinking-line' : '';
-        layer.baseLine.setStyle({
-            color: baseColor, weight, opacity,
-            dashArray: dashArray || undefined,
-            lineCap: LINE_CAP_STYLE,
-            lineJoin: LINE_JOIN_STYLE,
-            className: dashClass
-        });
-        if (layer.overlayVisible) {
+        /* Csak akkor állítjuk át a stílust, ha tényleg változott (a legtöbb szakasz két képkocka között nem változik). */
+        const styleKey = baseColor + '|' + weight + '|' + opacity + '|' + (dashArray || '') + '|' + dashClass;
+        if (layer.lastStyleKey !== styleKey) {
+            layer.lastStyleKey = styleKey;
+            layer.baseLine.setStyle({
+                color: baseColor, weight, opacity,
+                dashArray: dashArray || undefined,
+                lineCap: LINE_CAP_STYLE,
+                lineJoin: LINE_JOIN_STYLE,
+                className: dashClass
+            });
+        }
+        if (layer.overlayVisible && !layer.overlayStyled) {
+            layer.overlayStyled = true;
             layer.overlay.setStyle({
                 color: '#111',
                 weight: LINE_WEIGHT_ELECTRIFIED_DASH,
@@ -3240,9 +3273,43 @@
             document.getElementById('elecKm').innerText = Math.round(globalElectrifiedKm);
         }
 
+        lastStationMonths = currentTotalMonths;
+        updateStationMarkers(currentTotalMonths);
+    }
+    /* Végállomás vagy több vonal találkozása: ezek a nagyobb, fontosabb állomások. */
+    function isImportantStation(station) {
+        if (!terminalStationNames) {
+            terminalStationNames = new Set();
+            linesData.forEach(line => {
+                const n = line.stations.length;
+                if (n) {
+                    terminalStationNames.add(line.stations[0].name);
+                    terminalStationNames.add(line.stations[n - 1].name);
+                }
+            });
+        }
+        return (station.perLine && station.perLine.size >= 2) || terminalStationNames.has(station.name);
+    }
+
+    /* Csak a látható (kicsit kibővített) térképrészen lévő állomásokat rajzoljuk;
+       kicsinyítve (9-es szint) csak a fontosabbakat, a kijelöltek mindig látszanak. */
+    function updateStationMarkers(currentTotalMonths) {
+        if (!mapLayersBuilt || currentTotalMonths == null) return;
+        const zoom = map.getZoom();
+        const showStations = zoom >= 9;
+        const politicalView = isAnyPoliticalFilterActive();
+        const viewBounds = map.getBounds().pad(0.4);
+        const onlyImportant = zoom < 10;
         if (showStations) {
             for (let si = 0; si < stationLayers.length; si++) {
                 const sl = stationLayers[si];
+                if (!viewBounds.contains(sl.station.coords)) {
+                    if (sl.visible) {
+                        stationLayerGroup.removeLayer(sl.marker);
+                        sl.visible = false;
+                    }
+                    continue;
+                }
                 const neverExisted = stationHasNeverExistedType(sl.station);
                 const megszuntTyped = isMegszuntTypedStation(sl.station);
                 const { status } = getStationStatus(sl.station, currentTotalMonths);
@@ -3292,6 +3359,14 @@
                 }
 
                 const useSquare = !!sl.station.coordsInterpolated;
+                /* Kicsinyítve a sima, zöld, kisebb állomásokat elrejtjük; a különleges állapotúak (bezárt, épülő, kijelölt, becsült helyű) és a nagyobbak maradnak. */
+                if (onlyImportant && innerClass === 'marker-green' && !useSquare && !politicalView && !isImportantStation(sl.station)) {
+                    if (sl.visible) {
+                        stationLayerGroup.removeLayer(sl.marker);
+                        sl.visible = false;
+                    }
+                    continue;
+                }
                 if (sl.lastInnerClass !== innerClass || sl.lastSquare !== useSquare) {
                     sl.marker.setIcon(makeStationIcon(innerClass, useSquare));
                     sl.lastInnerClass = innerClass;
