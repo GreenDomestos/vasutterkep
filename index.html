@@ -2962,10 +2962,7 @@
         else if (anyClosed) status = 'closed';
         else if (anyBuilding) status = 'building';
 
-        /* Piros szakaszon, de saját bezárási mező nélkül: ne maradjon zöld (anyOpen). */
-        if (status === 'open' && stationOnClosedLineAtTime(station, currentTotalMonths, false)) {
-            status = 'closed';
-        }
+        /* Az állomás színét kizárólag az adatbázis dönti el (saját és vonalankénti bezárás), a szomszéd szakaszok színe nem számít. */
         return { status };
     }
 

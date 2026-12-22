@@ -709,6 +709,177 @@ function listaRajzol() {
   if (talalat.length > LIMIT) ul.append(el('li', { class: 'tobb' }, 'További ' + (talalat.length - LIMIT) + ' találat. Szűkítsd a keresést.'));
 }
 
+// ---------- Kis térkép a szerkesztő mellett ----------
+// Mindig a szerkesztett vonalat / szakaszt / állomást mutatja kiemelve; a térképre kattintva a szerkesztő odaugrik.
+// A térkép a szerkesztő saját tábláiból rajzolódik (ugyanaz az adat, mint a nyilvános térképen), így a koordináta-javítás azonnal látszik.
+const TERKEP = { nyitva: localStorage.getItem('vtt-terkep') === '1', map: null, csoport: null, pontok: new Map(), vonalak: new Map(), jel: '', sig: '', halo: null, betoltes: null, kattintas: false, celPontok: null };
+const TERKEP_STILUS = { vonal: { color: '#b9b4a6', weight: 2, opacity: 0.9 }, vonalKi: { color: '#1f6f5c', weight: 4, opacity: 1 }, szakaszKi: { color: '#e0701b', weight: 7, opacity: 1 } };
+
+function leafletBetolt() {
+  return TERKEP.betoltes ||= new Promise((ok, hiba) => {
+    if (window.L) return ok();
+    document.head.append(el('link', { rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' }));
+    const sc = el('script', { src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js' });
+    sc.onload = ok; sc.onerror = () => { TERKEP.betoltes = null; hiba(new Error('A térkép nem tölthető be (nincs internetkapcsolat?).')); };
+    document.head.append(sc);
+  });
+}
+function terkepValt(nyitva) {
+  TERKEP.nyitva = nyitva; localStorage.setItem('vtt-terkep', nyitva ? '1' : '0');
+  document.body.classList.toggle('terkep-nyitva', nyitva);
+  if (!nyitva) return;
+  leafletBetolt().then(() => {
+    if (!TERKEP.map) {
+      TERKEP.map = L.map('terkepDiv', { preferCanvas: true, renderer: L.canvas({ tolerance: 7 }), zoomControl: true }).setView([47.16, 19.5], 7);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, maxZoom: 19, attribution: '© Esri, OpenStreetMap' }).addTo(TERKEP.map);
+      TERKEP.map.createPane('allomasPane').style.zIndex = 450;   // az állomások mindig a vonalak fölött
+      TERKEP.rendAll = L.canvas({ pane: 'allomasPane', tolerance: 6 });
+      TERKEP.csoport = L.layerGroup().addTo(TERKEP.map); TERKEP.halo = L.layerGroup().addTo(TERKEP.map);
+    }
+    setTimeout(() => { TERKEP.map.invalidateSize(); TERKEP.jel = ''; TERKEP.sig = ''; terkepFrissit(); }, 50);
+  }).catch(e => uzen(e.message));
+}
+function terkepAllomasHely(id) {
+  const a = IDX.allomas.get(id);
+  return a && a.szelesseg && a.hosszusag && !isNaN(+a.szelesseg) && !isNaN(+a.hosszusag) ? [+a.szelesseg, +a.hosszusag] : null;
+}
+function terkepEpit() {
+  TERKEP.csoport.clearLayers(); TERKEP.pontok.clear(); TERKEP.vonalak.clear();
+  for (const s of T.szakaszok) {
+    const k = palyaKulcs(s);
+    if (TERKEP.vonalak.has(k)) { TERKEP.vonalak.get(k).sz.push(s); continue; }
+    const a = terkepAllomasHely(s.honnan_id), b = terkepAllomasHely(s.hova_id);
+    if (!a || !b) continue;
+    const pl = L.polyline([a, b], TERKEP_STILUS.vonal).addTo(TERKEP.csoport);
+    const rek = { pl, sz: [s], a, b };
+    pl.on('click', () => terkepSzakaszKatt(k));
+    TERKEP.vonalak.set(k, rek);
+  }
+  for (const a of T.allomasok) {
+    const h = terkepAllomasHely(a.allomas_id); if (!h) continue;
+    const m = L.circleMarker(h, { radius: 3, color: '#8d8a80', weight: 1, fillColor: '#fff', fillOpacity: 1, pane: 'allomasPane', renderer: TERKEP.rendAll }).addTo(TERKEP.csoport);
+    m.bindTooltip(a.nev, { direction: 'top' });
+    m.on('click', () => terkepAllomasKatt(a.allomas_id));
+    TERKEP.pontok.set(a.allomas_id, m);
+  }
+}
+function aktualisVonal() {
+  const [tipus, ...r] = location.hash.slice(1).split('/'), id = decodeURIComponent(r.join('/'));
+  return tipus === 'vonal' ? id : tipus === 'szakasz' ? id.split('|')[0] : '';
+}
+// Állapot egy adott napon (ÉÉÉÉHHNN): zöld = nyitva, piros = zárva, szürke = még nincs / elbontva, lila = nincs nyitási dátum.
+const TERKEP_SZIN = { nyitva: '#2e9e5b', zarva: '#d6453d', nincs: '#c9c5b8', ismeretlen: '#7b61ff' };
+function zartE(bezarasok, nap) {
+  return idoszakBont(bezarasok).some(x => { const t = datumSzam(x.tol.replace(/\?$/, '')); const ig = x.ig ? datumSzam(x.ig.replace(/\?$/, '')) : null; return t != null && t <= nap && (ig == null || ig > nap); });
+}
+function szakaszAllapot(s, nap) {
+  const ny = datumSzam(efektiv(s, 'nyitas').replace(/\?$/, ''));
+  if (ny == null) return 'ismeretlen';
+  if (ny > nap) return 'nincs';
+  const el = datumSzam((s.elbontas || '').replace(/\?$/, ''));
+  if (el != null && el <= nap) return 'nincs';
+  return zartE(s.bezarasok, nap) ? 'zarva' : 'nyitva';
+}
+function allomasAllapot(a, nap, korabbiNyitas) {
+  const ny = datumSzam((a.allomas_nyitas || '').replace(/\?$/, '')) ?? korabbiNyitas;
+  if (ny == null) return 'ismeretlen';
+  if (ny > nap) return 'nincs';
+  const vk = IDX.allomasVonalai.get(a.allomas_id) || [];
+  if (vk.length && vk.every(r => zartE(r.bezaras_intervallum, nap))) return 'zarva'; // minden vonalán zárt
+  if (zartE(a.bezarasok, nap) || (a.tipus === 'megszűnt' && !(a.bezarasok || '').trim())) return 'zarva';
+  return 'nyitva';
+}
+function terkepNap() { return (+($('#terkepEv')?.value) || 2026) * 10000 + 1231; }
+
+function terkepFrissit() {
+  if (!TERKEP.nyitva || !TERKEP.map || !window.L) return;
+  const sig = T.allomasok.map(a => a.szelesseg + ',' + a.hosszusag).join(';');
+  if (sig !== TERKEP.sig) { TERKEP.sig = sig; terkepEpit(); TERKEP.jel = ''; }
+  const szin = $('#terkepSzin')?.checked, nap = terkepNap();
+  $('#terkepEvJel').textContent = nap > 20261230 ? '2026' : String(Math.floor(nap / 10000));
+  // alapszínek
+  const alapNyitas = new Map();   // állomás → legkorábbi nyitás a szakaszai közül (ha magának nincs)
+  if (szin) for (const s of T.szakaszok) {
+    const n = datumSzam(efektiv(s, 'nyitas').replace(/\?$/, ''));
+    if (n == null) continue;
+    for (const id of [s.honnan_id, s.hova_id]) if (!(alapNyitas.get(id) <= n)) alapNyitas.set(id, n);
+  }
+  for (const rek of TERKEP.vonalak.values()) rek.pl.setStyle(szin ? { color: TERKEP_SZIN[szakaszAllapot(rek.sz[0], nap)], weight: 2.5, opacity: 0.95 } : { ...TERKEP_STILUS.vonal });
+  for (const [id, m] of TERKEP.pontok) {
+    const c = szin ? TERKEP_SZIN[allomasAllapot(IDX.allomas.get(id), nap, alapNyitas.get(id) ?? null)] : '#8d8a80';
+    m.setStyle(szin ? { radius: 4.5, color: '#fff', fillColor: c, fillOpacity: 1, weight: 1.5 } : { radius: 3, color: '#8d8a80', fillColor: '#fff', fillOpacity: 1, weight: 1 });
+  }
+  TERKEP.halo.clearLayers();
+  const [tipus, ...r] = location.hash.slice(1).split('/'), id = decodeURIComponent(r.join('/'));
+  const jel = tipus + '/' + id;
+  const pontok = [];
+  let cim = '', fitPontok = null, kozep = null;
+  const vonalSz = vsz => {
+    for (const s of T.szakaszok) if (s.vonal_szam === vsz) {
+      const rek = TERKEP.vonalak.get(palyaKulcs(s));
+      if (rek) { rek.pl.setStyle(szin ? { weight: 4.5 } : TERKEP_STILUS.vonalKi); rek.pl.bringToFront(); pontok.push(rek.a, rek.b); }
+    }
+    for (const va of IDX.vonalAllomasai.get(vsz) || []) {
+      const m = TERKEP.pontok.get(va.allomas_id);
+      if (m) { m.setStyle(szin ? { radius: 5.5, weight: 2, color: '#1d2321' } : { radius: 4, color: '#1f6f5c', fillColor: '#fff', weight: 2 }); m.bringToFront(); }
+    }
+  };
+  if ((tipus === 'vonal' && IDX.vonal.has(id)) || (tipus === 'szakasz' && IDX.szakasz.has(id))) {
+    const vsz = tipus === 'vonal' ? id : id.split('|')[0];
+    cim = IDX.vonal.get(vsz)?.vonal_nev || '';
+    vonalSz(vsz);
+    fitPontok = [...pontok];
+    if (tipus === 'szakasz') {
+      const s = IDX.szakasz.get(id), rek = TERKEP.vonalak.get(palyaKulcs(s));
+      cim += ' · ' + s.honnan + ' – ' + s.hova;
+      if (rek) { L.polyline([rek.a, rek.b], { color: '#e0701b', weight: 12, opacity: 0.5, interactive: false }).addTo(TERKEP.halo); fitPontok = [rek.a, rek.b]; }
+    }
+  } else if (tipus === 'allomas' && IDX.allomas.has(id)) {
+    cim = IDX.allomas.get(id).nev;
+    kozep = terkepAllomasHely(id);
+    if (kozep) L.circleMarker(kozep, { radius: 12, color: '#e0701b', weight: 4, fill: false, interactive: false }).addTo(TERKEP.halo);
+  }
+  $('#terkepCim').textContent = cim;
+  TERKEP.celPontok = fitPontok && fitPontok.length ? fitPontok : kozep ? [kozep] : null;
+  if (jel !== TERKEP.jel) {
+    TERKEP.jel = jel;
+    // Nem nagyít magától: ha a kijelölt elem kívül esik a látható részen, csak odébb tolja a térképet.
+    // A térképre kattintás után egyáltalán nem mozdul.
+    if (!TERKEP.kattintas && TERKEP.celPontok) {
+      const kozepe = L.latLngBounds(TERKEP.celPontok).getCenter();
+      if (!TERKEP.map.getBounds().pad(-0.1).contains(kozepe)) TERKEP.map.panTo(kozepe);
+    }
+  }
+  TERKEP.kattintas = false;
+}
+function terkepRakozelit() {
+  if (!TERKEP.celPontok) return;
+  const b = L.latLngBounds(TERKEP.celPontok);
+  if (TERKEP.celPontok.length === 1) TERKEP.map.setView(TERKEP.celPontok[0], Math.max(TERKEP.map.getZoom(), 13));
+  else TERKEP.map.fitBounds(b, { padding: [30, 30], maxZoom: 13 });
+}
+function sorraUgrik(fajta, kulcs) {
+  const sor = document.querySelector('#reszlet .vt-sor[data-fajta="' + fajta + '"][data-kulcs="' + CSS.escape(kulcs) + '"]');
+  if (!sor) return false;
+  sor.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  sor.classList.add('villan'); setTimeout(() => sor.classList.remove('villan'), 1300);
+  return true;
+}
+function terkepAllomasKatt(id) {
+  TERKEP.kattintas = true; setTimeout(() => { TERKEP.kattintas = false; }, 800);
+  if (aktualisVonal() && (IDX.vonalAllomasai.get(aktualisVonal()) || []).some(va => va.allomas_id === id) && sorraUgrik('all', id)) return;
+  location.hash = '#allomas/' + encodeURIComponent(id);
+}
+function terkepSzakaszKatt(k) {
+  TERKEP.kattintas = true; setTimeout(() => { TERKEP.kattintas = false; }, 800);
+  const rek = TERKEP.vonalak.get(k); if (!rek) return;
+  const akt = aktualisVonal();
+  const s = rek.sz.find(x => x.vonal_szam === akt) || rek.sz[0];
+  const kulcs = KULCS.szakaszok(s);
+  if (s.vonal_szam === akt && sorraUgrik('szak', kulcs)) return;
+  location.hash = '#szakasz/' + encodeURIComponent(kulcs);
+}
+
 // ---------- Részletek ----------
 function utvonal(megtart) {
   if (megtart instanceof Event) megtart = false;
@@ -727,6 +898,7 @@ function utvonal(megtart) {
   else r.append(el('div', { class: 'ures' }, el('p', {}, 'Válassz egy tételt a listából.'), el('p', {}, 'Az „Ellenőrizendő” fülön azok a szakaszok és állomások vannak, ahol az adat hiányzik vagy ellentmondásos. Érdemes ott kezdeni.')));
   r.scrollTop = megtart ? g : 0;
   listaRajzol();
+  terkepFrissit();
 }
 
 // ---------- Vonalnézet: tömör táblázat ----------
@@ -1503,6 +1675,29 @@ async function indit() {
   }
   indexel();
   TORTENET.nulla(); TORTENET.gombok();
+  $('#terkepGomb').onclick = () => terkepValt(!TERKEP.nyitva);
+  $('#terkepBezar').onclick = () => terkepValt(false);
+  $('#terkepRakozelit').onclick = terkepRakozelit;
+  // átméretezés: a térkép bal szélét húzva
+  const szeles = +localStorage.getItem('vtt-terkep-szelesseg') || 420;
+  document.documentElement.style.setProperty('--terkepw', szeles + 'px');
+  $('#terkepFogo').addEventListener('pointerdown', e => {
+    e.preventDefault(); const fogo = e.currentTarget; fogo.setPointerCapture(e.pointerId);
+    const mozog = ev => {
+      const w = Math.max(240, Math.min(Math.round(innerWidth * 0.75), innerWidth - ev.clientX));
+      document.documentElement.style.setProperty('--terkepw', w + 'px');
+      TERKEP.map?.invalidateSize();
+    };
+    const vege = () => { fogo.removeEventListener('pointermove', mozog); localStorage.setItem('vtt-terkep-szelesseg', parseInt(getComputedStyle(document.documentElement).getPropertyValue('--terkepw'))); TERKEP.map?.invalidateSize(); };
+    fogo.addEventListener('pointermove', mozog); fogo.addEventListener('pointerup', vege, { once: true });
+  });
+  window.addEventListener('resize', () => TERKEP.map?.invalidateSize());
+  let terkepKeret = 0;
+  const terkepSzinFrissit = () => { cancelAnimationFrame(terkepKeret); terkepKeret = requestAnimationFrame(terkepFrissit); };
+  $('#terkepEv').addEventListener('input', terkepSzinFrissit);
+  $('#terkepSzin').checked = localStorage.getItem('vtt-terkep-szin') !== '0';
+  $('#terkepSzin').addEventListener('change', e => { localStorage.setItem('vtt-terkep-szin', e.target.checked ? '1' : '0'); terkepSzinFrissit(); });
+  if (TERKEP.nyitva) terkepValt(true);
   $('#visszavon').onclick = () => TORTENET.vissza();
   $('#ujraGomb').onclick = () => TORTENET.ujra();
   if (valtozasok().osszes) uzen('Folytatod a korábbi munkádat: ' + valtozasok().osszes + ' módosított sor.');
