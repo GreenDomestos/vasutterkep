@@ -9,7 +9,7 @@ Mit csinál:
      ami máig tart; „megszűnt: 1968” → bezárás 1968.
   5. Ha egy állomás minden vonalán ugyanaz a bezárás, az állomás bezárása lesz (allomasok.bezarasok).
   6. Szakasz bezárása: ha a két végpont bezárása azonos, a szakasz kapja meg.
-  7. Szakasz villamosítása: ha mindkét végponton van dátum, a későbbi.
+  7. Szakasz villamosítása: ha mindkét végponton van dátum, a legrégebbi (2026.12.22-től; korábban a későbbi).
   8. Gépi kitöltési hibák: évről évre léptetett dátumsorok és a nyitás utáni építési dátumok.
 Amit nem tud eldönteni, azt változatlanul hagyja, és a kézi teendők listájára írja.
 
