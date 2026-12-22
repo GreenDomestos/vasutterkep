@@ -11,6 +11,8 @@
 <header>
   <h1>Vasúttörténeti adatszerkesztő</h1>
   <span class="szamlalo" id="szamlalo"></span>
+  <button id="visszavon" title="Visszavonás (Ctrl+Z)" disabled>↶ Vissza</button>
+  <button id="ujraGomb" title="Újra (Ctrl+Shift+Z vagy Ctrl+Y)" disabled>↷ Újra</button>
   <button id="nevGomb" title="Ki szerkeszt? A módosítási naplóba kerül.">Szerkesztő: <span id="szerkesztoNev"></span></button>
   <button id="elvet">Elvetés</button>
   <button id="githubGomb" title="Kapcsolódás a GitHubhoz a közvetlen mentéshez"></button>
@@ -30,7 +32,7 @@
       <input id="kereses" type="search" placeholder="Keresés: név, vonalszám, azonosító">
       <button id="ujAllomasGomb" title="Új állomás felvétele">+ Állomás</button>
     </div>
-    <div class="kereso" style="padding-top:0;border-bottom:none"><select id="szuro" hidden></select></div>
+    <details id="szuro" class="szuro" hidden></details>
     <ul id="listaElemek"></ul>
   </section>
   <section id="reszlet"><div class="ures">Betöltés…</div></section>
@@ -69,6 +71,14 @@
     <button>Mégse</button>
     <button type="button" class="kapcsol fo">Kapcsolódás</button>
   </form>
+</dialog>
+<dialog id="megerositAblak">
+  <h3></h3>
+  <p></p>
+  <div class="sor" style="justify-content:flex-end;margin-top:14px">
+    <button type="button" class="nem"></button>
+    <button type="button" class="igen fo"></button>
+  </div>
 </dialog>
 <div class="toast" id="toast"></div>
 <script src="szerkeszto.js"></script>
