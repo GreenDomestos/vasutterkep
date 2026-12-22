@@ -784,6 +784,8 @@ function allomasAllapot(a, nap, korabbiNyitas) {
   const ny = datumSzam((a.allomas_nyitas || '').replace(/\?$/, '')) ?? korabbiNyitas;
   if (ny == null) return 'ismeretlen';
   if (ny > nap) return 'nincs';
+  const vk = IDX.allomasVonalai.get(a.allomas_id) || [];
+  if (vk.length && vk.every(r => zartE(r.bezaras_intervallum, nap))) return 'zarva'; // minden vonalán zárt
   if (zartE(a.bezarasok, nap) || (a.tipus === 'megszűnt' && !(a.bezarasok || '').trim())) return 'zarva';
   return 'nyitva';
 }
