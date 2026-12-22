@@ -175,6 +175,7 @@ KEZDET - VÉGE | KEZDET - VÉGE | KEZDET -
 ```
 
 - A kötőjel előtt és után szóköz van.
+- A **KEZDET** az első nap forgalom nélkül, nem az utolsó üzemnap (a 2007-es bezárásoknál március 4., nem 3.), és nem a későbbi jogi megszüntetés napja.
 - A **VÉGE** az újranyitás napja (az első nap, amikor újra van forgalom).
 - **Üres vége** (`1979.05.27. -`, vagy csak `1979.05.27.`) = azóta is zárva van.
 - Az időszakok időrendben követik egymást, és nem fedhetik egymást.
@@ -273,8 +274,10 @@ A vonalnak nincs saját állapota. A panelen megjelenő összesítők a szakaszo
 ### 6.2 Ellentmondó források
 
 1. A korabeli elsődleges forrás (menetrend, Vasúti és Közlekedési Közlöny, MÁV-rendelet) erősebb a későbbi összefoglalónál.
-2. Ha nem dönthető el, a valószínűbb dátum kerül be `?`-lel, a másik a `megjegyzes` mezőbe forrással: `más forrás szerint 1897.05.01. (Lányi 1975)`.
+2. Ha nem dönthető el, a **legrégebbi** dátum az alap, a másik a `megjegyzes` mezőbe kerül forrással: `más forrás szerint 1897.05.01. (Lányi 1975)`. Ha a későbbi dátum láthatóan jobban alátámasztott, azt is jelezd a megjegyzésben, a döntés a szakemberé.
 3. A sor `ellenorzendo` állapotban marad, amíg egy második szakember nem dönt.
+
+**Vonalhatárnál nem ez a szabály érvényes.** Ha egy szakasz két végállomásán azért áll más dátum, mert ott két külön megnyitott vonalrész találkozik, akkor nem a források mondanak ellent egymásnak. Ilyenkor azt kell megnézni, melyik vonalrészhez tartozik a szakasz, és annak a megnyitása a helyes. Példa: Pest–Vác 1846-ban, Vác–Szob 1850-ben nyílt meg, ezért a Vác–Verőce szakasz nyitása 1850, hiába szerepel Vácnál 1846. Forrás nélkül egyik végpont dátuma sem fogadható el automatikusan, a szakasz `ellenorzendo` marad.
 
 ### 6.3 Becslés
 
@@ -450,3 +453,5 @@ A `vonal_allomasok.bezaras_intervallum` csak a több vonalon szereplő állomás
 - A szerkesztő a piszkozatot csak akkor tölti be, ha ugyanezekre a táblákra épül; különben félreteszi.
 - A szerkesztőben megszűnt az „Itt nem állt meg” oszlop: az állomások sorában a Bezárás oszlop mutatja a dátumot. Ha az állomás több vonalon szerepel és csak az egyiken szűnt meg, az adat továbbra is a `vonal_allomasok.bezaras_intervallum` mezőben van (a térkép így tudja, hogy a másik vonalon működik tovább); egyedül Zalalövő került át az állomás saját bezárásába.
 - **Több dátum:** ha egy szakasz két végpontjánál más dátum szerepel (nyitás, építés, villamosítás), mindig a legrégebbi kerül be, a másik a megjegyzésben marad. A gépi átállás korábban a későbbit írta be; ezt 2026.12.22-én javítottuk (60 nyitás, 30 villamosítás, 4 építés szakasz, közös pályáknál a társak is; 8 szakasznál a legrégebbi nyitás az építés elé esett volna, ott a későbbi maradt, kézi döntésre).
+- **A „mindig a legrégebbi” szabály javítása:** a forrásellenőrzés szerint a két végpont eltérése többnyire vonalhatárt jelent, nem ellentmondó forrást, ezért ott a legrégebbi dátum gyakran hibás. A legrégebbi dátum csak akkor az alap, ha a források tényleg vitatkoznak (lásd [6.2](#62-ellentmondó-források)). A legalább két forrással megerősített nyitási dátumok bekerültek a `szakaszok` táblába, a forrással és a korábbi dátummal együtt. A még el nem döntött szakaszok „Több dátum” jelzése megmaradt.
+- **Bezárások, villamosítás és megszűnt állomások ellenőrzése (2026.12.22.):** a két végpontból számolt dátum a lezárt vagy villamosított szakaszok szélén rendszeresen hibás volt: a nyitott csomópont melletti első és utolsó szakaszról lemaradt a bezárás, a villamosítás határán pedig a következő szakasz is a korábbi dátumot kapta. Csak a legalább két oldallal alátámasztott adat került be, a forrása a `forras` mezőben `bezarasok:` és `villamositas:` kezdettel áll. Az ellentmondó, az egy forrásból ismert és a felszedési (`elbontas`) dátumok döntésre várnak, a táblákban a régi érték maradt.
