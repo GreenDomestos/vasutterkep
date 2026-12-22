@@ -118,7 +118,7 @@ function adatGond(tabla, mezo, ertek, sor) {
     if (mezo === 'nyitas' && !ertek && !vonalErtek(sor, 'nyitas')) return 'Hiányzik a nyitás dátuma, enélkül a szakasz nem jelenik meg a térképen. Add meg itt, vagy a vonalnál.';
     if (modositott) return '';
     const m = (sor.megjegyzes || '').split(';').map(x => x.trim()).find(x => x.startsWith(mezo === 'nyitas' ? 'nyitás' : mezo === 'epites_kezdete' ? 'építés' : '\u0000'));
-    if (m) return 'A két végállomásnál más dátum szerepel (' + (m.match(/\(([^)]*)\)/)?.[1] || '') + '). Írd be a helyeset, majd jelöld ellenőrzöttnek.';
+    if (m) return 'Több dátum is szerepelt (' + (m.match(/\(([^)]*)\)/)?.[1] || '') + '); mindig a legrégebbi kerül be. Ha az nem a helyes, írd át, majd jelöld ellenőrzöttnek.';
   }
   if (tabla === 'allomasok') {
     if ((mezo === 'szelesseg' || mezo === 'hosszusag') && !ertek) return 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.';
@@ -481,7 +481,8 @@ function beallit(tabla, sor, mezo, ertek) {
   valtozott();
 }
 function szakaszJelolt(s) { return s.ellenorzes_allapot !== 'ellenorzott' && (!!s.megjegyzes || !efektiv(s, 'nyitas') || s.ellenorzes_allapot === 'ellenorzendo'); }
-function megjOk(m) { return /építés/.test(m) && /nyitás/.test(m) ? 'Építés és nyitás: a végpontok eltérnek' : /^építés/.test(m) ? 'Építés: a végpontok eltérnek' : /^nyitás/.test(m) ? 'Nyitás: a végpontok eltérnek' : 'Megjegyzés'; }
+// Ha a megjegyzés szerint több dátum is szerepelt (a két végpontnál más volt), „Több dátum”; mindig a legrégebbi kerül be.
+function megjOk(m) { return /a két végpont eltér/.test(m) ? 'Több dátum' : 'Módosítva, jóváhagyásra vár'; }
 
 // ---------- Segédek ----------
 const $ = s => document.querySelector(s);
@@ -554,24 +555,27 @@ function fejlecFrissit() {
 
 // Hibatípusok. A szakember pipával dönti el, melyik számít hibának: csak ezek jelennek meg az „Ellenőrizendő” fülön,
 // és csak ezek miatt lesz piros egy elem a listákban. A választás megmarad a böngészőben.
-const HIBA_TIPUSOK = [
-  ['Nincs nyitási dátum', 'szakasz'],
-  ['Nyitás: a végpontok eltérnek', 'szakasz'],
-  ['Építés: a végpontok eltérnek', 'szakasz'],
-  ['Építés és nyitás: a végpontok eltérnek', 'szakasz'],
-  ['Közös pálya, eltérő adatok', 'szakasz'],
-  ['Módosítva, jóváhagyásra vár', 'szakasz'],
-  ['Hibás dátum vagy érték', 'mindkettő'],
-  ['Nincs koordináta', 'állomás'],
-  ['Becsült koordináta', 'állomás'],
-  ['Nincs típus', 'állomás'],
+const HIBA_CSOPORTOK = [
+  ['Hiányzó vagy hibás adat', ['Nincs nyitási dátum', 'Nincs koordináta', 'Nincs típus', 'Hibás dátum vagy érték']],
+  ['Ellenőrzésre vár', ['Több dátum', 'Módosítva, jóváhagyásra vár', 'Közös pálya, eltérő adatok', 'Becsült koordináta']],
 ];
+const HIBA_TIPUSOK = HIBA_CSOPORTOK.flatMap(([, t]) => t.map(n => [n, '']));
+const HIBA_LEIRAS = {
+  'Nincs nyitási dátum': 'szakasz: enélkül nem jelenik meg a térképen',
+  'Nincs koordináta': 'állomás: enélkül nem jelenik meg a térképen',
+  'Nincs típus': 'állomás',
+  'Hibás dátum vagy érték': 'szakasz és állomás: elírt dátum, lehetetlen szám',
+  'Több dátum': 'a két végpontnál más dátum volt; mindig a legrégebbi lett beállítva, a másik a megjegyzésben van',
+  'Módosítva, jóváhagyásra vár': 'a szakaszt gép vagy te módosítottad, még nem jelölte ellenőrzöttnek senki',
+  'Közös pálya, eltérő adatok': 'ugyanaz a pálya több vonalon, de más dátumokkal',
+  'Becsült koordináta': 'állomás: a hely nem pontos',
+};
 const HIBA_ALAP_KI = ['Nincs koordináta'];
 let HIBA_KI = (() => {
-  try { const o = JSON.parse(localStorage.getItem('vtt-hiba-ki')); if (Array.isArray(o)) return new Set(o); } catch (e) { /* alap */ }
+  try { const o = JSON.parse(localStorage.getItem('vtt-hiba-ki-v2')); if (Array.isArray(o)) return new Set(o); } catch (e) { /* alap */ }
   return new Set(HIBA_ALAP_KI);
 })();
-function hibaKiMent() { localStorage.setItem('vtt-hiba-ki', JSON.stringify([...HIBA_KI])); }
+function hibaKiMent() { localStorage.setItem('vtt-hiba-ki-v2', JSON.stringify([...HIBA_KI])); }
 
 const FORMAI_SZAKASZ = ['epites_kezdete', 'nyitas', 'villamositas', 'bezarasok', 'elbontas'];
 const FORMAI_ALLOMAS = ['allomas_nyitas', 'allomas_epites', 'bezarasok', 'tipus', 'szelesseg', 'hosszusag'];
@@ -586,8 +590,7 @@ function osszesHiba() {
     if (szakaszJelolt(s)) {
       if (!efektiv(s, 'nyitas')) okok.push('Nincs nyitási dátum');
       else if (s.megjegyzes) {
-        const o = megjOk(s.megjegyzes);
-        okok.push(HIBA_TIPUSOK.some(h => h[0] === o) ? o : 'Módosítva, jóváhagyásra vár');
+        okok.push(megjOk(s.megjegyzes));
       } else okok.push('Módosítva, jóváhagyásra vár');
     }
     if (FORMAI_SZAKASZ.some(m => mezoHiba('szakaszok', m, s[m], s))) okok.push('Hibás dátum vagy érték');
@@ -654,11 +657,17 @@ function listaRajzol() {
     const nyitva = szuroEl.dataset.nyitva === '1';
     szuroEl.open = nyitva;
     szuroEl.append(el('summary', {}, 'Mit tekintsek hibának? (' + (HIBA_TIPUSOK.length - HIBA_KI.size) + '/' + HIBA_TIPUSOK.length + ' bekapcsolva)'));
-    for (const [nev, mire] of HIBA_TIPUSOK) {
-      const db = osszes.filter(t => t.okok.includes(nev)).length;
-      const pipa = el('input', { type: 'checkbox', checked: !HIBA_KI.has(nev) });
-      pipa.addEventListener('change', () => { pipa.checked ? HIBA_KI.delete(nev) : HIBA_KI.add(nev); hibaKiMent(); szuroEl.dataset.nyitva = '1'; navFrissit(); listaRajzol(); });
-      szuroEl.append(el('label', { title: mire === 'mindkettő' ? 'Szakaszoknál és állomásoknál' : mire + 'nél' }, pipa, nev, el('span', { class: 'db' }, String(db))));
+    for (const [csopNev, tipusok] of HIBA_CSOPORTOK) {
+      const csopPipa = el('input', { type: 'checkbox', checked: tipusok.every(n => !HIBA_KI.has(n)) });
+      csopPipa.indeterminate = !csopPipa.checked && tipusok.some(n => !HIBA_KI.has(n));
+      csopPipa.addEventListener('change', () => { tipusok.forEach(n => csopPipa.checked ? HIBA_KI.delete(n) : HIBA_KI.add(n)); hibaKiMent(); szuroEl.dataset.nyitva = '1'; navFrissit(); listaRajzol(); });
+      szuroEl.append(el('label', { class: 'csoport' }, csopPipa, csopNev));
+      for (const nev of tipusok) {
+        const db = osszes.filter(t => t.okok.includes(nev)).length;
+        const pipa = el('input', { type: 'checkbox', checked: !HIBA_KI.has(nev) });
+        pipa.addEventListener('change', () => { pipa.checked ? HIBA_KI.delete(nev) : HIBA_KI.add(nev); hibaKiMent(); szuroEl.dataset.nyitva = '1'; navFrissit(); listaRajzol(); });
+        szuroEl.append(el('label', { class: 'tetel', title: HIBA_LEIRAS[nev] || '' }, pipa, nev, el('span', { class: 'db' }, String(db))));
+      }
     }
     szuroEl.append(el('div', { class: 'sor' },
       el('button', { class: 'kicsi', type: 'button', onclick: () => { HIBA_KI.clear(); hibaKiMent(); szuroEl.dataset.nyitva = '1'; navFrissit(); listaRajzol(); } }, 'Mind be'),

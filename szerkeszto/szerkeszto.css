@@ -200,3 +200,5 @@ header button:disabled{opacity:.45;cursor:default}
 .szuro label input[type=checkbox]{width:auto;flex:none;margin:0;padding:0}
 .szuro label .db{flex:none;min-width:2.2em;text-align:right}
 .szuro summary{font-size:.9rem}
+.szuro label.csoport{font-weight:600;margin-top:6px}
+.szuro label.tetel{padding-left:22px}
