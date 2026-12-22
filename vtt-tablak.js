@@ -107,6 +107,9 @@
         }
         meta.szakaszBezarasok = parseClosureIntervals(String(sz.bezarasok || ''));
         meta.szakaszElbontas = getAbsoluteMonths(parseCustomDateExt(sz.elbontas));
+        // Teher- és turisztikai forgalom: a személyforgalom szempontjából bezárt szakaszon belül érvényes időszakok
+        meta.szakaszTeher = parseClosureIntervals(String(sz.teher || ''));
+        meta.szakaszTurisztikai = parseClosureIntervals(String(sz.turisztikai || ''));
         return meta;
     };
 
@@ -120,8 +123,13 @@
             if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
             return 'none';
         }
-        if (meta.szakaszElbontas !== Infinity && t >= meta.szakaszElbontas) return 'closed';
-        if (meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t))) return 'closed';
+        // Sorrend: felszedett pálya > turisztikai > teher > bezárt (nincs forgalom) > nyitott (személyforgalom)
+        if (meta.szakaszElbontas !== Infinity && t >= meta.szakaszElbontas) return 'removed';
+        if (meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t))) {
+            if (meta.szakaszTurisztikai.some(c => isClosedInClosureInterval(c, t))) return 'tourist';
+            if (meta.szakaszTeher.some(c => isClosedInClosureInterval(c, t))) return 'freight';
+            return 'closed';
+        }
         return 'open';
     };
 

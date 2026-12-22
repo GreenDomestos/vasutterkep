@@ -145,6 +145,8 @@ dialog h3{margin-top:0}
 .idoszak{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-height:28px;width:100%;padding:2px 4px;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:left;font-size:.78rem}
 .idoszak:hover{border-color:var(--acc)}
 .chip{background:#fbe3dc;color:#8a2f1d;border-radius:10px;padding:0 7px;white-space:nowrap}
+.idoszak[data-id$="|teher"] .chip{background:#fbefb8;color:#6b5400}
+.idoszak[data-id$="|turisztikai"] .chip{background:#d8e8fa;color:#1d4f8a}
 .ures-chip{color:#bbb}
 .idoszakablak{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:10px;width:340px;display:flex;flex-direction:column;gap:6px}
 .idoszakablak .cim{font-weight:600;font-size:.85rem}

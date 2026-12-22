@@ -9,7 +9,7 @@ const TABLAK = ['allomasok', 'vonalak', 'vonal_allomasok', 'szakaszok'];
 // Oszlopok, amelyek a mostani CSV-kben még nincsenek, de a szerkesztő már kezeli őket.
 const UJ_OSZLOPOK = {
   // az adatok/MODSZERTAN.md szerinti új mezők
-  szakaszok: ['villamositas', 'bezarasok', 'elbontas', 'forras', 'ellenorzes_allapot', 'ellenorizte', 'modositva', 'kulon_adat'],
+  szakaszok: ['villamositas', 'bezarasok', 'teher', 'turisztikai', 'elbontas', 'forras', 'ellenorzes_allapot', 'ellenorizte', 'modositva', 'kulon_adat'],
   allomasok: ['bezarasok', 'uzemelteto', 'koordinata_becsult', 'forras'],
   vonalak: ['epites_kezdete', 'nyitas', 'nyomtav'],
 };
@@ -27,7 +27,7 @@ const CIMKE = {
   allomas_epites: 'Állomás építése', megjegyzes: 'Megjegyzés', forras_link: 'Forrás (link)',
   wikipedia_cikk: 'Wikipédia-cikk', vonal_nev: 'Vonal neve', wikipedia_vonal_szam: 'Wikipédia vonalszám',
   wikipedia_vonal_nev: 'Wikipédia vonalnév', epites_kezdete: 'Építés kezdete', nyitas: 'Nyitás',
-  villamositas: 'Villamosítás', bezarasok: 'Bezárás (időszakok)', elbontas: 'Elbontás', forras: 'Forrás',
+  villamositas: 'Villamosítás', bezarasok: 'Bezárás (időszakok)', teher: 'Teherforgalom (időszakok)', turisztikai: 'Turisztikai forgalom (időszakok)', elbontas: 'Elbontás', forras: 'Forrás',
   bezaras_intervallum: 'Itt nem állt meg (ezen a vonalon)', kulon_adat: 'Leválasztás', nyomtav: 'Nyomtáv', uzemelteto: 'Üzemeltető',
 };
 
@@ -68,7 +68,7 @@ function efektiv(s, mezo) { return (s[mezo] || '').trim() || vonalErtek(s, mezo)
 // ÉÉÉÉ, ÉÉÉÉ.HH. vagy ÉÉÉÉ.HH.NN.; a végén ? = bizonytalan
 const DATUM_RE = /^(\d{4})(?:\.(\d{2})(?:\.(\d{2}))?)?\.?(\?)?$/;
 const TIPUSOK = ['állomás', 'megállóhely', 'feltételes megállóhely', 'megálló-rakodóhely', 'szolgálati hely', 'teherpályaudvar', 'megszűnt', 'ismeretlen', 'sosem létezett megállóhely'];
-const IDOSZAK_MEZOK = new Set(['bezarasok']);
+const IDOSZAK_MEZOK = new Set(['bezarasok', 'teher', 'turisztikai']);
 function datumHiba(ertek) {
   const m = DATUM_RE.exec(ertek);
   if (!m || (m[2] && (+m[2] < 1 || +m[2] > 12)) || (m[3] && (+m[3] < 1 || +m[3] > 31)))
@@ -494,7 +494,7 @@ function naploz(tabla, kulcs, mezo, regi, uj) {
 // ---------- Közös pálya ----------
 // Ugyanazt az állomáspárt (iránytól függetlenül) több vonal is használhatja: ez egy fizikai pálya.
 // Ezek a mezők közösek: ha egy vonalon átírod, minden olyan vonalon átíródik, amelyik nincs leválasztva (kulon_adat = igen).
-const KOZOS_ADAT = ['epites_kezdete', 'nyitas', 'villamositas', 'bezarasok', 'elbontas', 'forras'];
+const KOZOS_ADAT = ['epites_kezdete', 'nyitas', 'villamositas', 'bezarasok', 'teher', 'turisztikai', 'elbontas', 'forras'];
 const KOZOS_MEZOK = [...KOZOS_ADAT, 'ellenorzes_allapot', 'ellenorizte', 'modositva'];
 function palyaKulcs(s) { return [s.honnan_id, s.hova_id].sort().join('|'); }
 function palyaTarsai(s) { return (IDX.palya?.get(palyaKulcs(s)) || []).filter(x => x !== s); }
@@ -841,7 +841,7 @@ function aktualisVonal() {
   return tipus === 'vonal' ? id : tipus === 'szakasz' ? id.split('|')[0] : '';
 }
 // Állapot egy adott napon (ÉÉÉÉHHNN): zöld = nyitva, piros = zárva, szürke = még nincs / elbontva, lila = nincs nyitási dátum.
-const TERKEP_SZIN = { nyitva: '#2e9e5b', zarva: '#d6453d', nincs: '#c9c5b8', ismeretlen: '#7b61ff' };
+const TERKEP_SZIN = { nyitva: '#2e9e5b', zarva: '#d6453d', teher: '#e6b800', turisztikai: '#2f7fd8', nincs: '#c9c5b8', ismeretlen: '#7b61ff' };
 function zartE(bezarasok, nap) {
   return idoszakBont(bezarasok).some(x => { const t = datumSzam(x.tol.replace(/\?$/, '')); const ig = x.ig ? datumSzam(x.ig.replace(/\?$/, '')) : null; return t != null && t <= nap && (ig == null || ig > nap); });
 }
@@ -851,7 +851,9 @@ function szakaszAllapot(s, nap) {
   if (ny > nap) return 'nincs';
   const el = datumSzam((s.elbontas || '').replace(/\?$/, ''));
   if (el != null && el <= nap) return 'nincs';
-  return zartE(s.bezarasok, nap) ? 'zarva' : 'nyitva';
+  if (!zartE(s.bezarasok, nap)) return 'nyitva';
+  if (zartE(s.turisztikai, nap)) return 'turisztikai';
+  return zartE(s.teher, nap) ? 'teher' : 'zarva';
 }
 function allomasAllapot(a, nap, korabbiNyitas) {
   const ny = datumSzam((a.allomas_nyitas || '').replace(/\?$/, '')) ?? korabbiNyitas;
@@ -985,6 +987,10 @@ const OSZLOP_DEF = {
   vill:      { szak: ['Villamosítás', 'villamositas'], all: null, w: 124 },
   bezaras:   { szak: ['Bezárás', 'bezarasok'], all: ['Bezárás', 'allomasok', 'bezarasok'], w: 130,
     tipp: 'Állomásnál: mikortól szűnt meg. Ha az állomást több vonal is érinti, és csak ezen a vonalon szűnt meg, a dátum ehhez a vonalhoz tartozik (a másik vonalon az állomás működik tovább).' },
+  teher:     { szak: ['Teher', 'teher'], all: null, w: 110,
+    tipp: 'Időszakok, amikor a (személyforgalom szempontjából bezárt) szakaszon még jártak tehervonatok. A térképen sárga. Az időszak a Bezárás időszakán belül értendő.' },
+  turisztikai:{ szak: ['Turisztikai', 'turisztikai'], all: null, w: 110,
+    tipp: 'Időszakok, amikor a szakaszon csak turisztikai vagy múzeumi vonatok jártak. A térképen kék. Ha teher és turisztikai is jár, a térkép a turisztikait mutatja.' },
   elbontas:  { szak: ['Elbontás', 'elbontas'], all: null, w: 84 },
   forras:    { szak: ['Forrás', 'forras'], all: ['Forrás', 'allomasok', 'forras'], w: 110 },
   uzemelteto:{ szak: null, all: ['Üzemeltető', 'allomasok', 'uzemelteto'], w: 100 },
@@ -993,8 +999,8 @@ const OSZLOP_DEF = {
   koord:     { szak: null, all: ['Szélesség, hosszúság', 'allomasok', 'koord'], w: 150 },
   ellenorizte:{ szak: ['Ellenőrizte', 'ellenorizte'], all: null, w: 100 },
 };
-const ALAP_OSZLOPOK = ['tipus', 'epites', 'nyitas', 'vill', 'bezaras', 'elbontas', 'forras'];
-const IDOSZAK_CELLAK = new Set(['bezarasok', 'bezaras_intervallum']);
+const ALAP_OSZLOPOK = ['tipus', 'epites', 'nyitas', 'vill', 'bezaras', 'teher', 'turisztikai', 'elbontas', 'forras'];
+const IDOSZAK_CELLAK = new Set(['bezarasok', 'bezaras_intervallum', 'teher', 'turisztikai']);
 let OSZL = (() => {
   try { const o = JSON.parse(localStorage.getItem('vtt-oszlopok')); if (o?.lista?.every(k => OSZLOP_DEF[k])) return o; } catch (e) { /* alap */ }
   return { lista: [...ALAP_OSZLOPOK], w: {}, nev: 160 };
