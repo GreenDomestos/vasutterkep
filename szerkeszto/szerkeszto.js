@@ -732,6 +732,8 @@ function terkepValt(nyitva) {
     if (!TERKEP.map) {
       TERKEP.map = L.map('terkepDiv', { preferCanvas: true, renderer: L.canvas({ tolerance: 7 }), zoomControl: true }).setView([47.16, 19.5], 7);
       L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 16, maxZoom: 19, attribution: '© Esri, OpenStreetMap' }).addTo(TERKEP.map);
+      TERKEP.map.createPane('allomasPane').style.zIndex = 450;   // az állomások mindig a vonalak fölött
+      TERKEP.rendAll = L.canvas({ pane: 'allomasPane', tolerance: 6 });
       TERKEP.csoport = L.layerGroup().addTo(TERKEP.map); TERKEP.halo = L.layerGroup().addTo(TERKEP.map);
     }
     setTimeout(() => { TERKEP.map.invalidateSize(); TERKEP.jel = ''; TERKEP.sig = ''; terkepFrissit(); }, 50);
@@ -755,7 +757,7 @@ function terkepEpit() {
   }
   for (const a of T.allomasok) {
     const h = terkepAllomasHely(a.allomas_id); if (!h) continue;
-    const m = L.circleMarker(h, { radius: 3, color: '#8d8a80', weight: 1, fillColor: '#fff', fillOpacity: 1 }).addTo(TERKEP.csoport);
+    const m = L.circleMarker(h, { radius: 3, color: '#8d8a80', weight: 1, fillColor: '#fff', fillOpacity: 1, pane: 'allomasPane', renderer: TERKEP.rendAll }).addTo(TERKEP.csoport);
     m.bindTooltip(a.nev, { direction: 'top' });
     m.on('click', () => terkepAllomasKatt(a.allomas_id));
     TERKEP.pontok.set(a.allomas_id, m);
@@ -803,7 +805,7 @@ function terkepFrissit() {
   for (const rek of TERKEP.vonalak.values()) rek.pl.setStyle(szin ? { color: TERKEP_SZIN[szakaszAllapot(rek.sz[0], nap)], weight: 2.5, opacity: 0.95 } : { ...TERKEP_STILUS.vonal });
   for (const [id, m] of TERKEP.pontok) {
     const c = szin ? TERKEP_SZIN[allomasAllapot(IDX.allomas.get(id), nap, alapNyitas.get(id) ?? null)] : '#8d8a80';
-    m.setStyle(szin ? { radius: 3.5, color: c, fillColor: c, fillOpacity: 1, weight: 1 } : { radius: 3, color: '#8d8a80', fillColor: '#fff', fillOpacity: 1, weight: 1 });
+    m.setStyle(szin ? { radius: 4.5, color: '#fff', fillColor: c, fillOpacity: 1, weight: 1.5 } : { radius: 3, color: '#8d8a80', fillColor: '#fff', fillOpacity: 1, weight: 1 });
   }
   TERKEP.halo.clearLayers();
   const [tipus, ...r] = location.hash.slice(1).split('/'), id = decodeURIComponent(r.join('/'));
@@ -817,7 +819,7 @@ function terkepFrissit() {
     }
     for (const va of IDX.vonalAllomasai.get(vsz) || []) {
       const m = TERKEP.pontok.get(va.allomas_id);
-      if (m) { m.setStyle(szin ? { radius: 5, weight: 2, color: '#1d2321' } : { radius: 4, color: '#1f6f5c', fillColor: '#fff', weight: 2 }); m.bringToFront(); }
+      if (m) { m.setStyle(szin ? { radius: 5.5, weight: 2, color: '#1d2321' } : { radius: 4, color: '#1f6f5c', fillColor: '#fff', weight: 2 }); m.bringToFront(); }
     }
   };
   if ((tipus === 'vonal' && IDX.vonal.has(id)) || (tipus === 'szakasz' && IDX.szakasz.has(id))) {
