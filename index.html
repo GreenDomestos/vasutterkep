@@ -664,6 +664,9 @@
             .chart-wrapper { height: 140px; }
         }
         #csvLoadWrap[hidden] { display: none !important; }
+        .refresh-btn { margin-left: auto; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; padding: 3px 10px; font: inherit; font-size: .8rem; cursor: pointer; white-space: nowrap; }
+        .refresh-btn:hover { border-color: #1E904B; }
+        .refresh-btn:disabled { opacity: .5; cursor: default; }
     </style>
     <link rel="stylesheet" href="vtt-ui.css">
 </head>
@@ -672,6 +675,7 @@
 <div id="controls">
     <div class="header-row">
         <h3>Magyar Vasúttörténeti Térkép</h3>
+        <button type="button" id="refreshDataBtn" class="refresh-btn" title="Az adatok újratöltése az oldal újratöltése nélkül: a kijelölt dátum, a szűrők és a nagyítás megmarad">↻ Frissítés</button>
         <div class="csv-load-wrap" id="csvLoadWrap" hidden>
             <input type="file" id="csvFileInput" accept=".csv" title="up_to_date_data5_final.csv vagy régi CSV" />
             <span id="csvLoadStatus">Nincs CSV betöltve</span>
@@ -3595,6 +3599,22 @@
             loadEmbeddedCsv();
         });
     }
+    // Frissítés gomb: csak az adatot töltjük újra, a nézet (dátum, szűrők, nagyítás, kijelölés) marad
+    let refreshRunning = false;
+    document.getElementById('refreshDataBtn').addEventListener('click', function () {
+        if (refreshRunning || typeof window.VTT_tablakBetoltese !== 'function' || location.hash === '#regi') {
+            if (!refreshRunning) location.reload();
+            return;
+        }
+        refreshRunning = true;
+        const btn = this; btn.disabled = true; btn.textContent = '↻ Frissítés…';
+        const kesz = () => { refreshRunning = false; btn.disabled = false; btn.textContent = '↻ Frissítés'; };
+        window.VTT_tablakBetoltese().then(rows => {
+            resetDataBeforeCsvLoad();
+            setLoading(true, 15, 'Adatok frissítése…');
+            loadNewFormatCsv(rows); setTimeout(kesz, 1500);
+        }).catch(err => { console.warn('Frissítés sikertelen:', err); kesz(); alert('A frissítés nem sikerült, az oldal a régi adatokkal marad.'); });
+    });
     // A kiegészítő szkriptek (vtt-tablak.js) a fő szkript után töltődnek: a teljes HTML feldolgozása után indulunk
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startDataLoad);
     else setTimeout(startDataLoad, 0);
