@@ -1342,7 +1342,7 @@ szakaszok,71|csom|ivac,villamositas,1999.01.30.,ai_kereses,ellentmondó,A másik
 szakaszok,71|ivac|vere,villamositas,1999.,ai_kereses,biztos,Az adat szerint nem volt villamosítva. A forrásokban több nap szerepel. (1911 és 1944 között is villamos üzemű volt.),191;84
 szakaszok,71|ivac|vere,villamositas,1999.01.30.,ai_kereses,ellentmondó,A másik forrás dátuma.,191;84
 szakaszok,71|vere|erdk,nyitas,1911.09.02.,eredeti,,,
-szakaszok,71|vere|erdk,nyitas,1911.10.04.,eredeti,,A szakasz másik végállomásának dátuma.,
+szakaszok,71|vere|erdk,nyitas,1911.10.04.,eredeti,ellentmondó,"A szakasz másik végállomásának dátuma. 1911.09.02-án a gödöllői ág nyílt meg. A váci ágra a blog 1911.10.03-at, a Wikipédia 1911.10.04-et ír.",83;84
 szakaszok,71|vere|erdk,nyitas,1911.10.03.,ai_kereses,ellentmondó,"1911.09.02-án a gödöllői ág nyílt meg. A váci ágra a blog 1911.10.03-at, a Wikipédia 1911.10.04-et ír.",83;84
 szakaszok,71|vere|erdk,villamositas,1999.,ai_kereses,biztos,Az adat szerint nem volt villamosítva. A forrásokban több nap szerepel. (1911 és 1944 között is villamos üzemű volt.),191;84
 szakaszok,71|vere|erdk,villamositas,1999.01.30.,ai_kereses,ellentmondó,A másik forrás dátuma.,191;84

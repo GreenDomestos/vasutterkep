@@ -203,15 +203,17 @@ const Valtozatok = {
 function valtozatok(tabla, sor, mezo) { return Valtozatok.tar.get(tabla + '|' + KULCS[tabla](sor) + '|' + mezo) || []; }
 // Az érvényes érték (szakasznál az örökölt is), és hogy AI kereste-e
 function ervenyesErtek(tabla, sor, mezo) { return (tabla === 'szakaszok' ? efektiv(sor, mezo) : sor[mezo]) || ''; }
+// A „?” csak a bizonytalanságot jelzi: 1896.08.01. és 1896.08.01.? ugyanaz a változat
+function azonosDatum(a, b) { return (a || '').replace(/\?/g, '') === (b || '').replace(/\?/g, ''); }
 function aiErtek(tabla, sor, mezo) {
   const most = ervenyesErtek(tabla, sor, mezo);
-  const x = valtozatok(tabla, sor, mezo).find(v => v.ertek === most);
+  const x = valtozatok(tabla, sor, mezo).find(v => azonosDatum(v.ertek, most));
   return x?.eredet === 'ai_kereses' ? x : null;
 }
 // Az eredeti dátum van érvényben, de az AI mást (is) talált: ezt kell eldönteni
 function aiMastTalalt(tabla, sor, mezo) {
   const lista = valtozatok(tabla, sor, mezo), most = ervenyesErtek(tabla, sor, mezo);
-  return lista.some(x => x.eredet === 'ai_kereses') && lista.some(x => x.eredet === 'eredeti' && x.ertek === most);
+  return lista.some(x => x.eredet === 'ai_kereses') && lista.some(x => x.eredet === 'eredeti' && azonosDatum(x.ertek, most));
 }
 
 // ---------- Mentés közvetlenül a GitHubra ----------
@@ -527,8 +529,8 @@ function forrasKovet(tabla, sor, mezo, regi, ertek) {
   const lista = valtozatok(tabla, sor, mezo);
   if (!lista.length || sor.forras == null) return;
   const szoveg = x => x?.forrasok.length ? mezo + ': ' + x.forrasok.map(f => f.nev + ' ' + f.link).join('; ') : '';
-  const uj = szoveg(lista.find(x => x.ertek === ertek));
-  const regiSzoveg = szoveg(lista.find(x => x.ertek === regi));
+  const uj = szoveg(lista.find(x => azonosDatum(x.ertek, ertek)));
+  const regiSzoveg = szoveg(lista.find(x => azonosDatum(x.ertek, regi)));
   const reszek = (sor.forras || '').split(' | ').filter(x => x && x !== regiSzoveg && x !== uj);
   if (uj) reszek.push(uj);
   const eredmeny = reszek.join(' | ');
@@ -614,7 +616,7 @@ function fejlecFrissit() {
 // és csak ezek miatt lesz piros egy elem a listákban. A választás megmarad a böngészőben.
 const HIBA_CSOPORTOK = [
   ['Hiányzó vagy hibás adat', ['Nincs nyitási dátum', 'Nincs koordináta', 'Nincs típus', 'Hibás dátum vagy érték']],
-  ['Ellenőrzésre vár', ['Több dátum', 'AI más dátumot talált', 'Módosítva, jóváhagyásra vár', 'Közös pálya, eltérő adatok', 'Becsült koordináta']],
+  ['Ellenőrzésre vár', ['Több dátum', 'AI más dátumot talált', 'Módosítva, jóváhagyásra vár', 'Forrás megvan, jóváhagyásra vár', 'Közös pálya, eltérő adatok', 'Becsült koordináta']],
 ];
 const HIBA_TIPUSOK = HIBA_CSOPORTOK.flatMap(([, t]) => t.map(n => [n, '']));
 const HIBA_LEIRAS = {
@@ -624,16 +626,18 @@ const HIBA_LEIRAS = {
   'Hibás dátum vagy érték': 'szakasz és állomás: elírt dátum, lehetetlen szám',
   'Több dátum': 'a két végpontnál más dátum volt; forrás alapján kell eldönteni, melyik vonalrészhez tartozik a szakasz',
   'Módosítva, jóváhagyásra vár': 'a szakaszt gép vagy te módosítottad, még nem jelölte ellenőrzöttnek senki',
+  'Forrás megvan, jóváhagyásra vár': 'a dátumhoz van forrás, már csak szakembernek kell rábólintania; nem sürgős',
   'AI más dátumot talált': 'az eredeti dátum van érvényben, de a webes keresés mást talált; a mező melletti ▾ gombbal választhatsz',
   'Közös pálya, eltérő adatok': 'ugyanaz a pálya több vonalon, de más dátumokkal',
   'Becsült koordináta': 'állomás: a hely nem pontos',
 };
-const HIBA_ALAP_KI = ['Nincs koordináta'];
+const HIBA_ALAP_KI = ['Nincs koordináta', 'Forrás megvan, jóváhagyásra vár'];
 let HIBA_KI = (() => {
-  try { const o = JSON.parse(localStorage.getItem('vtt-hiba-ki-v2')); if (Array.isArray(o)) return new Set(o); } catch (e) { /* alap */ }
+  try { const o = JSON.parse(localStorage.getItem('vtt-hiba-ki-v3')); if (Array.isArray(o)) return new Set(o);
+    const regi = JSON.parse(localStorage.getItem('vtt-hiba-ki-v2')); if (Array.isArray(regi)) return new Set([...regi, 'Forrás megvan, jóváhagyásra vár']); } catch (e) { /* alap */ }
   return new Set(HIBA_ALAP_KI);
 })();
-function hibaKiMent() { localStorage.setItem('vtt-hiba-ki-v2', JSON.stringify([...HIBA_KI])); }
+function hibaKiMent() { localStorage.setItem('vtt-hiba-ki-v3', JSON.stringify([...HIBA_KI])); }
 
 const FORMAI_SZAKASZ = ['epites_kezdete', 'nyitas', 'villamositas', 'bezarasok', 'elbontas'];
 const FORMAI_ALLOMAS = ['allomas_nyitas', 'allomas_epites', 'bezarasok', 'tipus', 'szelesseg', 'hosszusag'];
@@ -650,6 +654,8 @@ function osszesHiba() {
       else if (s.megjegyzes) {
         okok.push(megjOk(s.megjegyzes));
       } else okok.push('Módosítva, jóváhagyásra vár');
+      const i = okok.indexOf('Módosítva, jóváhagyásra vár');
+      if (i >= 0 && /(^|\| )nyitas: /.test(s.forras)) okok[i] = 'Forrás megvan, jóváhagyásra vár';
     }
     if (s.ellenorzes_allapot !== 'ellenorzott' && FORMAI_SZAKASZ.some(m => aiMastTalalt('szakaszok', s, m))) okok.push('AI más dátumot talált');
     if (FORMAI_SZAKASZ.some(m => mezoHiba('szakaszok', m, s[m], s))) okok.push('Hibás dátum vagy érték');
@@ -1082,21 +1088,21 @@ function valtozatAblak(horgony, tabla, sor, nev, cim, utana) {
     beallit(tabla, sor, nev, ertek);
     // az állomás típusa a bezárás dátumával együtt vált (dátum nélkül „megszűnt”, dátummal a valódi típus)
     if (tabla === 'allomasok' && nev === 'bezarasok') {
-      const eredet = lista.find(x => x.ertek === ertek)?.eredet || (ertek ? '' : 'eredeti');
+      const eredet = lista.find(x => azonosDatum(x.ertek, ertek))?.eredet || (ertek ? '' : 'eredeti');
       const tipus = valtozatok(tabla, sor, 'tipus').find(x => x.eredet === eredet);
       if (tipus) beallit(tabla, sor, 'tipus', tipus.ertek);
     }
     utana();
   };
-  const tetel = x => el('div', { class: 'valtozat' + (x.ertek === most ? ' most' : '') },
+  const tetel = x => el('div', { class: 'valtozat' + (azonosDatum(x.ertek, most) ? ' most' : '') },
     el('button', { type: 'button', class: 'valtozatertek', disabled: x.ertek === most, onclick: () => valaszt(x.ertek) },
-      el('b', {}, x.ertek || (IDOSZAK_CELLAK.has(nev) ? 'nem volt bezárva (üres)' : 'nincs (üres)')), el('span', {}, x.ertek === most ? 'ez az érvényes' : 'ezt választom')),
+      el('b', {}, x.ertek || (IDOSZAK_CELLAK.has(nev) ? 'nem volt bezárva (üres)' : 'nincs (üres)')), el('span', {}, x.ertek === most ? 'ez az érvényes' : azonosDatum(x.ertek, most) ? 'érvényes „?”-lel; legyen biztos' : 'ezt választom')),
     el('div', { class: 'valtozatinfo' },
       el('span', { class: 'eredetjel' + (x.eredet === 'ai_kereses' ? ' ai' : '') }, x.eredet === 'ai_kereses' ? 'AI által keresett' : 'Eredeti adat'),
       x.biztossag ? el('span', { title: BIZTOSSAG_LEIRAS[x.biztossag] || '' }, x.biztossag + (BIZTOSSAG_LEIRAS[x.biztossag] ? ': ' + BIZTOSSAG_LEIRAS[x.biztossag] : '')) : null),
     x.indoklas ? el('p', {}, x.indoklas) : null,
     x.forrasok.length ? el('p', { class: 'valtozatforras' }, ...x.forrasok.flatMap((f, i) => [i ? ', ' : 'Forrás: ', el('a', { href: f.link, target: '_blank', rel: 'noopener' }, f.nev + ' ↗')])) : null);
-  const sajat = el('input', { placeholder: IDOSZAK_CELLAK.has(nev) ? 'pl. 1979.05.27. -' : 'ÉÉÉÉ.HH.NN.', value: lista.some(x => x.ertek === most) ? '' : most });
+  const sajat = el('input', { placeholder: IDOSZAK_CELLAK.has(nev) ? 'pl. 1979.05.27. -' : 'ÉÉÉÉ.HH.NN.', value: lista.some(x => azonosDatum(x.ertek, most)) ? '' : most });
   const hiba = el('div', { class: 'hibauzenet' });
   const sajatKesz = () => {
     const e = sajat.value.trim();
