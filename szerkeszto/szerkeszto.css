@@ -181,3 +181,18 @@ dialog.beillesztes{max-width:460px}
 .pipalista .pe{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .vt-sor.all>.vt-ikon{width:30px;height:30px}
+
+/* hibás elem a listában */
+#lista li.hibas-elem{border-left:4px solid var(--err);background:var(--errbg)}
+#lista li.hibas-elem .cim{color:var(--err)}
+#lista li.hibas-elem .al{color:#a2432f}
+#lista li.hibas-elem.kivalasztott{background:#f6d9d2}
+/* hibatípus-szűrő */
+.szuro{border-bottom:1px solid var(--line);padding:0 10px 8px;font-size:.88rem}
+.szuro summary{cursor:pointer;padding:6px 0;font-weight:500}
+.szuro label{display:flex;gap:7px;align-items:center;padding:3px 0;cursor:pointer}
+.szuro label .db{margin-left:auto;color:var(--muted);font-size:.8rem}
+.szuro .sor{margin-top:4px}
+/* tömeges időszak-gomb */
+.tomegmezo button.idoszak{flex:1;min-height:30px;text-align:left}
+header button:disabled{opacity:.45;cursor:default}

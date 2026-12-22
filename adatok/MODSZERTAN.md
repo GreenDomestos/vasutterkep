@@ -198,7 +198,7 @@ Példa: `2007.03.04. - 2009.12.13. | 2012.12.09. -` = 2007-ben bezárták, 2009-
 
 **`tipus` (állomás típusa):** `állomás`, `megállóhely`, `feltételes megállóhely`, `megálló-rakodóhely`, `szolgálati hely`, `teherpályaudvar`, `ismeretlen` (ha a típus nem tudható). Kivétel: `sosem létezett megállóhely` (terv volt, nem épült meg; a térkép külön szűrővel mutatja).
 
-A „megszűnt” nem típus: hogy egy hely megszűnt, azt a bezárás dátuma mondja meg. **Kivétel:** ha a megszűnés dátuma nem ismert, a típus elé „megszűnt” kerülhet (`megszűnt megállóhely`), és a `bezarasok` üres marad. A térkép az ilyen helyeket külön, megszűntként jelöli. Ha a dátum később kiderül, a „megszűnt” szó lekerül, és a dátum a `bezarasok`-ba kerül. A „GySEV” sem típus, hanem az `uzemelteto` mezőbe kerül. Ha a megszűnt hely típusa sem ismert: `megszűnt ismeretlen`.
+A „megszűnt” elsősorban nem típus: hogy egy hely megszűnt, azt a bezárás dátuma mondja meg. **Kivétel:** ha a megszűnés dátuma nem ismert, a típus egyszerűen `megszűnt` (nincs „megszűnt megállóhely”, „megszűnt állomás” stb.: egyetlen kategória van), és a `bezarasok` üres marad. A térkép az ilyen helyeket külön, megszűntként jelöli. Ha a dátum később kiderül, a típus visszakerül a valódira, a dátum pedig a `bezarasok`-ba. A „GySEV” sem típus, hanem az `uzemelteto` mezőbe kerül.
 
 **`ellenorzes_allapot`:** `nyers`, `ellenorzendo`, `ellenorzott` (lásd [7.2](#72-ellenőrzési-állapotok)).
 
@@ -440,3 +440,11 @@ A `vonal_allomasok.bezaras_intervallum` csak a több vonalon szereplő állomás
 | **Elbontott** | A síneket felszedték. |
 | **Tervezett** | Hivatalos terv vagy engedély van, építés még nincs. |
 | **Kiadás** | Az adatok egy ellenőrzött állapota, amelyet a nyilvános térkép mutat. |
+
+
+## Utólagos javítás (2026.12.22.)
+
+- A `szakaszok.villamositas` és a bezárások egy régi böngészős piszkozat miatt kiestek a mentésekből; a módszertan szerinti állapot helyre lett állítva (894 villamosítás, 375 szakaszbezárás, 371 állomásbezárás), a kézi javítások megmaradtak.
+- Az összes „megszűnt …” típus egyetlen `megszűnt` típus lett (375 állomás). A korábbi állomás/megállóhely megkülönböztetés a git-előzményekben megvan.
+- A nyitott végű bezárások egységesen `DÁTUM -` alakot kaptak.
+- A szerkesztő a piszkozatot csak akkor tölti be, ha ugyanezekre a táblákra épül; különben félreteszi.
