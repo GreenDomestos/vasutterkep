@@ -316,9 +316,29 @@
             panels.style.setProperty('--vtt-top', top + 'px');
         }
         panels.classList.toggle('m-line', !!ui.mobileLine || !$('vttStation').classList.contains('open'));
-        if (anyOpen && !ui.panelsWereOpen) $('sidebarLeft').classList.remove('open');
+        const compact = window.matchMedia('(max-width: 768px)').matches;
+        const sbR = $('sidebar'), sbL = $('sidebarLeft'), tR = $('sidebarToggle');
+        if (anyOpen && !ui.panelsWereOpen) {
+            // a részletek a jobb oldali sávot használják: a vonallista addig bezárul
+            ui.listWasOpen = sbR.classList.contains('open');
+            sbR.classList.remove('open');
+            if (compact) sbL.classList.remove('open');
+            if (tR && !compact) tR.innerText = '<';
+        } else if (!anyOpen && ui.panelsWereOpen && !compact && ui.listWasOpen) {
+            sbR.classList.add('open');
+            if (tR) tR.innerText = '>';
+            ui.listWasOpen = false;
+        }
         ui.panelsWereOpen = anyOpen;
     }
+
+    // A vonallista megnyitása becsukja a részletes ablakokat (ne takarják egymást)
+    const listToggle = $('sidebarToggle');
+    if (listToggle) listToggle.addEventListener('click', () => {
+        if ($('sidebar').classList.contains('open')) return;   // bezáráskor nincs teendő
+        ui.listWasOpen = false;
+        ['vttLineClose', 'vttStationClose'].forEach(id => { const b = $(id); if (b && b.offsetParent) b.click(); });
+    }, true);
 
     // A fő frissítő függvény kiegészítése
     const origUpdateMap = updateMap;
