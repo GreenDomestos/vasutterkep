@@ -234,3 +234,98 @@ html, body { overflow: clip; }
     .leaflet-bottom.leaflet-right { right: auto; left: 0; max-width: 100%; }
     .leaflet-control-attribution { font-size: 9px; max-width: 100%; white-space: normal; }
 }
+
+/* ================================================================
+   2. kör: széles, vékony felső sáv; a részletes ablakok nem takarják egymást
+   ================================================================ */
+:root { --sidebar-bottom: 16px; --panel-w: 340px; --sidebar-left-w: 340px; --sidebar-right-w: 340px; }
+
+/* Jobb oldali „csík”: vonallista VAGY a kijelölt vonal/állomás részletei – egyszerre csak az egyik */
+#vttPanels {
+    left: auto; right: 12px; top: var(--sidebar-top, 84px);
+    flex-direction: column; align-items: flex-end; gap: 10px;
+}
+.vtt-panel { width: var(--panel-w); }
+#vttPanels:has(#vttLine.open):has(#vttStation.open) .vtt-panel {
+    max-height: calc((100dvh - var(--vtt-top, 84px) - 38px) / 2);
+}
+body:has(#sidebarLeft.open) .leaflet-bottom.leaflet-left { left: calc(var(--sidebar-left-w) + 4px); }
+.leaflet-bottom.leaflet-left { transition: left .3s ease; }
+
+/* Kevésbé „bufla” panelek */
+.vtt-panel-head { padding: 10px 14px; }
+.vtt-panel-head h2 { font-size: 15px; }
+.vtt-sec { padding: 10px 14px; }
+.sidebar-header { padding: 12px 14px; }
+#lineList { padding: 10px; }
+
+/* —— Gép: egyetlen vékony, teljes szélességű sáv —— */
+@media (min-width: 901px) {
+    :root { --sidebar-top: 84px; }
+    #controls {
+        left: 12px; right: 12px; top: calc(10px + var(--safe-top)); transform: none;
+        width: auto; max-width: none;
+        padding: 8px 16px; border-radius: 12px; row-gap: 0; column-gap: 12px;
+        grid-template-columns: auto auto auto auto minmax(120px, 1fr) auto auto auto;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "title play speed back slider fwd date refresh"
+            "title play speed back slider fwd stats refresh";
+        align-items: center;
+    }
+    #controls .slider-row { display: contents; }
+    #controls h3 { grid-row: 1 / 3; align-self: center; font-size: .95rem; padding-right: 8px; }
+    #playBtn { grid-area: play; grid-row: 1 / 3; }
+    #speedSelect { grid-area: speed; grid-row: 1 / 3; }
+    #controls .slider-step-group:nth-of-type(1) { grid-area: back; grid-row: 1 / 3; }
+    #controls .slider-step-group:nth-of-type(2) { grid-area: fwd; grid-row: 1 / 3; }
+    #timeSlider { grid-area: slider; grid-row: 1 / 3; width: 100%; }
+    #controls .date-display-row { justify-content: flex-end; }
+    #controls .date-display { font-size: 1.45rem; text-align: right; white-space: nowrap; }
+    #controls #statsDisplay { text-align: right; font-size: 11px; }
+    #controls .ui-stat-km, #controls .ui-stat-km-muted { font-size: 11.5px; }
+    #controls .refresh-btn { grid-row: 1 / 3; }
+    .refresh-btn, .time-step-btn, #speedSelect, #playBtn { min-height: 36px; }
+    #playBtn { width: 46px; }
+    #sidebar, #sidebarLeft { top: var(--sidebar-top); }
+    .sidebar-title { font-size: 14px; }
+}
+
+/* —— Telefon: még vékonyabb, cím nélkül —— */
+@media (max-width: 768px) {
+    #controls {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "date stats refresh" "slider slider slider";
+        row-gap: 4px; padding: 8px 10px 10px;
+    }
+    #controls h3 { display: none; }
+    #controls .date-display { font-size: 1.45rem; text-align: left; }
+    #controls .date-display-row { justify-content: flex-start; }
+    #controls #statsDisplay { text-align: right; font-size: 10.5px; white-space: normal; line-height: 1.3; }
+    #controls .ui-stat-km, #controls .ui-stat-km-muted { font-size: 11px; }
+    #controls .refresh-btn { min-height: 34px; width: 34px; min-width: 34px; }
+    .refresh-btn, .time-step-btn, #speedSelect, #playBtn { min-height: 40px; }
+    #sidebarLeft, #sidebar { height: min(58dvh, 480px); }
+    #vttPanels { left: 8px; right: 8px; align-items: stretch; }
+    .vtt-panel { width: 100%; max-height: 50dvh; }
+}
+
+/* 3. finomítás */
+.vtt-photo:not(:has(img)) { display: none; }
+@media (min-width: 769px) {
+    #vttPanels { right: 60px; }
+    /* zárt állapotban a nyitógomb teljes egészében látszik a szélen */
+    #sidebar:not(.open) #sidebarToggle { left: -62px; }
+    #sidebarLeft:not(.open) #sidebarLeftToggle { right: -62px; }
+}
+@media (max-width: 768px) {
+    #controls {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "date refresh" "stats stats" "slider slider";
+    }
+    #controls #statsDisplay { text-align: left; font-size: 11px; white-space: nowrap; margin-top: -2px; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+    #controls h3 { display: none; }
+    #controls { grid-template-columns: auto auto auto auto minmax(80px, 1fr) auto auto auto; }
+}
