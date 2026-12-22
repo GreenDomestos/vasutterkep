@@ -1368,3 +1368,336 @@ ido,ki,tabla,kulcs,mezo,regi,uj
 2026. 12. 22. 14:00:00,takarítás,szakaszok,120|kobf|rkos,megjegyzes,"forrásellenőrzés: a villamosítás korábban 1956. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1882.03.11.); gépi javítás: nyitás átvéve a 80. vonal azonos szakaszáról; gépi javítás: közös pálya (80, 120. vonal), adatok egyesítve; korábban: villamositas 1974.","forrásellenőrzés: a villamosítás korábban 1956. volt; gépi javítás: nyitás átvéve a 80. vonal azonos szakaszáról; gépi javítás: közös pálya (80, 120. vonal), adatok egyesítve; korábban: villamositas 1974."
 2026. 12. 22. 14:00:00,takarítás,szakaszok,128|vszt|magm,megjegyzes,"nyitás: a két végpont eltér (1899.06.09. / 1891.06.29.), a későbbi került be; gépi javítás: közös pálya (127, 128. vonal), adatok egyesítve; korábban: nyitas 1899.06.09.","gépi javítás: közös pálya (127, 128. vonal), adatok egyesítve; korábban: nyitas 1899.06.09."
 2026. 12. 22. 14:00:00,takarítás,szakaszok,130|szol|szaj,megjegyzes,forrásellenőrzés: a villamosítás korábban üres volt; forrásellenőrzés: a nyitás korábban 1858.10.25. volt; nyitás: legalább az egyik végponton hiányzik (a másik végpont: 1857.11.25.); gépi javítás: nyitás átvéve a szomszédos szakaszról (Szajol–Tenyőszállás),forrásellenőrzés: a villamosítás korábban üres volt; forrásellenőrzés: a nyitás korábban 1858.10.25. volt; gépi javítás: nyitás átvéve a szomszédos szakaszról (Szajol–Tenyőszállás)
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,szelesseg,47.456277,47.455302
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,hosszusag,18.993231,18.990085
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,megjegyzes,"hely becsült: Budapest-Kelenföld és Budaörs között, egyenlő távolságra (1. vonal)","hely becsült: AI kereste, a(z) „Kőérberek” helynév vonalhoz legközelebbi pontja (1. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,koer,forras,,hely: OpenStreetMap: Kőérberek https://www.openstreetmap.org/relation/2714089
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,szelesseg,47.406713,47.401101
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,hosszusag,18.145960,18.152408
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,megjegyzes,"hely becsült: Mór és Bakonysárkány között, egyenlő távolságra (5. vonal)","hely becsült: AI kereste, a(z) „Mór, Sövénykút” helynév vonalhoz legközelebbi pontja (5. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,sovk,forras,,"hely: OpenStreetMap: Mór, Sövénykút https://www.openstreetmap.org/node/2925278915"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,szelesseg,47.371709,47.383158
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,hosszusag,17.417862,17.402702
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,megjegyzes,"hely becsült: Pápa és Nemesgörzsöny között, egyenlő távolságra (14. vonal)","hely becsült: AI kereste, a(z) „Ihász” helynév vonalhoz legközelebbi pontja (14. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ihas,forras,,hely: OpenStreetMap: Ihász https://www.openstreetmap.org/node/1145307112
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,szelesseg,47.643749,47.658511
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,hosszusag,17.241732,17.239048
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,megjegyzes,"hely becsült: Bősárkány és Csorna között, egyenlő távolságra (16. vonal)","hely becsült: AI kereste, a(z) „Csatárimajor” helynév vonalhoz legközelebbi pontja (16. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cstm,forras,,hely: OpenStreetMap: Csatárimajor https://www.openstreetmap.org/node/994585021
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,szelesseg,46.964445,46.964507
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,hosszusag,16.330281,16.314310
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,megjegyzes,"hely becsült: Alsórönök és Haris között, egyenlő távolságra (21. vonal)","hely becsült: AI kereste, a(z) „Máriaújfalu” helynév vonalhoz legközelebbi pontja (21. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mruf,forras,,hely: Wikidata: Máriaújfalu https://www.wikidata.org/wiki/Q25452213
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,szelesseg,46.805771,46.811124
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,hosszusag,16.850858,16.850363
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,megjegyzes,"hely becsült: Zalaegerszeg és Bocfölde között, egyenlő távolságra (23. vonal)","hely becsült: AI kereste, a(z) „Zalabesenyő” helynév vonalhoz legközelebbi pontja (23. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlbs,forras,,hely: OpenStreetMap: Zalabesenyő https://www.openstreetmap.org/node/990019150
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,szelesseg,46.451496,46.442247
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,hosszusag,16.455017,16.455642
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,megjegyzes,"hely becsült: Murasiklós és Novo Selo Rok között, egyenlő távolságra (23. vonal)","hely becsült: AI kereste, a(z) „Krištanovec” helynév vonalhoz legközelebbi pontja (23. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,krif,forras,,hely: OpenStreetMap: Krištanovec https://www.openstreetmap.org/relation/19023603
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,szelesseg,46.896638,46.890522
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,hosszusag,16.927643,16.914929
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,megjegyzes,"hely becsült: Kemendollár és Zalaszentiván között, egyenlő távolságra (25. vonal)","hely becsült: AI kereste, a(z) „Alibánfa” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,alib,forras,,hely: OpenStreetMap: Alibánfa https://www.openstreetmap.org/relation/1357192
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,szelesseg,46.853260,46.869354
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,hosszusag,16.862183,16.873359
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,megjegyzes,"hely becsült: Pózva régi és Zalaegerszeg között, egyenlő távolságra (25. vonal)","hely becsült: AI kereste, a(z) „Zala Megyei Kórház, Pózvai telephely” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,zlek,forras,,"hely: OpenStreetMap: Zala Megyei Kórház, Pózvai telephely https://www.openstreetmap.org/way/286414998"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,szelesseg,46.772429,46.793007
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,hosszusag,16.208983,16.194785
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,megjegyzes,"hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","hely becsült: AI kereste, a(z) „Stanjevci” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kerk,forras,,hely: OpenStreetMap: Stanjevci https://www.openstreetmap.org/node/1278879951
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,szelesseg,46.744172,46.783195
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,hosszusag,16.199643,16.164704
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,megjegyzes,"hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mtdo,forras,,hely: OpenStreetMap: Mačkovci https://www.openstreetmap.org/node/620742882
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,musz,szelesseg,46.715916,46.743258
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,musz,hosszusag,16.190302,16.159192
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,musz,megjegyzes,"hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,szelesseg,46.687659,46.703322
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,hosszusag,16.180962,16.153680
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,megjegyzes,"Proga 41 Ormož–Hodoš–državna meja; hely becsült: Péterhegy-Tótkeresztúr és Muraszombat között, egyenlő távolságra (25. vonal)","Proga 41 Ormož–Hodoš–državna meja; hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,batn,forras,,hely: OpenStreetMap: Puconci https://www.openstreetmap.org/node/1867239041
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,szelesseg,,46.623338
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,hosszusag,,16.211378
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,megjegyzes,Ormož–Hodoš,"Ormož–Hodoš; hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bltc,forras,,hely: OpenStreetMap: Lipovci https://www.openstreetmap.org/node/364926662
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,szelesseg,,46.596154
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,hosszusag,,16.195151
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,koordinata_becsult,,igen
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,megjegyzes,,"hely becsült: AI kereste, a(z) „Dokležovje” helynév vonalhoz legközelebbi pontja (25. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrhy,forras,,hely: OpenStreetMap: Dokležovje https://www.openstreetmap.org/node/1390588295
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,szelesseg,46.887031,46.879099
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,hosszusag,17.362048,17.373785
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,megjegyzes,"hely becsült: Lesencetomaj és Uzsabánya alsó között, egyenlő távolságra (26. vonal)","hely becsült: AI kereste, a(z) „Lesenceistvánd” helynév vonalhoz legközelebbi pontja (26. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,lesi,forras,,hely: OpenStreetMap: Lesenceistvánd https://www.openstreetmap.org/relation/1078644
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,szelesseg,46.940770,46.938406
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,hosszusag,17.857789,17.855543
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,megjegyzes,"hely becsült: Balatonfüred és Aszófő között, egyenlő távolságra (29. vonal)","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfh,forras,,hely: OpenStreetMap: Balatonfüred-Hajógyár https://www.openstreetmap.org/node/1215928688
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,szelesseg,47.406030,47.390900
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,hosszusag,19.008014,18.990200
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,megjegyzes,"hely becsült: Budafok és Nagytétény között, egyenlő távolságra (30. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kast,forras,,hely: Wikidata: Kastélypark megállóhely https://www.wikidata.org/wiki/Q16508021
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,szelesseg,46.948971,46.950549
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,hosszusag,18.138045,18.140113
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,megjegyzes,"hely becsült: Balatonvilágos és Szabadisóstó között, egyenlő távolságra (30. vonal)","hely becsült: AI kereste, a(z) „Gamásza” helynév vonalhoz legközelebbi pontja (30. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gama,forras,,hely: OpenStreetMap: Gamásza https://www.openstreetmap.org/node/1271934939
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,szelesseg,46.912740,46.915739
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,hosszusag,18.067885,18.076225
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,megjegyzes,"hely becsült: Siófok-Tisztviselőtelep és Siófok között, egyenlő távolságra (30. vonal)","hely becsült: AI kereste, a(z) „Aranypart” helynév vonalhoz legközelebbi pontja (30. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arpr,forras,,hely: OpenStreetMap: Aranypart https://www.openstreetmap.org/node/6598790702
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,szelesseg,46.718918,46.718150
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,hosszusag,17.499485,17.497057
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,megjegyzes,"hely becsült: Alsóbélatelep és Balatonfenyves között, egyenlő távolságra (30. vonal)","hely becsült: AI kereste, a(z) „Balatonfenyves, Felső” helynév vonalhoz legközelebbi pontja (30. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,blfy,forras,,"hely: OpenStreetMap: Balatonfenyves, Felső https://www.openstreetmap.org/node/13905877699"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,szelesseg,46.704568,46.702730
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,hosszusag,17.405054,17.411676
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,megjegyzes,"hely becsült: Máriahullámtelep és Balatonmáriafürdő között, egyenlő távolságra (30. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrst,forras,,hely: Wikidata: Máriaszőlőtelep megállóhely https://www.wikidata.org/wiki/Q49477991
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,szelesseg,46.374860,46.356222
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,hosszusag,17.375507,17.378750
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,megjegyzes,"hely becsült: Segesd és Böhönye között, egyenlő távolságra (37. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,febo,forras,,hely: Wikidata: Felsőbogátpuszta megállóhely https://www.wikidata.org/wiki/Q57315248
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,szelesseg,46.974443,46.977502
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,hosszusag,18.574386,18.569608
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,megjegyzes,"hely becsült: Sárkeresztúr és Felsőkörtvélyes között, egyenlő távolságra (45. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,srsa,forras,,hely: Wikidata: Sárszentágota megállóhely https://www.wikidata.org/wiki/Q116978727
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,szelesseg,46.664799,46.683524
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,hosszusag,18.648863,18.650696
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,megjegyzes,"hely becsült: Vajta és Nagydorog között, egyenlő távolságra (46. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bika,forras,,hely: Wikidata: Bikács megállóhely https://www.wikidata.org/wiki/Q135785268
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,szelesseg,46.064866,46.065283
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,hosszusag,17.290977,17.290388
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,megjegyzes,"hely becsült: Vízvár és Babócsa között, egyenlő távolságra (60. vonal)","hely becsült: AI kereste, a(z) „Heresznye” helynév vonalhoz legközelebbi pontja (60. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hers,forras,,hely: OpenStreetMap: Heresznye https://www.openstreetmap.org/relation/1367941
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,szelesseg,46.011249,46.014035
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,hosszusag,17.981468,17.982645
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,megjegyzes,"hely becsült: Szentlőrinc és Királyegyháza-Rigópuszta között, egyenlő távolságra (61. vonal)","hely becsült: AI kereste, a(z) „Királyegyháza, Cementgyár” helynév vonalhoz legközelebbi pontja (61. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kirc,forras,,"hely: OpenStreetMap: Királyegyháza, Cementgyár https://www.openstreetmap.org/node/13338861759"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,szelesseg,45.800313,45.795816
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,hosszusag,18.543397,18.550237
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,megjegyzes,"hely becsült: Magyarbóly és Baranyavár-Pélmonostor között, egyenlő távolságra (66. vonal)","hely becsült: AI kereste, a(z) „Lőcs” helynév vonalhoz legközelebbi pontja (66. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,locc,forras,,hely: Wikidata: Lőcs https://www.wikidata.org/wiki/Q3436277
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,szelesseg,47.744228,47.739808
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,hosszusag,19.180286,19.188883
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,megjegyzes,"hely becsült: Csörög és Máriaudvar között, egyenlő távolságra (71. vonal)","hely becsült: AI kereste, a(z) „Csörögi szőlők” helynév vonalhoz legközelebbi pontja (71. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,csro,forras,,hely: OpenStreetMap: Csörögi szőlők https://www.openstreetmap.org/node/3456375512
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,szelesseg,48.062938,48.056460
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,hosszusag,19.258730,19.255841
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,megjegyzes,"hely becsült: Ipolyszög és Balassagyarmat között, egyenlő távolságra (75. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,egel,forras,,hely: Wikidata: Égerláp megállóhely https://www.wikidata.org/wiki/Q96178553
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,szelesseg,47.486904,47.485833
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,hosszusag,19.226628,19.222778
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,megjegyzes,"hely becsült: Budapest-Városszéli telep és Rákoskeresztúr között, egyenlő távolságra (80. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,akau,forras,,hely: Wikidata: Akadémiaújtelep megállóhely https://www.wikidata.org/wiki/Q61268570
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,szelesseg,47.825771,47.831870
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,hosszusag,20.629712,20.642264
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,megjegyzes,"hely becsült: Mezőkövesd felső és Mezőkeresztes-Mezőnyárád között, egyenlő távolságra (80. vonal)","hely becsült: AI kereste, a(z) „Klementina” helynév vonalhoz legközelebbi pontja (80. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,klem,forras,,hely: OpenStreetMap: Klementina https://www.openstreetmap.org/way/487141133
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,szelesseg,47.823575,47.817019
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,hosszusag,20.403987,20.404252
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,megjegyzes,"hely becsült: Maklár és Andornaktálya alsó között, egyenlő távolságra (87a. vonal)","hely becsült: AI kereste, a(z) „Nagytálya” helynév vonalhoz legközelebbi pontja (87a. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngta,forras,,hely: OpenStreetMap: Nagytálya https://www.openstreetmap.org/relation/1418117
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,szelesseg,48.308400,48.303103
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,hosszusag,21.085624,21.076742
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,megjegyzes,"hely becsült: Ináncs és Forró-Encs között, egyenlő távolságra (90. vonal)","hely becsült: AI kereste, a(z) „Hernádszentandrás” helynév vonalhoz legközelebbi pontja (90. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrsa,forras,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal | hely: OpenStreetMap: Hernádszentandrás https://www.openstreetmap.org/relation/1317769
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,szelesseg,48.445315,48.437279
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,hosszusag,21.191901,21.187701
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,megjegyzes,"hely becsült: Novajidrány és Hernádszurdok között, egyenlő távolságra (90. vonal)","hely becsült: AI kereste, a(z) „Hernádvécse” helynév vonalhoz legközelebbi pontja (90. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hrve,forras,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal,bezarasok: Wikipédia: Felsőzsolca–Hidasnémeti https://hu.wikipedia.org/wiki/Fels%C5%91zsolca%E2%80%93Hidasn%C3%A9meti-vas%C3%BAtvonal | hely: OpenStreetMap: Hernádvécse https://www.openstreetmap.org/relation/1317838
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,szelesseg,48.526336,48.522247
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,hosszusag,21.252936,21.247667
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,megjegyzes,"hely becsült: Hidasnémeti és Kenyhec között, egyenlő távolságra (90. vonal)","hely becsült: AI kereste, a(z) „Tornyosnémeti” helynév vonalhoz legközelebbi pontja (90. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,trne,forras,,hely: OpenStreetMap: Tornyosnémeti https://www.openstreetmap.org/relation/1280995
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,szelesseg,47.177728,47.177497
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,hosszusag,19.911480,19.916796
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,megjegyzes,"hely becsült: Cegléd és Abony között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Kecskéscsárda” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kecc,forras,,hely: OpenStreetMap: Kecskéscsárda https://www.openstreetmap.org/way/223051048
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,szelesseg,47.176406,47.175895
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,hosszusag,20.096100,20.093232
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,megjegyzes,"hely becsült: Abony és Szolnok között, egyenlő távolságra (100. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,palp,forras,,hely: Wikidata: Paládicspuszta megállóhely https://www.wikidata.org/wiki/Q22050856
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,szelesseg,47.187731,47.187534
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,hosszusag,20.518050,20.516884
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,megjegyzes,"hely becsült: Barta és Fegyvernek-Örményes között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Pusztaszakállas” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pszk,forras,bezarasok: Wikipédia: Budapest–Záhony https://hu.wikipedia.org/wiki/Budapest%E2%80%93Z%C3%A1hony-vas%C3%BAtvonal,bezarasok: Wikipédia: Budapest–Záhony https://hu.wikipedia.org/wiki/Budapest%E2%80%93Z%C3%A1hony-vas%C3%BAtvonal | hely: OpenStreetMap: Pusztaszakállas https://www.openstreetmap.org/node/2979351094
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,szelesseg,47.209161,47.211963
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,hosszusag,20.654370,20.672740
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,megjegyzes,"hely becsült: Fegyvernek-Örményes és Kisújszállás között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Babó-Turgony” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,turg,forras,,hely: OpenStreetMap: Babó-Turgony https://www.openstreetmap.org/node/1224509421
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,szelesseg,47.764684,47.759549
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,hosszusag,21.695670,21.694559
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,megjegyzes,"hely becsült: Téglás és Újfehértó között, egyenlő távolságra (100. vonal)","hely becsült: AI kereste, a(z) „Kismicske” helynév vonalhoz legközelebbi pontja (100. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kmic,forras,,hely: OpenStreetMap: Kismicske https://www.openstreetmap.org/way/307199750
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,szelesseg,,48.432800
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,hosszusag,,22.205617
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,megjegyzes,,"hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,cspa,forras,,hely: Wikidata: Csap vasútállomás https://www.wikidata.org/wiki/Q16723406
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,szelesseg,48.094038,48.101325
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,hosszusag,21.500467,21.493313
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,megjegyzes,"hely becsült: Rakamaz és Virányos között, egyenlő távolságra (100c. vonal)","hely becsült: AI kereste, a(z) „Tiszanagyfalu” helynév vonalhoz legközelebbi pontja (100c. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tsnf,forras,,hely: Wikidata: Tiszanagyfalu https://www.wikidata.org/wiki/Q1028269
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,szelesseg,48.022264,48.020562
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,hosszusag,21.585830,21.588793
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,megjegyzes,"hely becsült: Görögszállás és Nyírtelek között, egyenlő távolságra (100c. vonal)","hely becsült: AI kereste, a(z) „Ferenctanya” helynév vonalhoz legközelebbi pontja (100c. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,frta,forras,,hely: OpenStreetMap: Ferenctanya https://www.openstreetmap.org/node/7018028149
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,szelesseg,47.125620,47.128953
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,hosszusag,21.777341,21.758639
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,megjegyzes,"hely becsült: Biharkeresztes és Bors között, egyenlő távolságra (101. vonal)","hely becsült: AI kereste, a(z) „Ártánd” helynév vonalhoz legközelebbi pontja (101. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,arta,forras,,hely: OpenStreetMap: Ártánd https://www.openstreetmap.org/relation/1444152
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,szelesseg,47.585627,47.590495
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,hosszusag,20.732671,20.733391
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,megjegyzes,"hely becsült: Tiszaszőlős és Tiszafüred-Gyártelep között, egyenlő távolságra (103. vonal)","hely becsült: AI kereste, a(z) „Pusztadomaháza” helynév vonalhoz legközelebbi pontja (103. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,pdom,forras,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: 2023-as magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2023-as_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Privátbankár: az újranyitott vasútvonalak https://privatbankar.hu/cikkek/migracio/c_vaganyon_mit_tudnak_az_ujranyitott_vasutvonalak-235629.html; Wikipédia: Karcag–Tiszafüred https://hu.wikipedia.org/wiki/Karcag%E2%80%93Tiszaf%C3%BCred-vas%C3%BAtvonal,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: 2023-as magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2023-as_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Privátbankár: az újranyitott vasútvonalak https://privatbankar.hu/cikkek/migracio/c_vaganyon_mit_tudnak_az_ujranyitott_vasutvonalak-235629.html; Wikipédia: Karcag–Tiszafüred https://hu.wikipedia.org/wiki/Karcag%E2%80%93Tiszaf%C3%BCred-vas%C3%BAtvonal | hely: OpenStreetMap: Pusztadomaháza https://www.openstreetmap.org/node/5662732907
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,szelesseg,47.499158,47.502713
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,hosszusag,21.626386,21.608300
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,megjegyzes,"hely becsült: Debrecen és Mikepércs között, egyenlő távolságra (106. vonal)","hely: AI által keresett (OpenStreetMap), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,debt,forras,,hely: OpenStreetMap: Debrecen-Tégláskert https://www.openstreetmap.org/node/13195654241
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,szelesseg,47.478114,47.478341
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,hosszusag,21.624246,21.598626
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,megjegyzes,"hely becsült: Debrecen és Mikepércs között, egyenlő távolságra (106. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szph,forras,,hely: Wikidata: Szepeshalom megállóhely https://www.wikidata.org/wiki/Q116978741
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,szelesseg,47.457069,47.453767
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,hosszusag,21.622107,21.612592
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,megjegyzes,"hely becsült: Debrecen és Mikepércs között, egyenlő távolságra (106. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szps,forras,,hely: Wikidata: Szepes megállóhely https://www.wikidata.org/wiki/Q116978742
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,szelesseg,47.597545,47.603777
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,hosszusag,21.396808,21.378166
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,megjegyzes,"hely becsült: Nagyhát és Balmazújváros között, egyenlő távolságra (108. vonal)","hely becsült: AI kereste, a(z) „Telekföld Vízmű telep” helynév vonalhoz legközelebbi pontja (108. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tlkf,forras,,hely: OpenStreetMap: Telekföld Vízmű telep https://www.openstreetmap.org/way/334672712
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,szelesseg,47.564843,47.561837
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,hosszusag,21.586676,21.586845
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,megjegyzes,"hely becsült: Tócóvölgy és Józsa között, egyenlő távolságra (109. vonal)","hely becsült: AI kereste, a(z) „Nyulas” helynév vonalhoz legközelebbi pontja (109. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nyls,forras,,hely: OpenStreetMap: Nyulas https://www.openstreetmap.org/node/968712525
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,szelesseg,47.718213,47.713272
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,hosszusag,21.930650,21.923405
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,megjegyzes,"hely becsült: Nyíradony és Nyírmihálydi között, egyenlő távolságra (110. vonal)","hely becsült: AI kereste, a(z) „Szakolykert” helynév vonalhoz legközelebbi pontja (110. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szky,forras,,hely: OpenStreetMap: Szakolykert https://www.openstreetmap.org/node/1362636472
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,szelesseg,47.772077,47.754877
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,hosszusag,22.027530,21.995332
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,megjegyzes,"hely becsült: Nyírgelse és Nyírbogát között, egyenlő távolságra (110. vonal)","hely becsült: AI kereste, a(z) „Szalmadpuszta” helynév vonalhoz legközelebbi pontja (110. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szlm,forras,,hely: OpenStreetMap: Szalmadpuszta https://www.openstreetmap.org/node/4307074591
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,szelesseg,47.847766,47.846444
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,hosszusag,22.075395,22.089803
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,megjegyzes,"nyitás: táblás megállóként; hely becsült: Máriapócs és Nyírbátor között, egyenlő távolságra (113. vonal)","nyitás: táblás megállóként; hely becsült: AI kereste, a(z) „Györgyliget” helynév vonalhoz legközelebbi pontja (113. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,gyrl,forras,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Nyíregyháza–Mátészalka–Zajta https://hu.wikipedia.org/wiki/Ny%C3%ADregyh%C3%A1za%E2%80%93M%C3%A1t%C3%A9szalka%E2%80%93Zajta-vas%C3%BAtvonal,bezarasok: Wikipédia: 2009-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Nyíregyháza–Mátészalka–Zajta https://hu.wikipedia.org/wiki/Ny%C3%ADregyh%C3%A1za%E2%80%93M%C3%A1t%C3%A9szalka%E2%80%93Zajta-vas%C3%BAtvonal | hely: OpenStreetMap: Györgyliget https://www.openstreetmap.org/way/318773212
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,szelesseg,47.867073,47.882444
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,hosszusag,22.827908,22.813959
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,megjegyzes,"hely becsült: Zajta és Szatmárnémeti között, egyenlő távolságra (113. vonal)","hely becsült: AI kereste, a(z) „Nagypeleske” helynév vonalhoz legközelebbi pontja (113. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngpl,forras,,hely: Wikidata: Nagypeleske https://www.wikidata.org/wiki/Q723049
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,szelesseg,47.831164,47.844943
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,hosszusag,22.860496,22.847991
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,megjegyzes,"hely becsült: Zajta és Szatmárnémeti között, egyenlő távolságra (113. vonal)","hely becsült: AI kereste, a(z) „Lazuri” helynév vonalhoz legközelebbi pontja (113. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,laza,forras,,hely: OpenStreetMap: Lazuri https://www.openstreetmap.org/node/463186758
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,szelesseg,47.446019,47.449088
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,hosszusag,19.589971,19.569940
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,megjegyzes,"hely becsült: Szőlősnyaraló és Tápiószecső között, egyenlő távolságra (120. vonal)","hely becsült: AI kereste, a(z) „Magdolnatelep” helynév vonalhoz legközelebbi pontja (120. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,magd,forras,,hely: OpenStreetMap: Magdolnatelep https://www.openstreetmap.org/node/2313702328
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,szelesseg,46.992216,46.977983
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,hosszusag,21.548659,21.537881
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,megjegyzes,"hely becsült: Komádi és Körösszakál között, egyenlő távolságra (127. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ngtp,forras,,hely: Wikidata: Nagytótipuszta https://www.wikidata.org/wiki/Q1215164
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,szelesseg,46.442796,46.433249
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,hosszusag,20.262085,20.270202
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,megjegyzes,"hely becsült: Mártély és Tarjáni út között, egyenlő távolságra (130. vonal)","hely becsült: AI kereste, a(z) „Tiszai út” helynév vonalhoz legközelebbi pontja (130. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,tiut,forras,,hely: OpenStreetMap: Tiszai út https://www.openstreetmap.org/way/573074620
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,szelesseg,46.272497,46.244299
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,hosszusag,20.492126,20.486884
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,megjegyzes,"hely becsült: Földeák és Makó-Újváros között, egyenlő távolságra (130. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,hagy,forras,,hely: Wikidata: Hagymás megállóhely https://www.wikidata.org/wiki/Q119265765
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,szelesseg,46.216940,46.222683
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,hosszusag,20.087997,20.080438
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,megjegyzes,"hely becsült: Szeged és Röszke között, egyenlő távolságra (136. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte; a 2015-ös megálló helye, a régi kb. 600 méterrel délnyugatra volt"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szmi,forras,bezarasok: Wikipédia: Szeged–Szabadka https://hu.wikipedia.org/wiki/Szeged%E2%80%93Szabadka-vas%C3%BAtvonal; Wikipédia: Magyarország megszűnt vasútvonalainak listája https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_megsz%C5%B1nt_vas%C3%BAtvonalainak_list%C3%A1ja; MÁV: 8 év után indul újra https://www.mavcsoport.hu/node/133353,bezarasok: Wikipédia: Szeged–Szabadka https://hu.wikipedia.org/wiki/Szeged%E2%80%93Szabadka-vas%C3%BAtvonal; Wikipédia: Magyarország megszűnt vasútvonalainak listája https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_megsz%C5%B1nt_vas%C3%BAtvonalainak_list%C3%A1ja; MÁV: 8 év után indul újra https://www.mavcsoport.hu/node/133353 | hely: Wikidata: Szentmihálytelek megállóhely https://www.wikidata.org/wiki/Q115121167
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,szelesseg,47.000715,47.000008
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,hosszusag,19.739574,19.739186
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,megjegyzes,"hely becsült: Nagykőrös és Katonatelep között, egyenlő távolságra (140. vonal)","hely becsült: AI kereste, a(z) „Nagykőrös, Állami Gazdaság, Fekete üzemegység” helynév vonalhoz legközelebbi pontja (140. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,fekt,forras,,"hely: OpenStreetMap: Nagykőrös, Állami Gazdaság, Fekete üzemegység https://www.openstreetmap.org/node/8250050522"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrka,szelesseg,46.909394,46.909092
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrka,hosszusag,19.645795,19.646910
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,mrka,megjegyzes,"hely becsült: Miklóstelep és Kecskemét-Máriaváros között, egyenlő távolságra (142. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (142. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,szelesseg,46.905339,46.904736
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,hosszusag,19.660779,19.663008
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,megjegyzes,"hely becsült: Miklóstelep és Kecskemét-Máriaváros között, egyenlő távolságra (142. vonal)","hely becsült: AI kereste, a(z) „Széktó” helynév vonalhoz legközelebbi pontja (142. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szto,forras,,hely: OpenStreetMap: Széktó https://www.openstreetmap.org/relation/286983
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,szelesseg,47.219275,47.228528
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,hosszusag,19.052225,19.054361
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,megjegyzes,"hely becsült: Délegyháza és Kiskunlacháza között, egyenlő távolságra (150. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,apor,forras,,hely: Wikidata: Áporka megállóhely https://www.wikidata.org/wiki/Q22827383
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,szelesseg,46.173538,46.169409
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,hosszusag,19.354459,19.352785
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,megjegyzes,"hely becsült: Rudics és Mélykút között, egyenlő távolságra (154. vonal)","hely becsült: AI kereste, a(z) „Bácsalmási tanyák” helynév vonalhoz legközelebbi pontja (154. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bcst,forras,,hely: Wikidata: Bácsalmási tanyák https://www.wikidata.org/wiki/Q12642318
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,szelesseg,46.505432,46.513028
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,hosszusag,19.692822,19.702669
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,megjegyzes,"hely becsült: Tajó és Kiskunmajsa között, egyenlő távolságra (155. vonal)","hely becsült: AI kereste, a(z) „Konyhadűlő” helynév vonalhoz legközelebbi pontja (155. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,knyd,forras,,hely: OpenStreetMap: Konyhadűlő https://www.openstreetmap.org/node/5307928261
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,szelesseg,47.526597,47.516416
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,hosszusag,18.263085,18.271341
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,megjegyzes,"hely becsült: Kecskéd és Dad között, egyenlő távolságra (13. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,boko,forras,,hely: Wikidata: Bokod megállóhely https://www.wikidata.org/wiki/Q26833729
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,szelesseg,47.470852,47.477222
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,hosszusag,17.874677,17.867500
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,megjegyzes,"hely becsült: Bakonybánk és Lázi között, egyenlő távolságra (13. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,taps,forras,,hely: Wikidata: Tápszentmiklós megállóhely https://www.wikidata.org/wiki/Q26833621
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,szelesseg,47.920832,47.920922
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,hosszusag,19.222827,19.214670
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,megjegyzes,"hely becsült: Bánk és Romhány között, egyenlő távolságra (76. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,vilp,forras,,hely: Wikidata: Világospuszta megállóhely https://www.wikidata.org/wiki/Q97656478
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,szelesseg,48.011206,48.019283
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,hosszusag,19.947858,19.953128
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,megjegyzes,"hely becsült: Mátramindszent és Homokterenye között, egyenlő távolságra (83. vonal)","hely becsült: AI kereste, a(z) „Nádújfalu” helynév vonalhoz legközelebbi pontja (83. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,nadu,forras,,hely: OpenStreetMap: Nádújfalu https://www.openstreetmap.org/node/911846763
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ravl,szelesseg,48.007671,48.007047
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ravl,hosszusag,19.855297,19.862886
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ravl,megjegyzes,"hely becsült: Kisterenye és Nemti között, egyenlő távolságra (84. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (84. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,szelesseg,48.005749,48.004501
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,hosszusag,19.878660,19.893837
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,megjegyzes,"hely becsült: Kisterenye és Nemti között, egyenlő távolságra (84. vonal)","hely becsült: AI kereste, a(z) „Nemti, Ilonabánya” helynév vonalhoz legközelebbi pontja (84. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,ilob,forras,bezarasok: Index: Egyenes kiesés https://index.hu/belfold/vonal9698/; Wikipédia: 2007-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2007-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Kisterenye–Kál-Kápolna https://hu.wikipedia.org/wiki/Kisterenye%E2%80%93K%C3%A1l-K%C3%A1polna-vas%C3%BAtvonal,"bezarasok: Index: Egyenes kiesés https://index.hu/belfold/vonal9698/; Wikipédia: 2007-es magyarországi vasútbezárások https://hu.wikipedia.org/wiki/2007-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok; Wikipédia: Kisterenye–Kál-Kápolna https://hu.wikipedia.org/wiki/Kisterenye%E2%80%93K%C3%A1l-K%C3%A1polna-vas%C3%BAtvonal | hely: OpenStreetMap: Nemti, Ilonabánya https://www.openstreetmap.org/node/3470061719"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,szelesseg,46.816482,46.804306
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,hosszusag,19.294193,19.297389
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,megjegyzes,"hely becsült: Fülöpszállás és Izsák között, egyenlő távolságra (152. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,uzov,forras,,hely: Wikidata: Uzovicstelep megállóhely https://www.wikidata.org/wiki/Q102242726
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,szelesseg,46.873773,46.868425
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,hosszusag,19.641446,19.633838
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,megjegyzes,"hely becsült: Helvécia és Korhánköz között, egyenlő távolságra (152. vonal)","hely becsült: AI kereste, a(z) „Beretvás telep” helynév vonalhoz legközelebbi pontja (152. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,bert,forras,,hely: OpenStreetMap: Beretvás telep https://www.openstreetmap.org/node/1306536264
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,szelesseg,46.542860,46.521913
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,hosszusag,19.200665,19.194591
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,megjegyzes,"hely becsült: Kecel és Öregcsertő között, egyenlő távolságra (153. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,kcsz,forras,,hely: Wikidata: Kecel-Szilos megállóhely https://www.wikidata.org/wiki/Q116337072
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,orje,szelesseg,46.533252,46.522778
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,orje,hosszusag,19.159263,19.156226
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,orje,megjegyzes,"hely becsült: Kecel és Öregcsertő között, egyenlő távolságra (153. vonal)","hely becsült: két szomszédja között, egyenlő távolságra (153. vonal)"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,szelesseg,46.529247,46.526055
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,hosszusag,19.056309,19.069720
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,koordinata_becsult,igen,
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,megjegyzes,"hely becsült: Öregcsertő és Kalocsa között, egyenlő távolságra (153. vonal)","hely: AI által keresett (Wikidata), szakember még nem ellenőrizte"
+2026. 12. 22. 15:00:00,AI-keresés,allomasok,szkm,forras,,hely: Wikidata: Szakmár megállóhely https://www.wikidata.org/wiki/Q114985232

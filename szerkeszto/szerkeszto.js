@@ -509,6 +509,8 @@ function kozosreMasol(forras, mezok = KOZOS_MEZOK) {
       if ((t[f] || '') !== (forras[f] || '')) { naploz('szakaszok', KULCS.szakaszok(t), f, t[f] || '', forras[f] || ''); t[f] = forras[f] || ''; }
 }
 
+const HELY_JEGYZET = /^(hely becsült:|hely: AI által keresett)/;
+function aiHely(a) { return (a.megjegyzes || '').includes('hely: AI által keresett'); }
 function beallit(tabla, sor, mezo, ertek) {
   const regi = sor[mezo] || '';
   if (regi === ertek) return;
@@ -518,6 +520,11 @@ function beallit(tabla, sor, mezo, ertek) {
   if (tabla === 'szakaszok' && !['ellenorzes_allapot', 'ellenorizte', 'modositva'].includes(mezo)) {
     sor.modositva = new Date().toISOString().slice(0, 10).replace(/-/g, '.') + '.';
     if (sor.ellenorzes_allapot === 'ellenorzott') { sor.ellenorzes_allapot = 'ellenorzendo'; sor.ellenorizte = ''; }
+  }
+  // kézzel megadott hely: a becslésről, AI-keresésről szóló megjegyzés és a hozzá tartozó forrás már nem érvényes
+  if (tabla === 'allomasok' && (mezo === 'szelesseg' || mezo === 'hosszusag') && (sor.megjegyzes || '').split('; ').some(x => HELY_JEGYZET.test(x))) {
+    beallit(tabla, sor, 'megjegyzes', sor.megjegyzes.split('; ').filter(x => !HELY_JEGYZET.test(x)).join('; '));
+    beallit(tabla, sor, 'forras', (sor.forras || '').split(' | ').filter(x => !x.startsWith('hely: ')).join(' | '));
   }
   if (tabla === 'allomasok' && (mezo === 'szelesseg' || mezo === 'hosszusag') && sor.koordinata_becsult === 'igen') { naploz(tabla, KULCS[tabla](sor), 'koordinata_becsult', 'igen', ''); sor.koordinata_becsult = ''; }
   if (tabla === 'szakaszok' && KOZOS_MEZOK.includes(mezo)) kozosreMasol(sor, [mezo, 'modositva', 'ellenorzes_allapot', 'ellenorizte']);
@@ -1186,6 +1193,7 @@ function allomasSor(vszam, va, i) {
     el('small', {}, a.tipus || ''));
   if (!a.szelesseg || !a.hosszusag) hibaFelvesz(nevCella, hol, 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.', [['Megnyitás', () => { location.hash = '#allomas/' + encodeURIComponent(va.allomas_id); }]]);
   else if (a.koordinata_becsult === 'igen') nevCella.append(el('small', { class: 'becsultjel' }, 'becsült hely'));
+  else if (aiHely(a)) nevCella.append(el('small', { class: 'aihely', title: 'A pontos helyet AI kereste nyilvános webes forrásból, szakember még nem ellenőrizte. A link az állomás Forrás mezőjében van.' }, 'AI által keresett hely'));
   const erintok = [...new Set((IDX.allomasVonalai.get(va.allomas_id) || []).map(x => x.vonal_szam))].sort(vonalSzamRendez);
   if (erintok.length > 1) nevCella.append(el('span', { class: 'vonalak' },
     ...erintok.map(x => x === vszam ? el('span', { class: 'vonalszam aktiv', title: 'Ez a vonal' }, x)

@@ -249,3 +249,4 @@ body.terkep-nyitva.vonalmod.lista-lat main{grid-template-columns:170px 340px min
 .valtozatlab{color:var(--muted);font-size:.72rem;line-height:1.3}
 .valtozatos>.idoszak{overflow:hidden}
 .valtozatos>.idoszak .chip{white-space:normal;border-radius:8px}
+.aihely{color:#4b2fae!important}
