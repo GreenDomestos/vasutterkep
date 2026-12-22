@@ -214,3 +214,8 @@ body.terkep-nyitva.vonalmod.lista-lat main{grid-template-columns:170px 340px min
 #terkepDiv{flex:1;min-height:200px}
 .terkepsugo{margin:0;padding:8px 12px;font-size:.75rem;color:var(--muted);border-top:1px solid var(--line)}
 @media (max-width:1000px){body.terkep-nyitva main{grid-template-columns:1fr}#terkepPanel{min-height:50vh}}
+.terkepszin{display:flex;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line);font-size:.85rem}
+.terkepszin label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.terkepszin input[type=checkbox]{width:auto}
+.terkepszin input[type=range]{flex:1;padding:0;border:none;min-width:60px}
+.terkepszin b{min-width:2.6em;text-align:right}
