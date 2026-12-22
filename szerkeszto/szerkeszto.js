@@ -118,7 +118,7 @@ function adatGond(tabla, mezo, ertek, sor) {
     if (mezo === 'nyitas' && !ertek && !vonalErtek(sor, 'nyitas')) return 'Hiányzik a nyitás dátuma, enélkül a szakasz nem jelenik meg a térképen. Add meg itt, vagy a vonalnál.';
     if (modositott) return '';
     const m = (sor.megjegyzes || '').split(';').map(x => x.trim()).find(x => x.startsWith(mezo === 'nyitas' ? 'nyitás' : mezo === 'epites_kezdete' ? 'építés' : '\u0000'));
-    if (m) return 'Több dátum is szerepelt (' + (m.match(/\(([^)]*)\)/)?.[1] || '') + '); mindig a legrégebbi kerül be. Ha az nem a helyes, írd át, majd jelöld ellenőrzöttnek.';
+    if (m) return 'Több dátum is szerepelt (' + (m.match(/\(([^)]*)\)/)?.[1] || '') + '). Ha itt két külön megnyitott vonalrész találkozik, annak a dátuma kell, amelyikhez a szakasz tartozik. Ha a források vitatkoznak, a legrégebbi az alap. Javítsd, ha kell, majd jelöld ellenőrzöttnek.';
   }
   if (tabla === 'allomasok') {
     if ((mezo === 'szelesseg' || mezo === 'hosszusag') && !ertek) return 'Hiányzik a koordináta, az állomás nem jelenik meg a térképen.';
@@ -481,7 +481,7 @@ function beallit(tabla, sor, mezo, ertek) {
   valtozott();
 }
 function szakaszJelolt(s) { return s.ellenorzes_allapot !== 'ellenorzott' && (!!s.megjegyzes || !efektiv(s, 'nyitas') || s.ellenorzes_allapot === 'ellenorzendo'); }
-// Ha a megjegyzés szerint több dátum is szerepelt (a két végpontnál más volt), „Több dátum”; mindig a legrégebbi kerül be.
+// Ha a megjegyzés szerint több dátum is szerepelt (a két végpontnál más volt), „Több dátum”; forrás alapján kell eldönteni (MODSZERTAN 6.2).
 function megjOk(m) { return /a két végpont eltér/.test(m) ? 'Több dátum' : 'Módosítva, jóváhagyásra vár'; }
 
 // ---------- Segédek ----------
@@ -565,7 +565,7 @@ const HIBA_LEIRAS = {
   'Nincs koordináta': 'állomás: enélkül nem jelenik meg a térképen',
   'Nincs típus': 'állomás',
   'Hibás dátum vagy érték': 'szakasz és állomás: elírt dátum, lehetetlen szám',
-  'Több dátum': 'a két végpontnál más dátum volt; mindig a legrégebbi lett beállítva, a másik a megjegyzésben van',
+  'Több dátum': 'a két végpontnál más dátum volt; forrás alapján kell eldönteni, melyik vonalrészhez tartozik a szakasz',
   'Módosítva, jóváhagyásra vár': 'a szakaszt gép vagy te módosítottad, még nem jelölte ellenőrzöttnek senki',
   'Közös pálya, eltérő adatok': 'ugyanaz a pálya több vonalon, de más dátumokkal',
   'Becsült koordináta': 'állomás: a hely nem pontos',
