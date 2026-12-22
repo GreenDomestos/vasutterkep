@@ -189,7 +189,7 @@
 12,5,kcsa,orla,Kecskéd alsó,Oroszlány,1950.03.,1950.09.01.,1965.12.23.,,,,,,nyers,,
 13,1,tatb,bhid,Tatabánya,Bánhida,1895.,1896.,1965.12.23.,,,,"nyitás: a két végpont eltér (1884.07.15. / 1902.09.12.), a későbbi került be; gépi javítás: közös pálya (12, 13. vonal), adatok egyesítve; korábban: epites_kezdete 1902., nyitas 1902.09.12., villamositas üres",,ellenorzendo,,2026.12.21.
 13,2,bhid,krny,Bánhida,Környe,1895.,1896.,1965.12.23.,,,,"gépi javítás: közös pálya (12, 13. vonal), adatok egyesítve; korábban: epites_kezdete 1902., nyitas 1902.09.12., villamositas üres",,ellenorzendo,,2026.12.21.
-13,3,krny,kcsd,Környe,Kecskéd,,,,,,,,,nyers,,
+13,3,krny,kcsd,Környe,Kecskéd,,,,2007.03.04. -,,,,,nyers,,2026.12.22.
 13,4,kcsd,boko,Kecskéd,Bokod,,,,2007.03.04. -,,,,,nyers,,
 13,5,boko,dad_,Bokod,Dad,,,,2007.03.04. -,,,,,nyers,,
 13,6,dad_,szsz,Dad,Szák-Szend,,,,2007.03.04. -,,,,,nyers,,
@@ -209,7 +209,7 @@
 13,20,fran,ugod,Franciavágás,Ugod,,,,2007.03.04. -,,,,,nyers,,
 13,21,ugod,nggy,Ugod,Nagygyimót,,,,2007.03.04. -,,,,,nyers,,
 13,22,nggy,pgyi,Nagygyimót,Pusztagyimót,,,,2007.03.04. -,,,,,nyers,,
-13,23,pgyi,papa,Pusztagyimót,Pápa,,,,,,,"nyitás: a két végpont eltér (1902.09.12. / 1871.10.01.), a későbbi maradt (a legrégebbi az építés elé esne), a másik: 1902.09.12.",,nyers,,
+13,23,pgyi,papa,Pusztagyimót,Pápa,,,,2007.03.04. -,,,"nyitás: a két végpont eltér (1902.09.12. / 1871.10.01.), a későbbi maradt (a legrégebbi az építés elé esne), a másik: 1902.09.12.",,nyers,,2026.12.22.
 14,1,papa,ihas,Pápa,Ihász,1895.,1895.08.01.,,,,,"építés: a két végpont eltér (1895 / 1896), a legrégebbi került be, korábban a későbbi: 1896; nyitás: a két végpont eltér (1895.08.01. / 1896.08.01.), a legrégebbi került be, korábban a későbbi: 1896.08.01.",,nyers,,
 14,2,ihas,nmgo,Ihász,Nemesgörzsöny,,,,2007.03.04. - 2010.07.04.,,,,,nyers,,
 14,3,nmgo,mrto,Nemesgörzsöny,Marcaltő,,,,2007.03.04. - 2010.07.04.,,,,,nyers,,
