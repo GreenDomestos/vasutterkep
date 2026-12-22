@@ -3379,3 +3379,592 @@ vonal_allomasok,112|nyad,bezaras_intervallum,2023.12.27. -,eredeti,,,
 vonal_allomasok,112|nyad,bezaras_intervallum,2007.03.04. -,ai_kereses,,A szomszédos vonalszakasz dátumát követi.,
 vonal_allomasok,129|muro,bezaras_intervallum,2007.03.03. -,eredeti,,,
 vonal_allomasok,129|muro,bezaras_intervallum,2007.03.04. -,ai_kereses,,A szomszédos vonalszakasz dátumát követi.,
+allomasok,kecc,bezarasok,1969.06.01. -,ai_kereses,valószínű,"Az oldal szerint 1969.06.01-jén átmenetileg beszüntették a forgalmát (irattári forrás), 1969.08.06-tól végleg.",255
+allomasok,kecc,tipus,megszűnt,eredeti,,,
+allomasok,kecc,tipus,megállóhely,ai_kereses,valószínű,,255
+allomasok,koer,bezarasok,1921.? -,ai_kereses,valószínű,"1914-ben még, az 1921-es nyári menetrendben már nem szerepelt.",256
+allomasok,koer,tipus,megszűnt,eredeti,,,
+allomasok,koer,tipus,megállóhely,ai_kereses,valószínű,,256
+allomasok,szrr,bezarasok,1979.? -,ai_kereses,valószínű,"1979–80 körül, a nyomvonal áthelyezésekor szűnt meg.",257
+allomasok,szrr,tipus,megszűnt,eredeti,,,
+allomasok,szrr,tipus,megállóhely,ai_kereses,valószínű,,257
+allomasok,eszb,bezarasok,1971.? -,ai_kereses,valószínű,"1963/64-ben még, 1971-ben már nem állt meg vonat.",258
+allomasok,eszb,tipus,megszűnt,eredeti,,,
+allomasok,eszb,tipus,megállóhely,ai_kereses,valószínű,,258
+allomasok,nszt,bezarasok,2009.12.13. - 2010.12.12.,eredeti,,,
+allomasok,nszt,bezarasok,1993.? -,ai_kereses,valószínű,1993-ban új megálló váltotta fel.,259
+allomasok,moha,bezarasok,2009.12.13. - 2010.07.04. | 2012.04.15. -,ai_kereses,biztos,,260
+allomasok,moha,tipus,megszűnt,eredeti,,,
+allomasok,moha,tipus,állomás,ai_kereses,biztos,,260
+allomasok,aszr,bezarasok,2009.12.13. - 2010.07.04. | 2012.04.15. -,ai_kereses,biztos,,261
+allomasok,aszr,tipus,megszűnt,eredeti,,,
+allomasok,aszr,tipus,megállóhely,ai_kereses,biztos,,261
+allomasok,aszk,bezarasok,2009.12.13. - 2010.07.04. | 2012.04.15. -,ai_kereses,biztos,,262
+allomasok,aszk,tipus,megszűnt,eredeti,,,
+allomasok,aszk,tipus,megállóhely,ai_kereses,biztos,,262
+allomasok,tark,bezarasok,2009.12.13. - 2010.07.04. | 2012.04.15. -,ai_kereses,biztos,,263
+allomasok,tark,tipus,megszűnt,eredeti,,,
+allomasok,tark,tipus,megállóhely,ai_kereses,biztos,,263
+allomasok,csem,bezarasok,2009.12.13. - 2010.07.04. | 2012.04.15. -,ai_kereses,biztos,,264
+allomasok,csem,tipus,megszűnt,eredeti,,,
+allomasok,csem,tipus,megállóhely,ai_kereses,biztos,,264
+allomasok,fehc,bezarasok,2009.12.13. - 2010.07.04. | 2011.12.17.? -,ai_kereses,valószínű,A második bezárás napja bizonytalan.,265
+allomasok,fehc,tipus,megszűnt,eredeti,,,
+allomasok,fehc,tipus,megállóhely,ai_kereses,valószínű,,265
+allomasok,hegk,bezarasok,1979.? -,ai_kereses,valószínű,Az oldal szerint 1946 és 1979 között létezett.,266
+allomasok,hegk,tipus,megszűnt,eredeti,,,
+allomasok,hegk,tipus,megállóhely,ai_kereses,valószínű,,266
+allomasok,spmr,bezarasok,1945.? -,ai_kereses,valószínű,1944–45-ben bombázás pusztította el.,267
+allomasok,spmr,tipus,megszűnt,eredeti,,,
+allomasok,spmr,tipus,teherpályaudvar,ai_kereses,valószínű,,267
+allomasok,gor_,bezarasok,1978.05.28. -,ai_kereses,valószínű,,268
+allomasok,gor_,tipus,megszűnt,eredeti,,,
+allomasok,gor_,tipus,megállóhely,ai_kereses,valószínű,,268
+allomasok,pzuv,bezarasok,1962.? -,ai_kereses,valószínű,Pályakorrekció miatt szűnt meg.,269
+allomasok,pzuv,tipus,megszűnt,eredeti,,,
+allomasok,pzuv,tipus,állomás,ai_kereses,valószínű,,269
+allomasok,szbp,bezarasok,1983.? -,ai_kereses,valószínű,"1971-ben még, az 1983/84-es menetrendben már nem szerepelt.",270
+allomasok,szbp,tipus,megszűnt,eredeti,,,
+allomasok,szbp,tipus,megállóhely,ai_kereses,valószínű,,270
+allomasok,stga,bezarasok,2012.12.09. - 2013.01.02. | 2022.12.11. -,ai_kereses,biztos,,271
+allomasok,stga,tipus,megszűnt,eredeti,,,
+allomasok,stga,tipus,állomás,ai_kereses,biztos,,271
+allomasok,toso,bezarasok,1989.05.09. -,ai_kereses,valószínű,,272
+allomasok,toso,tipus,megszűnt,eredeti,,,
+allomasok,toso,tipus,megállóhely,ai_kereses,valószínű,,272
+allomasok,bajt,bezarasok,1975.05.31. -,ai_kereses,valószínű,"Más források alapján 1967/68-ban még, 1983/84-ben már nem szerepelt a menetrendben.",273
+allomasok,bajt,tipus,megszűnt,eredeti,,,
+allomasok,bajt,tipus,ismeretlen,ai_kereses,valószínű,,273
+allomasok,mruf,bezarasok,1970.05.31. -,ai_kereses,valószínű,,274
+allomasok,mruf,tipus,megszűnt,eredeti,,,
+allomasok,mruf,tipus,megállóhely,ai_kereses,valószínű,,274
+allomasok,mrhe,bezarasok,1943.? -,ai_kereses,valószínű,Az 1943-as menetrend szerint már nem volt forgalma.,275
+allomasok,mrhe,tipus,megszűnt,eredeti,,,
+allomasok,mrhe,tipus,megállóhely,ai_kereses,valószínű,,275
+allomasok,zlik,bezarasok,1960.? -,ai_kereses,valószínű,,276
+allomasok,zlik,tipus,megszűnt,eredeti,,,
+allomasok,zlik,tipus,ismeretlen,ai_kereses,valószínű,,276
+allomasok,zleo,bezarasok,2009.06.26. -,ai_kereses,valószínű,Az utolsó vonat 2009.06.25-én közlekedett.,277
+allomasok,zleo,tipus,megszűnt,eredeti,,,
+allomasok,zleo,tipus,megállóhely,ai_kereses,valószínű,,277
+allomasok,anhi,bezarasok,2009.06.25. -,ai_kereses,valószínű,,278
+allomasok,anhi,tipus,megszűnt,eredeti,,,
+allomasok,anhi,tipus,állomás,ai_kereses,valószínű,,278
+allomasok,cscs,bezarasok,2009.06.25. -,ai_kereses,valószínű,Egy hozzászóló szerint vonat már 2004 óta nem állt meg itt.,279
+allomasok,cscs,tipus,megszűnt,eredeti,,,
+allomasok,cscs,tipus,megállóhely,ai_kereses,valószínű,,279
+allomasok,asom,bezarasok,1947.03.15. - 1950.03.15. | 1960.03.31. -,ai_kereses,biztos,,280
+allomasok,asom,tipus,megszűnt,eredeti,,,
+allomasok,asom,tipus,megállóhely,ai_kereses,biztos,,280
+allomasok,viri,bezarasok,1961.05.28. -,ai_kereses,biztos,,281
+allomasok,viri,tipus,megszűnt,eredeti,,,
+allomasok,viri,tipus,megállóhely,ai_kereses,biztos,,281
+allomasok,diny,bezarasok,2010.05.29. -,ai_kereses,valószínű,,282
+allomasok,diny,tipus,megszűnt,eredeti,,,
+allomasok,diny,tipus,állomás,ai_kereses,valószínű,,282
+allomasok,gama,bezarasok,1967.? -,ai_kereses,valószínű,"1953-ban még, az 1967/68-as menetrendben már nem szerepelt.",283
+allomasok,gama,tipus,megszűnt,eredeti,,,
+allomasok,gama,tipus,megállóhely,ai_kereses,valószínű,,283
+allomasok,siot,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",284
+allomasok,siot,tipus,megszűnt,eredeti,,,
+allomasok,siot,tipus,megállóhely,ai_kereses,valószínű,,284
+allomasok,blfy,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",285
+allomasok,blfy,tipus,megszűnt,eredeti,,,
+allomasok,blfy,tipus,megállóhely,ai_kereses,valószínű,,285
+allomasok,jant,bezarasok,1967.? -,ai_kereses,valószínű,"1959/60-ban még, az 1967/68-as menetrendben már nem szerepelt.",286
+allomasok,jant,tipus,megszűnt,eredeti,,,
+allomasok,jant,tipus,megállóhely,ai_kereses,valószínű,,286
+allomasok,savt,bezarasok,1983.? -,ai_kereses,valószínű,"1975/76-ban még igen, 1983/84-ben már nem állt meg vonat.",287
+allomasok,savt,tipus,megszűnt,eredeti,,,
+allomasok,savt,tipus,megállóhely,ai_kereses,valószínű,,287
+allomasok,blsm,bezarasok,1954.06.20. -,ai_kereses,valószínű,,288
+allomasok,blsm,tipus,megszűnt,eredeti,,,
+allomasok,blsm,tipus,megállóhely,ai_kereses,valószínű,,288
+allomasok,bler,bezarasok,1975.? -,ai_kereses,valószínű,A nyomvonal áthelyezésekor szűnt meg.,289
+allomasok,bler,tipus,megszűnt,eredeti,,,
+allomasok,bler,tipus,állomás,ai_kereses,valószínű,,289
+allomasok,smjr,bezarasok,1965.? -,ai_kereses,valószínű,Az oldal csak az 1960-as éveket említi.,290
+allomasok,smjr,tipus,megszűnt,eredeti,,,
+allomasok,smjr,tipus,állomás,ai_kereses,valószínű,,290
+allomasok,srsm,bezarasok,1983.? -,ai_kereses,valószínű,"1947-ben még, az 1983/84-es menetrendben már nem szerepelt.",291
+allomasok,srsm,tipus,megszűnt,eredeti,,,
+allomasok,srsm,tipus,megállóhely,ai_kereses,valószínű,,291
+allomasok,ngve,bezarasok,1953.? -,ai_kereses,valószínű,,292
+allomasok,ngve,tipus,megszűnt,eredeti,,,
+allomasok,ngve,tipus,állomás,ai_kereses,valószínű,,292
+allomasok,ngkw,bezarasok,1995.05.? -,ai_kereses,valószínű,,293
+allomasok,ngkw,tipus,megszűnt,eredeti,,,
+allomasok,ngkw,tipus,ismeretlen,ai_kereses,valószínű,,293
+allomasok,bodf,bezarasok,2009.12.13. -,ai_kereses,biztos,,294
+allomasok,bodf,tipus,megszűnt,eredeti,,,
+allomasok,bodf,tipus,állomás,ai_kereses,biztos,,294
+allomasok,srku,bezarasok,2009.12.13. -,ai_kereses,biztos,,295
+allomasok,srku,tipus,megszűnt,eredeti,,,
+allomasok,srku,tipus,megállóhely,ai_kereses,biztos,,295
+allomasok,srsa,bezarasok,2009.12.13. -,ai_kereses,biztos,,296
+allomasok,srsa,tipus,megszűnt,eredeti,,,
+allomasok,srsa,tipus,megállóhely,ai_kereses,biztos,,296
+allomasok,feko,bezarasok,2009.12.13. -,ai_kereses,biztos,,297
+allomasok,feko,tipus,megszűnt,eredeti,,,
+allomasok,feko,tipus,megállóhely,ai_kereses,biztos,,297
+allomasok,kajd,bezarasok,2009.12.13. -,ai_kereses,biztos,,298
+allomasok,kajd,tipus,megszűnt,eredeti,,,
+allomasok,kajd,tipus,megállóhely,ai_kereses,biztos,,298
+allomasok,kole,bezarasok,2009.12.13. -,ai_kereses,biztos,,299
+allomasok,kole,tipus,megszűnt,eredeti,,,
+allomasok,kole,tipus,megállóhely,ai_kereses,biztos,,299
+allomasok,szed,bezarasok,2009.12.13. -,ai_kereses,biztos,,300
+allomasok,szed,tipus,megszűnt,eredeti,,,
+allomasok,szed,tipus,megállóhely,ai_kereses,biztos,,300
+allomasok,benr,bezarasok,1963.? -,ai_kereses,valószínű,"1949 telén még, az 1963/64-es menetrendben már nem szerepelt.",301
+allomasok,benr,tipus,megszűnt,eredeti,,,
+allomasok,benr,tipus,megállóhely,ai_kereses,valószínű,,301
+allomasok,turg,bezarasok,2002.12.15. -,ai_kereses,valószínű,Utoljára a 2002.12.14-ig érvényes menetrendben szerepelt.,302
+allomasok,turg,tipus,megszűnt,eredeti,,,
+allomasok,turg,tipus,megállóhely,ai_kereses,valószínű,,302
+allomasok,karp,bezarasok,2002.12.15. -,ai_kereses,valószínű,Utoljára a 2002.12.14-ig érvényes menetrendben szerepelt.,303
+allomasok,karp,tipus,megszűnt,eredeti,,,
+allomasok,karp,tipus,megállóhely,ai_kereses,valószínű,,303
+allomasok,apav,bezarasok,2002.12.15. -,ai_kereses,valószínű,Utoljára a 2002.12.14-ig érvényes menetrendben szerepelt.,304
+allomasok,apav,tipus,megszűnt,eredeti,,,
+allomasok,apav,tipus,megállóhely,ai_kereses,valószínű,,304
+allomasok,kmic,bezarasok,1994.05.29. -,ai_kereses,valószínű,"Az utolsó vonat az 1994.05.28-ig érvényes menetrend idején állt meg, papíron 1995/96-ig szerepelt.",305
+allomasok,kmic,tipus,megszűnt,eredeti,,,
+allomasok,kmic,tipus,megállóhely,ai_kereses,valószínű,,305
+allomasok,fekt,bezarasok,1972.? -,ai_kereses,valószínű,"1963/64-ben még, 1972/73-ban már nem szerepelt.",306
+allomasok,fekt,tipus,megszűnt,eredeti,,,
+allomasok,fekt,tipus,megállóhely,ai_kereses,valószínű,,306
+allomasok,gyug,bezarasok,1967.? -,ai_kereses,valószínű,"1947/48-ban még, az 1967/68-as menetrendben már nem szerepelt.",307
+allomasok,gyug,tipus,megszűnt,eredeti,,,
+allomasok,gyug,tipus,megállóhely,ai_kereses,valószínű,,307
+allomasok,horj,bezarasok,1987.? -,ai_kereses,valószínű,"1968-ban még, az 1987-es menetrendben már nem szerepelt.",308
+allomasok,horj,tipus,megszűnt,eredeti,,,
+allomasok,horj,tipus,ismeretlen,ai_kereses,valószínű,,308
+allomasok,kani,bezarasok,1968.01.01. -,ai_kereses,valószínű,Más adat szerint 1967-ben.,309
+allomasok,kani,tipus,megszűnt,eredeti,,,
+allomasok,kani,tipus,állomás,ai_kereses,valószínű,,309
+allomasok,mece,bezarasok,2000.? -,ai_kereses,valószínű,"A 2000/2001-es menetrendben szerepel, de vonat már nem állt meg.",310
+allomasok,mece,tipus,megszűnt,eredeti,,,
+allomasok,mece,tipus,ismeretlen,ai_kereses,valószínű,,310
+allomasok,dnkm,bezarasok,1947.? -,ai_kereses,valószínű,"1943-ban még igen, 1947-ben már nem állt meg vonat.",311
+allomasok,dnkm,tipus,megszűnt,eredeti,,,
+allomasok,dnkm,tipus,megállóhely,ai_kereses,valószínű,,311
+allomasok,hele,bezarasok,2011.05.01. -,ai_kereses,biztos,,312
+allomasok,hele,tipus,megszűnt,eredeti,,,
+allomasok,hele,tipus,megállóhely,ai_kereses,biztos,,312
+allomasok,gark,bezarasok,2011.03.06. -,ai_kereses,biztos,,313
+allomasok,gark,tipus,megszűnt,eredeti,,,
+allomasok,gark,tipus,állomás,ai_kereses,biztos,,313
+allomasok,csro,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",314
+allomasok,csro,tipus,megszűnt,eredeti,,,
+allomasok,csro,tipus,megállóhely,ai_kereses,valószínű,,314
+allomasok,ksne,bezarasok,2009.12.13. - 2022.12.11.,ai_kereses,valószínű,A vonalon 2022 decemberében újraindult a személyszállítás.,315
+allomasok,ksne,tipus,megszűnt,eredeti,,,
+allomasok,ksne,tipus,megállóhely,ai_kereses,valószínű,,315
+allomasok,mrbn,bezarasok,1936.06.02. -,ai_kereses,valószínű,Az új nyomvonal megnyitásakor.,316
+allomasok,mrbn,tipus,megszűnt,eredeti,,,
+allomasok,mrbn,tipus,megállóhely,ai_kereses,valószínű,,316
+allomasok,mrbk,bezarasok,1936.06.02. -,ai_kereses,valószínű,Utoljára 1936.06.01-jén álltak meg vonatok.,317
+allomasok,mrbk,tipus,megszűnt,eredeti,,,
+allomasok,mrbk,tipus,megállóhely,ai_kereses,valószínű,,317
+allomasok,kstj,bezarasok,2009.12.13. -,ai_kereses,biztos,,318
+allomasok,kstj,tipus,megszűnt,eredeti,,,
+allomasok,kstj,tipus,megállóhely,ai_kereses,biztos,,318
+allomasok,vizs,bezarasok,2009.12.13. -,ai_kereses,biztos,,319
+allomasok,vizs,tipus,megszűnt,eredeti,,,
+allomasok,vizs,tipus,megállóhely,ai_kereses,biztos,,319
+allomasok,halr,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",320
+allomasok,halr,tipus,megszűnt,eredeti,,,
+allomasok,halr,tipus,megállóhely,ai_kereses,valószínű,,320
+allomasok,ngha,bezarasok,1985.? -,ai_kereses,valószínű,"Az 1985-ös menetrendváltástól nem állt meg vonat, hivatalosan 1987.05.31-én szűnt meg.",321
+allomasok,ngha,tipus,megszűnt,eredeti,,,
+allomasok,ngha,tipus,megállóhely,ai_kereses,valószínű,,321
+allomasok,pkur,bezarasok,1976.05.30. -,ai_kereses,valószínű,,322
+allomasok,pkur,tipus,megszűnt,eredeti,,,
+allomasok,pkur,tipus,állomás,ai_kereses,valószínű,,322
+allomasok,trne,bezarasok,1962.? -,ai_kereses,valószínű,Egy hozzászóló emlékezete szerint; 1958-ban még jártak vonatok.,323
+allomasok,trne,tipus,megszűnt,eredeti,,,
+allomasok,trne,tipus,ismeretlen,ai_kereses,valószínű,,323
+allomasok,cent,bezarasok,2009.12.13. -,ai_kereses,biztos,,324
+allomasok,cent,tipus,megszűnt,eredeti,,,
+allomasok,cent,tipus,teherpályaudvar,ai_kereses,biztos,,324
+allomasok,fjlt,bezarasok,1940.05.19. -,ai_kereses,biztos,,325
+allomasok,fjlt,tipus,megszűnt,eredeti,,,
+allomasok,fjlt,tipus,megállóhely,ai_kereses,biztos,,325
+allomasok,palp,bezarasok,1969.06.01. -,ai_kereses,biztos,,326
+allomasok,palp,tipus,megszűnt,eredeti,,,
+allomasok,palp,tipus,megállóhely,ai_kereses,biztos,,326
+allomasok,pszu,bezarasok,1983.? -,ai_kereses,valószínű,"Az 1983/84-es menetrendben szerepel utoljára, de vonat már nem állt meg.",327
+allomasok,pszu,tipus,megszűnt,eredeti,,,
+allomasok,pszu,tipus,megállóhely,ai_kereses,valószínű,,327
+allomasok,keln,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",328
+allomasok,keln,tipus,megszűnt,eredeti,,,
+allomasok,keln,tipus,megálló-rakodóhely,ai_kereses,valószínű,,328
+allomasok,verv,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",329
+allomasok,verv,tipus,megszűnt,eredeti,,,
+allomasok,verv,tipus,megállóhely,ai_kereses,valószínű,,329
+allomasok,ondd,bezarasok,1979.05.27. -,ai_kereses,valószínű,Utoljára az 1979.05.26-ig érvényes menetrendben szerepelt.,330
+allomasok,ondd,tipus,megszűnt,eredeti,,,
+allomasok,ondd,tipus,megállóhely,ai_kereses,valószínű,,330
+allomasok,pall,bezarasok,1967.? -,ai_kereses,valószínű,"Az 1967/68-as menetrendben szerepel, de vonat már nem állt meg.",331
+allomasok,pall,tipus,megszűnt,eredeti,,,
+allomasok,pall,tipus,megállóhely,ai_kereses,valószínű,,331
+allomasok,tsnf,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",332
+allomasok,tsnf,tipus,megszűnt,eredeti,,,
+allomasok,tsnf,tipus,megállóhely,ai_kereses,valószínű,,332
+allomasok,fnta,bezarasok,2009.04.10. -,ai_kereses,valószínű,,333
+allomasok,fnta,tipus,megszűnt,eredeti,,,
+allomasok,fnta,tipus,megállóhely,ai_kereses,valószínű,,333
+allomasok,arta,bezarasok,1967.? -,ai_kereses,valószínű,"1947-ben még, az 1967/68-as menetrendben már nem szerepelt.",334
+allomasok,arta,tipus,megszűnt,eredeti,,,
+allomasok,arta,tipus,állomás,ai_kereses,valószínű,,334
+allomasok,brs_,bezarasok,1967.? -,ai_kereses,valószínű,"1914-ben még, az 1967/68-as menetrendben már nem szerepelt.",335
+allomasok,brs_,tipus,megszűnt,eredeti,,,
+allomasok,brs_,tipus,megállóhely,ai_kereses,valószínű,,335
+allomasok,rakh,bezarasok,2008.12.14. -,ai_kereses,biztos,,336
+allomasok,rakh,tipus,megszűnt,eredeti,,,
+allomasok,rakh,tipus,megállóhely,ai_kereses,biztos,,336
+allomasok,debu,bezarasok,1927.05.15. -,ai_kereses,valószínű,"1927.05.14-ig üzemelt, a mai Szabadságtelep megálló váltotta fel.",337
+allomasok,debu,tipus,megszűnt,eredeti,,,
+allomasok,debu,tipus,ismeretlen,ai_kereses,valószínű,,337
+allomasok,dbvs,bezarasok,1991.06.02. -,ai_kereses,biztos,,338
+allomasok,dbvs,tipus,megszűnt,eredeti,,,
+allomasok,dbvs,tipus,állomás,ai_kereses,biztos,,338
+allomasok,debm,bezarasok,1947.? -,ai_kereses,valószínű,"1939-ben még, az 1947-es menetrendben már nem szerepelt.",339
+allomasok,debm,tipus,megszűnt,eredeti,,,
+allomasok,debm,tipus,ismeretlen,ai_kereses,valószínű,,339
+allomasok,ksmc,bezarasok,2002.? -,ai_kereses,valószínű,,340
+allomasok,ksmc,tipus,megszűnt,eredeti,,,
+allomasok,ksmc,tipus,megállóhely,ai_kereses,valószínű,,340
+allomasok,macs,bezarasok,2010.12.12. -,ai_kereses,biztos,,341
+allomasok,macs,tipus,megszűnt,eredeti,,,
+allomasok,macs,tipus,állomás,ai_kereses,biztos,,341
+allomasok,mike,bezarasok,2008.12.14. -,ai_kereses,biztos,,342
+allomasok,mike,tipus,megszűnt,eredeti,,,
+allomasok,mike,tipus,megállóhely,ai_kereses,biztos,,342
+allomasok,gyok,bezarasok,2011.? -,ai_kereses,valószínű,"2010 nyarán még megálltak a vonatok, 2011-ben már nem.",343
+allomasok,gyok,tipus,megszűnt,eredeti,,,
+allomasok,gyok,tipus,megállóhely,ai_kereses,valószínű,,343
+allomasok,toha,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",344
+allomasok,toha,tipus,megszűnt,eredeti,,,
+allomasok,toha,tipus,megállóhely,ai_kereses,valószínű,,344
+allomasok,debv,bezarasok,1991.06.02. -,ai_kereses,biztos,,345
+allomasok,debv,tipus,megszűnt,eredeti,,,
+allomasok,debv,tipus,megállóhely,ai_kereses,biztos,,345
+allomasok,barh,bezarasok,1948.? -,ai_kereses,valószínű,"1943-ban még igen, az 1948-as román menetrend szerint már nem volt személyforgalom.",346
+allomasok,barh,tipus,megszűnt,eredeti,,,
+allomasok,barh,tipus,ismeretlen,ai_kereses,valószínű,,346
+allomasok,orsu,bezarasok,1974.05.26. -,ai_kereses,biztos,,347
+allomasok,orsu,tipus,megszűnt,eredeti,,,
+allomasok,orsu,tipus,megállóhely,ai_kereses,biztos,,347
+allomasok,poko,bezarasok,1979.? -,ai_kereses,valószínű,"A második vágány megépítésével egy időben szűnt meg, az 1980/81-es menetrendben már nem szerepelt.",348
+allomasok,poko,tipus,megszűnt,eredeti,,,
+allomasok,poko,tipus,megállóhely,ai_kereses,valószínű,,348
+allomasok,zsur,bezarasok,1962.05.27. -,ai_kereses,valószínű,,349
+allomasok,zsur,tipus,megszűnt,eredeti,,,
+allomasok,zsur,tipus,megállóhely,ai_kereses,valószínű,,349
+allomasok,teny,bezarasok,1977.05.22. -,ai_kereses,biztos,,350
+allomasok,teny,tipus,megszűnt,eredeti,,,
+allomasok,teny,tipus,megállóhely,ai_kereses,biztos,,350
+allomasok,ujme,bezarasok,1998.05.24. -,ai_kereses,valószínű,"1978-ban is szünetelt egy rövid ideig, 1980-ra újraindult.",351
+allomasok,ujme,tipus,megszűnt,eredeti,,,
+allomasok,ujme,tipus,megállóhely,ai_kereses,valószínű,,351
+allomasok,pitr,bezarasok,2006.? -,ai_kereses,valószínű,2006-ban közelebb helyezték a faluhoz.,352
+allomasok,pitr,tipus,megszűnt,eredeti,,,
+allomasok,pitr,tipus,megállóhely,ai_kereses,valószínű,,352
+allomasok,istf,bezarasok,1931.05.15. -,ai_kereses,valószínű,,353
+allomasok,istf,tipus,megszűnt,eredeti,,,
+allomasok,istf,tipus,megállóhely,ai_kereses,valószínű,,353
+allomasok,hjst,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",354
+allomasok,hjst,tipus,megszűnt,eredeti,,,
+allomasok,hjst,tipus,megállóhely,ai_kereses,valószínű,,354
+allomasok,szky,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",355
+allomasok,szky,tipus,megszűnt,eredeti,,,
+allomasok,szky,tipus,megállóhely,ai_kereses,valószínű,,355
+allomasok,tsma,bezarasok,1985.? -,ai_kereses,valószínű,Egy hozzászóló szerint az 1980-as évek közepén szűnt meg.,356
+allomasok,tsma,tipus,megszűnt,eredeti,,,
+allomasok,tsma,tipus,megállóhely,ai_kereses,valószínű,,356
+allomasok,matr,bezarasok,1905.? -,ai_kereses,valószínű,Ekkor helyezték át az állomást a mai helyére.,357
+allomasok,matr,tipus,megszűnt,eredeti,,,
+allomasok,matr,tipus,állomás,ai_kereses,valószínű,,357
+allomasok,bujo,bezarasok,2005.12.11. -,ai_kereses,biztos,A személyforgalom megszűnése.,358
+allomasok,bujo,tipus,megszűnt,eredeti,,,
+allomasok,bujo,tipus,állomás,ai_kereses,biztos,,358
+allomasok,gyoe,bezarasok,1963.08.22.? -,ai_kereses,valószínű,Az oldal szerint 1963.08.22-ig üzemelt.,359
+allomasok,gyoe,tipus,megszűnt,eredeti,,,
+allomasok,gyoe,tipus,szolgálati hely,ai_kereses,valószínű,,359
+allomasok,mezm,bezarasok,1980.? -,ai_kereses,valószínű,,360
+allomasok,mezm,tipus,megszűnt,eredeti,,,
+allomasok,mezm,tipus,megállóhely,ai_kereses,valószínű,,360
+allomasok,szki,bezarasok,2009.12.13. -,ai_kereses,biztos,,361
+allomasok,szki,tipus,megszűnt,eredeti,,,
+allomasok,szki,tipus,állomás,ai_kereses,biztos,,361
+allomasok,mgbu,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",362
+allomasok,mgbu,tipus,megszűnt,eredeti,,,
+allomasok,mgbu,tipus,megállóhely,ai_kereses,valószínű,,362
+allomasok,telb,bezarasok,1963.? -,ai_kereses,valószínű,"1950-ben még, az 1963/64-es menetrendben már nem szerepelt.",363
+allomasok,telb,tipus,megszűnt,eredeti,,,
+allomasok,telb,tipus,megállóhely,ai_kereses,valószínű,,363
+allomasok,palm,bezarasok,1977.05.22. -,ai_kereses,biztos,,364
+allomasok,palm,tipus,megszűnt,eredeti,,,
+allomasok,palm,tipus,megállóhely,ai_kereses,biztos,,364
+allomasok,hjvo,bezarasok,1978.05.28. -,ai_kereses,biztos,,365
+allomasok,hjvo,tipus,megszűnt,eredeti,,,
+allomasok,hjvo,tipus,megállóhely,ai_kereses,biztos,,365
+allomasok,pszt,bezarasok,2007.12.09. -,ai_kereses,biztos,,366
+allomasok,pszt,tipus,megszűnt,eredeti,,,
+allomasok,pszt,tipus,megállóhely,ai_kereses,biztos,,366
+allomasok,orha,bezarasok,2007.12.09. -,ai_kereses,biztos,,367
+allomasok,orha,tipus,megszűnt,eredeti,,,
+allomasok,orha,tipus,megállóhely,ai_kereses,biztos,,367
+allomasok,boga,bezarasok,2007.12.09. - 2008.12.14. | 2011.12.11. -,ai_kereses,biztos,,368
+allomasok,boga,tipus,megszűnt,eredeti,,,
+allomasok,boga,tipus,megállóhely,ai_kereses,biztos,,368
+allomasok,gyum,bezarasok,1978.05.28. -,ai_kereses,biztos,,369
+allomasok,gyum,tipus,megszűnt,eredeti,,,
+allomasok,gyum,tipus,megállóhely,ai_kereses,biztos,,369
+allomasok,ozed,bezarasok,1978.05.28. -,ai_kereses,biztos,,370
+allomasok,ozed,tipus,megszűnt,eredeti,,,
+allomasok,ozed,tipus,állomás,ai_kereses,biztos,,370
+allomasok,ktha,bezarasok,2007.12.09. -,ai_kereses,valószínű,,371
+allomasok,ktha,tipus,megszűnt,eredeti,,,
+allomasok,ktha,tipus,megállóhely,ai_kereses,valószínű,,371
+allomasok,magr,bezarasok,1977.05.22. -,ai_kereses,biztos,,372
+allomasok,magr,tipus,megszűnt,eredeti,,,
+allomasok,magr,tipus,megállóhely,ai_kereses,biztos,,372
+allomasok,ngtp,bezarasok,1977.05.22. -,ai_kereses,biztos,,373
+allomasok,ngtp,tipus,megszűnt,eredeti,,,
+allomasok,ngtp,tipus,megállóhely,ai_kereses,biztos,,373
+allomasok,krnr,bezarasok,1971.? -,ai_kereses,valószínű,"1951-ben még megállt itt vonat, 1971-ben az őrházat elbontották.",374
+allomasok,krnr,tipus,megszűnt,eredeti,,,
+allomasok,krnr,tipus,állomás,ai_kereses,valószínű,,374
+allomasok,vizg,bezarasok,2013.08.21.? -,ai_kereses,valószínű,"A vonal újranyitásakor új megálló váltotta fel, előtte is szünetelt a forgalom.",375
+allomasok,vizg,tipus,megszűnt,eredeti,,,
+allomasok,vizg,tipus,megállóhely,ai_kereses,valószínű,,375
+allomasok,fnys,bezarasok,1997.06.23. -,ai_kereses,biztos,,376
+allomasok,fnys,tipus,megszűnt,eredeti,,,
+allomasok,fnys,tipus,megállóhely,ai_kereses,biztos,,376
+allomasok,gyuj,bezarasok,1998.05.24. -,ai_kereses,valószínű,Utoljára az 1997/98-as menetrendben állt meg vonat.,377
+allomasok,gyuj,tipus,megszűnt,eredeti,,,
+allomasok,gyuj,tipus,megállóhely,ai_kereses,valószínű,,377
+allomasok,reme,bezarasok,1977.05.22. -,ai_kereses,biztos,,378
+allomasok,reme,tipus,megszűnt,eredeti,,,
+allomasok,reme,tipus,megállóhely,ai_kereses,biztos,,378
+allomasok,nggn,bezarasok,1977.05.22. -,ai_kereses,biztos,,379
+allomasok,nggn,tipus,megszűnt,eredeti,,,
+allomasok,nggn,tipus,megállóhely,ai_kereses,biztos,,379
+allomasok,fzgt,bezarasok,1987.05.31. -,ai_kereses,biztos,,380
+allomasok,fzgt,tipus,megszűnt,eredeti,,,
+allomasok,fzgt,tipus,megállóhely,ai_kereses,biztos,,380
+allomasok,fzgm,bezarasok,1977.05.22. -,ai_kereses,biztos,,381
+allomasok,fzgm,tipus,megszűnt,eredeti,,,
+allomasok,fzgm,tipus,megállóhely,ai_kereses,biztos,,381
+allomasok,ksha,bezarasok,1962.05.27. -,ai_kereses,biztos,,382
+allomasok,ksha,tipus,megszűnt,eredeti,,,
+allomasok,ksha,tipus,megállóhely,ai_kereses,biztos,,382
+allomasok,csta,bezarasok,1979.01.08. -,ai_kereses,biztos,,383
+allomasok,csta,tipus,megszűnt,eredeti,,,
+allomasok,csta,tipus,megállóhely,ai_kereses,biztos,,383
+allomasok,urmo,bezarasok,2007.? -,ai_kereses,valószínű,2007 novemberében egy látogató szerint már nem állt meg vonat.,384
+allomasok,urmo,tipus,megszűnt,eredeti,,,
+allomasok,urmo,tipus,megállóhely,ai_kereses,valószínű,,384
+allomasok,szal,bezarasok,1967.? -,ai_kereses,valószínű,Más emlékezés szerint 1968-ban.,385
+allomasok,szal,tipus,megszűnt,eredeti,,,
+allomasok,szal,tipus,megállóhely,ai_kereses,valószínű,,385
+allomasok,alom,bezarasok,1962.05.27. -,ai_kereses,biztos,,386
+allomasok,alom,tipus,megszűnt,eredeti,,,
+allomasok,alom,tipus,megállóhely,ai_kereses,biztos,,386
+allomasok,urge,bezarasok,1967.? -,ai_kereses,valószínű,"1962-ben még, az 1967/68-as menetrendben már nem szerepelt.",387
+allomasok,urge,tipus,megszűnt,eredeti,,,
+allomasok,urge,tipus,megállóhely,ai_kereses,valószínű,,387
+allomasok,marh,bezarasok,1949.? -,ai_kereses,valószínű,"1947/48-ban még, az 1949-es téli menetrendben már nem szerepelt.",388
+allomasok,marh,tipus,megszűnt,eredeti,,,
+allomasok,marh,tipus,megállóhely,ai_kereses,valószínű,,388
+allomasok,knsp,bezarasok,2007.12.09. -,ai_kereses,valószínű,,389
+allomasok,knsp,tipus,megszűnt,eredeti,,,
+allomasok,knsp,tipus,megállóhely,ai_kereses,valószínű,,389
+allomasok,jaks,bezarasok,1976.05.30. -,ai_kereses,biztos,,390
+allomasok,jaks,tipus,megszűnt,eredeti,,,
+allomasok,jaks,tipus,megállóhely,ai_kereses,biztos,,390
+allomasok,brkh,bezarasok,2007.12.09. -,ai_kereses,biztos,,391
+allomasok,brkh,tipus,megszűnt,eredeti,,,
+allomasok,brkh,tipus,megállóhely,ai_kereses,biztos,,391
+allomasok,tiut,bezarasok,1977.05.22. -,ai_kereses,biztos,,392
+allomasok,tiut,tipus,megszűnt,eredeti,,,
+allomasok,tiut,tipus,megállóhely,ai_kereses,biztos,,392
+allomasok,blfh,bezarasok,1961.05.28. -,ai_kereses,biztos,,393
+allomasok,blfh,tipus,megszűnt,eredeti,,,
+allomasok,blfh,tipus,megállóhely,ai_kereses,biztos,,393
+allomasok,buta,bezarasok,1961.05.28. -,ai_kereses,biztos,,394
+allomasok,buta,tipus,megszűnt,eredeti,,,
+allomasok,buta,tipus,megállóhely,ai_kereses,biztos,,394
+allomasok,fzfu,bezarasok,1960.04.01. -,ai_kereses,valószínű,"1947-ben is megszűnt, később újra megnyitották; ennek a két időpontnak a pontos napja nem ismert.",395
+allomasok,fzfu,tipus,megszűnt,eredeti,,,
+allomasok,fzfu,tipus,megállóhely,ai_kereses,valószínű,,395
+allomasok,gola,bezarasok,1951.06.18. -,ai_kereses,biztos,,396
+allomasok,gola,tipus,megszűnt,eredeti,,,
+allomasok,gola,tipus,állomás,ai_kereses,biztos,,396
+allomasok,gyrl,bezarasok,1962.05.27. -,ai_kereses,biztos,Utolsó nap: 1962.05.26.,397
+allomasok,gyrl,tipus,megszűnt,eredeti,,,
+allomasok,gyrl,tipus,megállóhely,ai_kereses,biztos,,397
+allomasok,ngch,bezarasok,1987.? -,ai_kereses,valószínű,,398
+allomasok,ngch,tipus,megszűnt,eredeti,,,
+allomasok,ngch,tipus,megállóhely,ai_kereses,valószínű,,398
+allomasok,bena,bezarasok,2011.05.01. -,ai_kereses,biztos,,399
+allomasok,bena,tipus,megszűnt,eredeti,,,
+allomasok,bena,tipus,megállóhely,ai_kereses,biztos,,399
+allomasok,ragy,bezarasok,2011.05.01. -,ai_kereses,biztos,,400
+allomasok,ragy,tipus,megszűnt,eredeti,,,
+allomasok,ragy,tipus,megállóhely,ai_kereses,biztos,,400
+allomasok,satb,bezarasok,2011.05.01. -,ai_kereses,biztos,,401
+allomasok,satb,tipus,megszűnt,eredeti,,,
+allomasok,satb,tipus,megállóhely,ai_kereses,biztos,,401
+allomasok,krko,bezarasok,2009.12.13. -,ai_kereses,biztos,,402
+allomasok,krko,tipus,megszűnt,eredeti,,,
+allomasok,krko,tipus,megállóhely,ai_kereses,biztos,,402
+allomasok,mral,bezarasok,2009.12.13. -,ai_kereses,biztos,,403
+allomasok,mral,tipus,megszűnt,eredeti,,,
+allomasok,mral,tipus,megállóhely,ai_kereses,biztos,,403
+allomasok,bkto,bezarasok,1967.? -,ai_kereses,valószínű,"1947/48-ban még, az 1967/68-as menetrendben már nem szerepelt.",404
+allomasok,bkto,tipus,megszűnt,eredeti,,,
+allomasok,bkto,tipus,megállóhely,ai_kereses,valószínű,,404
+allomasok,sart,bezarasok,1974.05.26. -,ai_kereses,biztos,,405
+allomasok,sart,tipus,megszűnt,eredeti,,,
+allomasok,sart,tipus,megállóhely,ai_kereses,biztos,,405
+allomasok,vajh,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",406
+allomasok,vajh,tipus,megszűnt,eredeti,,,
+allomasok,vajh,tipus,megállóhely,ai_kereses,valószínű,,406
+allomasok,ksho,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",407
+allomasok,ksho,tipus,megszűnt,eredeti,,,
+allomasok,ksho,tipus,megállóhely,ai_kereses,valószínű,,407
+allomasok,rars,bezarasok,1978.05.28. -,ai_kereses,biztos,,408
+allomasok,rars,tipus,megszűnt,eredeti,,,
+allomasok,rars,tipus,megállóhely,ai_kereses,biztos,,408
+allomasok,sosh,bezarasok,2001.? -,ai_kereses,valószínű,A 2001/02-es vagy a 2002/03-as menetrendben szűnt meg.,409
+allomasok,sosh,tipus,megszűnt,eredeti,,,
+allomasok,sosh,tipus,megállóhely,ai_kereses,valószínű,,409
+allomasok,kutp,bezarasok,1977.05.22. -,ai_kereses,biztos,,410
+allomasok,kutp,tipus,megszűnt,eredeti,,,
+allomasok,kutp,tipus,megállóhely,ai_kereses,biztos,,410
+allomasok,szoh,bezarasok,1971.? -,ai_kereses,valószínű,"1969-ben még, az 1971-es menetrendben már nem szerepelt.",411
+allomasok,szoh,tipus,megszűnt,eredeti,,,
+allomasok,szoh,tipus,megállóhely,ai_kereses,valószínű,,411
+allomasok,kaka,bezarasok,2007.12.09. -,ai_kereses,biztos,,412
+allomasok,kaka,tipus,megszűnt,eredeti,,,
+allomasok,kaka,tipus,megállóhely,ai_kereses,biztos,,412
+allomasok,posa,bezarasok,1978.05.28. -,ai_kereses,biztos,,413
+allomasok,posa,tipus,megszűnt,eredeti,,,
+allomasok,posa,tipus,megállóhely,ai_kereses,biztos,,413
+allomasok,mont,bezarasok,1977.05.22. -,ai_kereses,biztos,,414
+allomasok,mont,tipus,megszűnt,eredeti,,,
+allomasok,mont,tipus,megállóhely,ai_kereses,biztos,,414
+allomasok,kckp,bezarasok,2004.? -,ai_kereses,valószínű,"1997-ben még működött, 2004-ben már nem.",415
+allomasok,kckp,tipus,megszűnt,eredeti,,,
+allomasok,kckp,tipus,megállóhely,ai_kereses,valószínű,,415
+allomasok,szga,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",416
+allomasok,szga,tipus,megszűnt,eredeti,,,
+allomasok,szga,tipus,megállóhely,ai_kereses,valószínű,,416
+allomasok,inas,bezarasok,1969.? -,ai_kereses,valószínű,"1967/68-ban még, az 1969/70-es menetrendben már nem szerepelt.",417
+allomasok,inas,tipus,megszűnt,eredeti,,,
+allomasok,inas,tipus,megállóhely,ai_kereses,valószínű,,417
+allomasok,csmr,bezarasok,1977.05.22. -,ai_kereses,biztos,,418
+allomasok,csmr,tipus,megszűnt,eredeti,,,
+allomasok,csmr,tipus,megállóhely,ai_kereses,biztos,,418
+allomasok,muke,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",419
+allomasok,muke,tipus,megszűnt,eredeti,,,
+allomasok,muke,tipus,megállóhely,ai_kereses,valószínű,,419
+allomasok,kohk,bezarasok,1947.? -,ai_kereses,valószínű,"1939-ben még, az 1947-es menetrendben már nem szerepelt.",420
+allomasok,kohk,tipus,megszűnt,eredeti,,,
+allomasok,kohk,tipus,megállóhely,ai_kereses,valószínű,,420
+allomasok,kkhu,bezarasok,1955.05.01. -,ai_kereses,valószínű,Kettőshalom megállóhely váltotta fel.,421
+allomasok,kkhu,tipus,megszűnt,eredeti,,,
+allomasok,kkhu,tipus,megállóhely,ai_kereses,valószínű,,421
+allomasok,tshi,bezarasok,1978.05.28. -,ai_kereses,biztos,,422
+allomasok,tshi,tipus,megszűnt,eredeti,,,
+allomasok,tshi,tipus,megállóhely,ai_kereses,biztos,,422
+allomasok,vrfo,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",423
+allomasok,vrfo,tipus,megszűnt,eredeti,,,
+allomasok,vrfo,tipus,megállóhely,ai_kereses,valószínű,,423
+allomasok,kant,bezarasok,1979.? -,ai_kereses,valószínű,Az 1979/80-as menetrendből törölték.,424
+allomasok,kant,tipus,megszűnt,eredeti,,,
+allomasok,kant,tipus,megállóhely,ai_kereses,valószínű,,424
+allomasok,lapi,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",425
+allomasok,lapi,tipus,megszűnt,eredeti,,,
+allomasok,lapi,tipus,megállóhely,ai_kereses,valószínű,,425
+allomasok,korg,bezarasok,1978.? -,ai_kereses,valószínű,"1972/73-ban még, az 1978/79-es menetrendben már nem szerepelt.",426
+allomasok,korg,tipus,megszűnt,eredeti,,,
+allomasok,korg,tipus,megállóhely,ai_kereses,valószínű,,426
+allomasok,csmk,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",427
+allomasok,csmk,tipus,megszűnt,eredeti,,,
+allomasok,csmk,tipus,megállóhely,ai_kereses,valószínű,,427
+allomasok,almk,bezarasok,1999.05.30. -,ai_kereses,valószínű,,428
+allomasok,almk,tipus,megszűnt,eredeti,,,
+allomasok,almk,tipus,megállóhely,ai_kereses,valószínű,,428
+allomasok,jure,bezarasok,1967.? -,ai_kereses,valószínű,"1943-ban még, az 1967-es menetrendben már nem szerepelt.",429
+allomasok,jure,tipus,megszűnt,eredeti,,,
+allomasok,jure,tipus,megállóhely,ai_kereses,valószínű,,429
+allomasok,eotm,bezarasok,1948.11. -,ai_kereses,biztos,,430
+allomasok,eotm,tipus,megszűnt,eredeti,,,
+allomasok,eotm,tipus,megállóhely,ai_kereses,biztos,,430
+allomasok,gyps,bezarasok,1943.? -,ai_kereses,valószínű,"Az 1943-as menetrendben szerepel, de vonat már nem állt meg.",431
+allomasok,gyps,tipus,megszűnt,eredeti,,,
+allomasok,gyps,tipus,megállóhely,ai_kereses,valószínű,,431
+allomasok,bonu,bezarasok,1963.? -,ai_kereses,valószínű,"1949-ben még, az 1963/64-es menetrendben már nem szerepelt.",432
+allomasok,bonu,tipus,megszűnt,eredeti,,,
+allomasok,bonu,tipus,megállóhely,ai_kereses,valószínű,,432
+allomasok,apor,bezarasok,1984.? -,ai_kereses,valószínű,"1980-ban még, az 1984-es vasúti térképen már nem szerepelt.",433
+allomasok,apor,tipus,megszűnt,eredeti,,,
+allomasok,apor,tipus,megállóhely,ai_kereses,valószínű,,433
+allomasok,fekh,bezarasok,2007.12.09. -,ai_kereses,biztos,,434
+allomasok,fekh,tipus,megszűnt,eredeti,,,
+allomasok,fekh,tipus,megállóhely,ai_kereses,biztos,,434
+allomasok,bajs,bezarasok,2007.12.09. -,ai_kereses,biztos,,435
+allomasok,bajs,tipus,megszűnt,eredeti,,,
+allomasok,bajs,tipus,megállóhely,ai_kereses,biztos,,435
+allomasok,oalm,bezarasok,1998.05.24. -,ai_kereses,biztos,Utoljára az 1997/98-as menetrendben álltak meg itt vonatok.,436
+allomasok,oalm,tipus,megszűnt,eredeti,,,
+allomasok,oalm,tipus,megállóhely,ai_kereses,biztos,,436
+allomasok,rudi,bezarasok,1979.? -,ai_kereses,valószínű,Egy 2009-es hozzászólás szerint kb. 30 éve szűnt meg.,437
+allomasok,rudi,tipus,megszűnt,eredeti,,,
+allomasok,rudi,tipus,megállóhely,ai_kereses,valószínű,,437
+allomasok,terz,bezarasok,2000.? -,ai_kereses,valószínű,"1993-ban még szerepelt a térképen, a 2000-es menetrendben már nem.",438
+allomasok,terz,tipus,megszűnt,eredeti,,,
+allomasok,terz,tipus,megállóhely,ai_kereses,valószínű,,438
+allomasok,kply,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",439
+allomasok,kply,tipus,megszűnt,eredeti,,,
+allomasok,kply,tipus,megállóhely,ai_kereses,valószínű,,439
+allomasok,halt,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",440
+allomasok,halt,tipus,megszűnt,eredeti,,,
+allomasok,halt,tipus,megállóhely,ai_kereses,valószínű,,440
+allomasok,knyd,bezarasok,1984.? -,ai_kereses,valószínű,"1971-ben még működött, az 1984-es vasúti térképen már nem szerepelt.",441
+allomasok,knyd,tipus,megszűnt,eredeti,,,
+allomasok,knyd,tipus,megállóhely,ai_kereses,valószínű,,441
+allomasok,mtmi,bezarasok,2007.03.04. -,ai_kereses,valószínű,,442
+allomasok,mtmi,tipus,megszűnt,eredeti,,,
+allomasok,mtmi,tipus,állomás,ai_kereses,valószínű,,442
+allomasok,make,bezarasok,1969.01.? -,ai_kereses,valószínű,"Ekkor kötötték be a vonalat Makó állomásra, az elágazás megszűnt.",443
+allomasok,make,tipus,megszűnt,eredeti,,,
+allomasok,make,tipus,szolgálati hely,ai_kereses,valószínű,,443
+allomasok,melk,allomas_nyitas,1955.05.22.,ai_kereses,valószínű,,444
+allomasok,ksha,allomas_nyitas,1926.07.05.,ai_kereses,valószínű,,382
+allomasok,tnor,allomas_nyitas,1909.07.31.,ai_kereses,valószínű,,445
+allomasok,gyug,allomas_nyitas,1936.07.01.,ai_kereses,valószínű,,307
+allomasok,krnr,allomas_nyitas,1911.,ai_kereses,valószínű,,374
+allomasok,gyoe,allomas_nyitas,1889.09.10.,ai_kereses,valószínű,,359
+allomasok,kszt,allomas_nyitas,1948.12.15.,ai_kereses,valószínű,,446
+allomasok,marh,allomas_nyitas,1925.,ai_kereses,valószínű,,388
+allomasok,ujme,allomas_nyitas,1955.01.16.,ai_kereses,valószínű,,351
+allomasok,szgf,allomas_nyitas,1930.01.10.,ai_kereses,valószínű,,447
+allomasok,debu,allomas_nyitas,1910.,ai_kereses,valószínű,,337
+allomasok,oalm,allomas_nyitas,1910.05.01.,ai_kereses,valószínű,,436
+allomasok,viri,allomas_nyitas,1913.05.01.,ai_kereses,valószínű,,281
+allomasok,ngha,allomas_nyitas,1909.07.31.,ai_kereses,valószínű,,321
+allomasok,gyuj,allomas_nyitas,1955.,ai_kereses,valószínű,,377
+allomasok,brkh,allomas_nyitas,1911.02.05.,ai_kereses,valószínű,,391
+allomasok,pozr,allomas_nyitas,1949.10.02.,ai_kereses,valószínű,,448
+allomasok,sste,allomas_nyitas,1929.05.15.,ai_kereses,valószínű,,449
+allomasok,debt,allomas_nyitas,1941.06.10.,ai_kereses,valószínű,,450
+allomasok,kove,allomas_nyitas,1949.02.20.,ai_kereses,valószínű,,451
+allomasok,ngal,allomas_nyitas,1940.10.12.,ai_kereses,valószínű,,452
+allomasok,tabd,allomas_nyitas,1949.10.02.,ai_kereses,valószínű,,453
+allomasok,alom,allomas_nyitas,1898.,ai_kereses,valószínű,,386
