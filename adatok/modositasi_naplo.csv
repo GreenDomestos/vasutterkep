@@ -370,3 +370,697 @@ ido,ki,tabla,kulcs,mezo,regi,uj
 2026. 12. 22. 3:30:00,forrásellenőrzés,vonalak,100c,nyitas,1859.05.,1859.05.24.
 2026. 12. 22. 3:30:00,forrásellenőrzés,vonalak,145,nyitas,1896.10.03.,1897.12.09.
 2026. 12. 22. 3:30:00,forrásellenőrzés,vonalak,49,nyitas,1895.12.31.,1895.12.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,14|papa|ihas,bezarasok,,2007.03.04. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,14|rbpo|csrn,bezarasok,,2007.03.04. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,24|zlbb|tksp,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,24|tksp|zlgr,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|leps|lepf,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|lepf|blfk,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|blfk|csjg,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|csjg|csjf,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|csjf|kung,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|kung|berh,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|berh|papk,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|papk|vilo,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|vilo|soly,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,27|soly|hajm,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|kstr|ravl,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|ravl|ilob,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|ilob|nemt,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|nemt|mtmi,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|mtmi|mtba,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|mtba|mtde,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|mtde|recs,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|recs|siro,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|siro|koku,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|koku|tnma,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|tnma|verp,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|verp|feld,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|feld|alde,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|alde|tofa,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|tofa|kapo,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,84|kapo|kalk,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,129|muro|sovh,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,129|sovh|beke,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,62|bogd|sell,bezarasok,,2006.05.08. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,95|kazi|szuh,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,95|szuh|izso,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,95|izso|ormo,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,95|ormo|rudt,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,95|rudt|ruda,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,95|ruda|rudv,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,112|ngkl|biri,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,112|biri|gorp,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,112|gorp|balk,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,112|balk|ciba,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,112|ciba|abap,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,112|abap|nyad,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|szfh|szrt,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|szrt|moha,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|moha|mohr,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|mohr|fehc,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|fehc|bodj,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|bodj|cskk,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|cskk|mor_,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|mor_|sovk,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|sovk|bksa,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|bksa|ksbe,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|ksbe|aszr,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|aszr|aszk,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|aszk|tark,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|tark|ngig,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|ngig|csem,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|csem|szde,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,5|szde|komr,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|borg|beba,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|beba|bodf,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|bodf|abas,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|abas|srku,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|srku|srsa,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|srsa|feko,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,45|feko|sarb,bezarasok,,2009.12.13. - 2010.12.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|lajm|laja,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|laja|klab,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|klab|feme,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|feme|ment,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|ment|amen,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|amen|ngni,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|ngni|hete,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|hete|benr,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|benr|urih,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|urih|mikl,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|mikl|mrka,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|mrka|szto,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|szto|kcma,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|kcma|kcal,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,142|kcal|kcke,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,152|kcal|kcke,bezarasok,,2009.12.13. - 2010.07.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,117|tslo|tslk,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|vszt|kotp,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|kotp|kruj,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|kruj|doba,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|doba|komi,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|komi|ngtp,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|ngtp|krsz,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,127|krsz|krnh,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|szvv|ngvi,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|ngvi|neke,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|neke|cskv,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|cskv|sata,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|sata|kska,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|kska|kira,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|kira|sjme,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|sjme|putn,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|godi|bodb,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|bodb|mghe,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|mghe|mgsk,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|mgsk|mcsp,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|mcsp|mcsj,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|mcsj|koml,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|sznc|mad_,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|mad_|ratk,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|ratk|tlya,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|tlya|golo,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|golo|abuf,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|abuf|abus,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|abus|abuj,bezarasok,,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|abuj|bolk,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|bolk|korl,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|korl|fony,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|fony|hejc,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|hejc|gonr,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|gonr|gonc,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|gonc|zsuj,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|zsuj|zsua,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,98|zsua|hidn,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|karc|karv,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|karv|csrh,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|csrh|kari,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|kari|berf,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|berf|knma,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|knma|pket,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|pket|tsse,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|tsse|tsso,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|tsso|pdom,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|pdom|tsfg,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,103|tsfg|tsfu,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|ngkl|kall,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|kall|mrpo,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|mrpo|gyrl,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|gyrl|nyba,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|nyme|matr,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|matr|mats,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|koca|tmat,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|tmat|tmal,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,113|tmal|fehe,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,114|koca|gyte,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,114|gyte|gyta,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,114|gyta|okor,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,114|okor|porc,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,114|porc|paty,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,114|paty|csgr,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,38|ngat|smso,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,78|bala|orhr,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,78|litk|ipta,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,121|mzhe|kmep,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,121|make|mako,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,130|make|mako,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|laki|tsur,bezarasok,,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|tsur|tsut,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|tsut|tsug,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|tsug|tssa,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|tssa|csep,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|csep|szlv,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|szlv|isvh,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,146|isvh|knse,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,89|tsuj|sjso,bezarasok,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,89|sjso|ngcc,bezarasok,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,89|ngcc|hjke,bezarasok,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,89|hjke|nykh,bezarasok,,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,88|hjke|nykh,bezarasok,,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,20|vszp|mark,bezarasok,,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,20|mark|hrnd,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,20|hrnd|stga,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,20|stga|varl,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,20|varl|vark,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,20|vark|ajka,bezarasok,,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,115|ager|borv,bezarasok,,2023.12.10. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,115|karm|ngka,bezarasok,,2023.12.10. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,106|debr|debt,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,106|debt|szph,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,106|szph|szps,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,106|szps|mike,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,106|mike|sara,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,107|debr|debt,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,107|debt|szph,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,107|szph|szps,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,107|szps|mike,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,107|mike|sara,bezarasok,,2025.10.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,48|khgy|amaj,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,48|amaj|pcsm,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,48|pcsm|adpu,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,48|adpu|tama,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|domv|ngko,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|ngko|dalm,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|dalm|kocl,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|kocl|ngky,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|ngky|pari,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|pari|tama,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,49|tama|fore,bezarasok,1990.04.01. -,1992.09.27. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,64|pcvr|ngpa,bezarasok,,1997.05.31. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,64|veme|palo,bezarasok,,1997.05.31. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,136|szeg|szmi,bezarasok,1971. - 1988.,1971. - 1988. | 2015.11.10. - 2023.11.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,136|szmi|rosz,bezarasok,1971. - 1988.,1971. - 1988. | 2015.11.10. - 2023.11.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|bukf|koer,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|koer|buor,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|buor|trba,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|trba|biat,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|biat|biar,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|biar|herc,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|herc|bica,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|bica|bics,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|bics|szrr,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|szrr|szar,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|szar|szrl,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|szrl|agal,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|agal|fega,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|fega|tatb,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|tatb|vert,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|vert|tova,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|tova|tata,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|tata|alfu,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|alfu|alff,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|alff|szny,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|szny|komr,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,4|alfu|alff,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,4|alff|szny,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,4|szny|komr,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,12|fega|tatb,villamositas,1932.,1932.09.12.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|komr|acs_,villamositas,1932.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|acs_|ngsj,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|ngsj|gysi,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|gysi|gyip,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|gyip|gygy,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|gygy|gyor,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|gyor|abda,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|abda|otte,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|otte|lebe,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|lebe|kiml,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|kiml|msma,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|msma|leve,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|leve|hgyh,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,10|gyor|gygy,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,11|gyor|gygy,villamositas,1933.,1934.10.23.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,1|bude|bukf,villamositas,1932.,1981.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,30|bude|bukf,villamositas,1932.,1981.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,40|bude|bukf,villamositas,1932.,1981.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|gyor|gygs,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|gygs|ikre,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|ikre|rbpa,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|rbpa|enes,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|enes|kony,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|kony|bagy,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|bagy|dor_,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|dor_|csrn,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|csrn|fara,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|fara|rbta,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|rbta|szrf,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|szrf|vszk,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|vszk|kapu,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|kapu|vitn,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|vitn|fren,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|fren|peth,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|peth|frsz,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|frsz|hegk,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|hegk|pinn,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|pinn|ngch,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|ngch|frbz,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|frbz|balf,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|balf|sopr,villamositas,1987.,1987.05.31.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|sopr|spkr,villamositas,1987.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|spkr|daru,villamositas,1987.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|daru|vulk,villamositas,1987.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|vulk|szrz,villamositas,1987.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|szrz|ljuj,villamositas,1987.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,8|ljuj|eben,villamositas,1987.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|frsz|frfe,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|frfe|sarr,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|sarr|frul,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|frul|pamh,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|pamh|vall,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|vall|msan,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|msan|bdas,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|bdas|bara,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|bara|barm,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|barm|gals,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|gals|vede,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|vede|nezf,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,9|nezf|nezs,villamositas,2004.,2004.04.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|bukl|kobf,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|kobf|rkos,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|rkos|buvt,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|buvt|akau,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|akau|rkku,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|rkku|rkli,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|rkli|rkcu,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|rkcu|rkcs,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|rkcs|pece,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|pece|isas,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|isas|gdla,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|gdla|gdll,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|gdll|mrbe,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|mrbe|mrbn,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|mrbn|mrbk,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|mrbk|bag_,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|bag_|aszd,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|aszd|hevi,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|hevi|glhe,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|glhe|tura,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|tura|hatr,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|hatr|hatv,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|kobf|rkos,villamositas,1956.,1956.08.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|fzab|szih,villamositas,1961.,1962.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|nykh|kstj,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|kstj|msre,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|msre|msti,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,88|nykh|kstj,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,88|kstj|msti,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,89|nykh|kstj,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,89|kstj|msti,villamositas,1962.,1962.11.17.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|msti|fezs,villamositas,1962.,1966.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,90|msti|fezs,villamositas,1962.,1966.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,80|mzzo|bodk,villamositas,1966.,2019.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|nyeh|ssto,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|ssto|sshe,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|sshe|keme,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|keme|nybn,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|nybn|kek_,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|kek_|deme,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|deme|gege,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|gege|patr,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|patr|ajak,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|ajak|ksvr,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|ksvr|ksvh,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|ksvh|fnyl,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|fnyl|komo,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|komo|tuzs,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|tuzs|tsbz,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100b|tsbz|zaho,villamositas,,1967.12.29.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|cegl|kecc,villamositas,1968.,1969.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|szaj|pszu,villamositas,1969.,1970.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|karc|apav,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|apav|ppla,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|ppla|keln,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|keln|kaba,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|kaba|bene,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|bene|hjso,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|hjso|verv,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|verv|ebes,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|ebes|ondd,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|ondd|debr,villamositas,1970.,1970.11.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|debr|debc,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|debc|apaf,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|apaf|pall,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|pall|bocs,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|bocs|hjha,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|hjha|tegl,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|tegl|kmic,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|kmic|ujfe,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|ujfe|cssz,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,100|cssz|nyeh,villamositas,1967.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,110|debr|debc,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,110|debc|apaf,villamositas,1970.,1970.12.19.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|szol|szal,villamositas,1974.,1969.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|szal|szaj,villamositas,1974.,1969.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,130|szol|szaj,villamositas,,1969.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|rkos|rkhe,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|rkhe|rkke,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|rkke|ecse,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|ecse|magl,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|magl|magn,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|magn|gyro,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|gyro|gyrt,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|gyrt|mend,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|mend|pszi,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|pszi|suly,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|suly|szlr,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|szlr|szlp,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|szlp|magd,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|magd|tpsc,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|tpsc|stma,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|stma|ngkt,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|ngkt|tpsm,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|tpsm|farm,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|farm|tpsl,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|tpsl|tpgy,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|tpgy|poko,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|poko|ujsa,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|ujsa|zgyr,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|zgyr|abnu,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,120|abnu|szol,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,82|ujsa|zgyr,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,82|zgyr|abnu,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,82|abnu|szol,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,86|ujsa|zgyr,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,86|zgyr|abnu,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,86|abnu|szol,villamositas,1974.,1973.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|eger|egti,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|egti|egva,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|egva|cifr,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,87|cifr|egfe,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|dnuj|ujve,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|ujve|ngve,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|ngve|herf,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|herf|mzfa,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|mzfa|mene,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|mene|elos,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|elos|dnfo,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|dnfo|bolc,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|bolc|dnom,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|dnom|opak,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|opak|pakd,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,42|pakd|paks,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,41|kpva|kpuj,villamositas,1988.,1992.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,41|smso|bolh,villamositas,1992.,1994.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,30|bukf|bufo,villamositas,1981.,1987.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,30|fnyd|belt,villamositas,1989.,1990.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,60|ngkn|bajf,villamositas,,1998.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,60|bajf|fity,villamositas,,1998.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,60|fity|mura,villamositas,1995.,1998.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,40|domv|kpsk,villamositas,1984.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,40|sasd|godi,villamositas,1985.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|domv|kpsk,villamositas,1984.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,47|sasd|godi,villamositas,1985.,1988.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|cegl|cegs,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|cegs|nyrp,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|nyrp|ngks,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|ngks|fekt,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|fekt|kato,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|kato|kcke,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|kcke|kckp,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|kckp|ksku,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|ksku|varf,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|varf|knsa,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|knsa|pakt,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|pakt|kskf,villamositas,1980.,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,140|kskf|selm,villamositas,1980.,1982.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|kskh|halt,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|halt|hrkk,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|hrkk|tajo,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|tajo|knyd,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|knyd|kskm,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|kskm|otfa,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|otfa|jasl,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|jasl|ilon,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|ilon|gala,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|gala|kove,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|kove|hale,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,155|hale|kskf,villamositas,,1980.12.09.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,150|knta|bosz,villamositas,1978.,1979.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|csrn|szis,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|szis|szil,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|szil|mgkz,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|mgkz|pali,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|pali|vica,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|vica|beld,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|beld|dene,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|dene|csng,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|csng|repc,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|repc|vamc,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|vamc|vase,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|vase|hgyf,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|hgyf|posf,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|posf|olbo,villamositas,2015.06.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|olbo|porp,villamositas,2000.,2015.06.11.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|mssz|jnso,villamositas,1978.,2015.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,16|rajk|beze,villamositas,,1978.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,17|zliv|anem,villamositas,2016.12.07.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|rpuj|rpke,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|rpke|rpip,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|rpip|algm,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|algm|fot_,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|fot_|fotu,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|fotu|fotf,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|fotf|csom,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|csom|ivac,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|ivac|vere,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|vere|erdk,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|erdk|vicz,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|vicz|orbo,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|orbo|rudn,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|rudn|vach,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|vach|vacr,villamositas,,1999.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|vacr|csrg,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|csrg|csro,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|csro|mrud,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,71|mrud|vaca,villamositas,,1985.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,78|glma|glgy,villamositas,1985.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,136|szeg|szmi,villamositas,2022.,2026.04.22.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,136|szmi|rosz,villamositas,2022.,2026.04.22.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|debr|dbvs,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|dbvs|debm,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|debm|toco,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|toco|ksmc,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|ksmc|lato,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|lato|macs,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|macs|tofu,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|tofu|nght,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|nght|tlkf,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,108|tlkf|balm,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,109|debr|dbvs,villamositas,,2026.07.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,92|sjec|sjpp,villamositas,1971.,1983.
+2026. 12. 22. 4:10:00,forrásellenőrzés,szakaszok,92|kazi|sjka,villamositas,1983.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mark,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,hrnd,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,stga,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,varl,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,vark,bezarasok,2024.12.12. - 2026.05.30.,2024.12.11. - 2026.05.30.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,bodb,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mghe,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mgsk,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mcsp,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mcsj,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,koml,bezarasok,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngvi,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,neke,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,cskv,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sata,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kska,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kira,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sjme,bezarasok,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsuj,bezarasok,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sjso,bezarasok,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngcc,bezarasok,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mad_,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ratk,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tlya,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,golo,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,abuf,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,abus,bezarasok,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,abuj,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,bolk,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,korl,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,fony,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,hejc,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gonr,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gonc,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,zsuj,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,zsua,bezarasok,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,karv,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,csrh,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kari,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,berf,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,knma,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,pket,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsse,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsso,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,pdom,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsfg,bezarasok,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kall,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mrpo,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyrl,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,matr,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tmat,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tmal,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,fehe,bezarasok,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyte,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyta,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,okor,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,porc,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,paty,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,csgr,bezarasok,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,szmi,bezarasok,1971. - 1988.,1971. - 1988. | 2015.11.10. - 2023.11.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,rosz,bezarasok,1971. - 1988.,1971. - 1988. | 2015.11.10. - 2023.11.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsur,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsut,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsug,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tssa,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,csep,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,szlv,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,isvh,bezarasok,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tksp,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,zlgr,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,lepf,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,blfk,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,csjf,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kung,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,berh,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,papk,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,vilo,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,soly,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,amaj,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,pcsm,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,adpu,bezarasok,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngko,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,dalm,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kocl,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngky,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,pari,bezarasok,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ravl,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ilob,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,nemt,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mtba,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mtde,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,recs,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,siro,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,koku,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tnma,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,verp,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,feld,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,alde,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tofa,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kapo,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,szuh,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,izso,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ormo,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,rudt,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ruda,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,rudv,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,biri,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gorp,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,balk,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ciba,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,abap,bezarasok,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sovh,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,beke,bezarasok,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,47|godi,bezaras_intervallum,2009.12.13. - 2010.12.13. | 2023.08.01. -,2009.12.13. - 2010.12.12. | 2023.08.01. - 2026.08.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,87|putn,bezaras_intervallum,2009.12.12. -,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,89|hjke,bezaras_intervallum,2023.08.01. -,2023.08.01. - 2026.09.01.
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,98|sznc,bezaras_intervallum,2009.12.13. - 2010.12.13.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,98|hidn,bezaras_intervallum,2009.12.13. - 2010.12.13. | 2023. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,103|karc,bezaras_intervallum,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,103|tsfu,bezaras_intervallum,2009.12.13. - 2010.07.04. | 2023. -,2009.12.13. - 2010.07.04. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,113|ngkl,bezaras_intervallum,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,113|nyba,bezaras_intervallum,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,113|nyme,bezaras_intervallum,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,113|mats,bezaras_intervallum,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,113|koca,bezaras_intervallum,2009.12.13. - 2010.12.12.,
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,114|koca,bezaras_intervallum,2009.12.13. -,2009.12.13. - 2010.12.12. | 2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,136|szeg,bezaras_intervallum,1971. - 1988.,1971. - 1988. | 2015.11.10. - 2023.11.28.
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,146|knse,bezaras_intervallum,2023. -,2023.08.01. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,24|zlbb,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,27|leps,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,27|csjg,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,27|hajm,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,48|khgy,bezaras_intervallum,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,48|tama,bezaras_intervallum,2007.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,49|domv,bezaras_intervallum,1990.04.01. -,1990.04.02. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,49|tama,bezaras_intervallum,1990.04.01. -,1992.09.27. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,84|kstr,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,84|mtmi,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,84|kalk,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,95|kazi,bezaras_intervallum,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,112|ngkl,bezaras_intervallum,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,112|nyad,bezaras_intervallum,2023.12.27. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,vonal_allomasok,129|muro,bezaras_intervallum,2007.03.03. -,2007.03.04. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ocss,bezarasok,,2012.12.09. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ocss,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tard,bezarasok,,2012.12.09. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tard,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mnfc,bezarasok,,2019.12.15. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,mnfc,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyse,bezarasok,,2019.12.15. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyse,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,hali,bezarasok,,2019.12.15. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,hali,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyre,bezarasok,,2019.12.15. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,gyre,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,fene,bezarasok,,2019.12.15. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,fene,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsvi,bezarasok,,2020.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,tsvi,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,brnt,bezarasok,,2020.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,brnt,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sjpp,bezarasok,,2020.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sjpp,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sjne,bezarasok,,2020.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,sjne,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,pazm,bezarasok,,2021.06.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,pazm,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,fity,bezarasok,,2021.06.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,fity,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,belz,bezarasok,,2021.06.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,belz,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngrc,bezarasok,,2021.06.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngrc,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,savo,bezarasok,,2021.06.19. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,savo,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,horc,bezarasok,,2016.12.11. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,horc,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,dnuk,bezarasok,,2023.12.10. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,dnuk,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kruj,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kruj,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,doba,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,doba,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,komi,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,komi,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,krsz,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,krsz,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,krnh,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,krnh,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kotp,bezarasok,,2009.12.13. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,kotp,tipus,megszűnt,megállóhely
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,egti,bezarasok,,1986. -
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,egti,tipus,megszűnt,állomás
+2026. 12. 22. 4:10:00,forrásellenőrzés,allomasok,ngcc,bezarasok,2023.08.01. - 2026.09.01.,2016.12.11. -
