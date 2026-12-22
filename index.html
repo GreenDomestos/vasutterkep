@@ -2189,6 +2189,31 @@
         return false;
     }
 
+    /** Piros-e az állomás a szakaszai miatt: csak akkor, ha MINDEN vonalán, ahol látszik szakasza, van zárt szomszéd szakasz.
+     *  Ha legalább egy vonalon nyitva marad, az állomás működik (pl. csomópont, ahol az egyik vonal bezárt). */
+    function stationOnClosedLinesEverywhere(station, currentTotalMonths) {
+        let lines = 0, closedLines = 0;
+        for (let li = 0; li < linesData.length; li++) {
+            const line = linesData[li];
+            const idx = line.stations.findIndex(s => s.name === station.name);
+            if (idx < 0) continue;
+            let seen = false, closed = false;
+            for (const segIdx of [idx - 1, idx]) {
+                if (segIdx < 0 || segIdx >= line.stations.length - 1) continue;
+                const s1 = line.stations[segIdx], s2 = line.stations[segIdx + 1];
+                if (!hasValidCoords(s1.coords) || !hasValidCoords(s2.coords)) continue;
+                const meta = buildSegmentMeta(line, segIdx, s1, s2);
+                if (isSegmentOmitted(meta, currentTotalMonths)) continue;
+                seen = true;
+                if (getSegmentStatus(meta, currentTotalMonths) === 'closed') closed = true;
+            }
+            if (!seen) continue;
+            lines++;
+            if (closed) closedLines++;
+        }
+        return lines > 0 && closedLines === lines;
+    }
+
     /** Bezárási dátummal: csak amíg a piros szakasz is látszik. */
     function isStationClosedWithVisibleRedSegment(station, currentTotalMonths) {
         for (let li = 0; li < linesData.length; li++) {
@@ -2963,7 +2988,7 @@
         else if (anyBuilding) status = 'building';
 
         /* Piros szakaszon, de saját bezárási mező nélkül: ne maradjon zöld (anyOpen). */
-        if (status === 'open' && stationOnClosedLineAtTime(station, currentTotalMonths, false)) {
+        if (status === 'open' && stationOnClosedLinesEverywhere(station, currentTotalMonths)) {
             status = 'closed';
         }
         return { status };
