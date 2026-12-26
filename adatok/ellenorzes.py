@@ -269,11 +269,11 @@ def ellenoriz():
             t, k = 'datum_valtozatok', f"{x['tabla']}|{x['kulcs']}"
             if x['kulcs'] not in kulcsok.get(x['tabla'], ()):
                 r(FIGY, t, k, x['mezo'], x['ertek'], 'nincs ilyen sor a fő táblában (azóta törölték vagy átnevezték)')
-            if x['eredet'] not in ('eredeti', 'ai_kereses'):
+            if x['eredet'] not in ('eredeti', 'ai_kereses', 'irodalom'):
                 r(HIBA, t, k, 'eredet', x['eredet'], 'ismeretlen eredet')
             if set(filter(None, x['forrasok'].split(';'))) - forras_id:
                 r(HIBA, t, k, 'forrasok', x['forrasok'], 'hiányzó forrás-azonosító')
-            if x['eredet'] == 'ai_kereses' and x['mezo'] != 'tipus':
+            if x['eredet'] in ('ai_kereses', 'irodalom') and x['mezo'] != 'tipus':
                 for d in filter(None, re.split(r'\s*\|\s*|\s+-\s*', x['ertek'])):
                     if d != 'nem' and datum(d) is None:
                         r(HIBA, t, k, x['mezo'], x['ertek'], 'nem szabályos dátum')

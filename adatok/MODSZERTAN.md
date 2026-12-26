@@ -288,10 +288,18 @@ Becsült adatot (pl. a nyitási évből visszaszámolt építési kezdet) csak `
 ### 6.4 Az AI által keresett adatok
 
 - **Mit jelent:** a dátumot AI kereste nyilvános webes forrásokból, a forrása meg van adva, de szakember még nem ellenőrizte. A szerkesztőben lila „AI” jel mutatja. A jel akkor tűnik el, ha valaki más dátumot választ vagy ír be, szakasznál akkor is elhalványul, ha ellenőrzöttnek jelölik.
-- **Hol van:** a fő táblákban mindig egyetlen, érvényes érték áll, a térkép ezt rajzolja. Mellette a `datum_valtozatok.csv` tárolja, milyen dátumok közül lehet választani: `tabla`, `kulcs` (szakasznál `vonal|honnan_id|hova_id`), `mezo`, `ertek`, `eredet` (`eredeti` vagy `ai_kereses`), `biztossag`, `indoklas`, `forrasok` (azonosítók a `valtozat_forrasok.csv`-ből). Az üres `ertek` azt jelenti: nem volt ilyen esemény.
+- **Hol van:** a fő táblákban mindig egyetlen, érvényes érték áll, a térkép ezt rajzolja. Mellette a `datum_valtozatok.csv` tárolja, milyen dátumok közül lehet választani: `tabla`, `kulcs` (szakasznál `vonal|honnan_id|hova_id`), `mezo`, `ertek`, `eredet` (`eredeti`, `ai_kereses` vagy `irodalom`), `biztossag`, `indoklas`, `forrasok` (azonosítók a `valtozat_forrasok.csv`-ből). Az üres `ertek` azt jelenti: nem volt ilyen esemény.
 - **Biztosság:** `biztos` = legalább két forrás alátámasztja; `valószínű` = egy forrás; `ellentmondó` = a források nem egyeznek.
 - **Mikor lesz érvényes AI-dátum:** ha `biztos`, vagy ha a mező eredetileg üres volt (az ellentmondó ilyenkor `?`-lel). Ahol volt eredeti dátum, a bizonytalan találat nem írja felül, csak választható. Ezek az „AI más dátumot talált” szűrővel listázhatók.
 - **Választás:** a mező melletti ▾ gombbal az eredeti, az AI által keresett vagy saját dátum adható meg. A választással a `forras` mező hozzá tartozó része is cserélődik, közös pályán a többi vonalon is.
+
+### 6.5 Irodalmi forrás: Frisnyák Zsuzsa krónikája
+
+- **Mi ez:** Frisnyák Zsuzsa: *A magyarországi közlekedés krónikája 1750–2000* (História Könyvtár, Kronológiák, adattárak 7., MTA Történettudományi Intézet, Budapest, 2001). Kronológia: napra pontos bejegyzések, köztük a vonalszakaszok megnyitása.
+- **Mit vettünk át:** kizárólag tényadatot: a nyitás napját, a két végállomást, a hosszt (km) és az oldalszámot. A mű szövegéből semmit nem másoltunk át; a leírások saját szavaink. A kiolvasott bejegyzések listája: `irodalom/frisnyak_nyitasok.csv`, a jelenlegi adattól eltérők: `irodalom/frisnyak_elteresek.csv`.
+- **Szabály:** csak szakaszok **nyitási** dátuma, és csak ha a mű két végállomása egyértelműen megfeleltethető a vonal állomásainak (a köztük lévő összes szakasz kapja a dátumot). Dátum nélküli vonalat ez a forrás nem tölt ki (a krónika szinte csak a nagyobb, ma is létező vonalakat sorolja).
+- **Jelölés az adatban:** a `szakaszok.forras` mezőben `nyitas: Frisnyák Zsuzsa: …, <oldal> o.` bejegyzés áll; ha a mű eltér az érvényes dátumtól, a `datum_valtozatok.csv`-ben `eredet = irodalom` sorként választható (a szerkesztőben zöld „Irod.” jel). A térképen a szakasz fölé víve a nyitás dátuma mellett a forrás is látszik.
+- **Mikor írja át a mű a dátumot:** csak ha a jelenlegi érték ugyanazon évre szól, a mű pontosabb (pl. `1891.` → `1891.11.09.`), és sem az eddigi adatok, sem az AI-keresés nem mond mást ugyanabban az évben. Minden más eltérés csak választható változat.
 
 ---
 

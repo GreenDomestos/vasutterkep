@@ -210,6 +210,11 @@ function aiErtek(tabla, sor, mezo) {
   const x = valtozatok(tabla, sor, mezo).find(v => azonosDatum(v.ertek, most));
   return x?.eredet === 'ai_kereses' ? x : null;
 }
+// Az érvényes dátum irodalmi forrásból (pl. Frisnyák krónikája) jön-e
+function irodalomErtek(tabla, sor, mezo) {
+  const most = ervenyesErtek(tabla, sor, mezo);
+  return valtozatok(tabla, sor, mezo).find(v => v.eredet === 'irodalom' && azonosDatum(v.ertek, most)) || null;
+}
 // Az eredeti dátum van érvényben, de az AI mást (is) talált: ezt kell eldönteni
 function aiMastTalalt(tabla, sor, mezo) {
   const lista = valtozatok(tabla, sor, mezo), most = ervenyesErtek(tabla, sor, mezo);
@@ -1082,11 +1087,12 @@ function valtozatos(tabla, sor, nev, hol, cim, mezoElem) {
 }
 function valtozatGomb(tabla, sor, nev, cim, utana) {
   if (nev === 'tipus' || !valtozatok(tabla, sor, nev).length) return null;
-  const ai = aiErtek(tabla, sor, nev), dontes = !ai && aiMastTalalt(tabla, sor, nev);
+  const ai = aiErtek(tabla, sor, nev), dontes = !ai && aiMastTalalt(tabla, sor, nev), irod = !ai && irodalomErtek(tabla, sor, nev);
   const kesz = sor.ellenorzes_allapot === 'ellenorzott';
-  const gomb = el('button', { type: 'button', class: 'valtozatgomb' + (ai ? ' ai' : '') + (dontes ? ' dontes' : '') + (kesz ? ' kesz' : ''),
+  const gomb = el('button', { type: 'button', class: 'valtozatgomb' + (ai ? ' ai' : '') + (irod ? ' irod' : '') + (dontes ? ' dontes' : '') + (kesz ? ' kesz' : ''),
     title: (ai ? (kesz ? 'AI által keresett adat, szakember ellenőrizte' : AI_LEIRAS) + ' (' + (ai.biztossag || 'nincs besorolva') + ').'
-      : dontes ? 'Az eredeti dátum van érvényben, de az AI webes keresése mást talált.' : 'Több dátum közül választhatsz.') + ' Kattints a választáshoz.' }, ai ? 'AI ▾' : '▾');
+      : irod ? 'Az érvényes dátum irodalmi forrásból való (' + (irod.indoklas || 'lásd a választóablakot') + ').'
+      : dontes ? 'Az eredeti dátum van érvényben, de az AI webes keresése mást talált.' : 'Több dátum közül választhatsz.') + ' Kattints a választáshoz.' }, ai ? 'AI ▾' : irod ? 'Irod. ▾' : '▾');
   gomb.onclick = e => { e.preventDefault(); valtozatAblak(gomb, tabla, sor, nev, cim, utana); };
   return gomb;
 }
@@ -1111,10 +1117,10 @@ function valtozatAblak(horgony, tabla, sor, nev, cim, utana) {
     el('button', { type: 'button', class: 'valtozatertek', disabled: x.ertek === most, onclick: () => valaszt(x.ertek) },
       el('b', {}, x.ertek || (IDOSZAK_CELLAK.has(nev) ? 'nem volt bezárva (üres)' : 'nincs (üres)')), el('span', {}, x.ertek === most ? 'ez az érvényes' : azonosDatum(x.ertek, most) ? 'érvényes „?”-lel; legyen biztos' : 'ezt választom')),
     el('div', { class: 'valtozatinfo' },
-      el('span', { class: 'eredetjel' + (x.eredet === 'ai_kereses' ? ' ai' : '') }, x.eredet === 'ai_kereses' ? 'AI által keresett' : 'Eredeti adat'),
+      el('span', { class: 'eredetjel' + (x.eredet === 'ai_kereses' ? ' ai' : x.eredet === 'irodalom' ? ' irod' : '') }, x.eredet === 'ai_kereses' ? 'AI által keresett' : x.eredet === 'irodalom' ? 'Irodalmi forrás' : 'Eredeti adat'),
       x.biztossag ? el('span', { title: BIZTOSSAG_LEIRAS[x.biztossag] || '' }, x.biztossag + (BIZTOSSAG_LEIRAS[x.biztossag] ? ': ' + BIZTOSSAG_LEIRAS[x.biztossag] : '')) : null),
     x.indoklas ? el('p', {}, x.indoklas) : null,
-    x.forrasok.length ? el('p', { class: 'valtozatforras' }, ...x.forrasok.flatMap((f, i) => [i ? ', ' : 'Forrás: ', el('a', { href: f.link, target: '_blank', rel: 'noopener' }, f.nev + ' ↗')])) : null);
+    x.forrasok.length ? el('p', { class: 'valtozatforras' }, ...x.forrasok.flatMap((f, i) => [i ? ', ' : 'Forrás: ', f.link ? el('a', { href: f.link, target: '_blank', rel: 'noopener' }, f.nev + ' ↗') : el('span', {}, f.nev)])) : null);
   const sajat = el('input', { placeholder: IDOSZAK_CELLAK.has(nev) ? 'pl. 1979.05.27. -' : 'ÉÉÉÉ.HH.NN.', value: lista.some(x => azonosDatum(x.ertek, most)) ? '' : most });
   const hiba = el('div', { class: 'hibauzenet' });
   const sajatKesz = () => {

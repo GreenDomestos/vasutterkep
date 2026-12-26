@@ -3207,8 +3207,28 @@
                 { sticky: true, className: 'station-tooltip' }
             );
         } else {
-            layer.baseLine.unbindTooltip();
+            const forras = segmentNyitasForras(meta);
+            if (segStatus === 'open' && forras) {
+                const d = meta.szakasz.nyitas || line.summary.oObj;
+                layer.baseLine.bindTooltip(
+                    `Megnyitás (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>${typeof d === 'string' ? d : formatDate(d)}<br>Forrás: ${forras}`,
+                    { sticky: true, className: 'station-tooltip' }
+                );
+            } else {
+                layer.baseLine.unbindTooltip();
+            }
         }
+    }
+
+    // A nyitási dátum irodalmi forrása (szakaszok.forras: „nyitas: … | villamositas: …”), pl. a Frisnyák-krónika
+    function segmentNyitasForras(meta) {
+        const f = meta && meta.szakasz && meta.szakasz.forras;
+        if (!f) return '';
+        return String(f).split(' | ')
+            .filter(x => /^nyitas:\s*Frisny/.test(x))
+            .map(x => x.replace(/^nyitas:\s*/, '').replace(/https?:\/\/\S+/g, '').trim())
+            .map(x => x.replace(/[<>&]/g, ''))
+            .join('; ');
     }
 
     function updateMapVisuals(currentTotalMonths) {
