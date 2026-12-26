@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagy-Magyarország vasútépítése – demó</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0e1620;color:#e8eef5;font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+  #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+  #map.drag{cursor:grabbing}
+  #top{position:absolute;left:0;right:0;top:0;padding:10px 14px;background:linear-gradient(#0e1620ee,#0e162000);pointer-events:none;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+  #year{font-size:44px;font-weight:700;letter-spacing:-1px;min-width:3.4ch}
+  #month{font-size:16px;opacity:.7;min-width:8ch}
+  #stats{font-size:14px;opacity:.9}
+  #stats b{font-weight:600}
+  #bar{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 14px;background:linear-gradient(#0e162000,#0e1620f2 35%);}
+  .row{display:flex;gap:12px;align-items:center}
+  #play{width:44px;height:44px;border-radius:50%;border:0;background:#2ed573;color:#06210f;font-size:18px;cursor:pointer;flex:none}
+  #slider{flex:1;min-width:0;height:34px;accent-color:#2ed573}
+  select{background:#1b2a3a;color:#e8eef5;border:1px solid #33475c;border-radius:8px;padding:6px}
+  #legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:6px;font-size:13px;align-items:center}
+  #legend label{display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+  .sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  #note{position:absolute;right:12px;top:12px;max-width:260px;font-size:12px;opacity:.75;text-align:right;pointer-events:none}
+  #tip{position:absolute;pointer-events:none;background:#000c;padding:4px 8px;border-radius:6px;font-size:13px;display:none;white-space:nowrap}
+  @media(max-width:640px){#year{font-size:34px}#note{display:none}}
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="top"><div id="year">1840</div><div id="month"></div><div id="stats"></div></div>
+<div id="note">Demó. A vonalak egyenes szakaszokkal vannak összekötve, nem a valódi nyomvonalon. A határon túli vonalak nyitási dátuma még hiányos.</div>
+<div id="tip"></div>
+<div id="bar">
+  <div class="row">
+    <button id="play" title="Lejátszás">▶</button>
+    <input type="range" id="slider">
+    <select id="speed" title="Sebesség"><option value="3">lassú</option><option value="6" selected>közepes</option><option value="14">gyors</option></select>
+  </div>
+  <div id="legend">
+    <span><span class="sw" style="background:#4dd0ff"></span> ellenőrzött dátum</span>
+    <span><span class="sw" style="background:#ffb300"></span> becsült dátum (vonal nyitásából)</span>
+    <label><input type="checkbox" id="cUnd" checked><span class="sw" style="background:#c77dff"></span> dátum nélküli <span>(<span id="nUnd"></span>)</span></label>
+    <label><input type="checkbox" id="cOld"><span class="sw" style="background:#ff5c5c;opacity:.6"></span> megszűnt vonalak</label>
+    <label><input type="checkbox" id="cSt" checked><span class="dot" style="background:#fff"></span> állomások</label>
+  </div>
+</div>
+<script src="demo_adatok.js"></script>
+<script>
+const D = window.DEMO_ADATOK, P = D.p, S = D.s;
+const MIN = 1840*12, MAX = 2026*12+11;
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const slider = $('slider'); slider.min = MIN; slider.max = MAX; slider.value = MIN;
+const MONTHS = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+
+// vetítés: egyszerű, a szélesség koszinuszával korrigálva
+let lat0=0,la=0,n=0; P.forEach(p=>{lat0+=p[0];n++}); lat0/=n;
+const kx = Math.cos(lat0*Math.PI/180);
+const X = P.map(p=>p[1]*kx), Y = P.map(p=>-p[0]);
+const bx=[Math.min(...X),Math.max(...X)], by=[Math.min(...Y),Math.max(...Y)];
+
+// hossz (km) a két pont egyenes távolságából
+function km(a,b){const r=Math.PI/180,dl=(P[b][0]-P[a][0])*r,dn=(P[b][1]-P[a][1])*r*Math.cos((P[a][0]+P[b][0])/2*r);return 6371*Math.sqrt(dl*dl+dn*dn)}
+const LEN = S.map(s=>km(s[0],s[1]));
+
+let W=0,H=0,dpr=1,scale=1,ox=0,oy=0;
+function resize(first){
+  dpr=window.devicePixelRatio||1; W=innerWidth; H=innerHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  if(first) fit();
+  draw();
+}
+function fit(){
+  const w=bx[1]-bx[0], h=by[1]-by[0];
+  const topPad=70, botPad=120;
+  scale=Math.min((W-30)/w,(H-topPad-botPad)/h);
+  ox=(W-w*scale)/2-bx[0]*scale; oy=topPad+((H-topPad-botPad)-h*scale)/2-by[0]*scale;
+}
+
+function draw(){
+  const t=+slider.value;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const showU=$('cUnd').checked, showOld=$('cOld').checked, showSt=$('cSt').checked;
+  const lw=Math.max(1,Math.min(3.2,scale/110));
+  ctx.lineCap='round';
+  // csoportok színenként, hogy kevés állapotváltás legyen
+  const groups={old:[],u:[],b:[],a:[]};
+  let kmOpen=0,cnt=0;
+  for(let i=0;i<S.length;i++){
+    const s=S[i];
+    if(s[2]===null){ if(showU) groups.u.push(i); continue; }
+    if(s[2]>t) continue;
+    if(s[3]!==null && s[3]<=t){ if(showOld) groups.old.push(i); continue; }
+    cnt++; kmOpen+=LEN[i];
+    (s[4]===0?groups.a:groups.b).push(i);
+  }
+  function stroke(list,color,width,alpha){
+    if(!list.length) return;
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=width; ctx.globalAlpha=alpha;
+    for(const i of list){const s=S[i];ctx.moveTo(X[s[0]]*scale+ox,Y[s[0]]*scale+oy);ctx.lineTo(X[s[1]]*scale+ox,Y[s[1]]*scale+oy)}
+    ctx.stroke(); ctx.globalAlpha=1;
+  }
+  stroke(groups.old,'#ff5c5c',lw*.8,.45);
+  stroke(groups.u,'#c77dff',lw*.8,.55);
+  stroke(groups.b,'#ffb300',lw,.95);
+  stroke(groups.a,'#4dd0ff',lw,.95);
+  // az utolsó 5 évben nyílt szakaszok kiemelve
+  const fresh=[...groups.a,...groups.b].filter(i=>S[i][2]>t-60);
+  stroke(fresh,'#ffffff',lw*1.3,.9);
+  if(showSt){
+    const r=Math.max(1.2,Math.min(4,scale/260));
+    ctx.fillStyle='#fff'; ctx.beginPath();
+    const ud=[]; 
+    for(let i=0;i<P.length;i++){
+      const o=P[i][3];
+      if(o===null){ ud.push(i); continue; }
+      if(o>t) continue;
+      const x=X[i]*scale+ox,y=Y[i]*scale+oy;
+      ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832);
+    }
+    ctx.fill();
+    if(showU){
+      ctx.fillStyle='#c77dff'; ctx.globalAlpha=.7; ctx.beginPath();
+      for(const i of ud){const x=X[i]*scale+ox,y=Y[i]*scale+oy;ctx.moveTo(x+r*.8,y);ctx.arc(x,y,r*.8,0,6.2832)}
+      ctx.fill(); ctx.globalAlpha=1;
+    }
+  }
+  $('year').textContent=Math.floor(t/12);
+  $('month').textContent=MONTHS[t%12];
+  $('stats').innerHTML='<b>'+cnt.toLocaleString('hu')+'</b> nyitott szakasz · kb. <b>'+Math.round(kmOpen).toLocaleString('hu')+'</b> km pálya';
+}
+const nUnd=S.filter(s=>s[2]===null).length; $('nUnd').textContent=nUnd.toLocaleString("hu")+" szakasz";
+
+let raf=0; function sched(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+slider.addEventListener('input',sched);
+['cUnd','cOld','cSt'].forEach(i=>$(i).addEventListener('change',sched));
+
+// lejátszás: sebesség = hónap / másodperc / 12 … itt: év / másodperc
+let playing=false,last=0,acc=0;
+function tick(ts){
+  if(!playing) return;
+  const dt=(ts-last)/1000; last=ts;
+  acc+=dt*(+$('speed').value)*12;
+  const step=Math.floor(acc);
+  if(step>0){acc-=step; let v=+slider.value+step; if(v>=MAX){v=MAX;stop()} slider.value=v; draw()}
+  requestAnimationFrame(tick);
+}
+function stop(){playing=false;$('play').textContent='▶'}
+$('play').onclick=()=>{
+  if(playing){stop();return}
+  if(+slider.value>=MAX) slider.value=MIN;
+  playing=true;$('play').textContent='⏸';last=performance.now();acc=0;requestAnimationFrame(tick);
+};
+
+// mozgatás és nagyítás
+const ptrs=new Map(); let pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);cv.classList.add('drag');pinch=0});
+cv.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);cv.classList.remove('drag')});
+cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId)});
+function zoomAt(f,cx,cy){ox=cx-(cx-ox)*f;oy=cy-(cy-oy)*f;scale*=f}
+cv.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId)){hover(e);return}
+  const o=ptrs.get(e.pointerId); const nx=e.clientX,ny=e.clientY;
+  if(ptrs.size===1){ox+=nx-o[0];oy+=ny-o[1]}
+  ptrs.set(e.pointerId,[nx,ny]);
+  if(ptrs.size===2){
+    const [a,b]=[...ptrs.values()]; const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if(pinch) zoomAt(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2); pinch=d;
+  }
+  sched();
+});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY);sched()},{passive:false});
+cv.addEventListener('dblclick',e=>{zoomAt(1.8,e.clientX,e.clientY);sched()});
+
+// állomásnév egérrel
+function hover(e){
+  const tip=$('tip'); let best=-1,bd=100; const t=+slider.value;
+  for(let i=0;i<P.length;i++){
+    const o=P[i][3]; if(o!==null&&o>t) continue;
+    const dx=X[i]*scale+ox-e.clientX,dy=Y[i]*scale+oy-e.clientY,d=dx*dx+dy*dy;
+    if(d<bd){bd=d;best=i}
+  }
+  if(best<0||bd>100){tip.style.display='none';return}
+  const p=P[best],o=p[3];
+  tip.textContent=p[2]+' – '+(o===null?'nyitása ismeretlen':'nyitás: '+Math.floor(o/12)+'. '+MONTHS[o%12]);
+  tip.style.left=Math.min(e.clientX+12,innerWidth-250)+'px';tip.style.top=(e.clientY+12)+'px';tip.style.display='block';
+}
+addEventListener('resize',()=>resize(false));
+resize(true);
+// kezdő állapot: 1900 – hogy lássunk valamit; a lejátszás 1840-től indul
+slider.value=MIN;draw();
+</script>
+</body>
+</html>
