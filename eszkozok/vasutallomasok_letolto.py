@@ -16,7 +16,7 @@ Kapcsolók: --kimenet MAPPA (adatbázis helye), --cache MAPPA (nyers oldalak),
 --szunet MP (két kérés közti várakozás, alap: 2 mp), --limit N.
 Csak a Python alapkönyvtárát használja.
 """
-import argparse, csv, html, os, re, sqlite3, sys, time, urllib.request, urllib.error
+import argparse, csv, html, http.client, os, re, sqlite3, sys, time, urllib.request, urllib.error
 
 ALAP = "https://vasutallomasok.hu/"
 UA = "VTT-vasuttorteneti-terkep research tool (low volume, cached; contact via project owner)"
@@ -43,7 +43,13 @@ class Letolto:
                 open(fn, "w", encoding="utf-8").write(szoveg)
                 self.hibak = 0
                 return szoveg
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 410, 500):   # tartósan hibás oldal: nem érdemes ismételni
+                    print(f"  kihagyva ({kulcs}): HTTP {e.code}", file=sys.stderr)
+                    return None
+                print(f"  hiba ({kulcs}): {e}; újrapróbálom", file=sys.stderr)
+                time.sleep(10 * (kiserlet + 1))
+            except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
                 print(f"  hiba ({kulcs}): {e}; újrapróbálom", file=sys.stderr)
                 time.sleep(10 * (kiserlet + 1))
         self.hibak += 1
