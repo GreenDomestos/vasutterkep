@@ -231,6 +231,7 @@ body.terkep-nyitva.vonalmod.lista-lat main{grid-template-columns:170px 340px min
 .valtozatgomb{flex:none;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted);padding:0 3px;font-size:.68rem;line-height:1;cursor:pointer}
 .valtozatgomb:hover{border-color:#6b4fc9;color:#6b4fc9}
 .valtozatgomb.ai{background:#ece7fb;border-color:#b9a9ec;color:#4b2fae;font-weight:700}
+.valtozatgomb.irod{background:#e3f1e6;border-color:#8cc59a;color:#1f6a35;font-weight:700}
 .valtozatgomb.dontes{background:#fff3d6;border-color:#e0b64a;color:#7a5c00;font-weight:700}
 .valtozatgomb.ai.kesz{background:#fff;color:var(--muted);border-color:var(--line);font-weight:400}
 .valtozatablak{width:min(400px,calc(100vw - 16px));max-height:min(560px,calc(100vh - 16px));overflow:auto;font-size:.82rem}
@@ -244,6 +245,7 @@ body.terkep-nyitva.vonalmod.lista-lat main{grid-template-columns:170px 340px min
 .valtozatinfo{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.75rem}
 .eredetjel{border-radius:10px;padding:1px 7px;background:#eceae3;color:#444}
 .eredetjel.ai{background:#ece7fb;color:#4b2fae;font-weight:600}
+.eredetjel.irod{background:#e3f1e6;color:#1f6a35;font-weight:600}
 .valtozatforras a{color:var(--acc)}
 .sajatsor{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
 .sajatsor input{padding:4px 6px;font-size:.85rem;min-width:0}

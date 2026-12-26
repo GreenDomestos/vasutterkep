@@ -1,0 +1,97 @@
+﻿id,nyitas,honnan,hova,hossz_km,oldal,pdf_oldal,vonalak,szakaszok_szama,allapot,megjegyzes
+1,1846.07.15.,Pest,Vác,33,31,60,70; 71,36,ellenorizendo,ütköző szakaszok: 19
+2,1847.09.01.,Pest,Szolnok,99,32,61,100,25,tiszta,
+3,1850.10.15.,Vác,Párkánynána,44,36,65,70,12,tiszta,
+4,1853.09.03.,Cegléd,Félegyháza,58,39,68,140,12,tiszta,
+5,1854.03.04.,Félegyháza,Szeged,60,39,68,140,17,tiszta,
+6,1855.12.24.,Győr,Bruck,78,41,70,1,12,tiszta,
+7,1856.08.10.,Győr,Újszőny,37,41,70,1,6,tiszta,
+8,1857.05.02.,Mohács,Üszög,56,42,71,65,14,tiszta,
+9,1857.11.25.,Szolnok,Debrecen,121,43,72,100,23,tiszta,
+10,1858.04.24.,Püspökladány,Nagyvárad,68,43,72,101,11,tiszta,
+11,1860.07.01.,Újszőny,Székesfehérvár,79,45,74,5,17,tiszta,
+12,1867.05.09.,Hatvan,Salgótarján,56.7,53,81,81,17,tiszta,
+13,1868.09.01.,Barcs,Murakeresztúr,70,56,84,60,15,tiszta,
+14,1870.03.16.,Vámosgyörk,Gyöngyös,13,59,87,85,4,tiszta,
+15,1870.06.16.,Csaba,Hódmezővásárhely,64,60,88,135,17,tiszta,
+16,1870.11.16.,Hódmezővásárhely,Szeged,24,61,89,135,9,tiszta,
+17,1871.06.13.,Miskolc,Bánréve,45,62,90,92,15,tiszta,
+18,1871.10.24.,Szerencs,Sátoraljaújhely,45,63,91,80,8,reszben,ütköző szakaszok: 1
+19,1872.08.09.,Székesfehérvár,Veszprém,45,65,93,20,11,tiszta,
+20,1872.09.01.,Szombathely,Gyanafalva,65,65,93,21,15,reszben,ütköző szakaszok: 1
+21,1872.11.01.,Bánréve,Ózd,11,66,94,92,5,tiszta,
+22,1872.11.03.,Füzesabony,Eger,16,66,94,87a,6,tiszta,
+23,1872.11.20.,Nyíregyháza,Kisvárda,43,66,94,100b,10,tiszta,
+24,1873.02.04.,Hatvan,Szolnok,67,66,94,82,13,ellenorizendo,ütköző szakaszok: 13
+25,1873.03.10.,Hatvan,Szolnok (hossza: 68 km),68,67,95,82,0,ellenorizendo,
+26,1873.07.20.,Dombóvár,Bátaszék,65,67,95,50,14,tiszta,
+27,1876.01.03.,Győr,Sopron,86,71,99,8,23,ellenorizendo,ütköző szakaszok: 23
+28,1879.10.28.,Győr,Sopron–,36,75,103,8,0,ellenorizendo,hossz-eltérés (84 km számolt / 36 km a műben)
+29,1879.10.28.,Sopron,Lajtaújfalu,36,75,103,8,5,tiszta,
+30,1880.05.01.,Mezőtúr,Szarvas,20,77,105,125,3,tiszta,
+31,1882.03.12.,Rákos,Újszász,74,79,107,120,22,tiszta,
+32,1882.11.05.,Szőreg,Kiszombor,19,80,108,121,5,tiszta,
+33,1882.12.05.,Budapest,Szabadka,167,80,108,150,27,tiszta,
+34,1882.12.05.,Kiskőrös,Kalocsa,30,80,108,153,7,tiszta,
+35,1883.01.05.,Kiszombor,Makó,5,81,109,121,2,tiszta,
+36,1883.05.20.,Makó,Mezőhegyes,37,81,109,121,10,tiszta,
+37,1883.05.20.,Mezőhegyes,Kétegyháza,40,81,109,121,5,tiszta,
+38,1883.08.01.,Kőszeg,Szombathely,17,81,109,18,9,tiszta,
+39,1883.12.02.,Rétszilas,Szekszárd,55,82,110,46,12,tiszta,
+40,1884.07.15.,Kelenföld,Újszőny,92,83,111,1,21,tiszta,
+41,1884.10.05.,Debrecen,Hajdúnánás,42,84,112,109,12,tiszta,
+42,1885.05.17.,Pusztatenyő,Kunszentmárton,35,85,113,130,11,tiszta,
+43,1885.06.21.,Újszász,Jászapáti,32,85,113,86,7,ellenorizendo,ütköző szakaszok: 6
+44,1886.12.12.,Hajdúnánás,Büdszentmihály,14,88,116,109,3,tiszta,
+45,1887.07.31.,Mátramindszent,Mátranovák,5,90,118,83,3,tiszta,
+46,1887.08.07.,Budapest,Soroksár,10,90,118,150,6,ellenorizendo,hossz-eltérés (19 km számolt / 10 km a műben); ütköző szakaszok: 6
+47,1887.08.20.,Nyíregyháza,Mátészalka,57,90,118,113,10,tiszta,
+48,1887.09.24.,Kunszentmárton,Szentes,22,91,119,130,7,tiszta,
+49,1891.05.16.,Sümeg,Tapolca,19,105,132,26,6,tiszta,
+50,1891.07.29.,Szeghalom,Füzesgyarmat,9,107,134,128,3,ellenorizendo,hossz-eltérés (12 km számolt / 9 km a műben)
+51,1891.08.05.,Debrecen,Füzesabony,98,107,134,108,23,reszben,ütköző szakaszok: 1
+52,1891.11.09.,Pozsony,Porpác,123,107,134,16,33,tiszta,
+53,1891.11.09.,Esztergom,Almásfüzitő,42,107,134,4,18,tiszta,
+54,1893.10.22.,Szentes,Hódmezővásárhely,34,111,138,130,10,reszben,ütköző szakaszok: 1
+55,1893.10.24.,Balatonszentgyörgy,Somogyszob,58,111,138,37,12,reszben,ütköző szakaszok: 1
+56,1893.11.23.,Szarvas,Mezőhegyes,,111,138,125,24,tiszta,
+57,1894.08.23.,Kaposvár,Mocsolád,26,113,140,35,7,reszben,ütköző szakaszok: 1
+58,1895.10.27.,Kecskemét,Fülöpszállás,38,115,142,152,12,tiszta,
+59,1896.05.17.,Karcag,Tiszafüred,44,117,144,103,11,tiszta,
+60,1896.08.01.,Pápa,Csorna,35,118,145,14,9,tiszta,
+61,1896.08.11.,Győr,Bakonyszentlászló,35,118,145,11,13,ellenorizendo,ütköző szakaszok: 2
+62,1896.08.23.,Sajóecseg,Torna,57,118,145,94,18,ellenorizendo,ütköző szakaszok: 18
+63,1896.09.13.,Aszód,Balassagyarmat,56,118,145,78,14,tiszta,
+64,1896.10.03.,Kecskemét,Tiszaug,30,118,145,146,15,ellenorizendo,ütköző szakaszok: 3
+65,1896.11.03.,Budapest–Angyalföld,Óbuda,4,118,145,2,3,ellenorizendo,hossz-eltérés (5 km számolt / 4 km a műben); ütköző szakaszok: 3
+66,1896.12.01.,Balassagyarmat,Losonc,55,119,146,78,14,tiszta,
+67,1896.12.16.,Bakonyszentlászló,Veszprém,38,119,146,11,7,tiszta,
+68,1897.06.16.,Büdszentmihály,Tiszalök,8,120,147,109,3,tiszta,
+69,1897.06.22.,Székesfehérvár,Sárbogárd,29,120,147,45,8,ellenorizendo,hossz-eltérés (37 km számolt / 29 km a műben); ütköző szakaszok: 1
+70,1897.08.23.,Szekszárd,Bátaszék,19,120,147,46,4,tiszta,
+71,1897.12.09.,Szolnok,Kiskunfélegyháza,64,121,148,145,20,reszben,ütköző szakaszok: 1
+72,1898.08.25.,Szatmárnémeti,Fehérgyarmat,39,123,150,113,10,tiszta,
+73,1898.12.09.,Püspökladány,Füzesgyarmat,37,124,151,128,11,tiszta,
+74,1899.07.24.,Mezőkovácsháza,Csaba,66,125,152,121,9,ellenorizendo,ütköző szakaszok: 9
+75,1902.09.12.,Pápa,Bánhida,91,129,156,13,22,tiszta,
+76,1902.10.22.,Kunszentmiklós,Dunapataj,49,129,156,151,10,tiszta,
+77,1903.06.17.,Keszthely,Tapolca,26,130,157,30b,12,reszben,ütköző szakaszok: 1
+78,1904.12.12.,Nyíregyháza,Vásárosnamény,61,132,159,116,14,tiszta,
+79,1906.01.04.,Orosháza,Szentes,41,133,160,147,19,tiszta,
+80,1906.07.29.,Debrecen,Hajdúsámson,22,133,160,110,4,ellenorizendo,ütköző szakaszok: 2
+81,1906.09.02.,Szentes,Csongrád,13,133,160,147,4,ellenorizendo,ütköző szakaszok: 4
+82,1906.10.23.,Mocsolád,Siófok,73,133,160,35,15,tiszta,
+83,1908.08.05.,Szatmárnémeti,Mátészalka,50,135,162,113; 114,17,ellenorizendo,ütköző szakaszok: 3
+84,1908.09.12.,Eger,Putnok,70,135,162,87,21,tiszta,
+85,1909.04.24.,Budafok,Nagytétény,5,136,163,30,2,ellenorizendo,hossz-eltérés (7 km számolt / 5 km a műben); ütköző szakaszok: 2
+86,1909.07.11.,Vác,Drégelypalánk,65,136,163,75,15,tiszta,
+87,1909.07.11.,Diósjenő,Romhány,65,136,163,76,5,ellenorizendo,hossz-eltérés (16 km számolt / 65 km a műben)
+88,1909.08.26.,Baja,Bátaszék,20,136,163,154,6,tiszta,
+89,1909.09.30.,Szerencs,Hidasnémeti,49,136,163,98,16,tiszta,
+90,1911.01.28.,Derecske,Nagyvárad,45,138,165,106,13,reszben,ütköző szakaszok: 1
+91,1911.06.30.,Pécs,Bátaszék,67,139,166,64,14,tiszta,
+92,1911.07.19.,Hajdúsámson,Nyírbátor,39,139,166,110,11,tiszta,
+93,1911.08.19.,Nagykálló,Nyíradony,21,139,166,112,6,ellenorizendo,ütköző szakaszok: 6
+94,1912.10.19.,Kiskunhalas,Kiskunmajsa,21,141,168,155,5,tiszta,
+95,1912.11.01.,Barcika,Ormospuszta,10,141,168,95,3,tiszta,
+96,1951.11.04.,Galgamácsa,Vácrátót,,212,238,77,3,tiszta,
