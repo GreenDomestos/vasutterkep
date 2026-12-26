@@ -42,7 +42,10 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--letoltes', required=True)
     ap.add_argument('--vonaldatumok'); ap.add_argument('--csak-magyar', action='store_true'); ap.add_argument('--szaraz', action='store_true'); ap.add_argument('--csak-datumos', action='store_true', help='csak azok a vonalak, amelyeknek van nyitási dátuma')
     ap.add_argument('--datum-nelkuliek', help='ide írja a kihagyott, dátum nélküli vonalak listáját (CSV)')
+    ap.add_argument('--strach', help='JSON: vonal -> [{azs, datum, forras}] (Strach-szakaszok); az ilyen vonalak csak a könyvben datált szakaszaikkal kerülnek be')
     a = ap.parse_args(); D = a.letoltes
+    import json
+    strach = json.load(open(a.strach, encoding='utf-8')) if a.strach else {}
     S = {r['az']: r for r in olvas(os.path.join(D, 'allomasok.csv'))}
     mezok = collections.defaultdict(dict)
     for m in olvas(os.path.join(D, 'mezok.csv')): mezok[m['az']].setdefault(m['cimke'], m['ertek'])
@@ -79,17 +82,24 @@ def main():
     for ln, nev in vonalak.items():
         if ln in van_vonal or ln not in va: continue
         azs = [az for s, az, km in sorted(va[ln]) if az in S and (az in coord or az in becs or az in van_all)]   # koordináta nélküli állomás kimarad
+        szt = strach.get(ln)
+        pardat = {}   # (x, y) -> (dátum, forrás) a könyvből
+        if szt:
+            for sp in szt:
+                for x, y in zip(sp['azs'], sp['azs'][1:]): pardat[(x, y)] = (sp['datum'], sp['forras'])
+            azs = [az for az in azs if any(az in sp['azs'] for sp in szt)]
         if not azs: continue
         if a.csak_magyar:
             kulf = sum(1 for az in azs if S[az]['orszag']); 
             if kulf > 0.4 * len(azs): continue
         kis = sum(1 for az in azs if 'kisvasút' in S[az]['tipus']) > 0.5 * len(azs)
         j = vd.get(ln); wiki = (j or {}).get('wikipedia_cikk', '')
-        if a.csak_datumos and not j:
+        if a.csak_datumos and not j and not szt:
             kihagyott.append([ln, nev, len(azs)]); continue
         nyit = datum(j['legkorabbi_nyitas_jelolt'], True) if j else ''
+        nyit_vonal = nyit or (datum(min(sp['datum'] for sp in szt).replace('-', '.')) if szt else '')
         ujak['vonalak'].append({'vonal_szam': ln, 'vonal_nev': nev, 'nyomtav': 'egyéb' if kis else '', 'wikipedia_vonal_szam': '',
-                                'wikipedia_vonal_nev': wiki, 'epites_kezdete': '', 'nyitas': nyit})
+                                'wikipedia_vonal_nev': wiki, 'epites_kezdete': '', 'nyitas': nyit_vonal})
         for k, az in enumerate(azs, 1):
             ujak['vonal_allomasok'].append({'vonal_szam': ln, 'sorrend': k, 'allomas_id': az, 'allomas_nev': S[az]['nev'],
                 'allomas_nyitas_ezen_a_vonalon': '', 'bezaras_intervallum': '', 'nyomvonal': '', 'vonal_zar': ''})
@@ -113,11 +123,15 @@ def main():
             x, y = azs[k], azs[k + 1]
             if x == y: continue
             nyi, megj = '', []
-            if nyit:
+            kony = pardat.get((x, y))
+            if szt and not kony: continue   # a könyv által nem datált szakasz nem kerül be
+            if kony:
+                nyi = kony[0]; megj.append('nyitás: ' + kony[1])
+            elif nyit:
                 nyi = nyit; megj.append('nyitás kikövetkeztetve a vonal nyitásából (hu.wikipedia: %s); szakaszonként eltérhet' % wiki)
             ujak['szakaszok'].append({'vonal_szam': ln, 'sorrend': k + 1, 'honnan_id': x, 'hova_id': y, 'honnan': S[x]['nev'], 'hova': S[y]['nev'],
                 'epites_kezdete': '', 'nyitas': nyi, 'villamositas': '', 'bezarasok': '', 'elbontas': '', 'kulon_adat': '',
-                'megjegyzes': '; '.join(megj), 'forras': FORRAS + ('; hu.wikipedia.org' if nyit else ''), 'ellenorzes_allapot': 'ellenorzendo' if nyit else 'nyers', 'ellenorizte': '', 'modositva': '2026.12.26.'})
+                'megjegyzes': '; '.join(megj), 'forras': (FORRAS + '; ' + kony[1]) if kony else FORRAS + ('; hu.wikipedia.org' if nyit else ''), 'ellenorzes_allapot': 'ellenorzendo' if (nyit or kony) else 'nyers', 'ellenorizte': '', 'modositva': '2026.12.26.'})
     if a.datum_nelkuliek:
         with open(a.datum_nelkuliek, 'w', newline='', encoding='utf-8-sig') as f:
             w = csv.writer(f); w.writerow(['vonal', 'nev', 'allomasok_szama']); w.writerows(kihagyott)

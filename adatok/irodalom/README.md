@@ -18,3 +18,10 @@ Az érvényes adatokban a forrás a `szakaszok.forras` mezőben és a `datum_val
 Módszer: a PDF szövegét oszloponként kiolvasva a „Megnyílik / forgalomba helyezik …” bejegyzések „A–B közötti” vonalszakaszait
 az állomásnevek (és régi nevek) alapján a vonalak állomássorához rendeltük; a két végállomás közti összes szakasz kapta a dátumot.
 Ellenőrzés: ahol a mű megadja a hosszt, az állomások koordinátáiból számolt hosszhoz hasonlítottuk.
+
+## Strach: Geschichte der Eisenbahnen der Österreichisch-Ungarischen Monarchie, III. kötet (1898)
+
+- `strach_probakor.csv` – a próbakörben gépi felismeréssel kiolvasott nyitási bejegyzések (34 db).
+- `strach_bizonytalan.csv` – azok, amelyeknél a vonalszám-hozzárendelés vagy a dátum nem egyértelmű (24 db): ezek NEM kerültek be az adatokba, kézi ellenőrzést várnak.
+- Bekerült: 11 bejegyzés, ahol mindkét végállomás egyértelműen azonosítható a vonalon és a dátum napra pontos (`eszkozok/strach_felismeres.py`, majd `bovites_import.py --strach`).
+- Forrásprioritás: könyv > Wikipédia. Ahol könyv-adat van, az számít; a Wikipédia csak ott marad, ahol könyv nincs.
