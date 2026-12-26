@@ -67,7 +67,7 @@ def szoveg(s):
 def tipus_orszag(s):
     """'megszűnt megállóhely SK (Szlovákia/Felvidék)' -> ('megszűnt megállóhely','SK')"""
     s = re.sub(r"\(.*?\)", "", s).strip()
-    m = re.match(r"^(.*?)(?:\s+([A-Z]{2}))?$", s)
+    m = re.match(r"^(.*?)(?:\s+([A-Z]{1,3}))?$", s)
     return (m.group(1).strip(), m.group(2) or "") if m else (s, "")
 
 # ---------- vonallista ----------
@@ -99,13 +99,20 @@ def allomas_elemez(h, az):
     m = re.search(r"<font size='5'[^>]*><b>(.*?)</b></font>(.*?)(?=<table width='113'|<td align='right')", h, flags=re.S)
     d["nev"] = szoveg(m.group(1)) if m else d["cim"]
     fej = m.group(2) if m else ""
-    zar = re.search(r"\((.*?)\)<a href='#korabbinev'", fej, flags=re.S)
-    d["alt_nevek_fejlec"] = szoveg(zar.group(1)) if zar else ""
-    # típus és ország: a zárójeles név után, az első vonallink előtt
-    tip = re.search(r"</font><br><br>(.*?)(?:<a href='index\.php\?o=vonkep|$)", fej, flags=re.S)
-    tipus_nyers = szoveg(re.sub(r"<img[^>]*>|<a [^>]*>.*?</a>", "", tip.group(1), flags=re.S)) if tip else ""
-    d["tipus"], d["orszag"] = tipus_orszag(tipus_nyers.split("\n")[0]) if tipus_nyers else ("", "")
-    d["vonalak"] = " | ".join(f"{n} {szoveg(x)}" for n, x in
+    # a fejléc: [más nevek <br><br>] típus [ikonok] <br> vonallinkek
+    elo = fej.split("index.php?o=vonkep")[0]
+    elo = re.sub(r"<a [^>]*>.*?</a>|<img[^>]*>|<a [^>]*$", "", elo, flags=re.S)
+    if "<br><br>" in elo:
+        nev_html, tip_html = elo.rsplit("<br><br>", 1)
+    else:
+        nev_html, tip_html = "", elo
+    alt = szoveg(nev_html).strip()
+    d["alt_nevek_fejlec"] = re.sub(r"^\(|\)$", "", alt.rstrip("*").strip()).strip()
+    sorok_t = [x for x in szoveg(tip_html).split("\n") if x.strip() and not x.strip().startswith("<")]
+    d["tipus"], d["orszag"] = tipus_orszag(sorok_t[0]) if sorok_t else ("", "")
+    if re.fullmatch(r"[A-Z]{1,3}", d["tipus"]):      # csak országkód áll a típus helyén
+        d["tipus"], d["orszag"] = "", d["tipus"]
+    d["vonalak"] = " | ".join(szoveg(x) for n, x in
                               re.findall(r"index\.php\?o=vonkep&num=(\w+)'><font size='2'>(.*?)</font>", fej, flags=re.S))
     # koordináta
     c = re.search(r"N(\d+\.\d+)°\s*E(\d+\.\d+)°", h)
