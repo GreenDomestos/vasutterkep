@@ -204,9 +204,17 @@ def main():
         if not oldal: continue
         allomas_ment(db, allomas_elemez(oldal, az))
         if k % 25 == 0:
-            db.commit(); print(f"  {k}/{len(kell)} állomás kész")
+            db.commit(); print(f"  {k}/{len(kell)} állomás kész ({time.strftime('%H:%M')})", flush=True)
+        if k % 500 == 0:
+            exportal(db, a.kimenet)   # közbenső mentés, ha megszakadna
     db.commit()
     exportal(db, a.kimenet)
+    import zipfile
+    zn = os.path.join(a.kimenet, "KESZ_vasutallomasok_adatok.zip")
+    with zipfile.ZipFile(zn, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in os.listdir(a.kimenet):
+            if f.endswith((".csv", ".sqlite")): z.write(os.path.join(a.kimenet, f), f)
+    print("KÉSZ! Ezt a fájlt küldd el:", os.path.abspath(zn))
 
 if __name__ == "__main__":
     main()
