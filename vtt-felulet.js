@@ -192,7 +192,7 @@
 
     /* ========== Évszakok: lágyan úszó színek a vonalak alatt, a hó a hegyek és észak felől terjed ========== */
     const SULY = [[0, 0, 0, 1], [.1, 0, 0, .9], [.65, 0, 0, .35], [1, 0, 0, 0], [.75, .25, 0, 0], [.2, .8, 0, 0], [0, 1, 0, 0], [0, .9, .1, 0], [0, .4, .6, 0], [0, 0, 1, 0], [0, 0, .8, .2], [0, 0, .3, .7]];
-    const EVSZAK_SZIN = [[45, 68, 36], [14, 44, 27], [66, 44, 26], [27, 33, 38]], EVSZAK_NEV = ['tavasz', 'nyár', 'ősz', 'tél'];
+    const EVSZAK_SZIN = [[62, 112, 40], [8, 74, 36], [128, 68, 22], [58, 76, 98]], EVSZAK_NEV = ['tavasz', 'nyár', 'ősz', 'tél'];
     const TER = { o0: 12, o1: 27, a0: 43.8, a1: 50.6, w: 360, h: 260 }, HO_LEPES = 12;
     const evVaszon = document.createElement('canvas');
     evVaszon.width = TER.w * 2; evVaszon.height = TER.h * 2;
@@ -204,7 +204,8 @@
         if (l instanceof L.TileLayer && /Reference/.test(l._url)) { map.removeLayer(l); l.options.pane = 'feliratok'; l.addTo(map); }
     });
     const evReteg = L.svgOverlay(evVaszon, [[TER.a0, TER.o0], [TER.a1, TER.o1]], { pane: 'evszak' }).addTo(map);
-    const evAtlatszosag = () => { const z = map.getZoom(); evReteg.setOpacity(z >= 13.5 ? 0 : Math.max(0.35, Math.min(0.86, 0.86 - (z - 9) * 0.12))); evVaszon.style.display = z >= 13.5 ? 'none' : ''; };
+    const evAtlatszosag = () => { const z = map.getZoom(); evReteg.setOpacity(z >= 13.5 ? 0 : Math.max(0.12, Math.min(0.25, 0.25 - (z - 9) * 0.035)));   // csak színezi a háttértérképet, nem takarja
+        evVaszon.style.display = z >= 13.5 ? 'none' : ''; };
     map.on('zoomend', evAtlatszosag); evAtlatszosag();
     let hoKepek = null, hegyArnyek = null, sulyok = null, evRaf = 0, evUtolso = 0;
     function mintak() {
@@ -248,7 +249,7 @@
         const szin = [0, 1, 2].map(i => Math.round(EVSZAK_SZIN.reduce((a, b, k) => a + b[i] * sulyok[k], 0) / s));
         const er = Math.min(1, s), rak = (kep, a) => { if (a > .003) { x.globalAlpha = a * er; x.drawImage(kep, 0, 0, w, h); } };
         x.globalAlpha = er; x.fillStyle = `rgb(${szin})`; x.fillRect(0, 0, w, h);
-        rak(hegyArnyek, .75 - .45 * sulyok[3] / s);
+        rak(hegyArnyek, .4 - .25 * sulyok[3] / s);
         const l = Math.max(0, Math.min(HO_LEPES, sulyok[3] * HO_LEPES)), i = Math.floor(l);
         rak(hoKepek[i], 1 - (l - i)); if (i < HO_LEPES) rak(hoKepek[i + 1], l - i);
         /* a széle elhalványul, hogy ne legyen éles határa */

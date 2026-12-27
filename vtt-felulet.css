@@ -15,6 +15,8 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 #f-mp { grid-area: map; position: relative; overflow: hidden; min-width: 0; }
 #f-mp #map { position: absolute; inset: 0; width: 100%; height: 100%; background: #0b0d0f; z-index: 0; font-family: Montserrat, sans-serif; }
 #f-mp h1 { position: absolute; left: 18px; top: 14px; margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; text-shadow: 0 0 6px #0b0d0f, 0 0 12px #0b0d0f; pointer-events: none; }
+/* a sötét háttértérkép kontrasztosabb, hogy az évszakok színe alatt is jól látsszon */
+#f-mp .leaflet-tile-pane { filter: brightness(1.35) contrast(1.35); }
 #f-mp .leaflet-control-zoom { display: none; }
 #f-mp .leaflet-control-attribution { background: #0b0d0f99; color: #98a1a8; font-size: 10px; }
 #f-leg { position: absolute; left: 16px; bottom: 16px; width: 236px; background: #14191c; border-radius: 12px; padding: 10px 14px 4px; }
