@@ -53,7 +53,7 @@
         <main id="f-mp">
             <h1>Magyar Vasúttörténeti Térkép</h1>
             <section id="f-leg" aria-label="Jelmagyarázat"><b>Mit látsz most?</b><div id="f-sorok"></div>
-                <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok">Szűrők és minden jel</button></section>
+                <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></section>
             <p id="f-zh">Görgess a közelítéshez, és megjelennek az állomások</p>
             <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-zr" hidden>Egész ország</button></div>
             <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>

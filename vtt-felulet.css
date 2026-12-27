@@ -28,7 +28,8 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 #f-leg label:has(:focus-visible) { outline: 3px solid #8fb0ff; }
 #f-leg label:has(input:not(:checked)) { opacity: .55; text-decoration: line-through; }
 #f-sw { width: 30px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #5f8f52, #1f6b41, #8a5a34, #d5dde2); }
-#f-tobb { width: 100%; min-height: 40px; background: none; border: 0; border-top: 1px solid #2a3035; padding: 0; text-align: left; font-size: 13px !important; color: #c3cacf !important; }
+#f-tobb { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; background: none; border: 0; border-top: 1px solid #2a3035; padding: 0; text-align: left; font-size: 13px !important; color: #c3cacf !important; }
+#f-tobb svg { width: 20px; height: 20px; flex: none; margin: 0 5px; }
 #f-tobb:hover { text-decoration: underline; }
 #f-zm { position: absolute; right: 16px; bottom: 24px; display: flex; flex-direction: row-reverse; gap: 6px; }
 #f-zm button { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: #1d2226; padding: 0 14px; }
