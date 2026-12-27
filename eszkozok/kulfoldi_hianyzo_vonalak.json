@@ -1,0 +1,2250 @@
+[
+{
+"szam": "500",
+"nev": "Murakeresztúr-Csáktornya-Polstrau",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Murakeresztúr"
+],
+"utolso": [
+"Polstrau",
+"Szerdahely"
+],
+"allomasok": 11
+},
+{
+"szam": "510",
+"nev": "Zágráb-Zapresic-Dobova",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Zágráb m.á.v.",
+"központi pályaudvar",
+"Zagreb m.á.v."
+],
+"utolso": [
+"Dobova"
+],
+"allomasok": 11
+},
+{
+"szam": "511",
+"nev": "Savski Marof-Kumrovec-Imeno",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Savski Marof",
+"Savski-Marof"
+],
+"utolso": [
+"Imeno"
+],
+"allomasok": 15
+},
+{
+"szam": "512",
+"nev": "Zágráb-Zapresic-Zabok-Varasd-Csáktornya",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Zágráb m.á.v.",
+"központi pályaudvar",
+"Zagreb m.á.v."
+],
+"utolso": [
+"Csáktornya",
+"Čakovec"
+],
+"allomasok": 32
+},
+{
+"szam": "513",
+"nev": "Zabok-Krapina-Rogatec",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Zabok",
+"Zabok-Krapina-Teplitz",
+"Zabok-Krapina-Teplic",
+"Zabok-Krapinske Toplice"
+],
+"utolso": [
+"Rogaška Slatina"
+],
+"allomasok": 15
+},
+{
+"szam": "514",
+"nev": "Zabok - Gornja-Stubica",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Zabok",
+"Zabok-Krapina-Teplitz",
+"Zabok-Krapina-Teplic",
+"Zabok-Krapinske Toplice"
+],
+"utolso": [
+"Gornja Stubica"
+],
+"allomasok": 6
+},
+{
+"szam": "516",
+"nev": "Kapronca-Varasd",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Kapronca",
+"Koprivnica"
+],
+"utolso": [
+"Varasd",
+"Varaždin",
+"Varazsd"
+],
+"allomasok": 10
+},
+{
+"szam": "519",
+"nev": "Zágráb-Samobor",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Zagreb Samoborski Kolodvor"
+],
+"utolso": [
+"Bregana tvornica"
+],
+"allomasok": 19
+},
+{
+"szam": "521",
+"nev": "Körös-Belovár-Kloštar",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Körös",
+"Križevci"
+],
+"utolso": [
+"Kloštar"
+],
+"allomasok": 21
+},
+{
+"szam": "530",
+"nev": "Kapronca-Klostar-Verőce-Suhopolje-Slatina-Nasic-Eszék-Dálja",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Kapronca",
+"Koprivnica"
+],
+"utolso": [
+"Dálya",
+"Dalj"
+],
+"allomasok": 54
+},
+{
+"szam": "531",
+"nev": "Eszék - Belisce - Dolnji-Miholjac - Moslavina-Crnac - Noskovci",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Eszék",
+"Osijek"
+],
+"utolso": [
+"Noskovci",
+"Noskovce"
+],
+"allomasok": 23
+},
+{
+"szam": "532",
+"nev": "Bizovac-Belisce",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Bizovac"
+],
+"utolso": [
+"Belišće"
+],
+"allomasok": 4
+},
+{
+"szam": "533",
+"nev": "Donji Miholjac - Donji Miholjac-drávapart",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Donji Miholjac",
+"Alsómiholjác",
+"Miholjac"
+],
+"utolso": [
+"Donji Miholjac-drávapart"
+],
+"allomasok": 2
+},
+{
+"szam": "534",
+"nev": "Belovár - Pavlovac-Drazica - Garesnica - Banova-Jaruga",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Belovár",
+"Bjelovar"
+],
+"utolso": [
+"Banova Jaruga",
+"Banovajaruga"
+],
+"allomasok": 16
+},
+{
+"szam": "535",
+"nev": "Pavlovac-Zdrazica - Grubisnopolje - Maslenjaca",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Pavlovac-Dražica"
+],
+"utolso": [
+"Maslenjača",
+"Bastaji"
+],
+"allomasok": 7
+},
+{
+"szam": "536",
+"nev": "Moslavina-Crnac - Cacinci - Vocin - Rupnica",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Moslavina-Crnac",
+"Moslavina"
+],
+"utolso": [
+"Vočin"
+],
+"allomasok": 15
+},
+{
+"szam": "537",
+"nev": "Belišće-Prandauovci",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Beliscei Drávapart"
+],
+"utolso": [
+"Prandauovci"
+],
+"allomasok": 5
+},
+{
+"szam": "538",
+"nev": "Mislavac(Vörösmajor) - Orahovica",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Vörösmajor",
+"Mislavac"
+],
+"utolso": [
+"Slavonska Orahovica",
+"Orahovica"
+],
+"allomasok": 2
+},
+{
+"szam": "539",
+"nev": "Humljani-Drenovac",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Humljani"
+],
+"utolso": [
+"Slatinski Drenovac",
+"Drenovac"
+],
+"allomasok": 3
+},
+{
+"szam": "540",
+"nev": "Novska - Újkapela-Batrina - Brod - Strizivolja-Vrpolje - Vinkovci",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Novska"
+],
+"utolso": [
+"Vinkovci",
+"Vinkovce"
+],
+"allomasok": 30
+},
+{
+"szam": "541",
+"nev": "Barcs - Verőce - Suhopolje - Daruvár - Pakrác - Banova-Jaruga",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Barcs"
+],
+"utolso": [
+"Banova Jaruga",
+"Banovajaruga"
+],
+"allomasok": 28
+},
+{
+"szam": "542",
+"nev": "Nasice - Pleternica - Újkapela-Batrina",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Našice",
+"Našic"
+],
+"utolso": [
+"Újkapela-Batrina",
+"Új-Kapela-Batrina",
+"Nova Kapela-Batrina"
+],
+"allomasok": 17
+},
+{
+"szam": "543",
+"nev": "Pleternica-Pozsega-Velika",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Pleternica"
+],
+"utolso": [
+"Velika"
+],
+"allomasok": 7
+},
+{
+"szam": "544",
+"nev": "Eszék - Strizivojna-Vrpolje",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Eszék",
+"Osijek"
+],
+"utolso": [
+"Strizivojna-Vrpolje",
+"Striživojna-Vrpolje"
+],
+"allomasok": 12
+},
+{
+"szam": "545",
+"nev": "Strizivojna-Vrpolje - Samac",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Strizivojna-Vrpolje",
+"Striživojna-Vrpolje"
+],
+"utolso": [
+"Bosanski Šamac"
+],
+"allomasok": 5
+},
+{
+"szam": "546",
+"nev": "Eszék-Vinkovci",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Eszék",
+"Osijek"
+],
+"utolso": [
+"Vinkovci",
+"Vinkovce"
+],
+"allomasok": 9
+},
+{
+"szam": "547",
+"nev": "Dugo Selo - Banova Jaruga - Novska",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Dugo Selo"
+],
+"utolso": [
+"Novska"
+],
+"allomasok": 19
+},
+{
+"szam": "548",
+"nev": "Vinkovci-Gunja-Brcko",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Vinkovci",
+"Vinkovce"
+],
+"utolso": [
+"Brčko",
+"Brčka"
+],
+"allomasok": 11
+},
+{
+"szam": "549",
+"nev": "Vinkovci-Zupanja",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Vinkovci",
+"Vinkovce"
+],
+"utolso": [
+"Županjei szávapart",
+"Županja Sava",
+"Županja-Savska Obala",
+"Županje-Szávapart"
+],
+"allomasok": 9
+},
+{
+"szam": "550",
+"nev": "Zágráb-Sziszek-Caprag-Sunja-Novska",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Zágráb m.á.v.",
+"központi pályaudvar",
+"Zagreb m.á.v."
+],
+"utolso": [
+"Novska"
+],
+"allomasok": 24
+},
+{
+"szam": "551",
+"nev": "Károlyváros-Verginmost-Caprag-Sziszek",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Károlyváros",
+"Karlovac"
+],
+"utolso": [
+"Sisak Caprag",
+"Caprag",
+"Sisak predgrađe"
+],
+"allomasok": 26
+},
+{
+"szam": "552",
+"nev": "Sunja-Volinja-Doberlin",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Sunja"
+],
+"utolso": [
+"Dobrljin",
+"Doberlin"
+],
+"allomasok": 7
+},
+{
+"szam": "561",
+"nev": "Károlyváros-Bubnjarci-Metlika",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Károlyváros",
+"Karlovac"
+],
+"utolso": [
+"Metlika"
+],
+"allomasok": 12
+},
+{
+"szam": "614",
+"nev": "Jókút-Holics-Szakolca",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Jókút",
+"Kúty",
+"Kutti"
+],
+"utolso": [
+"Szakolca",
+"Skalica na Slovensku"
+],
+"allomasok": 7
+},
+{
+"szam": "615",
+"nev": "Holics-Hodonín(CZ)",
+"orszag": "CZ",
+"nyelv": "cs",
+"elso": [
+"Holics",
+"Holič nad Moravou"
+],
+"utolso": [
+"Hodonín",
+"Göding"
+],
+"allomasok": 3
+},
+{
+"szam": "618",
+"nev": "Dévénytó - Stomfa-Mászt",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Dévénytó",
+"Devínske Jazero"
+],
+"utolso": [
+"Stomfa-Mászt",
+"Stupava"
+],
+"allomasok": 3
+},
+{
+"szam": "620",
+"nev": "Pozsony-Nagyszombat-Lipótvár - Hőlak-Trencsénteplic - Zsolna",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Pozsony",
+"Bratislava hl. stanica"
+],
+"utolso": [
+"Zsolna",
+"Žilina"
+],
+"allomasok": 50
+},
+{
+"szam": "621",
+"nev": "Vágújhely-Verbóc",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Vágújhely",
+"Nové Mesto nad Váhom"
+],
+"utolso": [
+"Vrbovce",
+"Verbóc"
+],
+"allomasok": 12
+},
+{
+"szam": "622",
+"nev": "Hőlak-Trencsénteplic - Trencsén-Teplicfürdő",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Hőlak-Trencsénteplic",
+"Trenčianska Teplá",
+"Tepla-Trencsén-Teplic"
+],
+"utolso": [
+"Trencsénteplic-fürdő",
+"Trenčianske Teplice"
+],
+"allomasok": 7
+},
+{
+"szam": "635",
+"nev": "Komárom-Révkomárom-Érsekújvár",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Komárom",
+"Komárom déli pu.",
+"Komárom-Ujszőny"
+],
+"utolso": [
+"Érsekújvár",
+"Nové Zámky"
+],
+"allomasok": 7
+},
+{
+"szam": "640",
+"nev": "Érsekújvár-Nagysurány-Nyitra - Privigye-Bajmóc - Németpróna",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Érsekújvár",
+"Nové Zámky"
+],
+"utolso": [
+"Németpróna",
+"Nitrianske Pravno",
+"Nemecké Pravno",
+"Deutsch-Proben"
+],
+"allomasok": 40
+},
+{
+"szam": "643",
+"nev": "Nagytapolcsány-Nagybossány-Trencsén",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Nagytapolcsány",
+"Topoľčany"
+],
+"utolso": [
+"Trencsén",
+"Trenčín"
+],
+"allomasok": 17
+},
+{
+"szam": "645",
+"nev": "Privigye-Bajmóc - Nyitrabánya - Felsőstubnya",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Privigye-Bajmócfürdő",
+"Prievidza",
+"Prievidza-Bojnice"
+],
+"utolso": [
+"Felsőstubnya",
+"Horná Štubňa"
+],
+"allomasok": 8
+},
+{
+"szam": "650",
+"nev": "Érsekújvár-Nagysurány-Zsitvafödémes-Léva-Garamkovácsi-Garamberzence",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Érsekújvár",
+"Nové Zámky"
+],
+"utolso": [
+"Garamberzence",
+"Felsőbesenyő",
+"Hronská Breznica",
+"Garam-Berzencze"
+],
+"allomasok": 36
+},
+{
+"szam": "651",
+"nev": "Érsekújvár-Nagysurány-Zsitvafödémes-Nagymánya-Verebély-Aranyosmarót-Kistapolcsány",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Érsekújvár",
+"Nové Zámky"
+],
+"utolso": [
+"Kistapolcsány",
+"Topoľčianky"
+],
+"allomasok": 19
+},
+{
+"szam": "652",
+"nev": "Párkánynána-Csata-Léva",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Párkánynána",
+"Štúrovo",
+"Parkan",
+"Esztergom-Nána",
+"Párkány-Nána"
+],
+"utolso": [
+"Léva",
+"Levice"
+],
+"allomasok": 13
+},
+{
+"szam": "654",
+"nev": "Garamberzence-Selmecbánya",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Garamberzence",
+"Felsőbesenyő",
+"Hronská Breznica",
+"Garam-Berzencze"
+],
+"utolso": [
+"Banská Štiavnica",
+"Selmecbánya"
+],
+"allomasok": 6
+},
+{
+"szam": "662",
+"nev": "Losonc-Ipolyberzence-Poltár-Rimakokova",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Losonc",
+"Lučenec"
+],
+"utolso": [
+"Utekáč",
+"Újantalvölgy"
+],
+"allomasok": 13
+},
+{
+"szam": "665",
+"nev": "Bánréve-Sajólénártfalva-Feled-Fülek",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Bánréve"
+],
+"utolso": [
+"Fülek",
+"Fiľakovo"
+],
+"allomasok": 14
+},
+{
+"szam": "668",
+"nev": "Szepsi-Mecenzéf",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Szepsi",
+"Moldava nad Bodvou"
+],
+"utolso": [
+"Mecenzéf",
+"Medzev",
+"Metzenzéf"
+],
+"allomasok": 6
+},
+{
+"szam": "670",
+"nev": "Besztercebánya-Felsőstubnya",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Besztercebánya",
+"Banská Bystrica"
+],
+"utolso": [
+"Stubnyafürdő",
+"Turčianske Teplice"
+],
+"allomasok": 12
+},
+{
+"szam": "671",
+"nev": "Fülek-Losonc-Zólyom-Garamberzence-Felsőstubnya-Ruttka",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Fülek",
+"Fiľakovo"
+],
+"utolso": [
+"Ruttka",
+"Vrútky"
+],
+"allomasok": 45
+},
+{
+"szam": "672",
+"nev": "Zólyom-Besztercebánya-Breznóbánya-Tiszolc",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Zólyom régi",
+"Zólyom teher pu."
+],
+"utolso": [
+"Tiszolc",
+"Tisovec"
+],
+"allomasok": 36
+},
+{
+"szam": "678",
+"nev": "Gölnicbánya-Szomolnokhuta",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Szepesremete",
+"Mníšek nad Hnilcom"
+],
+"utolso": [
+"Szomolnokhuta",
+"Smolnícka Huta"
+],
+"allomasok": 3
+},
+{
+"szam": "679",
+"nev": "Zólyombrézó-Kisgaram",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Zólyombrézó",
+"Podbrezová"
+],
+"utolso": [
+"Kisgaram",
+"Hronec"
+],
+"allomasok": 4
+},
+{
+"szam": "683",
+"nev": "Poprádfelka-Tátrafüred-Csorbató",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Poprád-Felka",
+"Poprad-Tatry"
+],
+"utolso": [
+"Csorbató",
+"Štrbské pleso"
+],
+"allomasok": 19
+},
+{
+"szam": "684",
+"nev": "Tátrafüred-Tátralomnic",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Tátrafüredek",
+"Starý Smokovec"
+],
+"utolso": [
+"Tátralomnic",
+"Tatranská Lomnica"
+],
+"allomasok": 8
+},
+{
+"szam": "686",
+"nev": "Igló-Lőcse",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Igló",
+"Spišská Nová Ves"
+],
+"utolso": [
+"Lőcse",
+"Levoča"
+],
+"allomasok": 4
+},
+{
+"szam": "687",
+"nev": "Szepesolaszi-Szepesváralja",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Szepesolaszi",
+"Spišské Vlachy"
+],
+"utolso": [
+"Szepesváralja",
+"Spišské Podhradie",
+"Szepesolaszi-Szepesváralja"
+],
+"allomasok": 6
+},
+{
+"szam": "690",
+"nev": "Sátoraljaújhely-Perbenyik-Csap-Bátyu-Munkács-Kisszolyva",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Sátoraljaújhely"
+],
+"utolso": [
+""
+],
+"allomasok": 27
+},
+{
+"szam": "691",
+"nev": "Sátoraljaújhely-Legenyemihályi-Tőketerebes-Homonna-Mezőlaborc",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Sátoraljaújhely"
+],
+"utolso": [
+"Lupków"
+],
+"allomasok": 41
+},
+{
+"szam": "692",
+"nev": "Tőketerebes-Varranó",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Tőketerebes",
+"Trebišov"
+],
+"utolso": [
+"Vranov nad Topľou",
+"Varannó"
+],
+"allomasok": 12
+},
+{
+"szam": "694",
+"nev": "Eperjes-Bártfa",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Eperjes",
+"Prešov"
+],
+"utolso": [
+"Bártfa",
+"Bardejov"
+],
+"allomasok": 17
+},
+{
+"szam": "702",
+"nev": "Máramarossziget-Aknasugatag",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Máramarossziget-Magtár",
+"Sighet",
+"Sighetul Marmaţiei"
+],
+"utolso": [
+"Aknasugatag",
+"Şugatag"
+],
+"allomasok": 10
+},
+{
+"szam": "703",
+"nev": "Máramarossziget-Rónaszék",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Máramarossziget-Magtár",
+"Sighet",
+"Sighetul Marmaţiei"
+],
+"utolso": [
+"Rónaszék",
+"Coștiul"
+],
+"allomasok": 11
+},
+{
+"szam": "712",
+"nev": "Borosjenő-Csermő",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Borosjenő",
+"Ineu"
+],
+"utolso": [
+"Csermő",
+"Cermei"
+],
+"allomasok": 4
+},
+{
+"szam": "713",
+"nev": "Borossebes-Menyházafürdő",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Borossebes",
+"Sebiș",
+"Borossebes-Buttyin"
+],
+"utolso": [
+"Menyházafürdő",
+"Menyháza fürdő"
+],
+"allomasok": 7
+},
+{
+"szam": "715",
+"nev": "Arad-Ópécska-Nagylak",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Arad"
+],
+"utolso": [
+"Nădlac",
+"Nagylak"
+],
+"allomasok": 11
+},
+{
+"szam": "718",
+"nev": "Temesvár-Lovrin-Nagyszentmiklós-Apátfalva",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Temesvár-Józsefváros",
+"Timișoara Nord",
+"Timișoara",
+"Timișoara Domnița Elena"
+],
+"utolso": [
+"Apátfalva",
+"Csanád"
+],
+"allomasok": 18
+},
+{
+"szam": "722",
+"nev": "Piski-Őrváralja-Petrozsény-Lupény",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Piski",
+"Simeria"
+],
+"utolso": [
+"Lupeni",
+"Lupény új"
+],
+"allomasok": 40
+},
+{
+"szam": "724",
+"nev": "Brassó-Fogaras-Felek-Nagyszeben",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Nagyszeben",
+"Sibiu"
+],
+"utolso": [
+"Brassó régi",
+"Brașov",
+"Orașul Stalin"
+],
+"allomasok": 45
+},
+{
+"szam": "726",
+"nev": "Alkenyér-Kudsír",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Alkenyér",
+"Șibot"
+],
+"utolso": [
+"Cugir Uzină",
+"Kudzsir üzem"
+],
+"allomasok": 5
+},
+{
+"szam": "731",
+"nev": "Aranyosgyéres-Torda",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Aranyosgyéres",
+"Câmpia Turzii",
+"Câmpia Turdei"
+],
+"utolso": [
+"Turda",
+"Torda"
+],
+"allomasok": 3
+},
+{
+"szam": "732",
+"nev": "Torda–Abrudbánya",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Torda régi"
+],
+"utolso": [
+"Abrudbánya",
+"Abrud"
+],
+"allomasok": 31
+},
+{
+"szam": "734",
+"nev": "Küküllőszög-Parajd",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Küküllőszög",
+"Balázsfalva"
+],
+"utolso": [
+"Parajd",
+"Korond-fürdő"
+],
+"allomasok": 32
+},
+{
+"szam": "735",
+"nev": "Héjjasfalva-Székelyudvarhely",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Segesvár",
+"Sighișoara"
+],
+"utolso": [
+"Székelyudvarhely",
+"Odorhei"
+],
+"allomasok": 17
+},
+{
+"szam": "738",
+"nev": "Bánffyhunyad-Kiskalota",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Bánffyhunyad",
+"Huedin"
+],
+"utolso": [
+"Kiskalota",
+"Călățele"
+],
+"allomasok": 5
+},
+{
+"szam": "739",
+"nev": "Kötegyán-Illye-Pusztahollód",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Kötegyán"
+],
+"utolso": [
+"Pusztahollód",
+"Holod",
+"Hollód"
+],
+"allomasok": 15
+},
+{
+"szam": "741",
+"nev": "Bethlen-Szálva-Naszód-Kisilva-Nagyilva",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Bethlen",
+"Beclean pe Somes"
+],
+"utolso": [
+"Floreni"
+],
+"allomasok": 24
+},
+{
+"szam": "742",
+"nev": "Nagyvárad-Érmihályfalva-Nagykároly-Szatmárnémeti-Királyháza-Huszt-Máramarossziget-Visóvölgy-Körösmező",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Nagyvárad",
+"Oradea",
+"Oradea Mare"
+],
+"utolso": [
+"Halmi",
+"Halmeu"
+],
+"allomasok": 27
+},
+{
+"szam": "743",
+"nev": "Szászhermány-Bodzaforduló",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szászhermány",
+"Hărman"
+],
+"utolso": [
+"Întorsura Buzăului",
+"Bodzaforduló"
+],
+"allomasok": 7
+},
+{
+"szam": "746",
+"nev": "Székelykocsárd-Marosludas-Mezőméhes-Sajómagyaros",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Marosludas",
+"Luduș"
+],
+"utolso": [
+"Kentelke",
+"Măgheruș Sieu",
+"Sajómagyarós"
+],
+"allomasok": 29
+},
+{
+"szam": "754",
+"nev": "Vajdahunyad-Retyisova",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Vajdahunyad felső",
+"Hunedoara gara de sus",
+"Vajdahunyad"
+],
+"utolso": [
+"Retyisora",
+"Gyalár"
+],
+"allomasok": 5
+},
+{
+"szam": "766",
+"nev": "Szeretfalva-Beszterce-Borgóprund-Borgóbeszterce",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szeretfalva",
+"Sărățel"
+],
+"utolso": [
+"Borgóbeszterce",
+"Bistrița Bârgăului hcv."
+],
+"allomasok": 15
+},
+{
+"szam": "769",
+"nev": "Borgóprund-Marosborgó-Kisdorna-Floreni",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Felsőborgó",
+"Susenii Bârgăului",
+"Borgo Suseni"
+],
+"utolso": [
+"Floreni"
+],
+"allomasok": 20
+},
+{
+"szam": "770",
+"nev": "Szatmárnémeti-Nagybánya-Felsőbánya",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szatmárnémeti",
+"Satu Mare",
+"Szatmár"
+],
+"utolso": [
+"Felsőbánya",
+"Baia Sprie"
+],
+"allomasok": 20
+},
+{
+"szam": "773",
+"nev": "Székelyhíd-Szilágysomlyó-Sarmaság",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Székelyhíd",
+"Săcuieni Bihor"
+],
+"utolso": [
+"Sarmaság",
+"Sărmășag"
+],
+"allomasok": 22
+},
+{
+"szam": "774",
+"nev": "Nagybánya-Alsófernezely",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Nagybánya régi",
+"Baia Mare"
+],
+"utolso": [
+"Alsófernezely",
+"Felsőfernezely",
+"Firiza",
+"Firiza de Jos"
+],
+"allomasok": 6
+},
+{
+"szam": "775",
+"nev": "Gilvács-Erdőd-Nagysomkút",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Gilvács",
+"General Gh. Avramescu",
+"Ghilvaci"
+],
+"utolso": [
+"Nagysomkút",
+"Șomcuta Mare"
+],
+"allomasok": 20
+},
+{
+"szam": "776",
+"nev": "Szatmárnémeti-Szatmárlippa-Erdőd",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szatmárnémeti",
+"Satu Mare",
+"Szatmár"
+],
+"utolso": [
+"Erdőd GV",
+"Ardud",
+"Károlyierdőd"
+],
+"allomasok": 28
+},
+{
+"szam": "777",
+"nev": "Szatmárnémeti-Bikszád",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szatmárnémeti",
+"Satu Mare",
+"Szatmár"
+],
+"utolso": [
+"Bikszád",
+"Bixad"
+],
+"allomasok": 18
+},
+{
+"szam": "781",
+"nev": "Széphely-Bóka",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Széphely",
+"Jebel",
+"Zsebely"
+],
+"utolso": [
+"Bóka",
+"Boka"
+],
+"allomasok": 10
+},
+{
+"szam": "783",
+"nev": "Zsidovin-Oravicabánya",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Zsidovin",
+"Berzovia"
+],
+"utolso": [
+"Oravicabánya",
+"Oravița",
+"Oravicza",
+"Oravicabánya"
+],
+"allomasok": 13
+},
+{
+"szam": "786",
+"nev": "Temesvár-Módos",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Temesvár-Józsefváros",
+"Timișoara Nord",
+"Timișoara",
+"Timișoara Domnița Elena"
+],
+"utolso": [
+"Módos",
+"Jaša Tomič",
+"Iasa Tomic"
+],
+"allomasok": 12
+},
+{
+"szam": "788",
+"nev": "Temesvár-Kissoda-Buziásfürdő",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Temesvár-Józsefváros",
+"Timișoara Nord",
+"Timișoara",
+"Timișoara Domnița Elena"
+],
+"utolso": [
+"Buziaș Băi",
+"Buziásfürdő fürdő"
+],
+"allomasok": 12
+},
+{
+"szam": "790",
+"nev": "Szeged-Valkány-Nagykikinda-Zsombolya-Temesvár-Lugos-Karánsebes-Orsova",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szeged",
+"Szeged o. m. á. v."
+],
+"utolso": [
+"Verciorova",
+"Varcsaró"
+],
+"allomasok": 69
+},
+{
+"szam": "791",
+"nev": "Nagykikinda-Nyerő",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Nagykikinda",
+"Kikinda"
+],
+"utolso": [
+"Nyerő",
+"Nerău"
+],
+"allomasok": 3
+},
+{
+"szam": "795",
+"nev": "Karánsebes-Resicabánya",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Karánsebes",
+"Caransebeș"
+],
+"utolso": [
+"Resicabánya gyártelep",
+"Resița Fabrică"
+],
+"allomasok": 12
+},
+{
+"szam": "796",
+"nev": "Lugos-Buziásfürdő-Gátalja-Versec",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Lugos",
+"Lugoj"
+],
+"utolso": [
+"Versec",
+"Vršac"
+],
+"allomasok": 18
+},
+{
+"szam": "798",
+"nev": "Lovrin-Zsombolya",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Lovrin",
+"Lovrin"
+],
+"utolso": [
+"Zsombolya",
+"Jimbolia",
+"Džombolj"
+],
+"allomasok": 5
+},
+{
+"szam": "810",
+"nev": "India-Ruma-Mitrovica-Sid-Ilaca-Vinkovci",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"India",
+"Inđija",
+"Indjija"
+],
+"utolso": [
+"Vinkovci",
+"Vinkovce"
+],
+"allomasok": 26
+},
+{
+"szam": "811",
+"nev": "Vukovár-Ilaca-Šid-Rača",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Vukovar-Borovo Naselje",
+"Borovo"
+],
+"utolso": [
+"Sremska Rača nova"
+],
+"allomasok": 18
+},
+{
+"szam": "812",
+"nev": "Ruma-Klenak",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Ruma"
+],
+"utolso": [
+"Klenáki szávapart",
+"Klenak-Savska Obala"
+],
+"allomasok": 6
+},
+{
+"szam": "814",
+"nev": "Ruma-Vrdnik",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Ruma"
+],
+"utolso": [
+"Vrdnik"
+],
+"allomasok": 3
+},
+{
+"szam": "819",
+"nev": "Pétervárad-Beocin",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Pétervárad",
+"Petrovaradin"
+],
+"utolso": [
+"Beočin"
+],
+"allomasok": 5
+},
+{
+"szam": "820",
+"nev": "Szabadka-Zombor-Szond-Gombos-Dálja-Borovo-Vinkovci",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Szabadka",
+"Subotica",
+"Суботица"
+],
+"utolso": [
+"Vinkovci",
+"Vinkovce"
+],
+"allomasok": 26
+},
+{
+"szam": "822",
+"nev": "Bácsordas-Újpalánka",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Bácsordas",
+"Karavukovo"
+],
+"utolso": [
+"Újpalánka",
+"Bačka Palanka"
+],
+"allomasok": 8
+},
+{
+"szam": "825",
+"nev": "Zombor-Cservenka-Kula-Újverbász-Óbecse",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Zombor",
+"Sombor",
+"Сомбор"
+],
+"utolso": [
+"Óbecse",
+"Bečej",
+"Stari Bečej"
+],
+"allomasok": 20
+},
+{
+"szam": "831",
+"nev": "Újvidék-Titel-Orlód",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Újvidék régi",
+"Novi Sad"
+],
+"utolso": [
+"Orlód",
+"Orlovat Stajalište"
+],
+"allomasok": 19
+},
+{
+"szam": "838",
+"nev": "Nagyfény-Csantavér",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Nagyfény",
+"Žednik",
+"Csantavér",
+"Zednik",
+"Bácsjózseffalva"
+],
+"utolso": [
+"Csantavér"
+],
+"allomasok": 3
+},
+{
+"szam": "840",
+"nev": "Nagykikinda-Karlova-Nagybecskerek",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Nagykikinda",
+"Kikinda"
+],
+"utolso": [
+"Nagybecskerek bégapart",
+"Zrenjanin",
+"Veliki Bečkerek",
+"Petrovgrad",
+"Nagy-Becskerek Bégapart"
+],
+"allomasok": 11
+},
+{
+"szam": "841",
+"nev": "Nagybecskerek-Orlód-Antalfalva-Pancsova",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Nagybecskerek",
+"Nagy-Becskerek"
+],
+"utolso": [
+"Pancsova régi",
+"Pančevo",
+"Pancsova-Temespart"
+],
+"allomasok": 17
+},
+{
+"szam": "843",
+"nev": "Nagybecskerek-Torontálszécsány-Versec",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Nagybecskerek",
+"Nagy-Becskerek"
+],
+"utolso": [
+"Versec",
+"Vršac"
+],
+"allomasok": 24
+},
+{
+"szam": "844",
+"nev": "Versec-Alibunár-Petre-Pancsova",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Versec",
+"Vršac"
+],
+"utolso": [
+"Pančevo glavna",
+"Pancsova főpályaudvar"
+],
+"allomasok": 11
+},
+{
+"szam": "845",
+"nev": "Zsombolya - Módos - Torontál-Szécsány",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Zsombolya",
+"Jimbolia",
+"Džombolj"
+],
+"utolso": [
+"Torontálszécsány",
+"Sečanj",
+"Szécsány"
+],
+"allomasok": 14
+},
+{
+"szam": "846",
+"nev": "Antalfalva-Számos",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Antalfalva",
+"Kovačica"
+],
+"utolso": [
+"Számos",
+"Samoš"
+],
+"allomasok": 3
+},
+{
+"szam": "847",
+"nev": "Torontálszécsány-Számos-Alibunár",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Torontálszécsány",
+"Sečanj",
+"Szécsány"
+],
+"utolso": [
+"Alibunár",
+"Alibunar"
+],
+"allomasok": 11
+},
+{
+"szam": "848",
+"nev": "Petre-Kevevára",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Petre",
+"Vladimirovac",
+"Román-Petre"
+],
+"utolso": [
+"Kubin-Dunapart"
+],
+"allomasok": 6
+},
+{
+"szam": "849",
+"nev": "Nagybecskerek-Zsombolya",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Nagybecskerek bégapart",
+"Zrenjanin",
+"Veliki Bečkerek",
+"Petrovgrad",
+"Nagy-Becskerek Bégapart"
+],
+"utolso": [
+"Zsombolya",
+"Jimbolia",
+"Džombolj"
+],
+"allomasok": 23
+},
+{
+"szam": "854",
+"nev": "Pancsova-Belgrád",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Pančevo Vojlovica",
+"Pancsova"
+],
+"utolso": [
+"Beograd Dunav"
+],
+"allomasok": 9
+},
+{
+"szam": "917",
+"nev": "Kőszeg-Felsőlászló (A)",
+"orszag": "A",
+"nyelv": "de",
+"elso": [
+"Kőszeg"
+],
+"utolso": [
+"Felsőlászló",
+"Oberloisdorf"
+],
+"allomasok": 5
+},
+{
+"szam": "962",
+"nev": "Nagyharsány-Beremend-Pélmonostor-Kiskőszeg",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Nagyharsány"
+],
+"utolso": [
+"Kiskőszeg",
+"Batina Skela"
+],
+"allomasok": 15
+},
+{
+"szam": "1002",
+"nev": "Gradec - Szentiván-Zsabnó",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Gradec"
+],
+"utolso": [
+"Szentiván-Zsabnó",
+"Sveti Ivan Žabno",
+"Szt.-Iván-Žabno",
+"Žabno"
+],
+"allomasok": 5
+},
+{
+"szam": "486a",
+"nev": "Nádasmajor-Ágya",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Nádasmajor"
+],
+"utolso": [
+"Ágya"
+],
+"allomasok": 3
+},
+{
+"szam": "541a",
+"nev": "Maslenjaca - Koncanica-Zdenci",
+"orszag": "HR",
+"nyelv": "hr",
+"elso": [
+"Maslenjača",
+"Bastaji"
+],
+"utolso": [
+"Končanica",
+"Končanica-Zdenci"
+],
+"allomasok": 4
+},
+{
+"szam": "631a",
+"nev": "Úszor-Somorja",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Úszor",
+"Kvetoslavov",
+"Somorja-Úszor",
+"Úzor"
+],
+"utolso": [
+"Somorja",
+"Šamorín"
+],
+"allomasok": 2
+},
+{
+"szam": "633a",
+"nev": "Szered-Nagyszombat",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Szered",
+"Sereď"
+],
+"utolso": [
+"Nagyszombat",
+"Trnava"
+],
+"allomasok": 3
+},
+{
+"szam": "638a",
+"nev": "Vágterbete-Rakovice",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Vágterbete",
+"Trebatice"
+],
+"utolso": [
+"Rakovice",
+"Rákfalu"
+],
+"allomasok": 3
+},
+{
+"szam": "650a",
+"nev": "Nagysurány-Tótmegyer",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Nagysurány",
+"Šurany"
+],
+"utolso": [
+"Tótmegyer",
+"Palárikovo"
+],
+"allomasok": 2
+},
+{
+"szam": "654r",
+"nev": "Garamberzence-Selmecbánya (régi nyomvonal)",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Garamberzence",
+"Felsőbesenyő",
+"Hronská Breznica",
+"Garam-Berzencze"
+],
+"utolso": [
+"Selmecbánya",
+"Schemnitz",
+"Banská Štiavnica",
+"Selmeczbánya"
+],
+"allomasok": 5
+},
+{
+"szam": "662b",
+"nev": "Losonctamási-Kálnó",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Losonctamási",
+"Tomášovce"
+],
+"utolso": [
+"Kálnó",
+"Kalinovo"
+],
+"allomasok": 5
+},
+{
+"szam": "685a",
+"nev": "Tarpatak-Tátralomnic",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Tarpatak",
+"Studený Potok"
+],
+"utolso": [
+"Tátralomnic",
+"Tatranská Lomnica"
+],
+"allomasok": 4
+},
+{
+"szam": "685b",
+"nev": "Szepesbéla Elágazás - Szepesbéla-Barlangliget",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Elágazás",
+"Szepesbéla"
+],
+"utolso": [
+"Szepesbéla-Barlangliget",
+"Spišská Belá hor nádražie"
+],
+"allomasok": 3
+},
+{
+"szam": "689a",
+"nev": "Kalsa-Tőketerebes",
+"orszag": "SK",
+"nyelv": "sk",
+"elso": [
+"Kalsa",
+"Kalša"
+],
+"utolso": [
+"Tőketerebes",
+"Trebišov"
+],
+"allomasok": 4
+},
+{
+"szam": "716a",
+"nev": "Lovrin-Nyerő",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Lovrin",
+"Lovrin"
+],
+"utolso": [
+"Nyerő",
+"Nerău"
+],
+"allomasok": 5
+},
+{
+"szam": "721a",
+"nev": "Hortobágyfalva-Vurpód",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Hortobágyfalva",
+"Cornățel"
+],
+"utolso": [
+"Vurpód",
+"Vurpăr"
+],
+"allomasok": 3
+},
+{
+"szam": "722a",
+"nev": "Livezeni-országhatár",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Livazény",
+"Livezeni",
+"Livavizény",
+"Livăzeni"
+],
+"utolso": [
+"Pietrele Albe Hm."
+],
+"allomasok": 3
+},
+{
+"szam": "724a",
+"nev": "Nagyszeben-Nagydisznód",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Nagyszeben",
+"Sibiu"
+],
+"utolso": [
+"Nagydisznód",
+"Cisnădie"
+],
+"allomasok": 5
+},
+{
+"szam": "729a",
+"nev": "Păulis Lunca-Păulis Lunca Gr. T.",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Păulis Lunca"
+],
+"utolso": [
+"Păulis Lunca Gr. T."
+],
+"allomasok": 2
+},
+{
+"szam": "746a",
+"nev": "Székelykocsárd-Marosújvár",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Székelykocsárd",
+"Războieni",
+"Feldioara Războieni"
+],
+"utolso": [
+"Marosújvár",
+"Uioara"
+],
+"allomasok": 2
+},
+{
+"szam": "771a",
+"nev": "Sülelmed-Szilágycseh",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Sülelmed",
+"Ulmeni Salai"
+],
+"utolso": [
+"Szilágycseh",
+"Cehu Silvaniei"
+],
+"allomasok": 4
+},
+{
+"szam": "773a",
+"nev": "Érábrány-Papfalva",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Érábrány",
+"Abrami"
+],
+"utolso": [
+"Popești",
+"Papfalva"
+],
+"allomasok": 3
+},
+{
+"szam": "776a",
+"nev": "Szatmárlippa-Szatmárhegy",
+"orszag": "RO",
+"nyelv": "ro",
+"elso": [
+"Szatmárlippa",
+"Lipa"
+],
+"utolso": [
+"Szatmárhegyi piac",
+"Viile Satu Mare"
+],
+"allomasok": 4
+},
+{
+"szam": "824a",
+"nev": "Militics-Bácsordas",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Militics",
+"Srpski Miletić"
+],
+"utolso": [
+"Bácsordas",
+"Karavukovo"
+],
+"allomasok": 2
+},
+{
+"szam": "849a",
+"nev": "Németcsernye-Klári",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Németcsernye",
+"Srpska Crnja",
+"Német-Czernya",
+"Crnja",
+"Német-Cserna"
+],
+"utolso": [
+"Klári",
+"Radojevo",
+"Klarija"
+],
+"allomasok": 2
+},
+{
+"szam": "849b",
+"nev": "Nagybecskerek - Nagybecskerek-Gyártelep - Bégafő",
+"orszag": "SRB",
+"nyelv": "sr",
+"elso": [
+"Nagybecskerek bégapart",
+"Zrenjanin",
+"Veliki Bečkerek",
+"Petrovgrad",
+"Nagy-Becskerek Bégapart"
+],
+"utolso": [
+"Bégafő",
+"Klek",
+"Klekk"
+],
+"allomasok": 4
+},
+{
+"szam": "921a",
+"nev": "Felsőőr-Felsőlövő",
+"orszag": "A",
+"nyelv": "de",
+"elso": [
+"Felsőőr",
+"Oberwart",
+"Felső-Eőr"
+],
+"utolso": [
+"Felsőlövő",
+"Oberschützen"
+],
+"allomasok": 6
+}
+]
