@@ -444,10 +444,10 @@
         .blinking-line { animation: villog 1.2s ease-in-out infinite; }
         @keyframes villog { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
         /* Kisvasúti állomások: fele akkora jel, mint a normáloké */
-        .station-small .custom-station-marker { transform: scale(0.5); }
-        .station-small .marker-inner { border-width: 2px !important; }
+        .custom-station-wrapper.station-small { width: 7px !important; height: 7px !important; margin-left: -3.5px !important; margin-top: -3.5px !important; }
+        .station-small .marker-inner { border-width: 1.5px !important; }
         .zoomed-in .custom-station-wrapper.station-small { width: 10px !important; height: 10px !important; margin-left: -5px !important; margin-top: -5px !important; }
-        .zoomed-in .custom-station-wrapper.station-small .marker-inner { border-width: 1.5px !important; }
+        .zoomed-in .station-small .marker-inner { border-width: 1.5px !important; }
         /* Országhatárt átlépő vonal jele */
         .hatar-ikon-wrapper { pointer-events: auto; }
         .hatar-ikon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 50%;
@@ -3704,7 +3704,8 @@
 
                 const useSquare = !!sl.station.coordsInterpolated;
                 /* Kicsinyítve a sima, zöld, kisebb állomásokat elrejtjük; a különleges állapotúak (bezárt, épülő, kijelölt, becsült helyű) és a nagyobbak maradnak. */
-                if (onlyImportant && innerClass === 'marker-green' && !useSquare && !politicalView && !isImportantStation(sl.station)) {
+                /* Kicsinyítve (9-es szint) csak az elágazó és a végállomások látszanak, színtől függetlenül (a kijelöltek mindig). */
+                if (onlyImportant && !isSelected && !politicalView && !isImportantStation(sl.station)) {
                     if (sl.visible) {
                         stationLayerGroup.removeLayer(sl.marker);
                         sl.visible = false;
