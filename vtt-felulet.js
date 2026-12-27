@@ -68,6 +68,7 @@
                 <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Színtévesztő mód<em class="kap"></em></label>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></div></section>
             <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-zr" hidden>Egész ország</button><button type="button" id="f-su" aria-label="Bemutató" title="Hogyan működik?">?</button></div>
+            <section id="f-ko" aria-label="Vonalbezárások kormányonként" hidden></section>
             <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>
             <div id="f-hov" role="status" hidden></div>
         </main>
@@ -95,6 +96,37 @@
     /* A meglévő szűrők és a teljes jelmagyarázat a fiókba költöznek, a működésük nem változik */
     ['leftPanelFilters', 'leftPanelLegend'].forEach(id => $('ft').appendChild(document.getElementById(id)));
     document.getElementById('leftPanelLegend').classList.add('open');
+    /* A hosszú magyarázatok egy „i” jel mögé kerülnek (a buborékot a forrasBuborek rajzolja) */
+    const sugo = (t) => `<button type="button" class="fj" data-s="${esc(t)}" aria-label="Magyarázat"><i>i</i></button>`;
+    const rovid = (elem, szoveg) => {                       // „Épülő szakasz (narancssárga, villog)” → „Épülő szakasz” + i
+        const m = /^(.*?)\s*\((.*)\)$/.exec(szoveg);
+        elem.innerHTML = m ? esc(m[1]) + sugo(m[2][0].toUpperCase() + m[2].slice(1) + '.') : esc(szoveg);
+    };
+    (function szuroTakaritas() {
+        const D = (id) => document.getElementById(id), be = (id, cim, ki) => `<span data-be="${id}"${ki ? ' class="rk"' : ''} title="${cim}"></span>`;
+        const leirasa = (id) => { const g = D(id).closest('.map-filter-group').querySelector('.map-filter-desc'); return g ? g.textContent.trim() : ''; };
+        const SOR = [['Megszűnt vonalak', 'filterDiscontinuedShow', 'filterDiscontinuedHighlight'], ['Állomások', 'filterStationsShow'], ['Sosem létezett megállók', 'filterNeverExistedShow', 'filterNeverExistedHighlight'],
+            ['Dátum nélküli vonalak', 'filterUnknownDateShow'], ['Bizonytalan forrású adatok', '', 'filterUncertainHighlight'], ['Csak Magyarország', 'filterOnlyHungaryShow'], ['Levágás a határnál', 'filterHungaryClip']];
+        const magyarazat = { filterHungaryClip: 'A határon átlépő vonalak a határ előtti utolsó állomásig látszanak, a túloldali rész és állomásai nem.', filterOnlyHungaryShow: 'Csak a mai Magyarország területét érintő vonalak látszanak. Kikapcsolva minden vonal.' };
+        const tabla = document.createElement('div');
+        tabla.className = 'szt';
+        tabla.innerHTML = '<div class="szf"><span></span><span>Látszik</span><span>Kiemelve</span></div>' + SOR.map(([nev, mutat, kiemel]) =>
+            `<div class="szr"><span>${nev}${sugo(magyarazat[mutat] || leirasa(mutat || kiemel))}</span>${mutat ? be(mutat, 'Látszik a térképen') : '<span></span>'}${kiemel ? be(kiemel, 'Kiemelés rózsaszínnel', true) : '<span></span>'}</div>`).join('')
+            + '<div class="szk"><span>Kisvasutak</span><div role="radiogroup" aria-label="Kisvasutak"></div></div>';
+        tabla.querySelectorAll('[data-be]').forEach(h => { const i = D(h.dataset.be); i.setAttribute('role', 'switch'); i.setAttribute('aria-label', `${h.parentNode.firstElementChild.firstChild.textContent}: ${h.title}`); h.appendChild(i); });
+        const KIS = { all: 'Mind', hide: 'Nélkülük', only: 'Csak ezek' };
+        document.querySelectorAll('input[name=filterNarrow]').forEach(i => { const l = document.createElement('label'); l.append(i, KIS[i.value]); tabla.querySelector('.szk div').appendChild(l); });
+        const fiokresz = (cim, tartalom) => { const d = document.createElement('details'); d.innerHTML = `<summary>${cim}</summary>`; d.appendChild(tartalom); return d; };
+        const korszak = D('politicalPanelBody'), jelek = D('legendPanelBody');
+        jelek.querySelectorAll('.legend-item > span:last-child').forEach(s => { const i = s.querySelector('.legend-info'), m = i ? `${s.firstChild.textContent.trim()} (${i.dataset.tip.replace(/\.$/, '')})` : s.textContent.trim(); s.dataset.alap = /^Keskeny/.test(m) ? 'Kisvasút (vékony vonal, a nyomtáv becsült)' : m; rovid(s, s.dataset.alap); });
+        [['Kérdőjel', 'Nagy nagyításnál látszik: becsült vagy ismeretlen helyű állomás.'], ['Kisebb jel', 'Kisvasúti állomás.'], ['Határ jel', 'A vonal itt átlépi a mai országhatárt.']].forEach(([k, t]) => {
+            const s = [...jelek.querySelectorAll('.legend-item > span:last-child')].find(x => x.textContent.startsWith(k)); if (s) s.innerHTML = k + sugo(t);
+        });
+        const gomb = document.createElement('button');
+        gomb.type = 'button'; gomb.id = 'f-kb'; gomb.innerHTML = '<i class="ke"><u></u><u></u></i><span>MSZP és Fidesz: vonalbezárások<small>Összevetés a térképen</small></span>';
+        D('leftPanelFilters').replaceChildren(gomb, tabla, fiokresz('Történelmi korszakok', korszak), fiokresz('Minden jel a térképen', jelek));
+        D('leftPanelLegend').remove();
+    })();
     $('ft').appendChild(document.getElementById('refreshDataBtn'));
     document.getElementById('refreshDataBtn').textContent = '↻ Adatok frissítése';
     /* A rejtett régi listákat és grafikonokat nem számoljuk tovább */
@@ -126,6 +158,7 @@
             ctx.lineJoin = 'round'; ctx.lineCap = o._dashArray ? 'butt' : 'round';
             huz(o.color, o.weight, o.opacity, o._dashArray);
             if (o.mag) huz(VILAGOS, o.mag, o.opacity);
+            if (o.masodik) { ctx.lineCap = 'butt'; huz(o.masodik, o.weight, o.opacity, [9, 9]); }
             /* a szegély minden eddigi vonal alá kerül, így a szakaszok találkozásánál nem vág bele a szomszédba */
             ctx.globalCompositeOperation = 'destination-over';
             if (o.szegely) huz(SOTET, o.weight + o.szegely, o.opacity * 0.6);
@@ -135,19 +168,21 @@
     /* Két megjelenés: az alap a megszokott térképé (a villamosított vonalon fekete szaggatás, a bezárt folyamatos piros),
        a színtévesztő módban minden állapotnak saját mintája is van, és a kék–sárga–narancs színek minden színlátással elkülönülnek. */
     const politika = (nyit, zar) => ({ 'political-open': [nyit, 3], 'political-electrified': [nyit, 3.4], 'political-closed': [zar, 3], 'political-dim': ['#6b747b', 1.2, null, 0.45] });
+    /* kormány-összevetés: telt = ma is zárva, szaggatott = azóta újranyílt, kétszínű = mindkettő alatt bezárt */
+    const korm = (m, f) => ({ 'korm-m': [m, 4], 'korm-mv': [m, 4, '7, 6'], 'korm-f': [f, 4], 'korm-fv': [f, 4, '7, 6'], 'korm-mf': [m, 4, null, 1, f], 'korm-h': ['#8b979e', 1.3, null, 0.5] });
     const MODOK = {
         alap: {
             szin: ['#38d982', '#5aa7ff', '#ff5461', '#8a3a43', '#3d6b54', '#74404a', '#1fae62'],
             stilus: {
                 open: ['#38d982', 3], ghost: ['#38d982', 3, null, 0.5], closed: ['#ff5461', 2.6], removed: ['#ff5461', 2.6, '9, 7'], replaced: ['#b07340', 2.6],
-                freight: ['#ffd60a', 3], tourist: ['#4d9dff', 3], building: ['#ff9a1f', 3], unknown: ['#b978ff', 3], future: ['#98a1a8', 2, '8, 10', 0.7], ...politika('#38d982', '#ff5461')
+                freight: ['#ffd60a', 3], tourist: ['#4d9dff', 3], building: ['#ff9a1f', 3], unknown: ['#b978ff', 3], future: ['#98a1a8', 2, '8, 10', 0.7], ...politika('#38d982', '#ff5461'), ...korm('#ff5461', '#ffb02e')
             }
         },
         szintev: {
             szin: ['#4aa8ff', '#fff2a8', '#ff7a2e', '#a65a2c', '#38577a', '#7a4a30', '#0b6bc2'],
             stilus: {
                 open: ['#4aa8ff', 2.6], ghost: ['#4aa8ff', 2.2, '2, 3', 0.6], closed: ['#ff7a2e', 2, '5, 5'], removed: ['#ff7a2e', 2, '1.5, 6'], replaced: ['#b9ada0', 2, '8, 3, 2, 3'],
-                freight: ['#e79bd3', 2.8, '12, 3'], tourist: ['#19c9a3', 2.8, '3, 3'], building: ['#ffffff', 3.4], unknown: ['#b9a0ff', 2, '2, 8'], future: ['#98a1a8', 1.6, '8, 10', 0.7], ...politika('#4aa8ff', '#ff7a2e')
+                freight: ['#e79bd3', 2.8, '12, 3'], tourist: ['#19c9a3', 2.8, '3, 3'], building: ['#ffffff', 3.4], unknown: ['#b9a0ff', 2, '2, 8'], future: ['#98a1a8', 1.6, '8, 10', 0.7], ...politika('#4aa8ff', '#ff7a2e'), ...korm('#e79bd3', '#fff2a8')
             }
         }
     };
@@ -163,7 +198,7 @@
         layer.halvany = (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1) * (kiemeltReteg && kiemeltReteg !== reteg(status, villamos) ? 0.15 : 1);
         return {
             color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null, opacity: (st[3] || 1) * layer.halvany,
-            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0
+            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0, masodik: st[4] || null
         };
     };
     /* A villamosított vonal fekete szaggatása a fő szkripté; itt csak a réteg-kapcsolót, a vastagságot és a halványítást követi */
@@ -177,6 +212,72 @@
         });
     };
 
+    /* ========== Kormány-összevetés: melyik kormányok alatt zárt be egy szakasz, és újranyílt-e azóta ========== */
+    const ho = (e, h) => e * 12 + h;
+    const OLDAL = { m: { nev: 'MSZP-kormányok', ido: '1994–98 és 2002–10', kik: 'Horn, Medgyessy, Gyurcsány, Bajnai', t: [[ho(1994, 7), ho(1998, 6)], [ho(2002, 6), ho(2010, 5)]] },
+        f: { nev: 'Fidesz-kormányok', ido: '1998–2002 és 2010–26', kik: 'Orbán', t: [[ho(1998, 7), ho(2002, 5)], [ho(2010, 6), ho(2026, 4)]] } };
+    const oldala = (h) => Object.keys(OLDAL).find(k => OLDAL[k].t.some(([a, b]) => h >= a && h <= b)) || '';
+    /* Átépítés miatti szünet, nem vonalbezárás (vonal|a szünet kezdőéve; a forrás a szakaszok.csv-ben) */
+    const ATEPITES = new Set(['2|2012', '20|2024', '106|2025', '107|2025', '136|2015', '150|2022']);
+    let osszevet = false, oldalSz = '', kormAdat = null;
+    function kormanyok() {
+        if (kormAdat) return kormAdat;
+        const szak = new Map(), o = { szak, m: { km: 0, ujra: 0, ki: {} }, f: { km: 0, ujra: 0, ki: {} }, kozos: 0, epul: 0, bizonytalan: 0 }, volt = new Set();
+        segmentLayers.forEach(({ meta: m }) => {
+            if (!m.szakasz || !isStationInHungary(m.s1) || !isStationInHungary(m.s2)) return;
+            const gyenge = /bezárás: [^[]*\[forrás: [^\]]*\]; bizonytalan forrású/.test(m.szakasz.megjegyzes || '');
+            (m.szakaszBezarasok || []).forEach(c => {
+                const h = getAbsoluteMonths(c.start), k = oldala(h), ujra = getAbsoluteMonths(c.reopen);
+                if (h === Infinity || !k) return;
+                const kihagy = ATEPITES.has(m.line.key + '|' + c.start.year) ? 'epul' : gyenge ? 'bizonytalan' : '';
+                if (kihagy) { if (!volt.has(m.segId)) { volt.add(m.segId); o[kihagy] += m.dist; } return; }
+                if (!szak.has(m.segId)) szak.set(m.segId, { km: m.dist });
+                const s = szak.get(m.segId);
+                if (!s[k] || h > s[k].h) s[k] = { h, ujra: ujra <= MA + 1 ? ujra : 0 };
+            });
+        });
+        szak.forEach(s => {
+            ['m', 'f'].forEach(k => {
+                if (!s[k]) return;
+                o[k].km += s.km;
+                if (s[k].ujra) { o[k].ujra += s.km; const ki = oldala(s[k].ujra) || 'u'; o[k].ki[ki] = (o[k].ki[ki] || 0) + s.km; }
+            });
+            if (s.m && s.f) o.kozos += s.km;
+        });
+        return (kormAdat = o);
+    }
+    const eredetiRajzAllapot = getSegmentRenderStatus;
+    window.getSegmentRenderStatus = function (meta, t) {
+        if (!osszevet) return eredetiRajzAllapot(meta, t);
+        const s = kormanyok().szak.get(meta.segId), m = s && s.m && oldalSz !== 'f', f = s && s.f && oldalSz !== 'm';
+        if (!m && !f) return eredetiRajzAllapot(meta, t) === 'none' ? 'none' : 'korm-h';
+        if (!narrowFilterAllowsLine(meta.line)) return 'none';
+        return m && f ? 'korm-mf' : `korm-${m ? 'm' : 'f'}${s[m ? 'm' : 'f'].ujra ? 'v' : ''}`;
+    };
+    const tizes = (v) => (Math.round(v / 10) * 10).toLocaleString('hu-HU');
+    const kormSzin = (k) => STILUS['korm-' + k][0];
+    function kormanyAblak() {
+        $('ko').hidden = !osszevet; $('leg').hidden = osszevet;
+        $('kb').setAttribute('aria-pressed', osszevet);
+        if (!osszevet) return;
+        const o = kormanyok(), mx = Math.max(o.m.km, o.f.km) || 1, KI = { m: 'az MSZP-kormányok alatt', f: 'a Fidesz-kormányok alatt', u: 'a 2026-os kormányváltás után' };
+        const oszlop = (k) => {
+            const a = o[k], ki = Object.keys(a.ki);
+            return `<button type="button" data-o="${k}" aria-pressed="${oldalSz === k}" title="${oldalSz === k ? 'Mutasd mindkettőt' : 'Csak ezt mutasd a térképen'}" style="--sz:${kormSzin(k)}"><span class="kn">${OLDAL[k].nev}<small>${OLDAL[k].ido}</small></span><b>${tizes(a.km)} km</b><span class="ks">bezárva</span>
+                <i class="kc" style="width:${a.km / mx * 100}%"><u style="width:${(a.km - a.ujra) / a.km * 100}%"></u></i>
+                <span class="kr"><b>${tizes(a.km - a.ujra)} km</b> azóta sem nyílt újra</span><span class="kr uj"><b>${tizes(a.ujra)} km</b> később újranyílt${ki.length === 1 ? `, ${KI[ki[0]]}` : ''}</span></button>`;
+        };
+        const sz = `A térkép adataiból számolva, a mai országhatáron belül, a személyforgalom megszűnését nézve. MSZP: ${OLDAL.m.kik}. Fidesz: ${OLDAL.f.kik}. Nincs benne az átépítés miatti szünet (${tizes(o.epul)} km, például a Budapest–Belgrád) és a bizonytalan forrású, főleg ipari vonalak bezárása (${tizes(o.bizonytalan)} km).`;
+        $('ko').innerHTML = `<header><h2>Vonalbezárások kormányonként</h2>${sugo(sz)}<button type="button" class="kx" aria-label="Összevetés bezárása">×</button></header><div class="kk">${oszlop('m')}${oszlop('f')}</div>
+            <p class="kj2"><span>${jel('korm-m')}${jel('korm-f')}ma is zárva</span><span>${jel('korm-mv')}${jel('korm-fv')}újranyílt</span></p>${o.kozos >= 1 ? `<p>${jel('korm-mf')}<span><b>${tizes(o.kozos)} km</b>-t mindkettő bezárt: 2009-ben, majd az újranyitás után 2023-ban ismét.</span></p>` : ''}`;
+    }
+    function osszevetes(be) {
+        if (be === osszevet) return;
+        osszevet = be; oldalSz = '';
+        if (be) { if (isPoliticalTimeLocked()) korszakKi(); megall(); clearMapSelection(); $('fiok').hidden = true; $('tobb').setAttribute('aria-expanded', false); orszag(); ugras(MA); }
+        kormanyAblak(); scheduleUpdateMap(true);
+    }
+
     /* ========== Jelmagyarázat: csak az látszik, ami éppen a térképen van ========== */
     const RETEG = [['open', 'Járható'], ['elec', 'Villamosított'], ['building', 'Épül'], ['freight', 'Csak teher'], ['tourist', 'Turista, múzeumi'], ['ghost', 'Talán megszűnt'],
         ['replaced', 'Régi nyomvonal'], ['closed', 'Bezárt'], ['removed', 'Felszedett'], ['unknown', 'Dátum nélküli'], ['political-open', 'Megnyitva'], ['political-electrified', 'Villamosítva'], ['political-closed', 'Bezárva']];
@@ -184,7 +285,7 @@
     let kmNyers = {}, latott = new Set(), kmMost = {};
     const jel = (k) => {
         const s = STILUS[k === 'elec' ? 'open' : k], v = k === 'elec' || k === 'political-electrified', vonal = (szin, vastag, dash) => `<path d="M0 5h30" stroke="${szin}" stroke-width="${vastag}" stroke-dasharray="${dash || ''}" opacity="${s[3] || 1}"/>`;
-        return `<svg width="30" height="10" aria-hidden="true">${v ? (szintev ? vonal(s[0], 6) + vonal(VILAGOS, 3.4) : vonal(s[0], 4) + vonal('#111', 2, '4 5')) : vonal(s[0], Math.max(2.4, s[1]), s[2])}</svg>`;
+        return `<svg width="30" height="10" aria-hidden="true">${v ? (szintev ? vonal(s[0], 6) + vonal(VILAGOS, 3.4) : vonal(s[0], 4) + vonal('#111', 2, '4 5')) : vonal(s[0], Math.max(2.4, s[1]), s[2]) + (s[4] ? vonal(s[4], s[1], '8 7') : '')}</svg>`;
     };
     $('sorok').innerHTML = RETEG.map(([k, t]) => `<label data-k="${k}" hidden><input type="checkbox" role="switch" checked><i class="minta">${jel(k)}</i>${t}<span></span><em class="kap"></em></label>`).join('')
         + '<label data-k="evszak"><input type="checkbox" role="switch" checked><i id="f-sw"></i>Évszakok<span id="f-sn"></span><em class="kap"></em></label>';
@@ -241,14 +342,15 @@
         $('sorok').querySelectorAll('.minta').forEach(i => { i.innerHTML = jel(i.parentNode.dataset.k); });
         Object.entries(NAGY_JELEK).forEach(([k, t]) => {
             const e = document.querySelector('.legend-swatch-line--' + k), f = e && e.nextElementSibling;
-            if (f) { f.dataset.alap = f.dataset.alap || f.textContent; f.textContent = be ? t : f.dataset.alap; }
+            if (f) { f.dataset.alap = f.dataset.alap || f.textContent; rovid(f, be ? t : f.dataset.alap); }
         });
     }
     let mentett = false;
     try { mentett = localStorage.getItem('vtt-szintev') === 'igen'; } catch (_) { /* tiltott tárolónál az alap jön */ }
     szinMod(mentett);
+    kormanyAblak();
     $('szv').addEventListener('change', (e) => {
-        szinMod(e.target.checked);
+        szinMod(e.target.checked); kormanyAblak();
         try { localStorage.setItem('vtt-szintev', szintev ? 'igen' : 'nem'); } catch (_) { /* nem baj */ }
         panelKulcs = ''; marad = true; scheduleUpdateMap(true);
     });
@@ -265,6 +367,12 @@
     });
     $('tobb').addEventListener('click', () => fiok(true));
     $('fx').addEventListener('click', () => fiok(false));
+    $('kb').addEventListener('click', () => osszevetes(!osszevet));
+    $('ko').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (b && b.classList.contains('kx')) osszevetes(false);
+        else if (b && b.dataset.o) { oldalSz = oldalSz === b.dataset.o ? '' : b.dataset.o; kormanyAblak(); scheduleUpdateMap(true); }
+    });
 
     /* ========== Évszakok: lágyan úszó színek a vonalak alatt, a hó a hegyek és észak felől terjed ========== */
     const SULY = [[0, 0, 0, 1], [.1, 0, 0, .9], [.65, 0, 0, .35], [1, 0, 0, 0], [.75, .25, 0, 0], [.2, .8, 0, 0], [0, 1, 0, 0], [0, .9, .1, 0], [0, .4, .6, 0], [0, 0, 1, 0], [0, 0, .8, .2], [0, 0, .3, .7]];
@@ -396,7 +504,7 @@
     let bajKulcs = '';
     function balesetJelek() {
         const a = tab === 'h' ? (kezdo ? null : aktualis()) : ek;
-        const l = tab === 'd' ? listazott() : a && a.g && friss(a) ? [a] : [];
+        const l = osszevet ? [] : tab === 'd' ? listazott() : a && a.g && friss(a) ? [a] : [];
         const kulcs = l.map(e => e.i + (e.q <= Q ? 'm' : 'j') + (e === a && friss(e) ? '!' : '')).join();
         if (kulcs === bajKulcs) return;
         bajKulcs = kulcs;
@@ -633,7 +741,7 @@
     $('mo').addEventListener('change', (e) => { kezzel(ev() * 12 + Number(e.target.value)); e.target.blur(); });
 
     function korszakKi() {
-        document.querySelectorAll('#politicalPanel input[type=checkbox]').forEach(c => { if (c.checked) c.click(); });
+        document.querySelectorAll('#politicalPanelBody input[type=checkbox]').forEach(c => { if (c.checked) c.click(); });
         scheduleUpdateMap(true);
     }
     function fejlec() {
@@ -691,7 +799,7 @@
     }
     map.on('click', torol);
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { if (szNyitva) { szNyitva = ''; szuroMenu(); } else if (lepes >= 0) bemutato(LEPES.length); else if (!$('fiok').hidden) fiok(false); else torol(); return; }
+        if (e.key === 'Escape') { if (szNyitva) { szNyitva = ''; szuroMenu(); } else if (lepes >= 0) bemutato(LEPES.length); else if (!$('fiok').hidden) fiok(false); else if (osszevet && !selectedLineName && !selectedStationName) osszevetes(false); else torol(); return; }
         if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === '[' || e.key === ']') {
             const l = e.key === ']' ? tortenelem.find(o => o.q > Q) : tortenelem.filter(o => o.q < Q).pop();
@@ -882,7 +990,9 @@
         const m = o.meta, l = m.line, t = honapok(), s = getSegmentRenderStatus(m, t), zar = (m.szakaszBezarasok || []).find(c => isClosedInClosureInterval(c, t));
         const ota = (a) => (a !== Infinity && a > 0 ? `${honapEv(a)} óta` : '');
         let all;
-        if (s === 'building' || s === 'future') all = allapotSor(s === 'future' ? '#8b949a' : '#f08c1a', s === 'future' ? 'Még nem épült meg' : 'Épül', m.maxOpen !== Infinity ? `megnyitás: ${honapEv(m.maxOpen)}` : '');
+        const ks = /^korm-[mf]/.test(s) && kormanyok().szak.get(m.segId);
+        if (ks) all = ['m', 'f'].filter(k => ks[k]).map(k => allapotSor(kormSzin(k), `Bezárva: ${honapEv(ks[k].h)}`, `(${OLDAL[k].nev.replace('ok', '')})${ks[k].ujra ? `, újranyílt: ${honapEv(ks[k].ujra)}` : ''}`)).join('');
+        else if (s === 'building' || s === 'future') all = allapotSor(s === 'future' ? '#8b949a' : '#f08c1a', s === 'future' ? 'Még nem épült meg' : 'Épül', m.maxOpen !== Infinity ? `megnyitás: ${honapEv(m.maxOpen)}` : '');
         else if (s === 'political-open') all = allapotSor(NYITVA, 'Megnyitva', String(honapEv(getSegmentTrackOpenMonths(m))));
         else if (s === 'political-electrified') all = allapotSor(NYITVA, 'Villamosítva', String(honapEv(getSegmentElectrifyMonths(m))));
         else if (s === 'political-closed') all = allapotSor(PIROS, 'Bezárva', String(honapEv(getSegmentCloseMonths(m))));
@@ -933,7 +1043,7 @@
     /* a baleset helyére vivő gomb: az állomás (vagy ha az nincs a térképen, a helyszín) */
     const helyGomb = (e) => (e.allomas && stationsMap.has(e.allomas) ? `<button type="button" class="hely" data-s="${esc(e.allomas)}">${TU}<span>${esc(e.allomas)}<small>Az állomás és a vonala</small></span></button>`
         : e.g && hol(e) ? `<button type="button" class="hely" data-hol="${e.i}">${TU}<span>${esc(e.n || 'Helyszín')}<small>A helyszín a térképen</small></span></button>` : '');
-    const leiras = (e, szammal) => `<p>${esc(e.x) || 'Erről még nincs leírás, csak annyit tudunk, hol és mikor történt.'}</p>${szammal && e.g && aldozat(e).length ? tenyek(aldozat(e)) : ''}${helyGomb(e) ? `<div class="hs2">${helyGomb(e)}${forrasJel(helyForras(e))}</div>` : ''}${forrasok(e)}`;
+    const leiras = (e, szammal) => `<p>${esc(e.x) || 'Erről még nincs leírás, csak annyit tudunk, hol és mikor történt.'}</p>${szammal && e.g && aldozat(e).length ? tenyek(aldozat(e)) : ''}${e.k === 'bezaras' ? '<div class="chs"><button type="button" data-act="osszevet">MSZP és Fidesz: bezárások összevetése</button></div>' : ''}${helyGomb(e) ? `<div class="hs2">${helyGomb(e)}${forrasJel(helyForras(e))}</div>` : ''}${forrasok(e)}`;
     /* ha egy kép nem töltődik be, a helyére az esemény kiemelt száma kerül */
     $('pn').addEventListener('error', (o) => { const f = o.target.closest && o.target.closest('.ph'); if (f) f.outerHTML = f.dataset.e ? tomb(E[f.dataset.e]) : ''; }, true);
 
@@ -1128,8 +1238,8 @@
     let fkIdo = 0;
     function forrasBuborek(b) {
         clearTimeout(fkIdo);
-        const f = JSON.parse(b.dataset.f), k = $('fk');
-        k.innerHTML = `<b>${f.bizonytalan ? 'Bizonytalan adat' : 'Honnan tudjuk?'}</b>${f.szoveg ? `<p>${esc(f.szoveg)}</p>` : ''}${f.lista.length ? `<ul>${f.lista.map(x => `<li>${/^https?:/.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nev)}</a>` : esc(x.nev)}</li>`).join('')}</ul>` : ''}`;
+        const f = b.dataset.f ? JSON.parse(b.dataset.f) : null, k = $('fk');
+        k.innerHTML = !f ? `<p>${esc(b.dataset.s)}</p>` : `<b>${f.bizonytalan ? 'Bizonytalan adat' : 'Honnan tudjuk?'}</b>${f.szoveg ? `<p>${esc(f.szoveg)}</p>` : ''}${f.lista.length ? `<ul>${f.lista.map(x => `<li>${/^https?:/.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nev)}</a>` : esc(x.nev)}</li>`).join('')}</ul>` : ''}`;
         k.hidden = false;
         const r = b.getBoundingClientRect(), w = k.offsetWidth, h = k.offsetHeight;
         k.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w + 10)) + 'px';
@@ -1137,11 +1247,13 @@
     }
     const buborekEl = (ido) => { clearTimeout(fkIdo); fkIdo = setTimeout(() => { $('fk').hidden = true; }, ido); };
     const jelnel = (fn) => (e) => { const b = e.target.closest && e.target.closest('.fj'); if (b) fn(b); };
-    ['mouseover', 'focusin', 'click'].forEach(n => $('pn').addEventListener(n, jelnel(forrasBuborek)));
-    ['mouseout', 'focusout'].forEach(n => $('pn').addEventListener(n, jelnel(() => buborekEl(220))));
+    ['pn', 'ft', 'ko'].forEach(h => {
+        ['mouseover', 'focusin', 'click'].forEach(n => $(h).addEventListener(n, jelnel(forrasBuborek)));
+        ['mouseout', 'focusout'].forEach(n => $(h).addEventListener(n, jelnel(() => buborekEl(220))));
+    });
     $('fk').addEventListener('mouseenter', () => clearTimeout(fkIdo));
     $('fk').addEventListener('mouseleave', () => buborekEl(120));
-    $('pn').addEventListener('scroll', () => buborekEl(0));
+    ['pn', 'ft'].forEach(h => $(h).addEventListener('scroll', () => buborekEl(0)));
     new MutationObserver(() => buborekEl(0)).observe($('pn'), { childList: true });
 
     /* ========== Panel: Statisztika ========== */
@@ -1255,6 +1367,7 @@
         const d = b.dataset;
         if (d.act === 'tura' || d.act === 'tovabb') togglePlay();
         else if (d.act === 'megallo') megalloBe(!megallo);
+        else if (d.act === 'osszevet') osszevetes(true);
         else if (d.act === 'mind') { kiszurt.clear(); szures(); }
         else if (d.hol) repul(hol(E[d.hol]), 12);
         else if (d.act === 'kereso') { $('tabs').querySelector('[data-t=l]').click(); requestAnimationFrame(() => requestAnimationFrame(() => $('q') && $('q').focus())); }
@@ -1311,6 +1424,7 @@
         }
         if (!bemutatoVolt) { bemutatoVolt = true; setTimeout(() => { if (kezdo) bemutato(0); }, 600); }
         const ujIdo = Q !== utolsoQ;
+        if (osszevet && (Q !== MA || isPoliticalTimeLocked())) osszevetes(false);      // az összevetés a mai állapotot mutatja: más dátumnál bezárul
         fejlec(); jelmagyarazat(); balesetJelek(); idovonal(); gomb(); nezet();
         if (ujIdo) { evszak(); if (utolsoQ !== null) atadasok(utolsoQ, Q); }
         utolsoQ = Q;

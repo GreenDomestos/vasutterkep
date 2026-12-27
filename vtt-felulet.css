@@ -90,17 +90,44 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 #f-fx:hover { background: #262d32; }
 #f-ft { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 20px 24px; }
 #f-ft .left-panel-pane { display: block; padding: 0; overflow: visible; }
-#f-ft #legendPanelToggle { display: none; }
-#f-ft #leftPanelLegend > * { display: block; max-height: none; padding: 0; border: 0; background: none; overflow: visible; }
-#f-ft #leftPanelLegend > #legendPanelToggle { display: none; }
-#f-ft .map-filter-group { background: none; border: 0; border-bottom: 1px solid #2a3035; border-radius: 0; padding: 14px 0; margin: 0; }
-#f-ft .map-filter-title, #f-ft .legend-section-title, #f-ft #politicalPanelToggle { font-size: 15px; font-weight: 700; color: #fff; text-transform: none; letter-spacing: 0; }
-#f-ft .legend-section-title { margin: 18px 0 8px; }
-#f-ft #politicalPanelToggle { padding: 0; min-height: 40px; }
-#f-ft #politicalPanelBody { max-height: none; padding: 6px 0 0; border: 0; }
-#f-ft :is(.map-filter-desc, .map-filter-option, .legend-item, .legend-panel-intro, #leftPanelFiltersHint) { font-size: 13px; line-height: 1.45; color: #c3cacf; }
-#f-ft .map-filter-option { color: #f2f4f5; min-height: 30px; margin: 0; }
-#f-ft input { accent-color: #fff; width: 16px; height: 16px; }
+#f-ft input[role=switch] { appearance: none; flex: none; width: 32px; height: 18px; margin: 0; border-radius: 9px; cursor: pointer; background: radial-gradient(circle at 9px 50%, #fff 5.5px, #0000 6px) #56616a; transition: background-color .15s;
+    &:checked { background: radial-gradient(circle at 23px 50%, #0b0d0f 5.5px, #0000 6px) #fff; } }
+#f-ft .rk input:checked { background: radial-gradient(circle at 23px 50%, #0b0d0f 5.5px, #0000 6px) #ff5fb0; }
+#f-ft .szt { padding: 4px 0 12px; }
+#f-ft :is(.szf, .szr) { display: grid; grid-template-columns: 1fr 52px 58px; justify-items: center; align-items: center; > :first-child { justify-self: start; } }
+#f-ft .szf { font-size: 11px; color: #98a1a8; min-height: 26px; }
+#f-ft .szr { min-height: 38px; font-size: 14px; font-weight: 600; border-top: 1px solid #2a3035; }
+#f-ft .szk { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 14px; font-weight: 600; border-top: 1px solid #2a3035;
+    div { display: flex; border-radius: 8px; overflow: hidden; background: #262d32; }
+    label { position: relative; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer; } label:hover { background: #343d43; } label:has(:checked) { background: #56616a; } label:has(:focus-visible) { outline: 3px solid #8fb0ff; outline-offset: -3px; }
+    input { position: absolute; opacity: 0; } }
+#f-ft details { border-top: 1px solid #2a3035; }
+#f-ft summary { display: flex; align-items: center; justify-content: space-between; min-height: 46px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; }
+    &::after { content: ""; width: 8px; height: 8px; margin: -4px 6px 0 0; border: solid #b4bcc2; border-width: 0 2px 2px 0; transform: rotate(45deg); } &:hover { text-decoration: underline; } }
+#f-ft details[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+#f-ft #politicalPanelBody { display: block; max-height: none; padding: 0 0 12px; border: 0; }
+#f-ft .political-filter-option { font-size: 13px; font-weight: 600; color: #f2f4f5; margin: 0; padding: 5px 0; } #f-ft .political-filter-option input { accent-color: #fff; width: 16px; height: 16px; margin-top: 1px; }
+#f-ft .political-filter-meta { font-size: 12px; color: #98a1a8; } #f-ft #politicalPanelHint { font-size: 12px; color: #98a1a8; }
+#f-ft #legendPanelBody { display: block; padding: 0 0 12px; } #f-ft .legend-panel-intro { display: none; }
+#f-ft .legend-section-title { font-size: 12px; font-weight: 600; color: #98a1a8; text-transform: none; letter-spacing: 0; margin: 4px 0; }
+#f-ft .legend-item { font-size: 13px; line-height: 1.35; color: #f2f4f5; align-items: center; min-height: 26px; margin: 0; > span:last-child { display: block; padding: 0; } > span:first-child { flex: none; } }
+#f-ft #f-kb { display: flex; align-items: center; gap: 12px; width: 100%; margin: 10px 0 8px; padding: 10px 14px; border: 1px solid #56616a; border-radius: 10px; background: none; text-align: left; font-size: 14px; line-height: 1.3; small { display: block; font-size: 12px; font-weight: 500; color: #98a1a8; } }
+#f-ft #f-kb:is(:hover, [aria-pressed=true]) { background: #262d32; border-color: #98a1a8; }
+.ke { flex: none; display: flex; align-items: flex-end; gap: 3px; height: 22px; u { width: 8px; background: #ff5461; height: 22px; } u + u { background: #ffb02e; height: 9px; } }
+html.szintev .ke u { background: #e79bd3; } html.szintev .ke u + u { background: #fff2a8; }
+
+/* kormány-összevetés ablaka, a jelmagyarázat helyén */
+#f-ko { position: absolute; left: 16px; bottom: 16px; width: 372px; padding: 6px 14px 12px; background: #14191c; border-radius: 12px; font-size: 12px; line-height: 1.4;
+    header { display: flex; align-items: center; gap: 4px; min-height: 40px; } h2 { margin: 0; font-size: 15px; } .kx { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; font-size: 22px; font-weight: 500; } .kx:hover { background: #262d32; }
+    .kk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kk button { display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; border: 1px solid #39434a; border-radius: 10px; background: none; text-align: left; font-size: 12px; font-weight: 500; line-height: 1.35; &:hover { background: #1f262b; } &[aria-pressed=true] { background: #262d32; border-color: #fff; } }
+    .kk > :has(~ [aria-pressed=true]), .kk [aria-pressed=true] ~ * { opacity: .5; }
+    .kn { font-size: 13px; font-weight: 700; small { display: block; font-size: 11px; font-weight: 500; color: #98a1a8; } }
+    .kk button > b { font-size: 26px; font-weight: 800; line-height: 1.1; margin-top: 8px; color: var(--sz); white-space: nowrap; } .ks { color: #c3cacf; }
+    .kc { display: block; height: 12px; margin: 8px 0 6px; background: repeating-linear-gradient(90deg, var(--sz) 0 4px, #0000 4px 7px); u { display: block; height: 100%; background: var(--sz); } }
+    .kr { color: #c3cacf; margin-top: 4px; b { color: #fff; } }
+    p { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; color: #c3cacf; svg { flex: none; } b { color: #fff; } } .kj2 { justify-content: space-between; span { display: flex; align-items: center; gap: 6px; } svg { width: 22px; } } }
+#f-ko[hidden] { display: none; }
 #f-ft #refreshDataBtn { margin-top: 20px; min-height: 44px; width: 100%; background: #262d32; border: 0; border-radius: 8px; }
 
 /* ---------- Jelek a térképen ---------- */
@@ -146,6 +173,10 @@ html.szintev #f-ft { .legend-swatch-line--open, .legend-swatch-line--narrow { bo
     li.tobb { color: #5d676e; font-weight: 500; }
     small { display: block; margin-top: 9px; padding-top: 7px; border-top: 1px solid #d9dde0; font-size: 12px; color: #5d676e; }
 }
+/* forrásjel: „i”, bizonytalan adatnál „?” is */
+#f-m .fj { display: inline-flex; gap: 3px; vertical-align: -3px; margin: -6px -5px -6px 3px; padding: 6px 5px; background: none; border: 0; cursor: help; }
+#f-m :is(.fj i, .kj) { display: inline-grid; place-items: center; width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid #98a1a8; border-radius: 50%; color: #c3cacf; font: 700 11px/1 Montserrat, sans-serif; }
+#f-m .fj.biz i:first-child, #f-m .kj { background: #c3cacf; border-color: #c3cacf; color: #15191c; } #f-m .fj:is(:hover, :focus-visible) i { border-color: #fff; } #f-m .fj:is(:hover, :focus-visible) i:last-child { background: #fff; color: #15191c; }
 #f-fk { position: fixed; z-index: 30; width: max-content; max-width: 300px; padding: 11px 14px; box-sizing: border-box; background: #fff; color: #14191c; border-radius: 10px; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere;
     b { font-weight: 800; } p { margin: 3px 0 0; color: #475058; } ul { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 4px; } li { color: #14191c; } a { color: #14191c; font-weight: 600; text-underline-offset: 2px; } a:hover { text-decoration-thickness: 2px; } }
 html.asztali #f-mp .leaflet-tooltip { background: #fff !important; color: #14191c !important; border: 0; border-radius: 10px; padding: 10px 14px; font: 500 13px/1.4 Montserrat, sans-serif; box-shadow: none; backdrop-filter: none; }
@@ -242,10 +273,6 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
     dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 14px; font-size: 14px; line-height: 1.4; } dt, dd { margin: 0; padding: 6px 0; border-bottom: 1px solid #39434a; } dt { padding-right: 16px; color: #b4bcc2; } dd { font-weight: 700; text-align: right; }
     :where(dt[class^=c-])::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: #6b747b; }
     dt.c-build::before { background: #ffa63d; } dt.c-open::before { background: var(--f-zold); } dt.c-elec::before { background: var(--f-vilagos); } dt.c-close::before { background: var(--f-piros); }
-    /* forrásjel: „i”, bizonytalan adatnál „?” is */
-    .fj { display: inline-flex; gap: 3px; vertical-align: -3px; margin: -6px -5px -6px 3px; padding: 6px 5px; background: none; border: 0; cursor: help; }
-    :is(.fj i, .kj) { display: inline-grid; place-items: center; width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid #98a1a8; border-radius: 50%; color: #c3cacf; font: 700 11px/1 Montserrat, sans-serif; }
-    .fj.biz i:first-child, .kj { background: #c3cacf; border-color: #c3cacf; color: #15191c; } .fj:is(:hover, :focus-visible) i { border-color: #fff; } .fj:is(:hover, :focus-visible) i:last-child { background: #fff; color: #15191c; }
     em .kj { color: #15191c; width: 14px; height: 14px; margin-left: 5px; font-size: 10px; vertical-align: 1px; }
     .hs2 { display: flex; align-items: center; gap: 4px; .hely { flex: 1; } }
     .mt { list-style: none; margin: 0; padding: 0;
