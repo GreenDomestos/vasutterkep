@@ -4,6 +4,8 @@
 491  Szerencs–Prügy: a km-ből számolt becslés hol délre, hol északra ugrált; a közbülső állomások most egyenletesen a két megbízható végpont között vannak.
 410  Cegléd–Tiszajenő: a ceglédi állomások a város keleti szélére torlódtak; Cegléd KCK a ceglédi vasútállomás (OpenStreetMap) helyére került,
      a következő hat a hely és Nyilas között egyenletesen.
+484  Szeghalom–Cserepes: a km-ből és két téves településnév-találatból (Újtelep) számolt helyek oda-vissza ugráltak; Szeghalom és Kertészsziget között egyenletes.
+486  Gyula–Bélzerind: a gyulai városi megállók (Törvényszék … Köröshíd) 7 km-rel nyugatabbra, Gyulától elfelé kerültek; Gyula és Gyulavári között egyenletes.
 450b Kapuvár–Tőzeggyár: az Osli elágazás a településnévből északra, messze eltért az útvonaltól; a két szomszédja között becsüljük.
 
 Használat: python eszkozok/kisvonal_helyek_javitas.py   (átírja az adatok/allomasok.csv-t)
@@ -32,6 +34,8 @@ egyenletes(['sznc', 'wrsm', 'wkng', 'wcgr', 'wurr', 'wpra'])
 beir('wceg', (47.182470, 19.807437))
 egyenletes(['wceg', 'wcev', 'wceb', 'wcek', 'wbed', 'wdoz', 'wcei', 'wnyl'])
 egyenletes(['wkae', 'wose', 'wktf'])
+egyenletes(['szgh', 'wkiu', 'wjou', 'wtem', 'wtuz', 'wsat', 'waju', 'wutk', 'wutp', 'wkad', 'wblk', 'wpfi', 'wtov', 'wkrs', 'waks', 'wkrz'])
+egyenletes(['gyul', 'wtrv', 'wkms', 'wksg', 'wkrh', 'wkri', 'wglb', 'wprm', 'wkhi', 'wgyi'])
 with open(os.path.join(ADAT, 'allomasok.csv'), 'w', encoding='utf-8-sig', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fn); w.writeheader(); w.writerows(A)
 print('kész')
