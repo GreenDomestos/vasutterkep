@@ -1179,6 +1179,7 @@ function vonalNezet(vszam, fokuszKulcs) {
     else if (zdb && (arany >= 0.8 || (vegZart && arany >= 0.5))) szoveg = 'Állapot: valószínűleg megszűnt (a térképen halvány), mert ' + zdb + ' / ' + vizs.length + ' állomása megszűnt' + (vegZart ? ', köztük a végpont' : '') + '. A szakaszokra írt bezárási dátum felülírja.';
     else if (zdb) szoveg = 'Állapot: részben megszűnt (' + zdb + ' / ' + vizs.length + ' állomás megszűnt); a vonal a térképen nyitottként látszik.';
     if (szoveg) r.append(el('div', { class: 'alcim' }, szoveg));
+    if ((v.nyomtav || '').trim() && !/^normál/.test(v.nyomtav) && /^[34]/.test(vszam)) r.append(el('div', { class: 'alcim' }, 'Keskeny nyomtávú kisvasút (becsült: nyomtáv-jelölés + 3xx/4xx vonalszám): a térképen vékony vonal.'));
   }
   r.append(el('div', { class: 'vonalfej' },
     el('label', { class: 'szeles2' }, el('span', {}, 'Vonal neve'), cella('vonalak', v, 'vonal_nev', vh)),

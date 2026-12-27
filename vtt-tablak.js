@@ -63,6 +63,8 @@
            resz = részben megszűnt (csak tájékoztatás). */
         window.VTT_vonalAllapot = new Map();
         window.VTT_tablakBetoltve = true;
+        // Keskeny nyomtávú kisvasút (becsült): a vonalnak van nyomtáv-jelölése (nem normál), és 3xx/4xx számú
+        window.VTT_keskenyVonalak = new Set(vonalak.filter(v => !ures(v.nyomtav) && !/^normál/.test(v.nyomtav) && /^[34]/.test(v.vonal_szam)).map(v => v.vonal_szam));
         const vaVonalon = new Map();
         va.slice().sort((x, y) => parseFloat(x.sorrend) - parseFloat(y.sorrend)).forEach(r => {
             if (!vaVonalon.has(r.vonal_szam)) vaVonalon.set(r.vonal_szam, []);
