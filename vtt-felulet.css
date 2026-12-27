@@ -272,7 +272,7 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 #f-tv:hover { background: #ffdf94; }
 #f-m.tart #f-side:has(#f-pn.h) #f-tv { display: block; }
 /* az új esemény jobbról úszik be, a képe sárgán villan */
-#f-pn.uj > :not(.evi, .ft) { animation: f-be .55s cubic-bezier(.2, .8, .3, 1) both; }
+#f-pn.uj > :not(.evi, .ft) { animation: f-be .55s cubic-bezier(.2, .8, .3, 1) backwards; }
 #f-pn.uj > .yr { animation-delay: .1s; } #f-pn.uj > h3 { animation-delay: .15s; } #f-pn.uj > :is(p, .chs) { animation-delay: .22s; }
 #f-pn.uj > :first-child { position: relative; }
 #f-pn.uj > :first-child::after { content: ""; position: absolute; inset: 0; background: #ffd166; transform-origin: right; animation: f-villan .8s .1s cubic-bezier(.7, 0, .2, 1) both; pointer-events: none; }
