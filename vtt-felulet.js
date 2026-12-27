@@ -14,7 +14,9 @@
     const HONAP = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
     const HO = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
     const BETU = 'Montserrat, sans-serif';
-    const ZOLD = '#38d982', VILAGOS = '#d8fff0', PIROS = '#e0505c', PIROS_TOMPA = '#8a3a43', SZOVEG = '#c3cacf', SOTET = '#0b0d0f', ROZSA = '#ff5fb0';
+    /* Az adatok színei; a színtévesztő mód (lásd szinMod) kicseréli őket */
+    let ZOLD, VILAGOS, PIROS, PIROS_TOMPA, ZOLD_JOVO, PIROS_JOVO, NYITVA;
+    const SZOVEG = '#c3cacf', SOTET = '#0b0d0f', ROZSA = '#ff5fb0';
     const NYUGODT = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* Az időt itt végig egy szám jelöli: Q = év * 12 + hónap (0–11) */
@@ -53,6 +55,7 @@
         <main id="f-mp">
             <h1>Magyar Vasúttörténeti Térkép</h1>
             <section id="f-leg" aria-label="Jelmagyarázat"><b>Mit látsz most?</b><div id="f-sorok"></div>
+                <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch">Színtévesztő mód<em class="kap"></em></label>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></section>
             <p id="f-zh">Görgess a közelítéshez, és megjelennek az állomások</p>
             <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-zr" hidden>Egész ország</button></div>
@@ -83,25 +86,18 @@
     document.getElementById('leftPanelLegend').classList.add('open');
     $('ft').appendChild(document.getElementById('refreshDataBtn'));
     document.getElementById('refreshDataBtn').textContent = '↻ Adatok frissítése';
-    [['electrified', 'Villamosított vonal (vastag, világos közepű)'], ['closed', 'Bezárt szakasz, nincs forgalom (vékony, szaggatott)'], ['removed', 'Felszedett pálya (pontozott)'],
-        ['highlight', 'Kijelölt vonal (rózsaszín kerettel)']].forEach(([k, t]) => {
-        const e = document.querySelector('.legend-swatch-line--' + k);
-        if (e && e.nextElementSibling) e.nextElementSibling.textContent = t;
-    });
-
     /* A rejtett régi listákat és grafikonokat nem számoljuk tovább */
     window.updateSidebar = () => {};
-    window.updateElectrifiedRuns = () => {};      // a villamosított vonalat a világos mag jelzi, nem szaggatás
     window.updateChartsForCurrentYear = () => {};
 
     /* ========== Térkép ========== */
-    map.options.zoomSnap = 0.25;
+    map.options.zoomSnap = 0.1;
     map.options.renderer = L.canvas({ tolerance: 6 });   // a vékony vonalakat sem kell pontosan eltalálni
     map.attributionControl.setPrefix(false);
     map.invalidateSize({ animate: false });
-    const orszag = (anim) => map.fitBounds(MAGYARORSZAG, { animate: anim !== false, paddingTopLeft: [190, 30], paddingBottomRight: [10, 20] });   // balra a jelmagyarázatnak marad hely
+    const orszag = (anim) => map.fitBounds(MAGYARORSZAG, { animate: anim !== false, paddingTopLeft: [230, 30], paddingBottomRight: [10, 20] });   // balra a jelmagyarázatnak marad hely
     orszag(false);
-    const alapZoom = () => map.getBoundsZoom(MAGYARORSZAG, false, L.point(200, 50));
+    const alapZoom = () => map.getBoundsZoom(MAGYARORSZAG, false, L.point(240, 50));
     new ResizeObserver(() => map.invalidateSize({ animate: false })).observe($('mp'));
     const repul = (c, z) => (NYUGODT ? map.setView(c, z, { animate: false }) : map.flyTo(c, z, { duration: 0.7 }));
     const kozelben = () => map.getZoom() > alapZoom() + 0.3;
@@ -125,23 +121,49 @@
             ctx.globalCompositeOperation = 'source-over';
         }
     });
-    const STILUS = {
-        open: [ZOLD, 2.2], ghost: [ZOLD, 2, null, 0.5], closed: [PIROS, 1.5, '3, 4'], removed: [PIROS, 1.5, '1, 5'], replaced: ['#b07340', 1.6, '3, 4'],
-        freight: ['#ffd60a', 2.2], tourist: ['#4d9dff', 2.2], building: ['#ffa63d', 2.8], unknown: ['#b978ff', 2], future: ['#98a1a8', 1.6, '6, 7', 0.7],
-        'political-open': [ZOLD, 3], 'political-electrified': [ZOLD, 4.4], 'political-closed': [PIROS, 3], 'political-dim': ['#6b747b', 1.2, null, 0.45]
+    /* Két megjelenés: az alap a megszokott térképé (a villamosított vonalon fekete szaggatás, a bezárt folyamatos piros),
+       a színtévesztő módban minden állapotnak saját mintája is van, és a kék–sárga–narancs színek minden színlátással elkülönülnek. */
+    const politika = (nyit, zar) => ({ 'political-open': [nyit, 3], 'political-electrified': [nyit, 3.4], 'political-closed': [zar, 3], 'political-dim': ['#6b747b', 1.2, null, 0.45] });
+    const MODOK = {
+        alap: {
+            szin: ['#38d982', '#d8fff0', '#ff5461', '#8a3a43', '#3d6b54', '#74404a', '#1fae62'],
+            stilus: {
+                open: ['#38d982', 3], ghost: ['#38d982', 3, null, 0.5], closed: ['#ff5461', 2.6], removed: ['#ff5461', 2.6, '9, 7'], replaced: ['#b07340', 2.6],
+                freight: ['#ffd60a', 3], tourist: ['#4d9dff', 3], building: ['#ff9a1f', 3], unknown: ['#b978ff', 3], future: ['#98a1a8', 2, '8, 10', 0.7], ...politika('#38d982', '#ff5461')
+            }
+        },
+        szintev: {
+            szin: ['#4aa8ff', '#fff2a8', '#ff7a2e', '#a65a2c', '#38577a', '#7a4a30', '#0b6bc2'],
+            stilus: {
+                open: ['#4aa8ff', 2.6], ghost: ['#4aa8ff', 2.2, '2, 3', 0.6], closed: ['#ff7a2e', 2, '5, 5'], removed: ['#ff7a2e', 2, '1.5, 6'], replaced: ['#b9ada0', 2, '8, 3, 2, 3'],
+                freight: ['#e79bd3', 2.8, '12, 3'], tourist: ['#19c9a3', 2.8, '3, 3'], building: ['#ffffff', 3.4], unknown: ['#b9a0ff', 2, '2, 8'], future: ['#98a1a8', 1.6, '8, 10', 0.7], ...politika('#4aa8ff', '#ff7a2e')
+            }
+        }
     };
+    let szintev = false, STILUS = MODOK.alap.stilus, kiemeltReteg = null;
+    const reteg = (status, villamos) => (status === 'open' && villamos ? 'elec' : status);
     window.VTT_vonalStilus = (layer, status, villamos, kijelolt, talalat, vanKijeloles) => {
         const st = STILUS[status] || STILUS.open;
         const kisvasut = window.VTT_keskenyVonalak && window.VTT_keskenyVonalak.has(layer.meta.line.key);
-        const m = Math.max(0.9, Math.min(1.9, 1 + (map.getZoom() - 7.5) * 0.13)) * (kisvasut ? 0.6 : 1);
-        const vill = villamos || status === 'political-electrified';
-        const vastag = (vill ? 4.4 : st[1]) * m;
-        if (kijelolt && !layer.elol) { layer.elol = true; layer.baseLine.bringToFront(); } else if (!kijelolt) layer.elol = false;
+        const m = Math.max(0.85, Math.min(1.5, 1 + (map.getZoom() - 8) * 0.12)) * (kisvasut ? 0.5 : 1);
+        const vill = villamos || status === 'political-electrified', magos = vill && szintev && !talalat;
+        const vastag = (magos ? 4.6 : vill ? 3.4 : st[1]) * m;
+        layer.vastag = vastag;
+        layer.halvany = (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1) * (kiemeltReteg && kiemeltReteg !== reteg(status, villamos) ? 0.15 : 1);
         return {
-            color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null,
-            opacity: (st[3] || 1) * (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1),
-            szegely: evszakKi ? 0 : 2.4, mag: vill && !talalat ? vastag * 0.5 : 0, udvar: kijelolt ? 6 : 0
+            color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null, opacity: (st[3] || 1) * layer.halvany,
+            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0, udvar: kijelolt ? 6 : 0
         };
+    };
+    /* A villamosított vonal fekete szaggatása a fő szkripté; itt csak a réteg-kapcsolót, a vastagságot és a halványítást követi */
+    window.setElectrifiedDashOnMap = (layer, be) => { layer.elecFlag = be && !szintev && !rejtett.has('elec'); };
+    const eredetiSzaggatas = updateElectrifiedRuns;
+    window.updateElectrifiedRuns = function () {
+        eredetiSzaggatas();
+        elecRunLayers.forEach((poly, kulcs) => {
+            const l = segmentLayers[parseInt(kulcs.replace('b', ''), 10)], v = Math.max(1, l.vastag * 0.5), o = 0.95 * l.halvany;
+            if (poly.options.weight !== v || poly.options.opacity !== o) poly.setStyle({ weight: v, opacity: o });
+        });
     };
 
     /* ========== Jelmagyarázat: csak az látszik, ami éppen a térképen van ========== */
@@ -150,12 +172,11 @@
     const rejtett = new Set();
     let kmNyers = {}, latott = new Set(), kmMost = {};
     const jel = (k) => {
-        const s = STILUS[k === 'elec' ? 'open' : k], v = k === 'elec' || k === 'political-electrified';
-        return `<svg width="30" height="8" aria-hidden="true"><path d="M0 4h30" stroke="${s[0]}" stroke-width="${v ? 5 : Math.max(2, s[1])}" stroke-dasharray="${s[2] || ''}" opacity="${s[3] || 1}"/>${v ? `<path d="M0 4h30" stroke="${VILAGOS}" stroke-width="2.4"/>` : ''}</svg>`;
+        const s = STILUS[k === 'elec' ? 'open' : k], v = k === 'elec' || k === 'political-electrified', vonal = (szin, vastag, dash) => `<path d="M0 5h30" stroke="${szin}" stroke-width="${vastag}" stroke-dasharray="${dash || ''}" opacity="${s[3] || 1}"/>`;
+        return `<svg width="30" height="10" aria-hidden="true">${v ? (szintev ? vonal(s[0], 6) + vonal(VILAGOS, 3.4) : vonal(s[0], 4) + vonal('#111', 2, '4 5')) : vonal(s[0], Math.max(2.4, s[1]), s[2])}</svg>`;
     };
-    $('sorok').innerHTML = RETEG.map(([k, t]) => `<label data-k="${k}" hidden><input type="checkbox" checked>${jel(k)}${t}<span></span></label>`).join('')
-        + '<label data-k="evszak"><input type="checkbox" checked><i id="f-sw"></i>Évszakok<span id="f-sn"></span></label>';
-    const reteg = (status, villamos) => (status === 'open' && villamos ? 'elec' : status);
+    $('sorok').innerHTML = RETEG.map(([k, t]) => `<label data-k="${k}" hidden><input type="checkbox" role="switch" checked><i class="minta">${jel(k)}</i>${t}<span></span><em class="kap"></em></label>`).join('')
+        + '<label data-k="evszak"><input type="checkbox" role="switch" checked><i id="f-sw"></i>Évszakok<span id="f-sn"></span><em class="kap"></em></label>';
     window.VTT_reteg = (layer, status, villamos) => {
         const k = reteg(status, villamos), id = k + '|' + layer.meta.segId;
         if (!latott.has(id)) { latott.add(id); kmNyers[k] = (kmNyers[k] || 0) + layer.meta.dist; }
@@ -175,7 +196,8 @@
             const km = kmMost[k] || 0, be = l.querySelector('input'), kikapcsolt = k === 'closed' ? !bezartSzuro.checked : rejtett.has(k);
             be.checked = !kikapcsolt;
             l.hidden = !(km >= 1 || kikapcsolt);
-            l.lastElementChild.textContent = km >= 1 ? kerek(km) + ' km' : 'kikapcsolva';
+            l.querySelector('span').textContent = km >= 1 ? kerek(km) + ' km' : '';
+            l.title = kikapcsolt ? 'Kattints, hogy újra látszódjon' : 'Kattints, hogy eltűnjön a térképről';
         });
     }
     $('sorok').addEventListener('change', (e) => {
@@ -184,6 +206,40 @@
         else if (k === 'closed') { bezartSzuro.checked = be; bezartSzuro.dispatchEvent(new Event('change')); }   // ugyanaz, mint a fiókban lévő szűrő
         else if (be) rejtett.delete(k); else rejtett.add(k);
         scheduleUpdateMap(true);
+    });
+    /* Rámutatásra az a réteg marad erős a térképen, a többi elhalványul: látszik, mit kapcsolnál ki */
+    let retegIdo = 0;
+    const kiemel = (k) => {
+        clearTimeout(retegIdo);
+        retegIdo = setTimeout(() => { if (k !== kiemeltReteg) { kiemeltReteg = k; scheduleUpdateMap(true); } }, k ? 80 : 40);
+    };
+    $('sorok').addEventListener('pointerover', (e) => { const l = e.target.closest('label'), k = l && l.dataset.k; kiemel(k && k !== 'evszak' && l.querySelector('input').checked ? k : null); });
+    $('sorok').addEventListener('pointerleave', () => kiemel(null));
+
+    /* Alap vagy színtévesztő megjelenés: vonalak, állomásjelek, idővonal és ábrák együtt váltanak */
+    const NAGY_JELEK = { electrified: 'Villamosított vonal (vastag, világossárga közepű)', closed: 'Bezárt szakasz (narancs, szaggatott)', removed: 'Felszedett pálya (narancs, pontozott)', building: 'Épülő szakasz (fehér, villog)', ghost: 'Valószínűleg megszűnt (kék, sűrűn pontozott)' };
+    function szinMod(be) {
+        szintev = be;
+        const m = be ? MODOK.szintev : MODOK.alap;
+        STILUS = m.stilus;
+        [ZOLD, VILAGOS, PIROS, PIROS_TOMPA, ZOLD_JOVO, PIROS_JOVO, NYITVA] = m.szin;
+        const h = document.documentElement;
+        h.classList.toggle('szintev', be);
+        [['zold', ZOLD], ['vilagos', VILAGOS], ['piros', PIROS], ['nyitva', NYITVA]].forEach(([k, v]) => h.style.setProperty('--f-' + k, v));
+        $('szv').querySelector('input').checked = be;
+        $('sorok').querySelectorAll('.minta').forEach(i => { i.innerHTML = jel(i.parentNode.dataset.k); });
+        Object.entries(NAGY_JELEK).forEach(([k, t]) => {
+            const e = document.querySelector('.legend-swatch-line--' + k), f = e && e.nextElementSibling;
+            if (f) { f.dataset.alap = f.dataset.alap || f.textContent; f.textContent = be ? t : f.dataset.alap; }
+        });
+    }
+    let mentett = false;
+    try { mentett = localStorage.getItem('vtt-szintev') === 'igen'; } catch (_) { /* tiltott tárolónál az alap jön */ }
+    szinMod(mentett);
+    $('szv').addEventListener('change', (e) => {
+        szinMod(e.target.checked);
+        try { localStorage.setItem('vtt-szintev', szintev ? 'igen' : 'nem'); } catch (_) { /* nem baj */ }
+        panelKulcs = ''; marad = true; scheduleUpdateMap(true);
     });
     const fiok = (nyit) => {
         $('fiok').hidden = !nyit; $('tobb').setAttribute('aria-expanded', nyit);
@@ -405,8 +461,8 @@
         });
         if (adat && adat.uj) for (let i = 0; i < EVEK; i++) {
             const a = adat.uj[i] / adat.max * 40, z = adat.zart[i] / adat.max * 34, volt = A + i <= ev(), bx = X(A + i + .5, w) - osz / 2;
-            x.fillStyle = volt ? ZOLD : '#3d6b54'; x.fillRect(bx, kozep - a, osz, a);
-            x.fillStyle = volt ? PIROS : '#74404a'; x.fillRect(bx, kozep + 1, osz, z);
+            x.fillStyle = volt ? ZOLD : ZOLD_JOVO; x.fillRect(bx, kozep - a, osz, a);
+            x.fillStyle = volt ? PIROS : PIROS_JOVO; x.fillRect(bx, kozep + 1, osz, z);
         }
         x.fillStyle = '#b4bcc2'; x.textAlign = 'center';
         for (const y of [1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025]) x.fillText(y, Math.min(w - 16, Math.max(16, X(y, w))), H - 4);
@@ -692,7 +748,7 @@
         else if (/marker-red/.test(jelz)) all = allapotSor(PIROS, 'A vonala bezárt');
         else if (/brown/.test(jelz)) all = allapotSor('#a0622d', 'Régi nyomvonalon');
         else if (/megszunt/.test(jelz)) all = allapotSor('#14191c', 'Megszűnt', 'ismeretlen évben');
-        else all = allapotSor('#1fae62', 'Nyitva', ota);
+        else all = allapotSor(NYITVA, 'Nyitva', ota);
         const vonalak = new Map();
         (sl.segs || []).forEach(o => { const s = getSegmentStatus(o.meta, t); if (!vonalak.has(o.meta.line) || s === 'open') vonalak.set(o.meta.line, s); });
         const lista = [...st.lineNames].map(vonalNevre).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, 'hu', { numeric: true }));
@@ -703,19 +759,19 @@
             ${baj.length ? `<p class="baj"><i></i>${baj.length === 1 ? `Baleset, ${baj[0].y}` : `${baj.length} baleset`}</p>` : ''}${st.coordsInterpolated ? '<p class="hal">A helye becsült.</p>' : ''}`;
     }
     /* Vonal: melyik vonal, melyik szakasza, mi az állapota */
-    const VONAL_ALLAPOT = { closed: [PIROS, 'Bezárva'], removed: [PIROS, 'Felszedett pálya'], replaced: ['#a0622d', 'Régi nyomvonal'], freight: ['#e0b400', 'Csak teherforgalom'], tourist: ['#2f7fe0', 'Turista vagy múzeumi forgalom'], ghost: ['#8fcfab', 'Valószínűleg megszűnt'], unknown: ['#a855f7', 'Nyitásának éve ismeretlen'] };
+    const VONAL_ALLAPOT = () => ({ closed: [PIROS, 'Bezárva'], removed: [PIROS, 'Felszedett pálya'], replaced: ['#a0622d', 'Régi nyomvonal'], freight: ['#e0b400', 'Csak teherforgalom'], tourist: ['#2f7fe0', 'Turista vagy múzeumi forgalom'], ghost: ['#8fcfab', 'Valószínűleg megszűnt'], unknown: ['#a855f7', 'Nyitásának éve ismeretlen'] });
     function vonalKartyaRovid(o) {
         const m = o.meta, l = m.line, t = honapok(), s = getSegmentRenderStatus(m, t), zar = (m.szakaszBezarasok || []).find(c => isClosedInClosureInterval(c, t));
         const ota = (a) => (a !== Infinity && a > 0 ? `${honapEv(a)} óta` : '');
         let all;
         if (s === 'building' || s === 'future') all = allapotSor(s === 'future' ? '#8b949a' : '#f08c1a', s === 'future' ? 'Még nem épült meg' : 'Épül', m.maxOpen !== Infinity ? `megnyitás: ${honapEv(m.maxOpen)}` : '');
-        else if (s === 'political-open') all = allapotSor('#1fae62', 'Megnyitva', String(honapEv(getSegmentTrackOpenMonths(m))));
-        else if (s === 'political-electrified') all = allapotSor('#1fae62', 'Villamosítva', String(honapEv(getSegmentElectrifyMonths(m))));
+        else if (s === 'political-open') all = allapotSor(NYITVA, 'Megnyitva', String(honapEv(getSegmentTrackOpenMonths(m))));
+        else if (s === 'political-electrified') all = allapotSor(NYITVA, 'Villamosítva', String(honapEv(getSegmentElectrifyMonths(m))));
         else if (s === 'political-closed') all = allapotSor(PIROS, 'Bezárva', String(honapEv(getSegmentCloseMonths(m))));
-        else if (VONAL_ALLAPOT[s]) all = allapotSor(...VONAL_ALLAPOT[s], s === 'removed' ? ota(m.szakaszElbontas) : zar && zar.start ? ota(getAbsoluteMonths(zar.start)) : '');
+        else if (VONAL_ALLAPOT()[s]) all = allapotSor(...VONAL_ALLAPOT()[s], s === 'removed' ? ota(m.szakaszElbontas) : zar && zar.start ? ota(getAbsoluteMonths(zar.start)) : '');
         else {
             const ujra = (m.szakaszBezarasok || []).map(c => getAbsoluteMonths(c.reopen)).filter(a => a <= t);
-            all = allapotSor('#1fae62', 'Járható', ota(Math.max(m.maxOpen, ...ujra))) + (t >= m.maxEl ? `<p class="all"><i class="vill"></i><b>Villamosított</b> ${ota(m.maxEl)}</p>` : '');
+            all = allapotSor(NYITVA, 'Járható', ota(Math.max(m.maxOpen, ...ujra))) + (t >= m.maxEl ? `<p class="all"><i class="vill"></i><b>Villamosított</b> ${ota(m.maxEl)}</p>` : '');
         }
         const mas = [...(azonos.get(m.segId) || [])].filter(v => v !== l && kesik(v)).map(v => parseLineNumbers(v.key, v.name).join('/') || nev(v.name));
         const f = (segmentNyitasForras(m).match(/(\d+)\.\s*o\./) || [])[1];
@@ -780,7 +836,7 @@
     }
 
     /* ========== Panel: Hálózat ========== */
-    const ALL_SZIN = { building: '#ffa63d', open: ZOLD, closed: PIROS_TOMPA, unknown: '#b978ff' };
+    const allSzin = (a) => ({ building: szintev ? '#fff' : '#ffa63d', open: ZOLD, closed: PIROS_TOMPA, unknown: '#b978ff' })[a];
     /* Egy állomás állapotváltásai hónapra pontosan: [[Q, állapot], …] */
     const allomasTar = new Map();
     function allomasElet(st) {
@@ -801,7 +857,7 @@
     function allomasSav(st, c) {
         const w = c.clientWidth || 380, H = 14, x = vaszon(c, w, H + 20), u = (q) => (q / 12 - A) / EVEK * w, t = allomasElet(st);
         x.fillStyle = '#20272c'; x.fillRect(0, 0, w, H);
-        t.forEach(([q, s], i) => { if (ALL_SZIN[s]) { x.fillStyle = ALL_SZIN[s]; const v = t[i + 1] ? t[i + 1][0] : (B + 1) * 12; x.fillRect(u(q), 0, u(v) - u(q), H); } });
+        t.forEach(([q, s], i) => { if (allSzin(s)) { x.fillStyle = allSzin(s); const v = t[i + 1] ? t[i + 1][0] : (B + 1) * 12; x.fillRect(u(q), 0, u(v) - u(q), H); } });
         x.fillStyle = '#fff'; x.fillRect(u(Q) - 1, 0, 2, H);
         tengely(x, w, H + 17);
     }
@@ -942,7 +998,7 @@
         const gy = MENETIDO.length > 1 ? MENETIDO[0][1] / MENETIDO[MENETIDO.length - 1][1] : 0;
         const abra = (cim, al, id) => `<div><h4>${cim}</h4><p>${al}</p><canvas id="f-${id}" role="img" aria-label="${cim}"></canvas></div>`;
         p.innerHTML = '<div class="gr">' + abra(`${A + cs}-${rag(A + cs)} volt a leghosszabb, azóta ${resz(fogy)} bezárt`, 'A hálózat hossza a térkép eddigi adatai szerint', 'g1')
-            + abra(`Az ${ep[0]}-es évek építettek a legtöbbet`, 'Átadott (zöld) és bezárt (piros) kilométerek évtizedenként', 'g2')
+            + abra(`Az ${ep[0]}-es évek építettek a legtöbbet`, 'Átadott (fölfelé) és bezárt (lefelé) kilométerek évtizedenként', 'g2')
             + (gy ? abra(`Budapest–Bécs ${gy > 3.6 && gy < 4.6 ? 'negyedannyi' : 'töredék'} idő alatt`, 'Menetidő', 'g3') : '')
             + (SEBESSEG.length ? abra('Milyen gyorsan mentek a próbafutásokon?', 'A gyűjtött próbák legnagyobb mért sebessége', 'g4') : '')
             + abra('Mi húzta a vonatokat?', 'Gőz: a menetrend szerinti személyvonatok végéig, teherben 1987-ig', 'g5')
