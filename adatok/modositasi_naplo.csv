@@ -2460,3 +2460,16 @@ ido,ki,tabla,kulcs,mezo,regi,uj
 2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kssa|tmpa,teher,,2026.02.27. - 2027.01.09.
 2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|tmpa|kele,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
 2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|tmpa|kele,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|sopr|sopd,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|sopd|spgy,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|spgy|agfa,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|agfa|lepe,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|lepe|marc,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|marc|ngmt,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|ngmt|matn,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|matn|retf,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|retf|sava,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|sava|ljmi,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|ljmi|katz,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),szakaszok,504|katz|becu,nyitas,1842.05.05.?,1847.08.20.
+2026. 12. 27. 19:30:00,Claude (forrásellenőrzés),vonalak,504,nyitas,1842.05.05.?,1847.08.20.
