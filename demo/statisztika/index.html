@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statisztika ablak – látványterv</title>
+<style>
+:root{--bg:#10151c;--panel:#18202b;--line:#2a3544;--text:#e8edf3;--mut:#8b9aad;--acc:#2ed573;
+--c1:#2ed573;--c2:#4aa3ff;--c3:#ffb347;--c4:#c77dff;--c5:#ff6b81;--c6:#7d8a9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.badge{display:inline-block;background:#3a2c10;color:#ffcf70;border:1px solid #6b4e12;border-radius:999px;padding:3px 12px;font-size:13px}
+h1{font-size:22px;margin:10px 0 2px}
+.sub{color:var(--mut);margin:0 0 14px}
+.bar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.year{font-size:34px;font-weight:700;min-width:100px;color:var(--acc);font-variant-numeric:tabular-nums}
+button{background:#223044;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+button:hover{background:#2b3d55}
+input[type=range]{width:100%;min-width:200px;accent-color:var(--acc);height:28px}
+.sw{flex:1;min-width:200px}.ticks{position:relative;height:16px;color:var(--mut);font-size:12px;margin:0 10px}.ticks span{position:absolute;transform:translateX(-50%)}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 2px}
+.card p.n{color:var(--mut);font-size:13px;margin:0 0 8px}
+.full{grid-column:1/-1}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.dot{width:11px;height:11px;border-radius:3px;flex:none}
+.row .nm{flex:1}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:7px;background:#222c3a;border-radius:4px;margin:-2px 0 4px 19px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:4px;transition:width .25s}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700}
+.tip{color:var(--mut);font-size:13px;margin-top:10px}
+.pr{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.pr span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+.note{color:#ffcf70;font-size:13px;margin-top:12px}
+@media(max-width:760px){.ticks span:nth-child(even){display:none}#km text{font-size:18px}#pr text{font-size:24px}.grid{grid-template-columns:1fr}.year{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">⚠ Látványterv – szemléltető, becsült adatok, nem forrásellenőrzött</span>
+<h1>Statisztika ablak</h1>
+<p class="sub">Így nézhetne ki a térkép mellett egy kis ablak, ami az idővel együtt „halad”: melyik társaságnak mennyi vonala van, és mennyibe került a jegy. Húzd a csúszkát!</p>
+
+<div class="bar">
+  <button id="play">▶ Lejátszás</button>
+  <div class="year" id="year">1850</div>
+  <div class="sw"><input type="range" id="sl" min="1850" max="1914" step="1" value="1850">
+  <div class="ticks" id="ticks"></div></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Mennyi vonala van az egyes társaságoknak?</h2>
+    <p class="n">Üzemben lévő vonalak hossza, kilométerben (kerekített, becsült)</p>
+    <svg id="km" viewBox="0 0 640 300"></svg>
+  </div>
+  <div class="card">
+    <h2 id="listTitle">Állás 1850-ben</h2>
+    <p class="n">Társaságok, kilométer</p>
+    <div id="list"></div>
+    <div class="total"><span>Összesen</span><span id="tot"></span></div>
+    <p class="tip">💡 Az 1880-as években az állam megvette a magánvasutakat – ezért tűnik el a Tisza-vasút és az Alföld–Fiumei, a Kassa–Oderbergi pedig 1892-ben.</p>
+  </div>
+  <div class="card full">
+    <h2>Mennyibe került a jegy?</h2>
+    <p class="n">III. osztályú egyszeri jegy, koronában, inflációs korrekció nélkül (a forintos árakat 1 Ft = 2 K-val átszámolva). A vonal a megnyitása után indul.</p>
+    <svg id="pr" viewBox="0 0 1000 280"></svg>
+    <div class="pr" id="prleg"></div>
+    <p class="tip">💡 1889-ben bevezették a zónatarifát, ami látványosan leszállította a jegyárakat – ezért nem folyamatos emelkedés a grafikon.</p>
+  </div>
+</div>
+<p class="note">Minden szám szemléltető: a végleges változatban a Strach-kötetek és a menetrendek alapján, forrásmegjelöléssel töltjük fel. Itt csak az elrendezést és a hangulatot lehet kipróbálni.</p>
+</div>
+
+<script>
+// ---- SZEMLÉLTETŐ ADATOK (becsült, nem ellenőrzött) ----
+const CO=[
+ {k:'allam',n:'Államvasút (MÁV)',c:'--c1'},
+ {k:'del',n:'Déli Vasút',c:'--c2'},
+ {k:'tisza',n:'Tisza-vasút',c:'--c3'},
+ {k:'af',n:'Alföld–Fiumei',c:'--c4'},
+ {k:'ko',n:'Kassa–Oderbergi',c:'--c5'},
+ {k:'egyeb',n:'Egyéb társaságok',c:'--c6'}];
+const KM={ // év: [állam,déli,tisza,af,ko,egyéb]
+ 1850:[0,0,0,0,0,220],
+ 1860:[0,560,330,0,0,710],
+ 1870:[300,700,520,250,230,200],
+ 1880:[4600,780,0,0,450,170],
+ 1890:[7300,900,0,0,520,1280],
+ 1900:[9300,950,0,0,0,4550],
+ 1910:[12000,880,0,0,0,6500],
+ 1914:[13100,900,0,0,0,7000]};
+const PR={ // vonal: [[év, korona]]
+ 'Budapest–Bécs':{c:'--c1',dx:0,dy:22,a:'middle',p:[[1850,13],[1870,14],[1890,9],[1910,9.5],[1914,10]]},
+ 'Budapest–Kolozsvár':{c:'--c2',dx:-10,dy:4,a:'end',p:[[1870,22],[1890,12],[1910,14],[1914,14.5]]},
+ 'Budapest–Fiume':{c:'--c3',dx:0,dy:-10,a:'middle',p:[[1890,13],[1910,16],[1914,16.5]]}};
+// ----
+const Y=Object.keys(KM).map(Number),Y0=1850,Y1=1914,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function at(y){let i=0;while(i<Y.length-2&&y>Y[i+1])i++;const a=Y[i],b=Y[i+1],t=Math.min(1,Math.max(0,(y-a)/(b-a)));
+ return KM[a].map((v,j)=>v+(KM[b][j]-v)*t)}
+const S='http://www.w3.org/2000/svg';
+const sl=document.getElementById('sl'),yr=document.getElementById('year');
+document.getElementById('ticks').innerHTML=[1850,1860,1870,1880,1890,1900,1910,1914].map(y=>`<span style="left:${(y-1850)/64*100}%">${y}</span>`).join('');
+// ---- km grafikon ----
+const W=640,H=300,L=46,R=10,T=10,B=26,MAX=22000;
+const X=y=>L+(y-Y0)/(Y1-Y0)*(W-L-R),Yp=v=>T+(1-v/MAX)*(H-T-B);
+const km=document.getElementById('km');
+let h='';for(let v=0;v<=MAX;v+=5000)h+=`<line x1="${L}" x2="${W-R}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="#2a3544"/><text x="${L-6}" y="${Yp(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+for(const y of [1850,1860,1870,1880,1890,1900,1910])h+=`<text x="${X(y)}" y="${H-8}" text-anchor="middle">${y}</text>`;
+// halmozott területek (egész idősáv halványan, kiválasztott évig élénken)
+const ys=[];for(let y=Y0;y<=Y1;y++)ys.push(y);
+function area(j,upTo,op){const lo=[],hi=[];ys.filter(y=>y<=upTo).forEach(y=>{const a=at(y);let s=0;for(let q=0;q<j;q++)s+=a[q];lo.push([X(y),Yp(s)]);hi.push([X(y),Yp(s+a[j])])});
+ if(lo.length<2)return'';return `<path d="M${hi.map(p=>p.join(',')).join('L')}L${lo.reverse().map(p=>p.join(',')).join('L')}Z" fill="${css(CO[j].c)}" opacity="${op}"/>`}
+function drawKm(y){let s=h;for(let j=0;j<CO.length;j++)s+=area(j,Y1,.16);for(let j=0;j<CO.length;j++)s+=area(j,y,.9);
+ s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${T}" y2="${H-B}" stroke="#fff" stroke-dasharray="3 3"/>`;km.innerHTML=s}
+// ---- lista ----
+function drawList(y){const a=at(y),tot=a.reduce((p,c)=>p+c,0);document.getElementById('listTitle').textContent=`Állás ${y}-ben`;
+ document.getElementById('list').innerHTML=CO.map((c,j)=>`<div class="row"><span class="dot" style="background:${css(c.c)}"></span><span class="nm">${c.n}</span><span class="v">${a[j]<1?'–':'≈ '+fmt(Math.round(a[j]/10)*10)+' km'}</span></div><div class="track"><i style="width:${tot?a[j]/MAX*100*1.3:0}%;background:${css(c.c)}"></i></div>`).join('');
+ document.getElementById('tot').textContent='≈ '+fmt(Math.round(tot/10)*10)+' km'}
+// ---- jegyár ----
+const pr=document.getElementById('pr'),PW=1000,PH=280,PL=46,PR_=20,PT=12,PB=26,PM=26;
+const PX=y=>PL+(y-Y0)/(Y1-Y0)*(PW-PL-PR_),PY=v=>PT+(1-v/PM)*(PH-PT-PB);
+document.getElementById('prleg').innerHTML=Object.entries(PR).map(([n,o])=>`<span style="--c:${css(o.c)}">${n}</span>`).join('');
+function drawPr(y){let s='';for(let v=0;v<=PM;v+=5)s+=`<line x1="${PL}" x2="${PW-PR_}" y1="${PY(v)}" y2="${PY(v)}" stroke="#2a3544"/><text x="${PL-6}" y="${PY(v)+4}" text-anchor="end">${v} K</text>`;
+ for(const q of [1850,1860,1870,1880,1890,1900,1910])s+=`<text x="${PX(q)}" y="${PH-8}" text-anchor="middle">${q}</text>`;
+ if(y>=1889)s+=`<line x1="${PX(1889)}" x2="${PX(1889)}" y1="${PT}" y2="${PH-PB}" stroke="#6b7a8d" stroke-dasharray="2 4"/><text x="${PX(1889)+5}" y="${PT+11}">1889: zónatarifa</text>`;
+ for(const [n,o] of Object.entries(PR)){const col=css(o.c);const pts=o.p.filter(p=>p[0]<=y);if(!pts.length)continue;
+  let line=pts.map(p=>[PX(p[0]),PY(p[1])]);
+  // az aktuális évig kinyújtjuk az utolsó ponttól a következő felé
+  const nx=o.p.find(p=>p[0]>y);if(nx){const pv=pts[pts.length-1],t=(y-pv[0])/(nx[0]-pv[0]);line.push([PX(y),PY(pv[1]+(nx[1]-pv[1])*t)])}
+  s+=`<path d="M${line.map(p=>p.join(',')).join('L')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+  for(const p of pts)s+=`<circle cx="${PX(p[0])}" cy="${PY(p[1])}" r="5" fill="${col}"/><text x="${PX(p[0])+o.dx}" y="${PY(p[1])+o.dy}" text-anchor="${o.a}" style="fill:${col};font-weight:600">${p[1]} K</text>`}
+ s+=`<line x1="${PX(y)}" x2="${PX(y)}" y1="${PT}" y2="${PH-PB}" stroke="#fff" stroke-dasharray="3 3"/>`;pr.innerHTML=s}
+function upd(){const y=+sl.value;yr.textContent=y;drawKm(y);drawList(y);drawPr(y)}
+sl.addEventListener('input',()=>{stop();upd()});
+let timer=null;const pb=document.getElementById('play');
+function stop(){if(timer){clearInterval(timer);timer=null;pb.textContent='▶ Lejátszás'}}
+pb.onclick=()=>{if(timer)return stop();if(+sl.value>=Y1)sl.value=Y0;pb.textContent='⏸ Szünet';
+ timer=setInterval(()=>{if(+sl.value>=Y1)return stop();sl.value=+sl.value+1;upd()},180)};
+sl.value=1900;upd();
+</script>
+</body>
+</html>
