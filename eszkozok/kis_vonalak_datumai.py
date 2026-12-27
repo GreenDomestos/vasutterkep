@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """A dátum nélküli (kis) magyar vonalak nyitási dátumának beírása az adatok/ táblákba.
 
-Bemenet: adatok/irodalom/kis_vonalak_wikipedia.csv (vonal, nyitas, wikipedia_cikk, mi_alapjan): a magyar Wikipédia cikkeiből
-kiolvasott dátumok, forrásmegjelöléssel. Csak olyan vonalat tölt ki, amelynek még nincs nyitási dátuma (meglévő dátumot nem ír át).
+Bemenet: adatok/irodalom/kis_vonalak_wikipedia.csv (vonal, nyitas, wikipedia_cikk, mi_alapjan, konyv_oldal): a Frisnyák-krónikából (ha van konyv_oldal; a könyv az elsődleges)
+és a magyar Wikipédiából kiolvasott dátumok, forrásmegjelöléssel. Csak olyan vonalat tölt ki, amelynek még nincs nyitási dátuma (meglévő dátumot nem ír át).
 A dátum a vonal minden, még üres nyitású szakaszára kerül; a sor `ellenorzendo` állapotú, a megjegyzésben a forrás áll.
 Idempotens: másodszor futtatva nem változtat semmit.
 
@@ -29,13 +29,18 @@ def main():
         v = V.get(f['vonal'])
         if not v or v['nyitas'].strip(): continue
         v['nyitas'] = f['nyitas']
-        if not v.get('wikipedia_vonal_nev'): v['wikipedia_vonal_nev'] = f['wikipedia_cikk']
+        if not v.get('wikipedia_vonal_nev') and f['wikipedia_cikk']: v['wikipedia_vonal_nev'] = f['wikipedia_cikk']
         db_v += 1
         for s in szakaszok:
             if s['vonal_szam'] != f['vonal'] or s['nyitas'].strip(): continue
             s['nyitas'] = f['nyitas']
-            s['megjegyzes'] = ('nyitás kikövetkeztetve a vonal nyitásából (hu.wikipedia: %s; %s); szakaszonként eltérhet' % (f['wikipedia_cikk'], f['mi_alapjan']))
-            s['forras'] = 'vasutallomasok.hu (2026.12.26. letöltés); hu.wikipedia.org: ' + f['wikipedia_cikk']
+            if f.get('konyv_oldal'):   # könyv > Wikipédia
+                kv = 'Frisnyák Zsuzsa: A magyarországi közlekedés krónikája 1750–2000, Bp. 2001, %s. o.' % f['konyv_oldal']
+                s['megjegyzes'] = 'nyitás kikövetkeztetve a vonal nyitásából (%s); szakaszonként eltérhet' % f['mi_alapjan']
+                s['forras'] = 'vasutallomasok.hu (2026.12.26. letöltés); nyitas: ' + kv
+            else:
+                s['megjegyzes'] = 'nyitás kikövetkeztetve a vonal nyitásából (hu.wikipedia: %s; %s); szakaszonként eltérhet' % (f['wikipedia_cikk'], f['mi_alapjan'])
+                s['forras'] = 'vasutallomasok.hu (2026.12.26. letöltés); hu.wikipedia.org: ' + f['wikipedia_cikk']
             s['ellenorzes_allapot'] = 'ellenorzendo'
             db_s += 1
     print('dátumot kapott vonal:', db_v, '| szakasz:', db_s)

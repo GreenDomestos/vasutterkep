@@ -28,7 +28,7 @@ Ellenőrzés: ahol a mű megadja a hosszt, az állomások koordinátáiból szá
 
 ## Kis magyar vonalak: hu.wikipedia (kis_vonalak_wikipedia.csv)
 
-A mellékvonalak, kisvasutak és HÉV-vonalak nyitási dátumát a magyar Wikipédia vonalcikkeiből olvastuk ki (35 vonal; `eszkozok/kis_vonalak_datumai.py` írja be).
+A mellékvonalak, kisvasutak és HÉV-vonalak nyitási dátumát először a Frisnyák-krónika teljes szövegéből (6 vonal, oldalszámmal), utána a magyar Wikipédia vonalcikkeiből olvastuk ki (35 vonal; `eszkozok/kis_vonalak_datumai.py` írja be).
 Csak tényadat (év, nap) került át, a `mi_alapjan` oszlop saját szavunkkal mondja meg, a cikk melyik állítására épül.
 A `?` végű dátum bizonytalan (pl. a vonal egy része épült akkor, vagy csak az építés éve ismert). Minden ilyen sor `ellenorzendo` állapotú.
-Könyv (Frisnyák, Strach) ezekről a vonalakról nem szól, ezért itt a Wikipédia az elsődleges forrás.
+Ahol a könyv és a Wikipédia eltér (pl. a szentendrei HÉV: 1889.01.05. a könyvben, 1888.08.17. a Wikipédiában), a könyv dátuma áll, `?`-lel, és a megjegyzés említi az eltérést.

@@ -1,36 +1,42 @@
-vonal,nyitas,wikipedia_cikk,mi_alapjan
-201G,2008.,Győrszentiván–Győr-Gönyű Kikötő-vasútvonal,"a cikk szerint 2008-ban épült meg (infobox: átadás 2008)"
-294L,1950.,Sajóecseg–Sajóbábony-vasútvonal,"a cikk szerint 1950-ben épült"
-934a,1951.,Bodajk–Balinka-vasútvonal,"a cikk szerint 1951-ben épült a balinkai szénbánya kiszolgálására"
-906,1898.,Bicske–Székesfehérvár-vasútvonal,"a cikk szerint a személyszállítás 81 évvel a megnyitás után, 1979. május 26-án szűnt meg (a megnyitás éve ebből számolva)"
-911,1909.07.09.,Alsóörs–Veszprém-vasútvonal,"1909. július 8-án ünnepélyes avatás, másnap megkezdődött a menetrend szerinti forgalom"
-927,1889.09.10.,Kisújszállás–Dévaványa–Gyoma-vasútvonal,"a cikk szerint 1889. szeptember 10-én adták át a forgalomnak"
-963a,1912.11.28.,Pécs–Harkány–Donji Miholjac-vasútvonal,"Harkány–Donji Miholjac szakasz átadása 1912. november 28."
-260,1874.06.24.,Budapesti fogaskerekű vasút,"az első szerelvény 1874. június 24-én indult"
-250,1888.08.17.,H5-ös HÉV,"infobox: átadás 1888. augusztus 17."
-252,1887.08.07.?,H6-os HÉV,"infobox: átadás 1887. augusztus 7. (az első szakasz; a vonal később hosszabbodott)"
-251,1951.04.29.,H7-es HÉV,"infobox: átadás 1951. április 29."
-253,1888.07.20.?,H8-as és H9-es HÉV,"infobox: átadás 1888. július 20. (a H8 és H9 közös cikke)"
-304,1950.08.20.?,Gyermekvasút (Budapest),"infobox: átadás 1950. augusztus 20. (egy szakasza már 1948-ban megnyílt)"
-308,1901.?,Almamelléki Állami Erdei Vasút,"az Almamellék–Cigányvölgy vonalat 1901-ben építette Biedermann Rezső; a Sasrétig vezető rész 1925-ben épült"
-308a,1901.?,Almamelléki Állami Erdei Vasút,"a törzsvonal 1901-ben épült; a lukafai ág pontos ideje nem ismert"
-317,1893.?,Királyréti Erdei Vasút,"az elődjének számító keskenynyomközű vasút 1893-ban épült"
-319,1910.?,Kemencei Erdei Múzeumvasút,"1910-ben kezdődött az építés a Kemence–Királykút útvonalon"
-330,1920.?,Lillafüredi Állami Erdei Vasút,"infobox: átadás 1920; a vonalak 1920 és 1922 között épültek ki"
-331,1922.?,Lillafüredi Állami Erdei Vasút,"a mahócai szárnyvonal 1920 és 1922 között épült ki"
-311,1925.?,Mesztegnyői Állami Erdei Vasút,"a cikk szerint a kisvasutat 1925-ben építtették a Hunyadi grófok"
-333,1923.?,Zsuzsi Erdei Vasút,"a személyforgalom 1923-ban indult meg"
-307,1955.?,Kaszói Állami Erdei Vasút,"infobox: átadás 1955 (az építés 1952 és 1955 között zajlott)"
-307a,1963.?,Kaszói Állami Erdei Vasút,"1963-ban épült az új szárnyvonal Nagyrinyapusztáig"
-349,1928.09.12.,Kecskeméti kisvasút,"a Kecskemét–Kiskunmajsa vonalat 1928. szeptember 12-én adták át"
-348,1948.?,Kecskeméti kisvasút,"a kiskőrösi vonalon 1947-ben Páig, 1948-ban Kiskőrösig építették meg a vágányokat"
-419,1905.,Nyírvidéki Kisvasút,"1905-ben épült meg a Nyíregyháza–Dombrád vonal"
-418,1911.,Nyírvidéki Kisvasút,"1911-ben a balsai szárnyvonallal bővült"
-414,1927.?,Szegedi Kisvasút,"1926–27-ben épült"
-414a,1927.?,Szegedi Kisvasút,"1926–27-ben épült (a hálózat része)"
-434,1924.,Hegyközi Kisvasút,"1924-ben épült meg a Sátoraljaújhely–Pálháza szakasz, az év végéig Füzérkomlósig"
-436,1914.?,Hegyközi Kisvasút,"a Bodrogközi Gazdasági Vasút Királyhelmec–Sárospatak szakasza 1913–1914-ben épült"
-488,1889.?,Mezőhegyesi Gazdasági Vasút,"a cikk szerint az első vonalak 1889-ben épültek"
-401,1918.?,Süttői Állami Erdei Vasút,"infobox: átadás 1918 (a birtokos 1917-ben határozta el az építést)"
-421a,1938.?,Felsőtárkányi Állami Erdei Vasút,"a Berva-völgyi mészkőbánya szárnyvonala 1938-ban épült"
-339a,1956.06.03.?,Balatonfenyvesi Gazdasági Vasút,"a személyszállítás 1956. június 3-án indult; a pálya lefektetése 1950. október 13-án kezdődött"
+vonal,nyitas,wikipedia_cikk,mi_alapjan,konyv_oldal
+201G,2008.,Győrszentiván–Győr-Gönyű Kikötő-vasútvonal,a cikk szerint 2008-ban épült meg (infobox: átadás 2008),
+294L,1950.,Sajóecseg–Sajóbábony-vasútvonal,a cikk szerint 1950-ben épült,
+934a,1951.,Bodajk–Balinka-vasútvonal,a cikk szerint 1951-ben épült a balinkai szénbánya kiszolgálására,
+906,1898.,Bicske–Székesfehérvár-vasútvonal,"a cikk szerint a személyszállítás 81 évvel a megnyitás után, 1979. május 26-án szűnt meg (a megnyitás éve ebből számolva)",
+911,1909.07.09.,Alsóörs–Veszprém-vasútvonal,"1909. július 8-án ünnepélyes avatás, másnap megkezdődött a menetrend szerinti forgalom",
+927,1889.09.10.,Kisújszállás–Dévaványa–Gyoma-vasútvonal,a cikk szerint 1889. szeptember 10-én adták át a forgalomnak,
+963a,1912.11.28.,Pécs–Harkány–Donji Miholjac-vasútvonal,Harkány–Donji Miholjac szakasz átadása 1912. november 28.,
+260,1874.06.24.,Budapesti fogaskerekű vasút,az első szerelvény 1874. június 24-én indult,
+250,1889.01.05.?,H5-ös HÉV,"Frisnyák krónikája: 1889. január 5. Megnyílik a Budapest–Szentendre HÉV (16 km); a Wikipédia (H5-ös HÉV) 1888. augusztus 17-ét ír, ezért bizonytalan",93
+252,1887.08.07.?,H6-os HÉV,"Frisnyák krónikája: 1887. augusztus 7. Budapest–Soroksár, 1887. november 24. Soroksár–Haraszti, 1892. november 6. Haraszti–Ráckeve (a vonal szakaszai eltérő időben nyíltak)",89
+251,1951.04.29.,H7-es HÉV,infobox: átadás 1951. április 29.,
+253,1888.07.20.?,H8-as és H9-es HÉV,infobox: átadás 1888. július 20. (a H8 és H9 közös cikke),
+304,1950.08.20.?,Gyermekvasút (Budapest),infobox: átadás 1950. augusztus 20. (egy szakasza már 1948-ban megnyílt),
+308,1901.?,Almamelléki Állami Erdei Vasút,az Almamellék–Cigányvölgy vonalat 1901-ben építette Biedermann Rezső; a Sasrétig vezető rész 1925-ben épült,
+308a,1901.?,Almamelléki Állami Erdei Vasút,a törzsvonal 1901-ben épült; a lukafai ág pontos ideje nem ismert,
+317,1893.?,Királyréti Erdei Vasút,az elődjének számító keskenynyomközű vasút 1893-ban épült,
+319,1910.?,Kemencei Erdei Múzeumvasút,1910-ben kezdődött az építés a Kemence–Királykút útvonalon,
+330,1920.?,Lillafüredi Állami Erdei Vasút,infobox: átadás 1920; a vonalak 1920 és 1922 között épültek ki,
+331,1922.?,Lillafüredi Állami Erdei Vasút,a mahócai szárnyvonal 1920 és 1922 között épült ki,
+311,1925.?,Mesztegnyői Állami Erdei Vasút,a cikk szerint a kisvasutat 1925-ben építtették a Hunyadi grófok,
+333,1923.?,Zsuzsi Erdei Vasút,a személyforgalom 1923-ban indult meg,
+307,1955.?,Kaszói Állami Erdei Vasút,infobox: átadás 1955 (az építés 1952 és 1955 között zajlott),
+307a,1963.?,Kaszói Állami Erdei Vasút,1963-ban épült az új szárnyvonal Nagyrinyapusztáig,
+349,1928.09.12.,Kecskeméti kisvasút,a Kecskemét–Kiskunmajsa vonalat 1928. szeptember 12-én adták át,
+348,1948.?,Kecskeméti kisvasút,"a kiskőrösi vonalon 1947-ben Páig, 1948-ban Kiskőrösig építették meg a vágányokat",
+419,1905.,Nyírvidéki Kisvasút,1905-ben épült meg a Nyíregyháza–Dombrád vonal,
+418,1911.,Nyírvidéki Kisvasút,1911-ben a balsai szárnyvonallal bővült,
+414,1927.?,Szegedi Kisvasút,1926–27-ben épült,
+414a,1927.?,Szegedi Kisvasút,1926–27-ben épült (a hálózat része),
+434,1924.,Hegyközi Kisvasút,"1924-ben épült meg a Sátoraljaújhely–Pálháza szakasz, az év végéig Füzérkomlósig",
+436,1914.?,Hegyközi Kisvasút,a Bodrogközi Gazdasági Vasút Királyhelmec–Sárospatak szakasza 1913–1914-ben épült,
+488,1889.?,Mezőhegyesi Gazdasági Vasút,a cikk szerint az első vonalak 1889-ben épültek,
+401,1918.?,Süttői Állami Erdei Vasút,infobox: átadás 1918 (a birtokos 1917-ben határozta el az építést),
+421a,1938.?,Felsőtárkányi Állami Erdei Vasút,a Berva-völgyi mészkőbánya szárnyvonala 1938-ban épült,
+339a,1956.06.03.?,Balatonfenyvesi Gazdasági Vasút,a személyszállítás 1956. június 3-án indult; a pálya lefektetése 1950. október 13-án kezdődött,
+202,1873.10.19.,,Frisnyák krónikája: 1873. október 19. Megnyílik a MÁV Miskolc–Diósgyőr vonala (7 km),67
+255,1950.12.17.,,Frisnyák krónikája: 1950. december 17. Átadják a forgalomnak a Taksony–Szigetszentmiklós vasútvonalat,204
+486,1906.12.12.,,Frisnyák krónikája: 1906. december 12. Megnyílik a keskeny nyomtávú Gyulavidéki HÉV Gyula–Simonyifalva vonala (42 km),131
+919b,1954.04.04.,,Frisnyák krónikája: 1954. április 4. Átadják a forgalomnak az Ajka–Halimba vasútvonalat,216
+254a,1914.06.24.?,,"Frisnyák krónikája: 1914. június 24. Megnyílik a Budafok–Törökbálint villamosított vonal (13,5 km); a Budapest–Törökbálint HÉV-vel való azonosítás valószínű",141
+420,1903.09.10.?,,"Frisnyák krónikája: 1903. szeptember 10. Békéscsaba–Békés, 1904. április 8. Békés–Vésztő keskeny nyomtávú vonal (a vonal szakaszai eltérő időben nyíltak)",128
