@@ -142,9 +142,15 @@
     map.attributionControl.setPrefix(false);
     map.invalidateSize({ animate: false });
     const KERET = { paddingTopLeft: [230, 30], paddingBottomRight: [10, 20] };
-    const orszag = (anim) => map.fitBounds(MAGYARORSZAG, { animate: anim !== false, ...KERET });   // balra a jelmagyarázatnak marad hely
-    orszag(false);
-    const alapZoom = () => map.getBoundsZoom(MAGYARORSZAG, false, L.point(240, 50));
+    /* az „egész ország” 1920 júniusáig a történelmi, utána a mai Magyarország; a 3D nézet mindig a mait mutatja */
+    const KARPAT = L.latLngBounds([44.7, 15.6], [49.5, 26.2]), TRIANON = 1920 * 12 + 6;      // a békeszerződés aláírása: 1920. június 4.
+    const orszagTer = () => (Q + 1 < TRIANON && !window.VTT_3D.be() ? KARPAT : MAGYARORSZAG);
+    let orszagraMegy = false;                               // éppen az egész ország felé tart a kamera
+    const orszag = (anim, ter) => { map[anim === 'repul' && !NYUGODT ? 'flyToBounds' : 'fitBounds'](ter || orszagTer(), { animate: anim !== false && !NYUGODT, duration: .9, ...KERET }); orszagraMegy = true; };   // balra a jelmagyarázatnak marad hely
+    const eztMutatja = (ter) => { const h = map._getBoundsCenterZoom(ter, KERET); return Math.abs(map.getZoom() - h.zoom) < .05 && map.project(h.center).distanceTo(map.project(map.getCenter())) < 12; };
+    map.fitBounds(MAGYARORSZAG, { animate: false, ...KERET });
+    map.on('moveend', () => { orszagraMegy = false; });
+    const alapZoom = () => map.getBoundsZoom(orszagTer(), false, L.point(240, 50));
     new ResizeObserver(() => map.invalidateSize({ animate: false })).observe($('mp'));
     const repul = (c, z) => (NYUGODT ? map.setView(c, z, { animate: false }) : map.flyTo(c, z, { duration: 0.7 }));
     const kozelben = () => map.getZoom() > alapZoom() + 0.3;
@@ -251,7 +257,6 @@
     }
     /* ========== Határon túl: Trianonig színesek, utána szürkék a mai határon kívüli vonalak ==========
        A km-ek és az ábrák továbbra is csak a mai ország területét számolják. */
-    const TRIANON = 1920 * 12 + 6;                          // a békeszerződés aláírása: 1920. június 4.
     const rejtett = new Set();                              // a jelmagyarázatban kikapcsolt rétegek; a „kulfold” a határon túli vonalakat jelenti
     const kulsoSzakasz = (m) => { if (m.kulso === undefined) m.kulso = !(isStationInHungary(m.s1) && isStationInHungary(m.s2)); return m.kulso; };
     const tulLatszik = () => !rejtett.has('kulfold') && !osszevet && !isAnyPoliticalFilterActive();
@@ -726,7 +731,7 @@
     const tempoBe = (i) => { tempo = i; speedSelect.selectedIndex = i; [...$('tm').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
     tempoBe(1);
     window.VTT_tempo = {
-        faktor: () => (tart ? 0 : 1),
+        faktor: () => (tart || VTT_TRIANON.fut() ? 0 : 1),      // a Trianon-animáció alatt az idő is megáll
         nemUgrik(elobb, pos) {
             if (!megallo) return pos;
             const e = tortenelem.find(o => o.q - QS > Math.floor(elobb) && o.q - QS <= Math.floor(pos));
@@ -779,6 +784,30 @@
         $('km').hidden = !zarolt;
     }
     $('km').addEventListener('click', (e) => { if (e.target.closest('button')) korszakKi(); });
+
+    /* ========== Trianon: a fénycsík levágja a határon túli vonalakat (vtt-trianon.js) ========== */
+    function trianon(tagul) {
+        if (NYUGODT || !tulLatszik() || D3.be()) return false;
+        const szakaszok = segmentLayers.filter(l => l.visible && kulsoSzakasz(l.meta) && getSegmentRenderStatus(l.meta, Q + 1) === 'kulfold').map(({ meta: m, vastag }) => ({
+            coords: m.coords, szin: (STILUS[getSegmentStatus(m, TRIANON - 1)] || STILUS.open)[0], vastag: Math.round(vastag * 2), atlepi: isStationInHungary(m.s1) !== isStationInHungary(m.s2)
+        }));
+        if (!szakaszok.length) return false;
+        /* az egész országot mutató nézet a nagy Magyarországról indul, a végén a mai országra szűkül; közelítve a kamera marad */
+        const utazik = tagul && !eztMutatja(KARPAT);
+        let elvitte = false;
+        const elviszi = () => { elvitte = true; };
+        VTT_TRIANON.indit({
+            doboz: $('mp'), terkep: map, szakaszok, varj: utazik ? 1300 : 400,
+            vege() {
+                $('mp').removeEventListener('pointerdown', elviszi); $('mp').removeEventListener('wheel', elviszi);
+                if (tagul && !elvitte && !selectedLineName && !selectedStationName) orszag('repul');
+            }
+        });
+        if (!tagul) return true;
+        $('mp').addEventListener('pointerdown', elviszi); $('mp').addEventListener('wheel', elviszi, { passive: true });
+        if (utazik) orszag('repul', KARPAT);
+        return true;
+    }
 
     /* ========== Kijelölés ========== */
     /* Állomásra kattintva a vonala is kijelölődik: a kettő együtt látszik */
@@ -849,10 +878,7 @@
     $('zo').addEventListener('click', () => (D3.be() ? D3.nagyit(-1) : map.zoomOut(1)));
     $('zr').addEventListener('click', () => orszag());
     /* az „Egész ország” gomb bármilyen elmozdulásnál ott van, nemcsak közelítéskor */
-    const nezet = () => {
-        const h = map._getBoundsCenterZoom(MAGYARORSZAG, KERET);
-        $('zr').hidden = D3.be() ? D3.orszagos() : Math.abs(map.getZoom() - h.zoom) < .05 && map.project(h.center).distanceTo(map.project(map.getCenter())) < 12;
-    };
+    const nezet = () => { $('zr').hidden = D3.be() ? D3.orszagos() : eztMutatja(orszagTer()); };
     map.on('moveend zoomend resize', nezet);
     /* 2D / 3D váltás */
     D3.indit({ doboz: $('3d'), evszak: () => (evszakKi ? null : SULY[Q % 12]), valtozott: nezet, orszag: () => map._getBoundsCenterZoom(MAGYARORSZAG, KERET) });
@@ -1101,7 +1127,7 @@
         const i = T.indexOf(e), k = i >= 0 ? i : T.findIndex(a => a.q >= e.q);
         const elozo = T[(k < 0 ? T.length : k) - 1], kov = k < 0 ? null : T[i >= 0 ? k + 1 : k], evi = latszo(JELOLT).filter(a => a.y === e.y).sort((a, b) => a.q - b.q);   // az egész év, így léptetéskor semmi nem mozdul el
         const leptet = (o, t) => `<button type="button" ${o ? `data-e="${o.i}" title="${o.y}: ${esc(o.t)}"` : 'disabled'}>${t}</button>`;
-        p.innerHTML = `${foto(e)}<div class="yr"><b>${friss(e) ? '' : e.q > Q ? 'Az első esemény: ' : 'Legutóbb: '}${datum(e)}${forrasJel(esemenyForras(e))}</b><span>${TIPUS[sor(e)][tipus(e)] || 'Veszélyeztetés'}</span></div><h3>${esc(e.t)}</h3>${leiras(e, !!e.kep)}
+        p.innerHTML = `${foto(e)}<div class="yr"><b>${friss(e) ? '' : e.q > Q ? 'Az első esemény: ' : 'Legutóbb: '}${datum(e)}${forrasJel(esemenyForras(e))}</b><span>${TIPUS[sor(e)][tipus(e)] || 'Veszélyeztetés'}</span></div><h3>${esc(e.t)}</h3>${leiras(e, !!e.kep)}${e.id === 'e23' && Q >= TRIANON - 1 && !NYUGODT && !D3.be() ? '<div class="chs" style="margin-bottom:14px"><button type="button" data-act="trianon">Nézd meg újra a vágást</button></div>' : ''}
             ${evi.length > 1 ? `<div class="evi"><h4>${e.y} eseményei</h4>${evi.map(a => `<button type="button" class="ev" data-e="${a.i}" title="${esc(a.t)}"${a === e ? ' aria-current="true"' : ''}><i class="${a.g ? 'di' : 'do'}"></i><span>${esc(a.t)}</span></button>`).join('')}</div>` : ''}
             <div class="ft"><div class="tv"><button type="button" class="nagy" data-act="tovabb">${LEJATSZ}Elolvastam, tovább</button><button type="button" class="megallo" role="switch" aria-checked="${megallo}" data-act="megallo"><span>Megáll az eseményeknél</span><i></i></button></div>
             <div class="nv">${leptet(elozo, '‹ Előző esemény')}${leptet(kov, 'Következő esemény ›')}</div></div>`;
@@ -1412,6 +1438,7 @@
         else if (d.act === 'mind') { kiszurt.clear(); szures(); }
         else if (d.hol) repul(hol(E[d.hol]), 12);
         else if (d.act === 'kereso') { $('tabs').querySelector('[data-t=l]').click(); requestAnimationFrame(() => requestAnimationFrame(() => $('q') && $('q').focus())); }
+        else if (d.act === 'trianon') trianon(!kozelben());
         else if (d.act === 'vissza') { clearMapSelection(); panelKulcs = ''; scheduleUpdateMap(true); writeHash(); }
         else if (d.r) { rend = d.r; b.parentNode.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); lista(); }
         else if (d.g != null) { csoport = d.g; ek = null; panelKulcs = ''; scheduleUpdateMap(true); }
@@ -1455,6 +1482,7 @@
         if (!mapLayersBuilt || !linesData.length) return;
         if (!adat || adat.layers !== segmentLayers) ujAdat();
         osszesit();
+        const egesz = !D3.be() && (orszagraMegy || eztMutatja(orszagTer()));
         Q = QS + parseInt(slider.value, 10);
         if (ek && ek.q !== Q) ek = null;
         const kij = `${selectedLineName}|${selectedStationName}`;
@@ -1467,6 +1495,9 @@
         const ujIdo = Q !== utolsoQ;
         if (osszevet && (Q !== MA || isPoliticalTimeLocked())) osszevetes(false);      // az összevetés a mai állapotot mutatja: más dátumnál bezárul
         fejlec(); jelmagyarazat(); balesetJelek(); idovonal(); gomb(); nezet();
+        if (VTT_TRIANON.fut() && (Q < TRIANON - 1 || Q > TRIANON + 11 || !tulLatszik())) VTT_TRIANON.megall();
+        else if (utolsoQ !== null && utolsoQ < TRIANON - 1 && Q >= TRIANON - 1 && (Q === TRIANON - 1 || Q - utolsoQ <= 12) && trianon(egesz)) { /* a kamerát a végén az animáció viszi a mai országra */ }
+        else if (egesz && utolsoQ !== null && (utolsoQ < TRIANON - 1) !== (Q < TRIANON - 1)) orszag('repul');
         if (ujIdo) { evszak(); if (utolsoQ !== null) atadasok(utolsoQ, Q); }
         utolsoQ = Q;
         const a = tab === 'h' ? aktualis() : ek;
@@ -1483,6 +1514,7 @@
     /* Nyitókép: a mai hálózat; megosztott linknél a link állása érvényes */
     if (kezdo) slider.value = String(Math.min(parseInt(slider.max, 10), MA - QS));
     Q = QS + parseInt(slider.value, 10);
+    orszag(false);
     new ResizeObserver(() => { idovonal(); if (panelKulcs) panel(true); }).observe($('mp'));
     if (document.fonts) document.fonts.ready.then(idovonal);
     gomb();

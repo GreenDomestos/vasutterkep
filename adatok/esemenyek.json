@@ -342,7 +342,7 @@
  {
   "id": "e21",
   "ev": 1920,
-  "honap": null,
+  "honap": 12,
   "tipus": "statisztika",
   "cim": "A vasúthálózat Trianon után",
   "szoveg": "1920 végén a közforgalmú vasúthálózat hossza 8141 km volt.",
@@ -381,8 +381,8 @@
   "ev": 1920,
   "honap": 6,
   "tipus": "statisztika",
-  "cim": "Trianon után: 8434 helyett 2032 gőzmozdony",
-  "szoveg": "A békeszerződés után a gőzmozdonyokból 2032 maradt az országban, a vasúti kocsik száma 34 170-ről 17 070-re csökkent. A vasúthálózat 61,5%-a elveszett.",
+  "cim": "Trianon: elveszik a vasúthálózat 61,5 százaléka",
+  "szoveg": "A békeszerződés után a 8434 gőzmozdonyból 2032 maradt az országban, a vasúti kocsik száma 34 170-ről 17 070-re csökkent.",
   "forras": [
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o."

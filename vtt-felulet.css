@@ -85,6 +85,7 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 /* 3D nézet: a lapos térkép helyén, a kezelőszervek alatt */
 #f-3d { position: absolute; inset: 0; isolation: isolate; background: #0b0f12; .maplibregl-ctrl-attrib { background: #0b0d0f99; color: #98a1a8; font: 10px Montserrat, sans-serif; a { color: inherit; } } }
 #f-3d[hidden] { display: none; }
+.vtt-trianon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }      /* a Trianon-animáció a térkép fölött, a kezelőfelület alatt */
 .vtt-3j { width: 0; height: 0; }
 #f-3s { position: absolute; left: 50%; top: 72px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; background: #fff; color: #14191c; font-size: 14px; font-weight: 600; pointer-events: none; } #f-3s[hidden] { display: none; }
 #f-zi, #f-zo { font-size: 22px !important; padding: 0 !important; }
