@@ -56,6 +56,7 @@
         <main id="f-mp">
             <div id="f-dt"><h1>Magyar Vasúttörténeti Térkép</h1>
                 <input id="f-y" type="number" min="${A}" max="${B}" aria-label="Év, átírható" title="Kattints rá, és írd át az évet">
+                <div id="f-ms" role="group" aria-label="Hónapok">${HONAP.map((h, i) => `<button type="button" tabindex="-1" data-m="${i}" aria-label="${h}" title="${h}"><i></i></button>`).join('')}</div>
                 <select id="f-mo" aria-label="Hónap" title="Kattints rá, és válassz hónapot">${HONAP.map((h, i) => `<option value="${i}">${h}</option>`).join('')}</select>
                 <div id="f-km" hidden>Politikai korszak nézete<button type="button">Vissza az időhöz</button></div></div>
             <div id="f-tk" role="search">${NAGYITO}<input id="f-tq" type="search" placeholder="Állomás vagy vonal keresése" aria-label="Állomás vagy vonal keresése" autocomplete="off"><div id="f-tr" hidden></div></div>
@@ -531,7 +532,9 @@
     $('lc').addEventListener('click', (e) => { const h = jelAlatt(e); if (h) megnyit(h[0]); });
 
     /* ========== Idő és vezetett túra ========== */
-    const megall = () => { if (isPlaying) togglePlay(); };
+    /* szunet: a néző állította meg a lejátszást (böngészésre megszűnik); tart: a lejátszó egy eseménynél vár. Mindkettőt sárga keret és gomb jelzi. */
+    let szunet = false, tart = false;
+    const megall = () => { if (isPlaying) togglePlay(); szunet = false; gomb(); };
     function ugras(q) {
         slider.value = String(Math.max(0, Math.min(parseInt(slider.max, 10), Math.round(q) - QS)));
         slider.dispatchEvent(new Event('input'));
@@ -548,7 +551,10 @@
     const tempoBe = (i) => { tempo = i; speedSelect.selectedIndex = i; [...$('tm').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
     tempoBe(1);
     window.VTT_tempo = {
-        faktor: (pos, n) => (n < tartEddig ? 0 : 1),
+        faktor(pos, n) {
+            if (tart !== n < tartEddig) { tart = !tart; gomb(); }
+            return tart ? 0 : 1;
+        },
         nemUgrik(elobb, pos) {
             if (!megallo) return pos;
             const e = TORTENET.find(o => o.q - QS > Math.floor(elobb) && o.q - QS <= Math.floor(pos));
@@ -557,7 +563,9 @@
         elertem(v, n) {
             if (!megallo) return;
             const l = TORTENET.filter(e => e.q - QS === v);
-            if (l.length) tartEddig = n + (l.some(e => e.kep || e.halott >= 20) ? NAGY : KICSI)[tempo];
+            if (!l.length) return;
+            const ms = (l.some(e => e.kep || e.halott >= 20) ? NAGY : KICSI)[tempo];
+            tartEddig = n + ms; $('pl').style.setProperty('--f-var', ms + 'ms');
         }
     };
     const eredetiLejatszas = togglePlay;
@@ -569,13 +577,15 @@
             if (kozelben()) orszag();
         }
         eredetiLejatszas();
+        szunet = !isPlaying && Number(slider.value) < Number(slider.max); tart = false;
         if (isPlaying) scheduleUpdateMap(true);
         gomb();
     };
     function gomb() {
         $('pl').classList.toggle('megy', isPlaying);
+        $('m').classList.toggle('szunet', szunet); $('m').classList.toggle('tart', isPlaying && tart);
         $('pl').innerHTML = (isPlaying ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>')
-            + `<span>${isPlaying ? 'Szünet' : 'Lejátszás'}</span>`;
+            + `<span>${isPlaying ? 'Szünet' : szunet ? 'Folytatás' : 'Lejátszás'}</span>`;
         $('pl').title = isPlaying ? '' : Q >= MA ? 'A történet 1846-tól indul' : 'Innen folytatódik: ' + ev() + '. ' + HONAP[Q % 12];
     }
     $('pl').addEventListener('click', () => togglePlay());
@@ -584,6 +594,7 @@
     $('r').addEventListener('input', (e) => kezzel(Number(e.target.value)));
     $('y').addEventListener('input', (e) => { const v = Number(e.target.value); if (v >= A && v <= B) kezzel(v * 12 + Q % 12); });
     $('y').addEventListener('blur', () => { $('y').value = ev(); });
+    $('ms').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kezzel(ev() * 12 + Number(b.dataset.m)); });
     $('mo').addEventListener('change', (e) => { kezzel(ev() * 12 + Number(e.target.value)); e.target.blur(); });
 
     function korszakKi() {
@@ -594,6 +605,7 @@
         if (document.activeElement !== $('y')) $('y').value = ev();
         $('r').value = Q; $('r').setAttribute('aria-valuetext', `${ev()}. ${HONAP[Q % 12]}`);
         if (document.activeElement !== $('mo')) $('mo').value = Q % 12;
+        [...$('ms').children].forEach((b, i) => { b.className = i === Q % 12 ? 'ez' : i < Q % 12 ? 'volt' : ''; });
         const zarolt = isPoliticalTimeLocked();
         $('m').classList.toggle('zarolt', zarolt);
         $('km').hidden = !zarolt;
