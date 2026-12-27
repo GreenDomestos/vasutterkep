@@ -1,4 +1,4 @@
-/* VTT – asztali felület: egyetlen képernyő, balra a térkép, jobbra a panel (Történet, Hálózat, Balesetek, Számok), alul az idővonal.
+/* VTT – asztali felület: egyetlen képernyő, balra a térkép, jobbra a panel (Történet, Hálózat, Balesetek, Statisztika), alul az idővonal.
    A fő szkript (index.html) térképére, adataira és állapotára épül: az idő mindig a #timeSlider állása, a kijelölés a
    selectedLineName / selectedStationName. Minden változás az updateMap végén jut el ide (frissit).
    Adatok: esemenyek.js (<- adatok/esemenyek.json, adatok/balesetek.json, adatok/mutatok.json). */
@@ -53,7 +53,10 @@
     gyoker.id = 'f-m';
     gyoker.innerHTML = `
         <main id="f-mp">
-            <h1>Magyar Vasúttörténeti Térkép</h1>
+            <div id="f-dt"><h1>Magyar Vasúttörténeti Térkép</h1>
+                <input id="f-y" type="number" min="${A}" max="${B}" aria-label="Év, átírható" title="Kattints rá, és írd át az évet">
+                <select id="f-mo" aria-label="Hónap" title="Kattints rá, és válassz hónapot">${HONAP.map((h, i) => `<option value="${i}">${h}</option>`).join('')}</select>
+                <div id="f-km" hidden>Politikai korszak nézete<button type="button">Vissza az időhöz</button></div></div>
             <section id="f-leg" aria-label="Jelmagyarázat"><b>Mit látsz most?</b><div id="f-sorok"></div>
                 <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch">Színtévesztő mód<em class="kap"></em></label>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></section>
@@ -63,8 +66,7 @@
             <div id="f-hov" role="status" hidden></div>
         </main>
         <section id="f-side" aria-label="Részletek">
-            <div id="f-yr"><input id="f-y" type="number" min="${A}" max="${B}" aria-label="Év, átírható"><div id="f-km"></div><div id="f-mo" role="group" aria-label="Hónap"></div></div>
-            <div id="f-tabs" role="tablist"><button type="button" role="tab" data-t="h">Történet</button><button type="button" role="tab" data-t="l">Hálózat</button><button type="button" role="tab" data-t="d">Balesetek</button><button type="button" role="tab" data-t="s">Számok</button></div>
+            <div id="f-tabs" role="tablist"><button type="button" role="tab" data-t="h">Történet</button><button type="button" role="tab" data-t="l">Hálózat</button><button type="button" role="tab" data-t="d">Balesetek</button><button type="button" role="tab" data-t="s">Statisztika</button></div>
             <div id="f-pn" role="tabpanel"></div>
         </section>
         <section id="f-tl" aria-label="Idővonal">
@@ -79,7 +81,6 @@
         </section>`;
     document.body.insertBefore(gyoker, document.getElementById('loadingOverlay'));
     $('mp').prepend(document.getElementById('map'));
-    $('mo').innerHTML = HONAP.map((h, i) => `<button type="button" class="s${Math.floor((i + 1) % 12 / 3)}" data-m="${i}" aria-label="${h}" title="${h}">${HO[i].replace('.', '').slice(0, 3)}</button>`).join('');
 
     /* A meglévő szűrők és a teljes jelmagyarázat a fiókba költöznek, a működésük nem változik */
     ['leftPanelFilters', 'leftPanelLegend'].forEach(id => $('ft').appendChild(document.getElementById(id)));
@@ -456,15 +457,16 @@
         x.font = '600 13px ' + BETU;
         KORSZAK.forEach(([y, t], i) => {
             const u = X(KORSZAK[i + 1] ? KORSZAK[i + 1][0] : B + 1, w) - X(y, w);
-            x.fillStyle = i % 2 ? '#1c2226' : '#222a2f'; x.fillRect(X(y, w), 0, u, H - 20);
-            x.fillStyle = '#b4bcc2'; if (x.measureText(t).width < u - 10) x.fillText(t, X(y, w) + 6, 15);
+            const ez = ev() >= y && !(KORSZAK[i + 1] && ev() >= KORSZAK[i + 1][0]);      // az éppen látott korszak világosabb
+            x.fillStyle = ez ? '#47535b' : i % 2 ? '#1a1f23' : '#1e2529'; x.fillRect(X(y, w), 0, u, H - 20);
+            x.font = (ez ? '800' : '600') + ' 13px ' + BETU; x.fillStyle = ez ? '#fff' : '#98a1a8'; if (x.measureText(t).width < u - 10) x.fillText(t, X(y, w) + 6, 15);
         });
         if (adat && adat.uj) for (let i = 0; i < EVEK; i++) {
             const a = adat.uj[i] / adat.max * 40, z = adat.zart[i] / adat.max * 34, volt = A + i <= ev(), bx = X(A + i + .5, w) - osz / 2;
             x.fillStyle = volt ? ZOLD : ZOLD_JOVO; x.fillRect(bx, kozep - a, osz, a);
             x.fillStyle = volt ? PIROS : PIROS_JOVO; x.fillRect(bx, kozep + 1, osz, z);
         }
-        x.fillStyle = '#b4bcc2'; x.textAlign = 'center';
+        x.fillStyle = '#b4bcc2'; x.textAlign = 'center'; x.font = '600 13px ' + BETU;
         for (const y of [1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025]) x.fillText(y, Math.min(w - 16, Math.max(16, X(y, w))), H - 4);
         const u = X(Q / 12, w);
         x.fillStyle = '#fff'; x.fillRect(u - 1, 0, 2, H - 20); x.beginPath(); x.arc(u, kozep, 8, 0, 7); x.fill();
@@ -566,7 +568,7 @@
     $('r').addEventListener('input', (e) => kezzel(Number(e.target.value)));
     $('y').addEventListener('input', (e) => { const v = Number(e.target.value); if (v >= A && v <= B) kezzel(v * 12 + Q % 12); });
     $('y').addEventListener('blur', () => { $('y').value = ev(); });
-    $('mo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kezzel(ev() * 12 + Number(b.dataset.m)); });
+    $('mo').addEventListener('change', (e) => { kezzel(ev() * 12 + Number(e.target.value)); e.target.blur(); });
 
     function korszakKi() {
         document.querySelectorAll('#politicalPanel input[type=checkbox]').forEach(c => { if (c.checked) c.click(); });
@@ -575,13 +577,10 @@
     function fejlec() {
         if (document.activeElement !== $('y')) $('y').value = ev();
         $('r').value = Q; $('r').setAttribute('aria-valuetext', `${ev()}. ${HONAP[Q % 12]}`);
-        [...$('mo').children].forEach((b, i) => b.setAttribute('aria-pressed', i === Q % 12));
+        if (document.activeElement !== $('mo')) $('mo').value = Q % 12;
         const zarolt = isPoliticalTimeLocked();
         $('m').classList.toggle('zarolt', zarolt);
-        const km = (id) => kerek(Number(document.getElementById(id).textContent) || 0);
-        $('km').innerHTML = zarolt
-            ? `Politikai korszak nézete<button type="button" data-act="korszak">Vissza az időhöz</button>`
-            : `kb. ${km('totalKm')} km járható<small>${KORSZAK.filter(k => k[0] <= ev()).pop()[1]}</small>`;
+        $('km').hidden = !zarolt;
     }
     $('km').addEventListener('click', (e) => { if (e.target.closest('button')) korszakKi(); });
 
@@ -664,6 +663,7 @@
         nevKulcs = kulcs;
         nevReteg.clearLayers();
         const foglalt = jelek.map(j => ({ x: j.p.x - 6, y: j.p.y - 6, w: 12, h: 12 }));
+        [$('dt'), $('leg')].forEach(d => foglalt.push({ x: d.offsetLeft, y: d.offsetTop, w: d.offsetWidth, h: d.offsetHeight }));   // a dátum és a jelmagyarázat alá nem kerül név
         const utkozik = (r) => foglalt.some(q => r.x < q.x + q.w && r.x + r.w > q.x && r.y < q.y + q.h && r.y + r.h > q.y);
         for (const j of kell) {
             const w = Math.ceil(j.st.name.length * 7.4) + 6, h = 16;
@@ -686,6 +686,38 @@
         if (gyuru) { gyuru.remove(); gyuru = null; }
         if (st && hasValidCoords(st.coords)) gyuru = L.marker(st.coords, { icon: L.divIcon({ className: 'vtt-ring', html: '<span></span>', iconSize: [34, 34], iconAnchor: [17, 17] }), interactive: false, keyboard: false, zIndexOffset: -1000 }).addTo(map);
     }
+
+    /* ========== Átadások: ahogy az idő előrelép, az új szakasz felfénylik, és mellette rövid ideig ott az átadás dátuma ========== */
+    const atadReteg = L.layerGroup().addTo(map), atadva = new Set();
+    let atadTar = null, atadLayers = null;
+    function atadasok(tol, ig) {
+        if (ig <= tol) { atadReteg.clearLayers(); atadva.clear(); return; }
+        if (ig - tol > 12 || kiemeltReteg) return;
+        if (atadLayers !== segmentLayers) {
+            atadLayers = segmentLayers; atadTar = new Map();
+            segmentLayers.forEach(l => { const q = getSegmentTrackOpenMonths(l.meta) - 1; if (!l.meta.isBridge && isFinite(q)) { if (!atadTar.has(q)) atadTar.set(q, []); atadTar.get(q).push(l); } });
+        }
+        const csop = new Map(), volt = new Set();
+        for (let q = tol + 1; q <= ig; q++) for (const l of atadTar.get(q) || []) {
+            if (!l.visible || volt.has(l.meta.segId)) continue;
+            volt.add(l.meta.segId);
+            const k = q + '|' + l.meta.line.key;
+            if (!csop.has(k)) csop.set(k, { q, km: 0, l: [] });
+            const c = csop.get(k); c.km += l.meta.dist; c.l.push(l);
+        }
+        const meret = map.getSize(), a = ek || aktualis(), bc = a.g && friss(a) && hol(a), bp = bc && map.latLngToContainerPoint(bc);
+        [...csop.values()].filter(c => c.km >= 4 || kozelben()).sort((a, b) => b.km - a.km).slice(0, 5).forEach(c => {
+            const pont = c.l[c.l.length >> 1].meta.coords, hely = pont[pont.length >> 1], p = map.latLngToContainerPoint(hely);
+            if (p.x < 0 || p.y < 0 || p.x > meret.x || p.y > meret.y) return;
+            const fel = L.polyline(c.l.map(l => l.meta.coords), { renderer: fenyRajz, pane: 'feny', color: '#fff', opacity: .75, weight: 11, interactive: false }).addTo(atadReteg);
+            setTimeout(() => atadReteg.removeLayer(fel), 700);
+            if (atadva.size >= 6 || (bp && Math.abs(bp.y - p.y) < 34 && Math.abs(bp.x + 60 - p.x) < 150) || [...atadva].some(o => Math.abs(o.x - p.x) < 86 && Math.abs(o.y - p.y) < 24)) return;
+            atadva.add(p);
+            const m = L.marker(hely, { icon: L.divIcon({ className: 'f-atad', html: `<span>${Math.floor(c.q / 12)}. ${HO[c.q % 12]}</span>`, iconSize: [84, 20], iconAnchor: [-8, 22] }), interactive: false, keyboard: false, zIndexOffset: 5000 }).addTo(atadReteg);
+            setTimeout(() => { atadReteg.removeLayer(m); atadva.delete(p); }, 2200);
+        });
+    }
+    map.on('zoomstart', () => { atadReteg.clearLayers(); atadva.clear(); });
 
     /* ========== Buborékok: egér alatt egyetlen közös kártya állomásnak, vonalnak, balesetnek ==========
        Csak a lényeg, az idővonal állása szerint; a teljes adatsor kattintásra a panelen nyílik ki. */
@@ -822,7 +854,7 @@
         const e = aktualis(), i = TORTENET.indexOf(e), k = i >= 0 ? i : TORTENET.findIndex(a => a.q >= e.q);
         const elozo = TORTENET[(k < 0 ? TORTENET.length : k) - 1], kov = k < 0 ? null : TORTENET[i >= 0 ? k + 1 : k], evi = JELOLT.filter(a => a.y === e.y && a !== e);
         p.innerHTML = `${foto(e)}<div class="yr">${friss(e) ? '' : e.q > Q ? 'Az első esemény: ' : 'Legutóbbi esemény: '}${datum(e)}</div><h3>${esc(e.t)}</h3>${leiras(e)}
-            ${evi.length ? `<h4>Ugyanebben az évben</h4>${evi.map(a => `<button type="button" class="ev" data-e="${a.i}"><i class="${a.g ? 'di' : 'do'}"></i><span>${esc(a.t)}</span></button>`).join('')}` : ''}
+            ${evi.length ? `<div class="evi"><h4>${e.y}-${rag(e.y)} történt még</h4>${evi.map(a => `<button type="button" class="ev" data-e="${a.i}" title="${esc(a.t)}"><i class="${a.g ? 'di' : 'do'}"></i><span>${esc(a.t)}</span></button>`).join('')}</div>` : ''}
             <div class="nv ft"><button type="button" ${elozo ? `data-e="${elozo.i}"` : 'disabled'}>‹ ${elozo ? `${elozo.y}<small>${esc(elozo.t)}</small>` : 'Ez az első'}</button><button type="button" ${kov ? `data-e="${kov.i}"` : 'disabled'}>${kov ? `${kov.y} ›<small>${esc(kov.t)}</small>` : 'Ez az utolsó'}</button></div>`;
     }
 
@@ -939,7 +971,7 @@
         if (st && $('foto')) window.VTT_UI.loadPhoto(st.wikiCikk, $('foto'));
     }
 
-    /* ========== Panel: Számok ========== */
+    /* ========== Panel: Statisztika ========== */
     const P = (y, w) => (y - A) / (B - A) * w;
     const evek = (x, w, h) => { x.fillStyle = SZOVEG; x.font = '600 13px ' + BETU; x.textAlign = 'left'; [1850, 1900, 1950, 2000].forEach(y => x.fillText(y, P(y, w), h - 3)); };
     function hosszAbra(c) {
@@ -1017,11 +1049,15 @@
     }
 
     /* ========== Panel vezérlése ========== */
+    /* A Történet fülön minden egyszerre látszik: a kép magassága enged, és ha ez kevés, a szöveg is tömörebb lesz */
+    function elfer(p) {
+        for (const o of ['tomor', 'suru']) if (p.scrollHeight > p.clientHeight + 1) p.classList.add(o);
+    }
     function panel(marad) {
         const p = $('pn'), gorg = p.scrollTop;
         document.querySelectorAll('#f-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
         p.className = tab;
-        if (tab === 'h') tortenet(p);
+        if (tab === 'h') { tortenet(p); elfer(p); }
         else if (tab === 'd') balesetek(p);
         else if (tab === 's') szamokFul(p);
         else if (selectedLineName && vonalNevre(selectedLineName)) vonalKartya(p);
@@ -1070,7 +1106,7 @@
         }
         const ujIdo = Q !== utolsoQ;
         fejlec(); jelmagyarazat(); balesetJelek(); idovonal(); gomb(); nezet();
-        if (ujIdo) evszak();
+        if (ujIdo) { evszak(); if (utolsoQ !== null) atadasok(utolsoQ, Q); }
         utolsoQ = Q;
         const a = tab === 'h' ? aktualis() : ek;
         const kulcs = [tab, tab === 'h' ? (kezdo ? 'nyito' : a.i + '|' + friss(a)) : tab === 'l' ? kij : tab === 'd' ? (ek ? ek.i : '') + csoport : ''].join('/');
@@ -1086,7 +1122,7 @@
     /* Nyitókép: a mai hálózat; megosztott linknél a link állása érvényes */
     if (kezdo) slider.value = String(Math.min(parseInt(slider.max, 10), MA - QS));
     Q = QS + parseInt(slider.value, 10);
-    new ResizeObserver(() => { idovonal(); if (tab !== 'h' && panelKulcs) panel(true); }).observe($('tl'));
+    new ResizeObserver(() => { idovonal(); if (panelKulcs) panel(true); }).observe($('mp'));
     if (document.fonts) document.fonts.ready.then(idovonal);
     gomb();
 })();

@@ -14,7 +14,23 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 /* ---------- Térkép ---------- */
 #f-mp { grid-area: map; position: relative; overflow: hidden; min-width: 0; }
 #f-mp #map { position: absolute; inset: 0; width: 100%; height: 100%; background: #0b0d0f; z-index: 0; font-family: Montserrat, sans-serif; }
-#f-mp h1 { position: absolute; left: 18px; top: 14px; margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; text-shadow: 0 0 6px #0b0d0f, 0 0 12px #0b0d0f; pointer-events: none; }
+/* a dátum háttér nélkül, a térképen; az év átírható, a hónap választható */
+#f-dt { position: absolute; left: 18px; top: 12px; z-index: 1; display: grid; justify-items: start; pointer-events: none; text-shadow: 0 0 6px #0b0d0f, 0 0 14px #0b0d0f, 0 0 26px #0b0d0f; }
+#f-dt > :is(input, select, div) { pointer-events: auto; }
+#f-dt h1 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; color: #dfe4e7; }
+#f-y, #f-mo { background: none; border: 0; color: #fff; padding: 0; margin: 0; text-shadow: inherit; cursor: pointer; appearance: none; -moz-appearance: textfield; }
+#f-y { width: 2.75em; font: 800 88px/.98 Montserrat, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-left: -4px; }
+#f-y::-webkit-inner-spin-button { display: none; }
+#f-mo { font: 700 32px/1.2 Montserrat, sans-serif; field-sizing: content; }
+#f-mo option { font-size: 15px; font-weight: 500; background: #1d2226; }
+:is(#f-y, #f-mo):hover { text-decoration: underline 2px; text-underline-offset: 6px; }
+#f-km { font-size: 15px; font-weight: 700; margin-top: 6px; }
+#f-km button { display: block; margin-top: 6px; min-height: 36px; border: 0; border-radius: 8px; background: #fff; color: #0b0d0f; padding: 0 12px; }
+#f-mp:has(#f-fiok:not([hidden])) #f-dt { left: 390px; }      /* nyitott fióknál mellé húzódik */
+/* átadás dátuma az új szakasz mellett */
+.f-atad { pointer-events: none; }
+.f-atad span { display: inline-block; white-space: nowrap; font: 700 13px/20px Montserrat, sans-serif; color: #fff; text-shadow: 0 0 2px #0b0d0f, 0 0 4px #0b0d0f, 0 0 7px #0b0d0f, 0 1px 2px #0b0d0f; animation: f-atad 2.2s both; }
+@keyframes f-atad { 0% { opacity: 0; } 8%, 70% { opacity: 1; } 100% { opacity: 0; } }
 /* a sötét háttértérkép kontrasztosabb, hogy az évszakok színe alatt is jól látsszon */
 #f-mp .leaflet-tile-pane { filter: brightness(1.35) contrast(1.35); }
 #f-mp .leaflet-control-zoom { display: none; }
@@ -110,22 +126,11 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 
 /* ---------- Jobb panel ---------- */
 #f-side { grid-area: side; background: #15191c; border-left: 1px solid #2a3035; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
-#f-yr { padding: 12px 24px 10px; display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: end; }
-#f-y { width: 2.7em; background: none; border: 0; border-bottom: 2px dotted #6b747b; color: #fff; font: 800 60px/1 Montserrat, sans-serif; padding: 0; letter-spacing: -.03em; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
-#f-y::-webkit-inner-spin-button { display: none; }
-#f-km { font-size: 15px; font-weight: 700; line-height: 1.35; }
-#f-km small { display: block; color: #b4bcc2; font-weight: 500; font-size: 13px; }
-#f-km button { display: block; margin-top: 6px; min-height: 36px; border: 0; border-radius: 8px; background: #fff; color: #0b0d0f; padding: 0 12px; }
-#f-mo { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 12px; }
-#f-mo button { border: 0; border-radius: 6px; min-height: 32px; padding: 0; font-size: 12px; font-weight: 600; color: #e4e8ea; }
-#f-mo .s1 { background: #2f4a2b; } #f-mo .s2 { background: #17402a; } #f-mo .s3 { background: #4d3623; } #f-mo .s0 { background: #46515a; }
-#f-mo button:hover { filter: brightness(1.25); }
-#f-mo [aria-pressed=true] { background: #fff; color: #0b0d0f; font-weight: 800; }
 #f-tabs { display: flex; gap: 22px; padding: 0 24px; border-bottom: 1px solid #2a3035; }
 #f-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; min-height: 46px; padding: 0; color: #b4bcc2; font-size: 15px; }
 #f-tabs button:hover { color: #fff; }
 #f-tabs [aria-selected=true] { color: #fff; border-color: #fff; }
-#f-m.zarolt :is(#f-mo, #f-tl) { opacity: .4; pointer-events: none; }
+#f-m.zarolt :is(#f-y, #f-mo, #f-tl) { opacity: .4; pointer-events: none; }
 
 #f-pn {
     flex: 1; min-height: 0; overflow-y: auto; padding: 18px 24px 28px; scrollbar-width: thin; scrollbar-color: #475058 transparent;
@@ -138,6 +143,11 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
     p.s { font-size: 13px; margin: 8px 0 0; }
     &.h { display: flex; flex-direction: column; padding-bottom: 0; }
     &.h > * { flex: none; }
+    &.h > .ph { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; img { flex: 0 1 240px; min-height: 0; } figcaption { flex: none; } }
+    &.h > .n { flex: 0 1 150px; min-height: 84px; }
+    .evi { margin-top: 16px; h4 { margin: 0 0 4px; font-size: 14px; color: #b4bcc2; } .ev { min-height: 36px; padding: 4px 0; span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } } }
+    &.tomor { > p { font-size: 14px; margin-bottom: 8px; } > h3 { font-size: 19px; margin: 2px 0 5px; } .yr { margin-top: 8px; } > .chs { margin-top: 0; button { min-height: 36px; padding: 6px 12px; } } > p.src { margin-top: 8px; font-size: 12px; } .evi { margin-top: 10px; } .evi .ev { min-height: 30px; padding: 2px 0; font-size: 13px; } > .n { min-height: 60px; font-size: 34px; &.baleset { font-size: 15px; b { font-size: 44px; } } } .ft { padding: 10px 24px; } > :nth-last-child(2) { margin-bottom: 10px; } > h4 { margin: 10px 0 2px; font-size: 15px; } > .ev { min-height: 34px; padding: 4px 0; } .nagy { min-height: 46px; } }
+    &.suru { > p { margin-bottom: 4px; } > h4 { margin-top: 6px; } > :nth-last-child(2) { margin-bottom: 6px; } > .n { font-size: 28px; &.baleset b { font-size: 34px; } } > .chs button { min-height: 32px; padding: 4px 12px; } > .ev { min-height: 28px; padding: 2px 0; } .evi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; h4, .ev:only-of-type { grid-column: 1 / -1; } } > .ph { min-height: 76px; figcaption { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } } > p.src { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
     &.h > p { font-size: 16px; color: #dfe4e7; }
     &.h > p.src { font-size: 13px; color: #98a1a8; }
     &.h > p.hs { font-size: 14px; }
@@ -235,7 +245,7 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 #f-m #f-tm [aria-pressed=true] { background: #56616a; }
 
 @media (max-height: 800px) {
-    #f-pn .ph img { height: 130px; } #f-pn .n { height: 110px; } #f-pn .yr { margin-top: 10px; }
+    #f-pn .yr { margin-top: 10px; } #f-y { font-size: 68px; } #f-mo { font-size: 26px; }
     #f-leg label { min-height: 30px; }
 }
 @media (max-width: 1200px) { #f-m { grid-template-columns: minmax(0, 1fr) 400px; } #f-tabs { gap: 16px; } }
