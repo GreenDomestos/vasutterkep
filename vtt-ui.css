@@ -88,8 +88,9 @@
 .vtt-stop.active { background: rgba(232, 67, 147, 0.22); color: #fff; font-weight: 700; box-shadow: inset 3px 0 0 #e84393; }
 .vtt-stop.active i { background: #e84393; border-color: #9c27b0; }
 
+.vtt-ring { display: flex; align-items: center; justify-content: center; }
 .vtt-ring span {
-    display: block; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box;
+    display: block; flex: none; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box;
     border: 3px solid #e84393; box-shadow: 0 0 0 4px rgba(232, 67, 147, 0.3);
 }
 
