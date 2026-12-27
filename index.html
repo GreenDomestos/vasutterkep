@@ -7,7 +7,7 @@
     <title>Magyar Vasúttörténeti Térkép</title>
     <meta name="description" content="Interaktív térkép a magyar vasúthálózat fejlődéséről 1846-tól napjainkig: vonalak, állomások, nyitások, villamosítások és bezárások évről évre.">
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -845,13 +845,13 @@
         </div>
         <div class="map-filter-group">
             <div class="map-filter-title">Terület</div>
-            <p class="map-filter-desc">Bekapcsolva a mai Magyarország területét érintő vonalak látszanak, végig a végpontjukig (a határon túli részükkel együtt); kikapcsolva minden vonal.</p>
+            <p class="map-filter-desc">Bekapcsolva a mai Magyarország területét érintő vonalak látszanak, a határon túli részük csak akkor, ha a levágást kikapcsolod; kikapcsolva minden vonal.</p>
             <label class="map-filter-option">
                 <input type="checkbox" id="filterOnlyHungaryShow" checked />
                 <span>Csak Magyarország (mai határok)</span>
             </label>
             <label class="map-filter-option" style="margin-left:22px;">
-                <input type="checkbox" id="filterHungaryClip" />
+                <input type="checkbox" id="filterHungaryClip" checked />
                 <span>Vonalak levágása a határnál</span>
             </label>
             <p class="map-filter-desc" style="margin:2px 0 0 22px;">A határon átlépő vonalak a határ előtti utolsó állomásig látszanak, a túloldali rész és állomásai nem.</p>
@@ -1187,7 +1187,7 @@
         uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
         neverExisted: { show: false, highlight: false },   // sosem épült állomások: alapból rejtve, külön szűrővel látszanak
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
-        onlyHungary: { show: true, clip: false },   // csak a mai Magyarország területe (alapból be); clip: a vonalak a határnál le is vannak vágva
+        onlyHungary: { show: true, clip: true },    // csak a mai Magyarország területe; clip: a vonalak a határnál le is vannak vágva (mindkettő alapból be)
         stations: { show: true },      // állomások megjelenítése (alapból be)
         narrow: { mode: 'all' }        // kisvasutak: 'all' = mind, 'hide' = elrejtve, 'only' = csak a kisvasutak
     };
