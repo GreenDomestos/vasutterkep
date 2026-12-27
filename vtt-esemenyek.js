@@ -74,7 +74,21 @@
             html: `<span class="r"></span><span class="r b"></span><span class="t">${esc(e.ev)} · ${esc(e.cim)}</span>` });
         const m = L.marker([e.hely.lat, e.hely.lon], { icon: ico, interactive: false, keyboard: false, zIndexOffset: 5000 }).addTo(map);
         setTimeout(() => map.removeLayer(m), 7500);
+        kamera(e);
     }
+    /* A kamera a helyszínre repül, ott marad, majd visszarepül a korábbi (nagy) nézetre; ha közben a felhasználó megfogja a térképet, nem rángatjuk vissza. */
+    let eredeti = null, vissza = null, felhasznalo = false;
+    function kamera(e) {
+        if (!eredeti) eredeti = { c: map.getCenter(), z: map.getZoom() };
+        felhasznalo = false;
+        clearTimeout(vissza);
+        map.flyTo([e.hely.lat, e.hely.lon], Math.max(map.getZoom(), 11), { duration: 1.4 });
+        vissza = setTimeout(() => {
+            const o = eredeti; eredeti = null;
+            if (!felhasznalo && o) map.flyTo(o.c, o.z, { duration: 1.6 });
+        }, 6500);
+    }
+    if (typeof map !== 'undefined') map.on('dragstart zoomstart', (ev) => { if (eredeti && ev.type === 'dragstart') felhasznalo = true; });
 
     /* ---------- Megjelenítés ---------- */
     let shownCount = -1;
@@ -113,7 +127,8 @@
             if (v !== heldFor && evValues.includes(v)) {
                 const read = parseInt(document.getElementById('vttRead').value, 10);
                 heldFor = v;
-                holdUntil = nowMs + read * (1 + 0.4 * (countAt(v) - 1));
+                const balesetVan = events.some(e => e.hely && valueOfAbs(e._abs) === v);   // a kamera odarepül és visszatér: ennyi idő kell neki
+                holdUntil = nowMs + Math.max(balesetVan ? 8500 : 0, read * (1 + 0.4 * (countAt(v) - 1)));
                 easeFrom = holdUntil;
             }
         },
