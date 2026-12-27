@@ -65,6 +65,7 @@
         </section>
         <section id="f-tl" aria-label="Idővonal">
             <div id="f-ll"><span>Események</span><span>Balesetek</span><div>
+                <button id="f-me" type="button" role="switch" aria-checked="true"><i></i>Megáll az eseményeknél</button>
                 <button id="f-pl" type="button"></button>
                 <div id="f-lp" role="group" aria-label="Léptetés"><button type="button" data-d="-12" aria-label="Egy évvel vissza">−1 év</button><button type="button" data-d="-1" aria-label="Egy hónappal vissza">−1 hó</button><button type="button" data-d="1" aria-label="Egy hónappal előre">+1 hó</button><button type="button" data-d="12" aria-label="Egy évvel előre">+1 év</button></div>
                 <div id="f-tm" role="group" aria-label="Tempó"><button type="button" data-m="0">Lassú</button><button type="button" data-m="1">Közepes</button><button type="button" data-m="2">Gyors</button></div>
@@ -390,7 +391,7 @@
     /* ========== Idővonal ========== */
     const X = (y, w) => 8 + (y - A) / (B + 1 - A) * (w - 16);
     function idovonal() {
-        const w = $('bx').clientWidth, H = 126, kozep = 68;
+        const w = $('bx').clientWidth, H = 142, kozep = 76;
         if (!w) return;
         const x = vaszon($('tc'), w, H), osz = Math.max(1.5, (w - 16) / EVEK - 1);
         jelolok();
@@ -461,17 +462,23 @@
 
     /* A lejátszó a fő szkripté; itt csak a tempó és az eseményeknél tartott szünet dől el (ms) */
     const HONAP_MS = [260, 130, 45], NAGY = [5500, 3800, 2200], KICSI = [3200, 1900, 900];
-    let tempo = 1, tartEddig = 0;
+    let tempo = 1, tartEddig = 0, megallo = true;
+    try { megallo = localStorage.getItem('vtt-megallo') !== 'nem'; } catch (_) { /* tiltott tárolónál az alapállás marad */ }
+    const megalloBe = (v) => { megallo = v; if (!v) tartEddig = 0; $('me').setAttribute('aria-checked', v); };
+    megalloBe(megallo);
+    $('me').addEventListener('click', () => { megalloBe(!megallo); try { localStorage.setItem('vtt-megallo', megallo ? 'igen' : 'nem'); } catch (_) { /* nem baj */ } });
     speedSelect.innerHTML = HONAP_MS.map(v => `<option value="${v}">${v}</option>`).join('');
     const tempoBe = (i) => { tempo = i; speedSelect.selectedIndex = i; [...$('tm').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
     tempoBe(1);
     window.VTT_tempo = {
         faktor: (pos, n) => (n < tartEddig ? 0 : 1),
         nemUgrik(elobb, pos) {
+            if (!megallo) return pos;
             const e = TORTENET.find(o => o.q - QS > Math.floor(elobb) && o.q - QS <= Math.floor(pos));
             return e ? e.q - QS : pos;
         },
         elertem(v, n) {
+            if (!megallo) return;
             const l = TORTENET.filter(e => e.q - QS === v);
             if (l.length) tartEddig = n + (l.some(e => e.kep || e.halott >= 20) ? NAGY : KICSI)[tempo];
         }
@@ -491,6 +498,7 @@
     };
     function gomb() {
         const mikor = ev() + '. ' + HO[Q % 12];
+        $('pl').classList.toggle('megy', isPlaying);
         $('pl').innerHTML = (isPlaying ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>')
             + `<span>${isPlaying ? 'Szünet' : turazott && Q < MA ? 'Túra folytatása' : 'Vezetett túra'}<small>${isPlaying ? 'éppen ' + mikor : Q >= MA ? '1846-tól' : 'innen: ' + mikor}</small></span>`;
     }
