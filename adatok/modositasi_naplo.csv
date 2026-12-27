@@ -2408,3 +2408,55 @@ ido,ki,tabla,kulcs,mezo,regi,uj
 2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,koordinata_becsult,igen,
 2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,megjegyzes,"hely becsült: AI kereste, a(z) „Kecskéscsárda” helynév vonalhoz legközelebbi pontja (100. vonal)","hely: AI által keresett (vasutallomasok.hu), szakember még nem ellenőrizte"
 2026. 12. 22. 17:00:00,AI-keresés,allomasok,kecc,forras,hely: OpenStreetMap: Kecskéscsárda https://www.openstreetmap.org/way/223051048 | bezarasok: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc,bezarasok: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc | hely: Vasútállomások.hu: Kecskéscsárda https://vasutallomasok.hu/allomas.php?az=kecc
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|soro|sort,bezarasok,2022.05.01.? -,2022.05.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|soro|sort,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|sort|dnhr,bezarasok,2022.05.01.? -,2022.05.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|sort|dnhr,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dnhr|dnha,bezarasok,2022.05.01.? -,2022.05.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dnhr|dnha,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dnha|taks,bezarasok,2022.05.01.? -,2022.05.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dnha|taks,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|taks|dnva,bezarasok,2022.05.01.? -,2022.05.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|taks|dnva,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dnva|dele,bezarasok,2022.05.01.? -,2022.05.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dnva|dele,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dele|apor,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|dele|apor,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|apor|kskl,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|apor|kskl,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kskl|doms,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kskl|doms,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|doms|knta,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|doms|knta,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|knta|bosz,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|knta|bosz,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|bosz|szsa,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|bosz|szsa,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|szsa|fulo,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|szsa|fulo,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|fulo|sols,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|fulo|sols,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|sols|csgd,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|sols|csgd,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|csgd|tabd,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|csgd|tabd,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|tabd|ksko,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|tabd|ksko,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|ksko|fekh,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|ksko|fekh,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|fekh|solv,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|fekh|solv,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|solv|pirs,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|solv|pirs,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|pirs|pirt,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|pirs|pirt,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|pirt|kskh,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|pirt|kskh,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kskh|balo,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kskh|balo,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|balo|kssa,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|balo|kssa,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kssa|tmpa,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|kssa|tmpa,teher,,2026.02.27. - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|tmpa|kele,bezarasok,2022.02.01.? -,2022.02.01.? - 2027.01.09.
+2026. 12. 27. 15:00:00,AI-keresés,szakaszok,150|tmpa|kele,teher,,2026.02.27. - 2027.01.09.
