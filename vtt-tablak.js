@@ -35,6 +35,12 @@
                 return r.text();
             })));
         const [allomasok, vonalak, va, szakaszok] = szovegek.map(parse);
+        // Kiváltott (régi) nyomvonalak: adatok/kivaltott.csv (nem kötelező); állomások és vonalak, amelyeket új nyomvonal váltott ki
+        let kivaltott = [];
+        try {
+            const r = await fetch('adatok/kivaltott.csv', { cache: 'no-cache' });
+            if (r.ok) kivaltott = parse(await r.text());
+        } catch (e) { console.warn('kivaltott.csv nem töltődött be:', e); }
         const allomas = new Map(allomasok.map(a => [a.allomas_id, a]));
         const vonalSorrend = new Map(vonalak.map((v, i) => [v.vonal_szam, i]));
         const vonal = new Map(vonalak.map(v => [v.vonal_szam, v]));
@@ -52,6 +58,10 @@
             if (!szakaszokVonalon.has(s.vonal_szam)) szakaszokVonalon.set(s.vonal_szam, []);
             szakaszokVonalon.get(s.vonal_szam).push(s);
         });
+
+        // Kiváltott állomások (név szerint) és szakaszok (a jelölt vonal minden szakasza)
+        window.VTT_kivaltottAllomasok = new Set(kivaltott.filter(k => k.tabla === 'allomas' && allomas.get(k.kulcs)).map(k => allomas.get(k.kulcs).nev));
+        kivaltott.filter(k => k.tabla === 'vonal').forEach(k => (szakaszokVonalon.get(k.kulcs) || []).forEach(sz => { sz.kivaltva = 'igen'; }));
 
         // Dátum nélküli vonal: egyetlen szakaszának sincs nyitási dátuma (alapból rejtett, a „Dátum nélküli vonalak” pipával lila)
         window.VTT_datumNelkuliVonalak = new Set([...vonal.keys()].filter(k =>
@@ -227,7 +237,8 @@
         if (meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t))) {
             if (meta.szakaszTurisztikai.some(c => isClosedInClosureInterval(c, t))) return 'tourist';
             if (meta.szakaszTeher.some(c => isClosedInClosureInterval(c, t))) return 'freight';
-            return 'closed';
+            // Régi nyomvonal: nem szűnt meg, új nyomvonal váltotta ki (barna)
+            return meta.szakasz.kivaltva ? 'replaced' : 'closed';
         }
         // Állomásokból következtetett állapot: a vonal valószínűleg megszűnt (halvány). A nyitástól fix 50% átlátszósággal látszik.
         const va = window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(meta.line.key);

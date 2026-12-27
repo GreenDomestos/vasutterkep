@@ -504,3 +504,8 @@ Ennél nagyobb köz azt jelzi, hogy valamelyik állomás helye téves (leggyakra
 Az `adatok/ellenorzes.py` ilyenkor figyelmeztet; a `eszkozok/vonal_allomasko_javitas.py --beir` megjavítja: horgonynak a nem becsült helyű és a településnévből (OSM) kapott állomásokat veszi,
 a köztük lévő túl nagy ugrásnál a névből kapott hibás helyet elveti, a többi állomást pedig a horgonyok között, a sorrend szerint egyenletesen helyezi el.
 Első alkalmazás: a 455-ös vonal (Lepsény–Dég), ahol Attilapuszta és Ágostonpuszta között 70 km volt.
+
+### Kiváltott (régi) nyomvonal – `adatok/kivaltott.csv`
+
+Ha egy állomást vagy vonalrészt új nyomvonal váltott ki (nem szűnt meg, csak már nem ott megy a vonat), a `kivaltott.csv` jelöli. Oszlopok: `tabla` (`allomas` vagy `vonal`), `kulcs` (állomásazonosító vagy vonalszám), `megjegyzes`, `forras`.
+A térkép a jelölt, bezárt állomást és a jelölt vonal bezárt szakaszait **barnával** rajzolja (piros helyett). A nyitott időszakban a szokásos színt kapják. A bezárási dátumot továbbra is az `allomasok` és `szakaszok` táblák adják.
