@@ -495,3 +495,12 @@ Ha egy vonal egyetlen szakaszán sincs bezárás vagy elbontás (a kézzel megad
 ## Bezárási dátumok az irodalomkereső javaslatából
 
 `eszkozok/bezarasok_beirasa.py` a szakaszok üres `bezarasok` mezőjébe írja a javasolt bezárási dátumot (kézi érték nem íródik felül; más vonallal közös szakasz nem zárul le). A „kb.” évszám évként kerül be `ÉÉÉÉ.? -` alakban, az „1970-es évek” az évtized elejére. A szakasz megjegyzése őrzi a forrást és a megbízhatóságot. A gyenge forrásúak (alacsony megbízhatóság, Gemini, kb. dátum) „bizonytalan forrású” jelzést kapnak, ezeket a térkép „Bizonytalan forrású adatok” pipája jelöli ki (az AI-val keresett helyű állomásokkal együtt). A 944 és a 961b nem kapott bezárást; a HÉV-átalakítások (254, 254a, 256) csak megjegyzést.
+
+
+## Állomásköz-szabály (értelmezési szabály a helyekre)
+
+Két szomszédos állomás között a távolság normál vonalon legfeljebb 45 km, kisvasúton legfeljebb 20 km lehet (több lépésnyi hézagnál lépésenként +15, illetve +6 km).
+Ennél nagyobb köz azt jelzi, hogy valamelyik állomás helye téves (leggyakrabban: azonos nevű, másik településről kapott OSM-találat, vagy egy hibás szomszédból számolt becslés).
+Az `adatok/ellenorzes.py` ilyenkor figyelmeztet; a `eszkozok/vonal_allomasko_javitas.py --beir` megjavítja: horgonynak a nem becsült helyű és a településnévből (OSM) kapott állomásokat veszi,
+a köztük lévő túl nagy ugrásnál a névből kapott hibás helyet elveti, a többi állomást pedig a horgonyok között, a sorrend szerint egyenletesen helyezi el.
+Első alkalmazás: a 455-ös vonal (Lepsény–Dég), ahol Attilapuszta és Ágostonpuszta között 70 km volt.

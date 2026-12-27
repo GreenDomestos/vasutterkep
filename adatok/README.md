@@ -30,9 +30,17 @@ nem hibát, hanem figyelmeztetést ad. Amint egy szakasz nyitási dátumot kap, 
 
 ## „Csak Magyarország” szűrő
 
-A Szűrők → „Csak Magyarország (mai határok)” pipa alapból be van kapcsolva: ekkor csak a mai Magyarország területén lévő állomások és azok a szakaszok látszanak,
-amelyeknek mindkét vége a határon belül van (a határt az `adatok/magyarorszag_hatar.json` adja, a böngésző számolja ki az állomások koordinátájából).
-Kikapcsolva a határon túli vonalak is megjelennek. A „Dátum nélküli vonalak” pipától független.
+A Szűrők → „Csak Magyarország (mai határok)” pipa alapból be van kapcsolva: ekkor azok a vonalak látszanak, amelyeknek legalább egy állomása a mai Magyarország területén van,
+**végig a végpontjukig**, vagyis a határon túli részük is (a határt az `adatok/magyarorszag_hatar.json` adja, a böngésző számolja ki az állomások koordinátájából).
+Az ilyen vonalak állomásai is látszanak. Kikapcsolva minden vonal megjelenik. A „Dátum nélküli vonalak” pipától független.
+Ahol egy vonal átlépi a határt, a térképen kis „határ” jel áll (nagyítva látszik), a jobb oldali vonallistában pedig „határ” felirat.
+
+## Térkép-jelzések
+
+- **Állomások** pipa (Szűrők): az állomás-jelek ki- és bekapcsolása.
+- Kisvasúti állomások fele akkora jellel jelennek meg, mint a normálok.
+- Az állomás követi a vonal állapotát: ha a rajta átmenő látható szakaszok mind bezártak, az állomás is piros. Fordítva nem: az állomás saját bezárása nem zárja a vonalat.
+- Lejátszáskor az épülő szakasz villog, a frissen megnyílt szakasz pedig egy pillanatra felvillan; a lejátszás sebessége az eltelt valós időtől függ, nem a gép gyorsaságától.
 
 ## Állomások helye a település nevéből
 

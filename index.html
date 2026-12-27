@@ -443,7 +443,18 @@
         /* Épülő szakasz: narancssárga, villog */
         .blinking-line { animation: villog 1.2s ease-in-out infinite; }
         @keyframes villog { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-        @media (prefers-reduced-motion: reduce) { .blinking-line { animation: none; } }
+        /* Kisvasúti állomások: fele akkora jel, mint a normáloké */
+        .station-small .custom-station-marker { transform: scale(0.5); }
+        .station-small .marker-inner { border-width: 2px !important; }
+        .zoomed-in .custom-station-wrapper.station-small { width: 10px !important; height: 10px !important; margin-left: -5px !important; margin-top: -5px !important; }
+        .zoomed-in .custom-station-wrapper.station-small .marker-inner { border-width: 1.5px !important; }
+        /* Országhatárt átlépő vonal jele */
+        .hatar-ikon-wrapper { pointer-events: auto; }
+        .hatar-ikon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+            background: #1c1c1e; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.6); box-sizing: border-box; }
+        .hatar-ikon svg { width: 14px; height: 14px; display: block; }
+        .line-hatar-jel { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 8px; font-size: 10px; font-weight: 700;
+            background: rgba(255,255,255,.14); color: #ddd; vertical-align: middle; white-space: nowrap; }
 
         .leaflet-tooltip {
             background-color: rgba(25, 25, 25, 0.95); color: #fff; border: 1px solid rgba(255,255,255,0.05);
@@ -696,6 +707,7 @@
                 <option value="100" selected>1x</option>
                 <option value="30">2x</option>
                 <option value="10">5x</option>
+                <option value="5">10x</option>
             </select>
             <div class="slider-step-group">
                 <button type="button" class="time-step-btn" id="stepYearBack" title="Egy évvel vissza"><span class="btn-label-long">« év</span><span class="btn-label-short">«</span></button>
@@ -783,8 +795,16 @@
             </label>
         </div>
         <div class="map-filter-group">
+            <div class="map-filter-title">Állomások</div>
+            <p class="map-filter-desc">Az állomások jelei a térképen (nagyobb nagyításnál). Kikapcsolva csak a vonalak látszanak.</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterStationsShow" checked />
+                <span>Állomások megjelenítése</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
             <div class="map-filter-title">Terület</div>
-            <p class="map-filter-desc">Bekapcsolva csak a mai Magyarország területén lévő vonalak és állomások látszanak; kikapcsolva a határon túliak is.</p>
+            <p class="map-filter-desc">Bekapcsolva a mai Magyarország területét érintő vonalak látszanak, végig a végpontjukig (a határon túli részükkel együtt); kikapcsolva minden vonal.</p>
             <label class="map-filter-option">
                 <input type="checkbox" id="filterOnlyHungaryShow" checked />
                 <span>Csak Magyarország (mai határok)</span>
@@ -1100,7 +1120,8 @@
         uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
         neverExisted: { show: true, highlight: false },
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
-        onlyHungary: { show: true }    // csak a mai Magyarország területe (alapból be)
+        onlyHungary: { show: true },   // csak a mai Magyarország területe (alapból be)
+        stations: { show: true }       // állomások megjelenítése (alapból be)
     };
 
     function switchLeftPanel(panelId) {
@@ -1147,15 +1168,41 @@
     bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
     bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
     bindMapDisplayFilter('filterOnlyHungaryShow', 'onlyHungary', 'show');
+    bindMapDisplayFilter('filterStationsShow', 'stations', 'show');
     /* Mai Magyarország: az állomás (vagy a szakasz mindkét vége) a mai határon belül van-e */
     function isCoordsInHungary(c) { return !c || !window.VTT_huBenne || window.VTT_huBenne(c[0], c[1]); }
     function isStationInHungary(st) {
         if (st._huCache === undefined) st._huCache = isCoordsInHungary(st.coords);
         return st._huCache;
     }
+    /* A magyarországi vonal végig látszik a végpontjáig (a határ túloldalán is): elég, ha a vonalnak legalább egy állomása a mai határon belül van. */
+    function isLineInHungary(line) {
+        if (line._huCache === undefined) line._huCache = line.stations.some(isStationInHungary);
+        return line._huCache;
+    }
+    /* A vonal átlépi a mai országhatárt: van állomása a határon belül és kívül is. */
+    function lineCrossesBorder(line) {
+        if (line._huCross === undefined) {
+            const inside = line.stations.filter(s => hasValidCoords(s.coords)).map(isStationInHungary);
+            line._huCross = inside.some(x => x) && inside.some(x => !x);
+        }
+        return line._huCross;
+    }
     function isSegmentInHungary(meta) {
-        if (meta._huCache === undefined) meta._huCache = isStationInHungary(meta.s1) && isStationInHungary(meta.s2);
+        if (meta._huCache === undefined) meta._huCache = isLineInHungary(meta.line);
         return meta._huCache;
+    }
+    /* Az állomás látszik, ha a határon belül van, vagy olyan vonalon áll, amely Magyarországról indul/ide érkezik. */
+    function isStationShownInHungaryFilter(station) {
+        if (isStationInHungary(station)) return true;
+        if (station._huLineCache === undefined) {
+            station._huLineCache = false;
+            if (station.perLine) for (const k of station.perLine.keys()) {
+                const line = linesByKey.get(k);
+                if (line && isLineInHungary(line)) { station._huLineCache = true; break; }
+            }
+        }
+        return station._huLineCache;
     }
 
     document.getElementById('sortTime').addEventListener('click', (e) => {
@@ -1238,27 +1285,36 @@
         }
     }
 
+    /* Lejátszás: az eltelt valós idő alapján lépünk (nem időzítővel), így a sebesség egyenletes marad akkor is, ha a gép egy-egy képkockát lassabban rajzol. */
+    let playRafId = null;
     function startAutoPlay() {
-        stopAutoPlay();
-        let speed = parseInt(speedSelect.value);
+        stopAutoPlay(true);
         if (parseInt(slider.value) >= parseInt(slider.max)) slider.value = 0;
-        playInterval = setInterval(() => {
-            let currentVal = parseInt(slider.value);
-            if (currentVal < parseInt(slider.max)) {
-                slider.value = currentVal + 1;
+        let pos = parseFloat(slider.value);          // tört hónapig pontos állás
+        let last = performance.now();
+        const tick = (now) => {
+            if (!isPlaying) return;
+            const msPerMonth = parseInt(speedSelect.value, 10);
+            pos += Math.min(now - last, 250) / msPerMonth;   // egy hosszú kihagyás után sem ugrik nagyot
+            last = now;
+            const max = parseInt(slider.max, 10);
+            const next = Math.min(max, Math.floor(pos));
+            if (next !== parseInt(slider.value, 10)) {
+                slider.value = String(next);
                 scheduleUpdateMap(false);
-            } else {
-                togglePlay(); 
             }
-        }, speed);
+            if (next >= max) { togglePlay(); return; }
+            playRafId = requestAnimationFrame(tick);
+        };
+        playRafId = requestAnimationFrame(tick);
     }
-    function stopAutoPlay() {
-        if (playInterval) clearInterval(playInterval);
-        scheduleUpdateMap(true);
+    function stopAutoPlay(silent) {
+        if (playRafId != null) { cancelAnimationFrame(playRafId); playRafId = null; }
+        if (!silent) scheduleUpdateMap(true);
     }
 
     playBtn.addEventListener('click', togglePlay);
-    speedSelect.addEventListener('change', () => { if (isPlaying) startAutoPlay(); });
+    speedSelect.addEventListener('change', () => { /* a lejátszó minden képkockánál újraolvassa a sebességet */ });
     slider.addEventListener('mousedown', () => { if (isPlaying) togglePlay(); });
     slider.addEventListener('input', () => {
         const d = getMonthYearFromSliderValue(parseInt(slider.value, 10));
@@ -2304,7 +2360,7 @@
     }
 
     function shouldShowStationOnMap(station, currentTotalMonths) {
-        if (mapDisplayFilters.onlyHungary.show && !isStationInHungary(station)) return false;
+        if (mapDisplayFilters.onlyHungary.show && !isStationShownInHungaryFilter(station)) return false;
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
 
@@ -2426,22 +2482,61 @@
     }
 
     const stationIconCache = new Map();
-    function makeStationIcon(innerClass, isSquare) {
-        const cacheKey = innerClass + (isSquare ? '|sq' : '');
+    function makeStationIcon(innerClass, isSquare, isSmall) {
+        const cacheKey = innerClass + (isSquare ? '|sq' : '') + (isSmall ? '|kis' : '');
         let icon = stationIconCache.get(cacheKey);
         if (!icon) {
-            icon = makeStationIconUncached(innerClass, isSquare);
+            icon = makeStationIconUncached(innerClass, isSquare, isSmall);
             stationIconCache.set(cacheKey, icon);
         }
         return icon;
     }
-    function makeStationIconUncached(innerClass, isSquare) {
+    function makeStationIconUncached(innerClass, isSquare, isSmall) {
         const shape = isSquare ? 'marker-shape-square' : '';
         return L.divIcon({
-            className: 'custom-station-wrapper',
+            className: 'custom-station-wrapper' + (isSmall ? ' station-small' : ''),
             html: `<div class="custom-station-marker"><div class="marker-inner ${innerClass} ${shape}"></div></div>`,
             iconSize: [14, 14], iconAnchor: [7, 7]
         });
+    }
+    /* Kisvasúti állomás: minden vonala keskeny nyomtávú kisvasút (a térkép fele akkora jellel rajzolja). */
+    function isSmallGaugeStation(station) {
+        if (station._kisCache !== undefined) return station._kisCache;
+        const kesk = window.VTT_keskenyVonalak;
+        let v = false;
+        if (kesk && station.perLine && station.perLine.size) {
+            v = true;
+            for (const k of station.perLine.keys()) if (!kesk.has(k)) { v = false; break; }
+        }
+        return (station._kisCache = v);
+    }
+    /* Az állomás követi a vonal állapotát: ha a rajta áthaladó (látható) szakaszok mind bezártak, az állomás is zárt (piros).
+       Fordítva ez nem igaz: az állomás saját bezárása nem zárja a vonalat. */
+    function stationFollowsClosedLine(sl, currentTotalMonths) {
+        const segs = sl.segs;
+        if (!segs || !segs.length) return false;
+        let anyClosed = false;
+        for (let i = 0; i < segs.length; i++) {
+            const layer = segs[i];
+            if (layer.rawStatusAt !== currentTotalMonths) {
+                layer.rawStatus = getSegmentStatus(layer.meta, currentTotalMonths);
+                layer.rawStatusAt = currentTotalMonths;
+            }
+            const st = layer.rawStatus;
+            if (st === 'none') continue;
+            if (st === 'closed' || st === 'removed') anyClosed = true;
+            else return false;
+        }
+        return anyClosed;
+    }
+    function indexStationSegments() {
+        const byName = new Map();
+        const add = (name, layer) => { let a = byName.get(name); if (!a) byName.set(name, a = []); a.push(layer); };
+        for (const layer of segmentLayers) {
+            if (layer.meta.isBridge) continue;
+            add(layer.meta.s1.name, layer); add(layer.meta.s2.name, layer);
+        }
+        for (const sl of stationLayers) sl.segs = byName.get(sl.station.name) || null;
     }
 
     function getEarliestLineDateForStation(station) {
@@ -2864,6 +2959,8 @@
     function clearMapLayers() {
         lineLayerGroup.clearLayers();
         stationLayerGroup.clearLayers();
+        borderLayerGroup.clearLayers();
+        borderMarkers = [];
         segmentLayers = [];
         stationLayers = [];
         terminalStationNames = null;
@@ -3037,6 +3134,8 @@
             if (stIdx < stationEntries.length) {
                 setTimeout(buildStationChunk, 0);
             } else {
+                indexStationSegments();
+                buildBorderMarkers();
                 mapLayersBuilt = true;
                 if (onDone) onDone();
             }
@@ -3096,6 +3195,46 @@
         return { status };
     }
 
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animLayers = new Set();
+    let animRafId = null;
+    const FLASH_MS = 1800, BLINK_MS = 1200;
+    function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+    function mixHex(h1, h2, t) {
+        const a = hexToRgb(h1), b = hexToRgb(h2);
+        return '#' + a.map((x, i) => Math.round(x + (b[i] - x) * t).toString(16).padStart(2, '0')).join('');
+    }
+    function startAnimLoop() {
+        if (animRafId != null) return;
+        animRafId = requestAnimationFrame(animTick);
+    }
+    function animTick(now) {
+        animRafId = null;
+        if (!animLayers.size) return;
+        animLayers.forEach(layer => {
+            if (!layer.visible || !layer.baseStyle) { animLayers.delete(layer); layer.animKind = null; return; }
+            const b = layer.baseStyle;
+            if (layer.animKind === 'blink') {
+                const ph = ((now - layer.animStart) % BLINK_MS) / BLINK_MS;      // 0..1
+                const k = 0.6 + 0.4 * Math.cos(ph * 2 * Math.PI);                // 0.2 .. 1
+                layer.baseLine.setStyle({ opacity: b.opacity * k });
+                layer.animDirty = true;
+            } else if (layer.animKind === 'flash') {
+                const t = (now - layer.animStart) / FLASH_MS;
+                if (t >= 1) {
+                    layer.flashDone = true; layer.animKind = null; animLayers.delete(layer);
+                    layer.animDirty = false; layer.baseLine.setStyle(b);
+                    return;
+                }
+                const e = (1 - t) * (1 - t);                                     // gyorsan halványodik
+                layer.baseLine.setStyle({ color: mixHex(b.color, '#ffffff', e), weight: b.weight + 6 * e, opacity: 1 });
+                layer.animDirty = true;
+            }
+        });
+        if (animLayers.size && !document.hidden) animRafId = requestAnimationFrame(animTick);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && animLayers.size) startAnimLoop(); });
+
     function applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight) {
         const rose = isSelected || isFilterHighlight;
         let baseColor;
@@ -3150,7 +3289,7 @@
         const kesk = window.VTT_keskenyVonalak;
         if (kesk && layer.meta && layer.meta.line && kesk.has(layer.meta.line.key) && weight < 6) weight = rose ? 2.5 : 1.5;
 
-        const dashClass = segStatus === 'building' ? 'blinking-line' : '';
+        const dashClass = '';
         /* Csak akkor állítjuk át a stílust, ha tényleg változott (a legtöbb szakasz két képkocka között nem változik). */
         const styleKey = baseColor + '|' + weight + '|' + opacity + '|' + (dashArray || '') + '|' + dashClass;
         if (layer.lastStyleKey !== styleKey) {
@@ -3163,6 +3302,17 @@
                 className: dashClass
             });
         }
+        /* Az animáció (épülő szakasz villogása, frissen megnyílt szakasz felvillanása) a vászonra rajzoló térképen JavaScripttel megy, nem CSS-sel. */
+        layer.baseStyle = { color: baseColor, weight, opacity };
+        const kind = segStatus === 'building' ? 'blink' : (layer.flash && !layer.flashDone ? 'flash' : null);
+        if (kind && !REDUCED_MOTION) {
+            if (layer.animKind !== kind) { layer.animKind = kind; layer.animStart = performance.now(); }
+            if (!animLayers.has(layer)) { animLayers.add(layer); startAnimLoop(); }
+        } else if (layer.animKind) {
+            layer.animKind = null;
+            animLayers.delete(layer);
+            if (layer.animDirty) { layer.animDirty = false; layer.baseLine.setStyle(layer.baseStyle); }
+        }
         if (layer.overlayVisible && !layer.overlayStyled) {
             layer.overlayStyled = true;
             layer.overlay.setStyle({
@@ -3173,6 +3323,56 @@
                 lineCap: LINE_CAP_STYLE,
                 lineJoin: LINE_JOIN_STYLE
             });
+        }
+    }
+
+    /* --- Országhatár-jelek: ahol egy vonal átlépi a mai határt --- */
+    const HATAR_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="2" height="12" rx="1" fill="#cfcfcf"/><rect x="3.5" y="5" width="11" height="4" fill="#fff"/><path d="M5 5h2l-2 4H3zM9 5h2L9 9H7zM13 5h1.5v4H11z" fill="#e53935"/></svg>';
+    let borderMarkers = [];
+    const borderLayerGroup = L.layerGroup().addTo(map);
+    function crossingPoint(a, b) {
+        /* A határ helye a szakaszon: felezéssel keressük, hol vált a „Magyarországon belül” */
+        const inA = isCoordsInHungary(a);
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 14; i++) {
+            const mid = (lo + hi) / 2;
+            const p = [a[0] + (b[0] - a[0]) * mid, a[1] + (b[1] - a[1]) * mid];
+            if (isCoordsInHungary(p) === inA) lo = mid; else hi = mid;
+        }
+        const t = (lo + hi) / 2;
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    }
+    function buildBorderMarkers() {
+        borderLayerGroup.clearLayers();
+        borderMarkers = [];
+        const byPos = new Map();
+        for (const layer of segmentLayers) {
+            const m = layer.meta;
+            if (m.isBridge || !hasValidCoords(m.s1.coords) || !hasValidCoords(m.s2.coords)) continue;
+            if (isStationInHungary(m.s1) === isStationInHungary(m.s2)) continue;
+            const pt = crossingPoint(m.s1.coords, m.s2.coords);
+            const key = pt[0].toFixed(2) + '|' + pt[1].toFixed(2);
+            let g = byPos.get(key);
+            if (!g) {
+                const marker = L.marker(pt, {
+                    icon: L.divIcon({ className: 'hatar-ikon-wrapper', html: `<div class="hatar-ikon">${HATAR_SVG}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }),
+                    zIndexOffset: 1500, keyboard: false
+                });
+                g = { marker, layers: [], lineNames: new Set(), visible: false };
+                byPos.set(key, g); borderMarkers.push(g);
+            }
+            g.layers.push(layer); g.lineNames.add(m.line.name);
+        }
+        for (const g of borderMarkers) {
+            g.marker.bindTooltip('<b>Országhatár</b><br>' + [...g.lineNames].map(escapeHtml).join('<br>'), { className: 'station-tooltip' });
+        }
+    }
+    function updateBorderMarkers() {
+        const show = map.getZoom() >= 8;
+        for (const g of borderMarkers) {
+            const want = show && g.layers.some(l => l.visible);
+            if (want && !g.visible) { borderLayerGroup.addLayer(g.marker); g.visible = true; }
+            else if (!want && g.visible) { borderLayerGroup.removeLayer(g.marker); g.visible = false; }
         }
     }
 
@@ -3334,8 +3534,18 @@
                 setSegmentOnMap(layer, false);
                 setElectrifiedDashOnMap(layer, false);
                 layer.lastStatus = null;
+                layer.prevOpen = false;
+                layer.flash = false; layer.flashDone = false;
+                if (layer.animKind) { layer.animKind = null; animLayers.delete(layer); layer.animDirty = false; }
                 continue;
             }
+
+            /* Lejátszás közben a frissen megnyílt szakasz egy pillanatra felvillan. */
+            const nowOpen = segStatus === 'open';
+            const wasFlash = layer.flash;
+            layer.flash = isPlaying && nowOpen && (!layer.prevOpen || layer.flash);
+            if (!layer.flash) layer.flashDone = false; else if (!wasFlash) layer.flashDone = false;
+            layer.prevOpen = nowOpen;
 
             const isElectrified = segStatus === 'open' && currentTotalMonths >= meta.maxEl;
             const isSelected = isLineHighlighted(line.name);
@@ -3357,6 +3567,7 @@
             setElectrifiedDashOnMap(layer, showPoliticalElecDash || (isElectrified && !politicalView));
         }
 
+        updateBorderMarkers();
         updateStatsDisplayLabels(politicalView);
         if (politicalView) {
             let openedKm = 0;
@@ -3412,7 +3623,7 @@
     function updateStationMarkers(currentTotalMonths) {
         if (!mapLayersBuilt || currentTotalMonths == null) return;
         const zoom = map.getZoom();
-        const showStations = zoom >= 9;
+        const showStations = zoom >= 9 && mapDisplayFilters.stations.show;
         const politicalView = isAnyPoliticalFilterActive();
         const viewBounds = map.getBounds().pad(0.4);
         const onlyImportant = zoom < 10;
@@ -3438,6 +3649,11 @@
                 }
                 const isFilterHighlight = isStationFilterHighlight(sl.station, currentTotalMonths);
                 const isSelected = isStationHighlighted(sl.station) || isFilterHighlight;
+                const followsClosedLine = !politicalView && stationFollowsClosedLine(sl, currentTotalMonths);
+                if (followsClosedLine && !mapDisplayFilters.discontinuedStations.show) {
+                    if (sl.visible) { stationLayerGroup.removeLayer(sl.marker); sl.visible = false; }
+                    continue;
+                }
                 let innerClass = 'marker-orange';
                 if (politicalView) {
                     if (!stationOnPoliticallyAffectedLine(sl.station)) {
@@ -3478,6 +3694,9 @@
                     innerClass = 'marker-green';
                 }
 
+                /* A bezárt vonal állomásai is zártak (piros), kivéve a kijelölt és a még épülő állomást. */
+                if (followsClosedLine && !isSelected && status !== 'building' && innerClass !== 'marker-gray' && innerClass !== 'marker-unknown-date' && innerClass !== 'marker-never-existed') innerClass = 'marker-red';
+
                 const vAll0 = window.VTT_vonalAllapot;
                 if (!politicalView && !isSelected && !stationHasRegiLabel(sl.station) && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
                     && sl.station.perLine && sl.station.perLine.size
@@ -3492,10 +3711,12 @@
                     }
                     continue;
                 }
-                if (sl.lastInnerClass !== innerClass || sl.lastSquare !== useSquare) {
-                    sl.marker.setIcon(makeStationIcon(innerClass, useSquare));
+                const useSmall = isSmallGaugeStation(sl.station);
+                if (sl.lastInnerClass !== innerClass || sl.lastSquare !== useSquare || sl.lastSmall !== useSmall) {
+                    sl.marker.setIcon(makeStationIcon(innerClass, useSquare, useSmall));
                     sl.lastInnerClass = innerClass;
                     sl.lastSquare = useSquare;
+                    sl.lastSmall = useSmall;
                 }
                 sl.marker.setZIndexOffset(isSelected ? 2000 : 1000);
                 /* „Valószínűleg megszűnt” vonal állomásai: 50% átlátszóság, a vonallal együtt */
@@ -4075,14 +4296,14 @@
         if (asTab) {
             el.className = `line-tab ${isSelected ? 'selected' : ''}`;
             el.dataset.lineName = l.name;
-            el.innerHTML = `<div class="line-tab-name">${escapeHtml(l.name)}</div>` +
+            el.innerHTML = `<div class="line-tab-name">${escapeHtml(l.name)}${lineCrossesBorder(l) ? '<span class="line-hatar-jel" title="Átlépi az országhatárt">határ</span>' : ''}</div>` +
                 `<div class="line-tab-meta"><span style="color:${meta.statusColor};font-weight:bold;">${meta.statusText}</span></div>`;
             el.onclick = (e) => onSidebarLineClick(l, e, true);
         } else {
             el.className = `line-box ${meta.status} ${isSelected ? 'selected' : ''}`;
             el.dataset.lineName = l.name;
             el.innerHTML = `
-                <div style="font-weight:700; margin-bottom:4px; font-size:12px;">${escapeHtml(l.name)}</div>
+                <div style="font-weight:700; margin-bottom:4px; font-size:12px;">${escapeHtml(l.name)}${lineCrossesBorder(l) ? '<span class="line-hatar-jel" title="Átlépi az országhatárt">határ</span>' : ''}</div>
                 <div style="font-size:10px; color:#aaa; display:flex; justify-content:space-between;">
                     <span style="color:${meta.statusColor}; font-weight:bold;">${meta.statusText}</span>
                     <span>${meta.detailText}</span>
@@ -4096,7 +4317,7 @@
 
     function updateSidebar(currentTotalMonths) {
         let visibleLines = linesData.filter(l => currentTotalMonths >= l.summary.minB);
-        if (mapDisplayFilters.onlyHungary.show) visibleLines = visibleLines.filter(l => l.stations.some(isStationInHungary));
+        if (mapDisplayFilters.onlyHungary.show) visibleLines = visibleLines.filter(isLineInHungary);
 
         if (isAnyPoliticalFilterActive()) {
             visibleLines = visibleLines.filter(l => lineHasPoliticalActivity(l));
