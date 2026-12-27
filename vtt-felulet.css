@@ -77,6 +77,28 @@ html.asztali .stn-label.bal span { text-align: right; }
 .f-baj.on i { outline: 3px solid #fff; }
 .f-baj b { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 700 14px Montserrat, sans-serif; color: #fff; text-shadow: 0 0 3px #0b0d0f, 0 0 5px #0b0d0f, 0 0 8px #0b0d0f; }
 
+/* ---------- Buborékok ---------- */
+#f-hov {
+    position: absolute; left: 0; top: 0; z-index: 4; width: max-content; max-width: 290px; padding: 12px 14px; box-sizing: border-box;
+    background: #fff; color: #14191c; border-radius: 10px; font-size: 13px; line-height: 1.4; pointer-events: none;
+    h2 { margin: 0 0 5px; font-size: 16px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+    h2.von { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    u { flex: none; min-width: 24px; padding: 1px 5px; border-radius: 4px; background: #14191c; color: #fff; font-size: 12px; font-weight: 700; line-height: 17px; text-align: center; text-decoration: none; box-sizing: border-box; }
+    p { margin: 3px 0 0; color: #475058; }
+    p.all { display: flex; align-items: center; gap: 4px; color: #14191c; i { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; } b { font-weight: 700; } }
+    p.all i.vill { height: 6px; border-radius: 2px; background: #d8fff0; box-shadow: 0 0 0 1.5px #1fae62; }
+    p.baj { display: flex; align-items: center; gap: 7px; i { flex: none; width: 8px; height: 8px; margin: 0 1px; background: #c93a47; transform: rotate(45deg); } }
+    p.hal { font-size: 12px; color: #5d676e; }
+    ul { list-style: none; margin: 9px 0 0; padding: 8px 0 0; border-top: 1px solid #d9dde0; display: grid; gap: 5px; }
+    li { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; font-weight: 600; line-height: 19px; }
+    li span { line-height: 1.35; padding-top: 1px; }
+    li.nem { color: #5d676e; font-weight: 500; u { background: #dfe3e5; color: #475058; } }
+    li.tobb { color: #5d676e; font-weight: 500; }
+    small { display: block; margin-top: 9px; padding-top: 7px; border-top: 1px solid #d9dde0; font-size: 12px; color: #5d676e; }
+}
+html.asztali #f-mp .leaflet-tooltip { background: #fff !important; color: #14191c !important; border: 0; border-radius: 10px; padding: 10px 14px; font: 500 13px/1.4 Montserrat, sans-serif; box-shadow: none; backdrop-filter: none; }
+html.asztali #f-mp .leaflet-tooltip::before { display: none; }
+
 /* ---------- Jobb panel ---------- */
 #f-side { grid-area: side; background: #15191c; border-left: 1px solid #2a3035; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 #f-yr { padding: 12px 24px 10px; display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: end; }
@@ -180,7 +202,7 @@ html.asztali .stn-label.bal span { text-align: right; }
 #f-bx { position: relative; height: 142px; }
 #f-bx:has(:focus-visible) { outline: 3px solid #8fb0ff; outline-offset: 3px; }
 #f-r { position: absolute; inset: 0; width: 100%; height: 100% !important; margin: 0; opacity: 0; cursor: ew-resize; }
-#f-tp { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); background: #fff; color: #0b0d0f; border-radius: 8px; padding: 8px 12px; font-size: 14px; line-height: 1.3; width: max-content; max-width: 260px; pointer-events: none; z-index: 5; }
+#f-tp { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); background: #fff; color: #0b0d0f; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.4; width: max-content; max-width: 260px; pointer-events: none; z-index: 5; }
 #f-ll { display: grid; grid-template-rows: 26px 26px 1fr; font-size: 13px; color: #c3cacf; text-align: right; }
 #f-ll > span { line-height: 26px; }
 #f-ll > div { align-self: center; }
