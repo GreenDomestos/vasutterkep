@@ -404,6 +404,7 @@
         .marker-inner.marker-shape-square.marker-station-open-dot::after,
         .marker-inner.marker-shape-square.marker-selected-dot::after { border-radius: 1px; }
 
+        .marker-unknown-date { background-color: #a855f7; border: 2px solid #7e22ce; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-orange { background-color: #FFA502; border: 2px solid #CC8400; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-green { background-color: #2ED573; border: 2px solid #1E904B; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-never-existed {
@@ -771,6 +772,14 @@
                 <span>Kijelölés (rózsaszín)</span>
             </label>
         </div>
+        <div class="map-filter-group">
+            <div class="map-filter-title">Dátum nélküli vonalak</div>
+            <p class="map-filter-desc">Olyan vonalak és állomások, amelyeknek még nincs nyitási dátuma. Alapból rejtettek; bekapcsolva lilával látszanak, az időcsúszkától függetlenül.</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterUnknownDateShow" />
+                <span>Megjelenítés (lila)</span>
+            </label>
+        </div>
         <div id="politicalPanel" class="map-filter-group">
             <button type="button" id="politicalPanelToggle">
                 Történelmi korszakok <span class="chevron">▼</span>
@@ -1062,7 +1071,8 @@
 
     const mapDisplayFilters = {
         discontinuedStations: { show: true, highlight: false },
-        neverExisted: { show: true, highlight: false }
+        neverExisted: { show: true, highlight: false },
+        unknownDate: { show: false }   // dátum nélküli vonalak (alapból rejtve)
     };
 
     function switchLeftPanel(panelId) {
@@ -1106,6 +1116,7 @@
     bindMapDisplayFilter('filterDiscontinuedHighlight', 'discontinuedStations', 'highlight');
     bindMapDisplayFilter('filterNeverExistedShow', 'neverExisted', 'show');
     bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
+    bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
 
     document.getElementById('sortTime').addEventListener('click', (e) => {
         e.stopPropagation(); sortMode = 'time';
@@ -3027,6 +3038,12 @@
         if (anyOpen) status = 'open';
         else if (anyClosed) status = 'closed';
         else if (anyBuilding) status = 'building';
+        /* Csak dátum nélküli vonalon álló állomás: alapból rejtett, a pipával lilán látszik (az időtől függetlenül). */
+        const undated = window.VTT_datumNelkuliVonalak;
+        if (undated && undated.size && station.perLine && station.perLine.size
+            && [...station.perLine.keys()].every(k => undated.has(k))) {
+            status = mapDisplayFilters.unknownDate.show ? 'unknown' : 'none';
+        }
 
         /* Az állomás színét kizárólag az adatbázis dönti el (saját és vonalankénti bezárás), a szomszéd szakaszok színe nem számít. */
         return { status };
@@ -3059,6 +3076,9 @@
             baseColor = '#7a7a7a';
             opacity = 0.55;
             dashArray = '8, 10';
+        } else if (segStatus === 'unknown') {
+            baseColor = '#a855f7';
+            opacity = 0.9;
         } else if (segStatus === 'closed') {
             baseColor = rose ? '#e84393' : '#ff4757';
         } else if (segStatus === 'freight') {
@@ -3132,6 +3152,8 @@
         if (segStatus === 'building') {
             const buildSpan = `${formatDate(line.summary.bObj)} - ${formatDate(line.summary.oObj)}`;
             layer.baseLine.bindTooltip(`Épül: ${line.name}<br>${buildSpan}`, { sticky: true, className: 'line-building-tooltip' });
+        } else if (segStatus === 'unknown') {
+            layer.baseLine.bindTooltip(`Ismeretlen idejű szakasz (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>Nyitási dátuma még nincs meg`, { sticky: true, className: 'line-building-tooltip' });
         } else if (segStatus === 'closed') {
             const n = line.stations.length;
             let closedSt = meta.s1;
@@ -3381,6 +3403,8 @@
                     }
                 } else if (isSelected || isFilterHighlight) {
                     innerClass = 'marker-selected';
+                } else if (status === 'unknown') {
+                    innerClass = 'marker-unknown-date';
                 } else if (neverExisted) {
                     innerClass = 'marker-never-existed';
                 } else if (status === 'closed') {

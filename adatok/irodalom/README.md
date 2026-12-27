@@ -25,3 +25,10 @@ Ellenőrzés: ahol a mű megadja a hosszt, az állomások koordinátáiból szá
 - `strach_bizonytalan.csv` – azok, amelyeknél a vonalszám-hozzárendelés vagy a dátum nem egyértelmű (24 db): ezek NEM kerültek be az adatokba, kézi ellenőrzést várnak.
 - Bekerült: 11 bejegyzés, ahol mindkét végállomás egyértelműen azonosítható a vonalon és a dátum napra pontos (`eszkozok/strach_felismeres.py`, majd `bovites_import.py --strach`).
 - Forrásprioritás: könyv > Wikipédia. Ahol könyv-adat van, az számít; a Wikipédia csak ott marad, ahol könyv nincs.
+
+## Kis magyar vonalak: hu.wikipedia (kis_vonalak_wikipedia.csv)
+
+A mellékvonalak, kisvasutak és HÉV-vonalak nyitási dátumát a magyar Wikipédia vonalcikkeiből olvastuk ki (35 vonal; `eszkozok/kis_vonalak_datumai.py` írja be).
+Csak tényadat (év, nap) került át, a `mi_alapjan` oszlop saját szavunkkal mondja meg, a cikk melyik állítására épül.
+A `?` végű dátum bizonytalan (pl. a vonal egy része épült akkor, vagy csak az építés éve ismert). Minden ilyen sor `ellenorzendo` állapotú.
+Könyv (Frisnyák, Strach) ezekről a vonalakról nem szól, ezért itt a Wikipédia az elsődleges forrás.

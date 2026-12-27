@@ -81,7 +81,7 @@ def main():
     uj_all = set(); kihagyott = []
     for ln, nev in vonalak.items():
         if ln in van_vonal or ln not in va: continue
-        azs = [az for s, az, km in sorted(va[ln]) if az in S and (az in coord or az in becs or az in van_all)]   # koordináta nélküli állomás kimarad
+        azs = [az for s, az, km in sorted(va[ln]) if az in S and S[az]['nev'].strip() and (az in coord or az in becs or az in van_all)]   # koordináta nélküli állomás kimarad
         szt = strach.get(ln)
         pardat = {}   # (x, y) -> (dátum, forrás) a könyvből
         if szt:

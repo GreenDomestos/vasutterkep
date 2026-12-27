@@ -37,6 +37,10 @@
             szakaszokVonalon.get(s.vonal_szam).push(s);
         });
 
+        // Dátum nélküli vonal: egyetlen szakaszának sincs nyitási dátuma (alapból rejtett, a „Dátum nélküli vonalak” pipával lila)
+        window.VTT_datumNelkuliVonalak = new Set([...vonal.keys()].filter(k =>
+            !(szakaszokVonalon.get(k) || []).some(s => !ures(s.nyitas))));
+
         const rendezett = va.slice().sort((a, b) =>
             ((vonalSorrend.get(a.vonal_szam) ?? 1e9) - (vonalSorrend.get(b.vonal_szam) ?? 1e9))
             || (parseFloat(a.sorrend) - parseFloat(b.sorrend)));
@@ -151,6 +155,8 @@
         // az állomás bezárása nem zárja le a pályát, ezért a bezárt állomást áthidaló vonalra sincs szükség.
         if (meta.isBridge && szakaszByKey.size) return 'none';
         if (!meta.szakasz) return eredetiStatus(meta, t);
+        // Nyitási dátum nélküli szakasz: alapból nem látszik; a pipával lila, az időtől függetlenül
+        if (meta.maxOpen === Infinity) return (window.mapDisplayFilters || mapDisplayFilters).unknownDate.show ? 'unknown' : 'none';
         if (t < meta.maxOpen) {
             if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
             return 'none';

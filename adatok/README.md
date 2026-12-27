@@ -21,3 +21,9 @@ A táblákat eredetileg az `adatok/szetbontas.py` gyártotta a `vasut_adatok_jav
 Az `adatok/atallas.py` hozta a táblákat a `MODSZERTAN.md` szerinti formára (új oszlopok, egységes dátumok, szakaszonkénti bezárás és villamosítás). A szerkesztési szabályok az `adatok/MODSZERTAN.md`-ben vannak.
 
 Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: ekkor megjelenik a CSV-feltöltő.
+
+## Dátum nélküli vonalak
+
+Ha egy vonal egyik szakaszának sincs nyitási dátuma, az adatban benne van (a vasutallomasok.hu-ról), de a térképen alapból rejtett.
+A **Szűrők → „Dátum nélküli vonalak”** pipával lilán jelenik meg, az időcsúszkától függetlenül. Az ellenőrző szkript ezekre
+nem hibát, hanem figyelmeztetést ad. Amint egy szakasz nyitási dátumot kap, a vonal a szokásos módon az időben jelenik meg.
