@@ -509,3 +509,5 @@ Első alkalmazás: a 455-ös vonal (Lepsény–Dég), ahol Attilapuszta és Ágo
 
 Ha egy állomást vagy vonalrészt új nyomvonal váltott ki (nem szűnt meg, csak már nem ott megy a vonat), a `kivaltott.csv` jelöli. Oszlopok: `tabla` (`allomas` vagy `vonal`), `kulcs` (állomásazonosító vagy vonalszám), `megjegyzes`, `forras`.
 A térkép a jelölt, bezárt állomást és a jelölt vonal bezárt szakaszait **barnával** rajzolja (piros helyett). A nyitott időszakban a szokásos színt kapják. A bezárási dátumot továbbra is az `allomasok` és `szakaszok` táblák adják.
+Külön sortípus: `epules_nelkul` (kulcs: `vonalszám|szakasz sorrendje`): az ilyen szakasz a nyitás előtt nem jelenik meg „épülőként”, csak a nyitás évétől látszik.
+Állomásra: `epules_nelkul_allomas` (kulcs: állomásazonosító).

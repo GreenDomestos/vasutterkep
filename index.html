@@ -3788,7 +3788,7 @@
                     innerClass = 'marker-unknown-date';
                 } else if (neverExisted) {
                     innerClass = 'marker-never-existed';
-                } else if (stationHasRegiLabel(sl.station)) {
+                } else if (stationHasRegiLabel(sl.station) && status !== 'open' && status !== 'closed') {
                     innerClass = 'marker-gray';
                 } else if (status === 'closed') {
                     innerClass = 'marker-red';
@@ -3796,7 +3796,7 @@
                     innerClass = 'marker-megszunt-open';
                 } else if (status === 'building') {
                     innerClass = 'marker-orange';
-                } else if (stationHasRegiLabel(sl.station)) {
+                } else if (stationHasRegiLabel(sl.station) && status !== 'open' && status !== 'closed') {
                     innerClass = 'marker-gray';
                 } else if (status === 'open') {
                     innerClass = 'marker-green';

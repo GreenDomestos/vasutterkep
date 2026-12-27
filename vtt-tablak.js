@@ -61,6 +61,12 @@
 
         // Kiváltott állomások (név szerint) és szakaszok (a jelölt vonal minden szakasza)
         window.VTT_kivaltottAllomasok = new Set(kivaltott.filter(k => k.tabla === 'allomas' && allomas.get(k.kulcs)).map(k => allomas.get(k.kulcs).nev));
+        window.VTT_epulesNelkulAllomasok = new Set(kivaltott.filter(k => k.tabla === 'epules_nelkul_allomas' && allomas.get(k.kulcs)).map(k => allomas.get(k.kulcs).nev));
+        // Építési jelzés nélküli új szakasz: kulcs = vonalszám|sorrend (a nyitás előtt nem villog „épülőként”)
+        kivaltott.filter(k => k.tabla === 'epules_nelkul').forEach(k => {
+            const [v, so] = String(k.kulcs).split('|');
+            (szakaszokVonalon.get(v) || []).filter(sz => String(sz.sorrend) === so).forEach(sz => { sz.epules_nelkul = 'igen'; });
+        });
         kivaltott.filter(k => k.tabla === 'vonal').forEach(k => (szakaszokVonalon.get(k.kulcs) || []).forEach(sz => { sz.kivaltva = 'igen'; }));
 
         // Dátum nélküli vonal: egyetlen szakaszának sincs nyitási dátuma (alapból rejtett, a „Dátum nélküli vonalak” pipával lila)
@@ -205,7 +211,7 @@
         const epites = getAbsoluteMonths(parseCustomDateExt(sz.epites_kezdete));
         // A szakasztábla a mérvadó: nyitási dátum nélkül a szakasz nem jelenik meg
         meta.maxOpen = nyitas;
-        meta.maxBuild = epites !== Infinity ? epites : (nyitas !== Infinity ? nyitas - 12 : Infinity);
+        meta.maxBuild = epites !== Infinity ? epites : (nyitas !== Infinity && !sz.epules_nelkul ? nyitas - 12 : Infinity);
         const vill = String(sz.villamositas || '').trim();
         if (/^nem$/i.test(vill)) meta.maxEl = Infinity;
         else if (vill) {
@@ -218,6 +224,14 @@
         meta.szakaszTeher = parseClosureIntervals(String(sz.teher || ''));
         meta.szakaszTurisztikai = parseClosureIntervals(String(sz.turisztikai || ''));
         return meta;
+    };
+
+    // Építési jelzés nélküli új állomás (kivaltott.csv, `epules_nelkul_allomas`): a nyitás előtt nem „épülő”, hanem nem látszik
+    const eredetiAllomasStatus = getStationStatus;
+    window.getStationStatus = function (station, t) {
+        const r = eredetiAllomasStatus(station, t);
+        if (r && r.status === 'building' && window.VTT_epulesNelkulAllomasok && window.VTT_epulesNelkulAllomasok.has(station.name)) return Object.assign({}, r, { status: 'none' });
+        return r;
     };
 
     const eredetiStatus = getSegmentStatus;
