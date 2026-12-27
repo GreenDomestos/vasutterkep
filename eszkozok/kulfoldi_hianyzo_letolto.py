@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Második, célzott letöltő: a határon túli vonalak, amelyekhez még nincs nyitási dátum (147 db).
+"""Második, célzott letöltő: a határon túli vonalak, amelyekhez még nincs nyitási dátum (147 db); kb. 400 kérés, 6 mp szünettel.
 
 Az első körben csak egy nyelven és a végpontok néhány névváltozatával kerestünk. Most minden vonalhoz
 - több nyelven keresünk (a vonal országának nyelve + angol + a szomszédos nyelvek: a szerb vonalaknál horvát is, a romániaiaknál magyar nélkül),
@@ -13,7 +13,7 @@ import argparse, json, os, re, sys, time, urllib.parse, urllib.request, urllib.e
 UA = "VTT-railway-history-research/1.0 (low volume; cached)"
 CIRILL = {'a':'а','b':'б','c':'ц','č':'ч','ć':'ћ','d':'д','đ':'ђ','e':'е','f':'ф','g':'г','h':'х','i':'и','j':'ј','k':'к','l':'л','m':'м','n':'н','o':'о','p':'п','r':'р','s':'с','š':'ш','t':'т','u':'у','v':'в','z':'з','ž':'ж'}
 SZO = {'sr': ['pruga', 'пруга'], 'hr': ['pruga', 'željeznička pruga'], 'ro': ['calea ferată', 'linia'], 'sk': ['trať', 'železničná trať'], 'de': ['Bahnstrecke'], 'cs': ['trať'], 'en': ['railway line']}
-TOBB = {'sr': ['hr', 'en'], 'hr': ['sr', 'en'], 'ro': ['en'], 'sk': ['cs', 'en'], 'de': ['en'], 'cs': ['sk', 'en']}
+TOBB = {'sr': ['hr'], 'hr': [], 'ro': [], 'sk': [], 'de': [], 'cs': []}   # csak a főnyelv + ahol kell, egy szomszéd: kevés kérés, hogy a Wikipédia ne lassítson
 
 def cirillre(s):
     if re.search(r'[\u0400-\u04FF]', s): return s
@@ -36,7 +36,7 @@ class Kliens:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
                     return json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
-                ido = int(e.headers.get("Retry-After", "0") or 0) or 30 * (k + 1)
+                ido = int(e.headers.get("Retry-After", "0") or 0) or 60 * (k + 1)
                 print(f"  HTTP {e.code}, várok {ido} mp", flush=True); time.sleep(ido)
             except (urllib.error.URLError, OSError, ValueError) as e:
                 print(f"  hiba: {e}", flush=True); time.sleep(15 * (k + 1))
@@ -53,11 +53,11 @@ def kereso_kifejezesek(v, ny):
     for x in el[:2]:
         for y in ut[:2]:
             for sz in szavak[:2]: q.append(f"{sz} {x} {y}")
-    return list(dict.fromkeys(q))[:10]
+    return list(dict.fromkeys(q))[:4]
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--bemenet", default="kulfoldi_hianyzo_vonalak.json")
-    ap.add_argument("--kimenet", default="kulfoldi_hianyzo"); ap.add_argument("--szunet", type=float, default=3.0)
+    ap.add_argument("--kimenet", default="kulfoldi_hianyzo"); ap.add_argument("--szunet", type=float, default=6.0)
     a = ap.parse_args()
     os.makedirs(a.kimenet, exist_ok=True)
     fn = os.path.join(a.kimenet, "hianyzo_cikkek.json")
@@ -72,7 +72,7 @@ def main():
             for q in kereso_kifejezesek(v, ny):
                 r = kl.get(ny, {"action": "query", "list": "search", "srsearch": q, "srlimit": 5, "format": "json", "srprop": ""})
                 talalat += [h["title"] for h in r.get("query", {}).get("search", []) if h["title"] not in talalat]
-                if len(talalat) >= 8: break
+                if len(talalat) >= 3: break
             adat["kereses"][kulcs] = {"vonal": v["szam"], "nyelv": ny, "cimek": talalat}
         if i % 10 == 0:
             json.dump(adat, open(fn, "w", encoding="utf-8"), ensure_ascii=False); print(f"keresés {i}/{len(vonalak)}", flush=True)
