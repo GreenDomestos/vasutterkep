@@ -51,7 +51,7 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 .f-atad span { display: inline-block; white-space: nowrap; font: 700 13px/20px Montserrat, sans-serif; color: #fff; text-shadow: 0 0 2px #0b0d0f, 0 0 4px #0b0d0f, 0 0 7px #0b0d0f, 0 1px 2px #0b0d0f; animation: f-atad 2.2s both; }
 @keyframes f-atad { 0% { opacity: 0; } 8%, 70% { opacity: 1; } 100% { opacity: 0; } }
 /* a sötét háttértérkép kontrasztosabb, hogy az évszakok színe alatt is jól látsszon */
-#f-mp .leaflet-tile-pane { filter: brightness(1.35) contrast(1.35); }
+#f-mp .leaflet-tile-pane:not(.kesz) { filter: brightness(1.35) contrast(1.35); }      /* csak ha a böngésző nem tudja a csempéket előre átszínezni */
 #f-mp .leaflet-control-zoom { display: none; }
 #f-mp .leaflet-control-attribution { background: #0b0d0f99; color: #98a1a8; font-size: 10px; }
 #f-leg { position: absolute; left: 16px; bottom: 16px; width: 268px; background: #14191c; border-radius: 12px; padding: 0 14px 4px; }

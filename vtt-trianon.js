@@ -1,10 +1,10 @@
 /* VTT – Trianon: 1920 júniusában egy fénycsík körbefut a mai határ mentén, és levágja a határon túli vonalakat.
-   A levágott szakasz fehéren felvillan, vörösre vált, majd szikrákra hullik; alatta ott marad a térkép szürke vonala.
+   A levágott szakasz vörösre vált, néhány szikrával szétesik és elhalványul; alatta ott marad a térkép szürke vonala.
    Saját rajzfelülete a térkép fölött van, és a map.latLngToContainerPoint vetítést használja, ezért a kamera mozgását is követi. A 3D nézetben nem fut. */
 (function () {
     'use strict';
-    const FUTAS = 4200, HULLAM = 0.24, UTOHANG = 1700;      // ms; km/ms: ilyen gyorsan terjed a rombolás a határtól kifelé; ms
-    const LEG_TOBB_SZIKRA = 2600, KM_FOK = 111.2;
+    const FUTAS = 3400, HULLAM = 0.26, UTOHANG = 1300;      // ms; km/ms: ilyen gyorsan terjed a rombolás a határtól kifelé; ms
+    const LEG_TOBB_SZIKRA = 420, KM_FOK = 111.2;
     let hatar = null, fut = null;
 
     /* A határ pontjai [szélesség, hosszúság, eddigi út km-ben], az északnyugati saroktól az óramutató járása szerint */
@@ -59,7 +59,7 @@
 
         /* A képernyőhelyeket csak akkor számoljuk újra, ha a kamera elmozdult */
         function helyek() {
-            const a = vetit([48.5, 17]), b = vetit([46, 22.5]), W = o.doboz.clientWidth, H = o.doboz.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+            const a = vetit([48.5, 17]), b = vetit([46, 22.5]), W = o.doboz.clientWidth, H = o.doboz.clientHeight, dpr = Math.min(1.5, window.devicePixelRatio || 1);
             const uj = [...a, ...b, W, H].map(v => v.toFixed(1)).join();
             if (uj === kulcs) return;
             kulcs = uj;
@@ -81,12 +81,12 @@
             if (!latszik(s.a) && !latszik(s.b)) return;
             const h0 = vetit(s.honnan), mx = (s.a[0] + s.b[0]) / 2, my = (s.a[1] + s.b[1]) / 2, d = Math.hypot(mx - h0[0], my - h0[1]) || 1;
             const kx = (mx - h0[0]) / d, ky = (my - h0[1]) / d, hossz = Math.hypot(s.a[0] - s.b[0], s.a[1] - s.b[1]);
-            for (let i = 0, n = Math.min(14, 1 + Math.round(hossz / 4)); i < n; i++) {
-                const f = Math.random(), v = 14 + Math.random() * 46, sz = (Math.random() - .5) * 60;
+            for (let i = 0, n = Math.min(4, Math.round(hossz / 12 + Math.random() * .8)); i < n; i++) {
+                const f = Math.random(), v = 8 + Math.random() * 26, sz = (Math.random() - .5) * 30;
                 szikra(s.a[0] + (s.b[0] - s.a[0]) * f, s.a[1] + (s.b[1] - s.a[1]) * f, kx * v - ky * sz, ky * v + kx * sz, 500 + Math.random() * 900, 1 + Math.random() * 1.6);
             }
-            if (s.atlepi) for (let i = 0; i < 26; i++) {       // ahol a vonal átlépné a határt: erős szikraeső
-                const sz = Math.random() * Math.PI * 2, v = 30 + Math.random() * 130;
+            if (s.atlepi) for (let i = 0; i < 5; i++) {        // ahol a vonal átlépné a határt
+                const sz = Math.random() * Math.PI * 2, v = 15 + Math.random() * 50;
                 szikra(h0[0], h0[1], Math.cos(sz) * v + kx * 40, Math.sin(sz) * v + ky * 40, 350 + Math.random() * 700, 1.2 + Math.random() * 1.8);
             }
         }
@@ -110,7 +110,7 @@
             helyek();
             x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, w, h);
             const elsotet = Math.min(1, (t + o.varj) / 500) * Math.min(1, (utolso - t) / 900);
-            x.fillStyle = `rgba(5,7,9,${(.3 * Math.max(0, elsotet)).toFixed(3)})`; x.fillRect(0, 0, w, h);
+            x.fillStyle = `rgba(5,7,9,${(.18 * Math.max(0, elsotet)).toFixed(3)})`; x.fillRect(0, 0, w, h);
             x.lineCap = 'round'; x.lineJoin = 'round';
 
             /* vonalak: még ép (eredeti szín) → fehér villanás → vörös → elhalványul */
@@ -124,17 +124,16 @@
             ep.forEach((l, k) => { const [szin, v] = k.split('|'); ut(l, '#0b0d0f', +v + 2, .6); ut(l, szin, +v, 1); });
             vorosek.forEach((l, i) => { ut(l, '#ff2b3a', 9 - i, .22 * (1 - i / 6)); ut(l, i ? '#ff3b47' : '#ff8d7a', 3.2 - i * .25, 1 - i / 6.5); });
             x.globalCompositeOperation = 'lighter';
-            ut(villan, '#ff6a55', 11, .4); ut(villan, '#fff', 4, 1);
+            ut(villan, '#ff6a55', 6, .3); ut(villan, '#ffc9bd', 3, .9);
 
-            /* a megtett határ izzik, a fej előtt még nincs semmi; a kör végén az egész határ felvillan, majd elhalványul */
+            /* a megtett határ izzik, a fej előtt még nincs semmi; a kör végén az egész határ elhalványul */
             if (t > 0) {
-                const korbe = t >= FUTAS, fej = hol(Math.min(1, t / FUTAS) * teljes), n = fej[2], ki = korbe ? Math.max(0, 1 - (t - FUTAS) / (utolso - FUTAS)) : 1, puffan = korbe ? Math.max(0, 1 - (t - FUTAS) / 500) : 0;
-                hatarVonal(0, n, fej, '#ff5a3c', 7 + puffan * 9, (.2 + puffan * .35) * ki);
-                hatarVonal(0, n, fej, '#ffd9c4', 1.6 + puffan * 2, .85 * ki);
+                const korbe = t >= FUTAS, fej = hol(Math.min(1, t / FUTAS) * teljes), n = fej[2], ki = korbe ? Math.max(0, 1 - (t - FUTAS) / (utolso - FUTAS)) : 1;
+                hatarVonal(0, n, fej, '#ff5a3c', 6, .18 * ki);
+                hatarVonal(0, n, fej, '#ffd9c4', 1.5, .8 * ki);
                 if (!korbe) {
                     [[34, .22, 9], [18, .4, 5], [8, .9, 3]].forEach(([d, a, v]) => hatarVonal(n - d, n, fej, '#fff1e6', v, a));
-                    x.globalAlpha = 1; x.drawImage(izzas, fej[0] - 60, fej[1] - 60, 120, 120); x.drawImage(feny, fej[0] - 22, fej[1] - 22, 44, 44);
-                    for (let i = 0; i < 3; i++) { const sz = Math.random() * 6.283, v = 20 + Math.random() * 90; szikra(fej[0], fej[1], Math.cos(sz) * v, Math.sin(sz) * v, 250 + Math.random() * 400, 1 + Math.random()); }
+                    x.globalAlpha = 1; x.globalAlpha = .7; x.drawImage(izzas, fej[0] - 30, fej[1] - 30, 60, 60); x.globalAlpha = 1; x.drawImage(feny, fej[0] - 13, fej[1] - 13, 26, 26);
                 }
             }
 

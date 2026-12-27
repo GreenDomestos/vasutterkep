@@ -172,6 +172,40 @@
             ctx.globalCompositeOperation = 'destination-over';
             if (o.szegely) huz(SOTET, o.weight + o.szegely, o.opacity * 0.6);
             ctx.globalCompositeOperation = 'source-over';
+        },
+        /* A több ezer szakasz nem egyenként rajzolódik: az egyforma megjelenésűek egyetlen útvonalként, így egy képkocka néhány rajzolásból áll.
+           Alul a sötét szegélyek, fölöttük a vonalak (a halványabbak előbb), a végén a nem szegélyes rajzok (pl. a villamosítás szaggatása). */
+        _draw() {
+            const ter = this._redrawBounds, ctx = this._ctx, csoport = new Map(), szegely = new Map(), elo = [], uto = [];
+            for (let s = this._drawFirst; s; s = s.next) {
+                const l = s.layer, o = l.options;
+                if (ter && !(l._pxBounds && l._pxBounds.intersects(ter))) continue;
+                if (o.szegely == null) { (csoport.size ? uto : elo).push(l); continue; }
+                const k = `${o.color}|${o.weight}|${o.opacity}|${o._dashArray || ''}|${o.mag || ''}|${o.masodik || ''}`;
+                let cs = csoport.get(k); if (!cs) csoport.set(k, cs = { o, l: [] });
+                cs.l.push(l);
+                if (!o.szegely) continue;
+                const sk = `${o.weight + o.szegely}|${o.opacity}`; let sz = szegely.get(sk); if (!sz) szegely.set(sk, sz = { v: o.weight + o.szegely, a: o.opacity * 0.6, l: [] });
+                sz.l.push(l);
+            }
+            const ut = (lista) => { ctx.beginPath(); for (const l of lista) for (const r of l._parts) for (let j = 0; j < r.length; j++) ctx[j ? 'lineTo' : 'moveTo'](r[j].x, r[j].y); };
+            const huz = (szin, vastag, atl, dash) => { ctx.setLineDash(dash || []); ctx.globalAlpha = atl; ctx.lineWidth = vastag; ctx.strokeStyle = szin; ctx.stroke(); };
+            ctx.save();
+            if (ter) { const m = ter.getSize(); ctx.beginPath(); ctx.rect(ter.min.x, ter.min.y, m.x, m.y); ctx.clip(); }
+            this._drawing = true;
+            elo.forEach(l => l._updatePath());
+            ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+            [...szegely.values()].sort((a, b) => a.a - b.a).forEach(s => { ut(s.l); huz(SOTET, s.v, s.a); });
+            [...csoport.values()].sort((a, b) => a.o.opacity - b.o.opacity).forEach(({ o, l }) => {
+                ut(l); ctx.lineCap = o._dashArray ? 'butt' : 'round';
+                huz(o.color, o.weight, o.opacity, o._dashArray);
+                if (o.mag) huz(VILAGOS, o.mag, o.opacity);
+                if (o.masodik) { ctx.lineCap = 'butt'; huz(o.masodik, o.weight, o.opacity, [9, 9]); }
+            });
+            ctx.setLineDash([]);
+            uto.forEach(l => l._updatePath());
+            this._drawing = false;
+            ctx.restore();
         }
     });
     /* Két megjelenés: az alap a megszokott térképé (a villamosított vonalon fekete szaggatás, a bezárt folyamatos piros),
@@ -305,21 +339,24 @@
     /* ========== Jelmagyarázat: csak az látszik, ami éppen a térképen van ========== */
     const RETEG = [['open', 'Járható'], ['elec', 'Villamosított'], ['building', 'Épül'], ['freight', 'Csak teher'], ['tourist', 'Turista, múzeumi'], ['ghost', 'Talán megszűnt'], ['busz', 'Gumivasút (busz)'],
         ['replaced', 'Régi nyomvonal'], ['closed', 'Bezárt'], ['removed', 'Felszedett'], ['unknown', 'Dátum nélküli'], ['political-open', 'Megnyitva'], ['political-electrified', 'Villamosítva'], ['political-closed', 'Bezárva'], ['kulfold', 'Határon túl']];
-    let kmNyers = {}, latott = new Set(), kmMost = {};
+    let kmNyers = {}, rajzSzam = 0, kmMost = {};
     const jel = (k) => {
         const s = STILUS[k === 'elec' ? 'open' : k], v = k === 'elec' || k === 'political-electrified', vonal = (szin, vastag, dash) => `<path d="M0 5h30" stroke="${szin}" stroke-width="${vastag}" stroke-dasharray="${dash || ''}" opacity="${s[3] || 1}"/>`;
         return `<svg width="30" height="10" aria-hidden="true">${v ? (szintev ? vonal(s[0], 6) + vonal(VILAGOS, 3.4) : vonal(s[0], 4) + vonal('#111', 2, '4 5')) : vonal(s[0], Math.max(2.4, s[1]), s[2]) + (s[4] ? vonal(s[4], s[1], '8 7') : '')}</svg>`;
     };
     $('sorok').innerHTML = RETEG.map(([k, t]) => `<label data-k="${k}" hidden><input type="checkbox" role="switch" checked><i class="minta">${jel(k)}</i>${t}<span></span><em class="kap"></em></label>`).join('')
         + '<label data-k="evszak"><input type="checkbox" role="switch" checked><i id="f-sw"></i>Évszakok<span id="f-sn"></span><em class="kap"></em></label>';
+    /* A közös pályát (azonos két végpont) egy rajzoláson belül rétegenként csak egyszer számoljuk */
+    const palyak = new Map();
+    const kozosPalya = (id) => { let o = palyak.get(id); if (!o) palyak.set(id, o = {}); return o; };
     window.VTT_reteg = (layer, status, villamos) => {
-        const k0 = reteg(status, villamos), k = kulsoSzakasz(layer.meta) ? 'kulfold' : k0, id = k + '|' + layer.meta.segId;
-        if (!latott.has(id)) { latott.add(id); kmNyers[k] = (kmNyers[k] || 0) + layer.meta.dist; }
+        const k0 = reteg(status, villamos), k = kulsoSzakasz(layer.meta) ? 'kulfold' : k0, kozos = layer.meta.kozos || (layer.meta.kozos = kozosPalya(layer.meta.segId));
+        if (kozos[k] !== rajzSzam) { kozos[k] = rajzSzam; kmNyers[k] = (kmNyers[k] || 0) + layer.meta.dist; }
         return !rejtett.has(k0) && !rejtett.has(k);
     };
     const eredetiLatvany = updateMapVisuals;
     window.updateMapVisuals = function (t) {
-        kmNyers = {}; latott = new Set();
+        kmNyers = {}; rajzSzam++;
         eredetiLatvany(t);
         kmMost = kmNyers;
     };
@@ -409,7 +446,7 @@
     const EVSZAK_SZIN = [[62, 112, 40], [8, 74, 36], [128, 68, 22], [58, 76, 98]], EVSZAK_NEV = ['tavasz', 'nyár', 'ősz', 'tél'];
     const TER = { o0: 12, o1: 27, a0: 43.8, a1: 50.6, w: 360, h: 260 }, HO_LEPES = 12;
     const evVaszon = document.createElement('canvas');
-    evVaszon.width = TER.w * 2; evVaszon.height = TER.h * 2;
+    evVaszon.width = TER.w; evVaszon.height = TER.h;      // lágy színfoltok: a kis kép felnagyítva ugyanúgy néz ki, de negyedannyi munka
     map.createPane('evszak').style.zIndex = 250;                    // a háttértérkép fölött, a feliratok és a vonalak alatt
     map.getPane('evszak').style.pointerEvents = 'none';
     const feliratok = map.createPane('feliratok');
@@ -417,6 +454,25 @@
     map.eachLayer(l => {
         if (l instanceof L.TileLayer && /Reference/.test(l._url)) { map.removeLayer(l); l.options.pane = 'feliratok'; l.addTo(map); }
     });
+    /* A háttér világosítása csempénként egyszer készül el, nem minden képkockán újra (CSS-szűrőként lejátszás közben ez volt a leglassabb) */
+    if ('filter' in CanvasRenderingContext2D.prototype) {
+        map.eachLayer(l => {
+            if (!(l instanceof L.TileLayer) || l.getPane() !== map.getPane('tilePane')) return;
+            l.createTile = function (coords, kesz) {
+                const c = document.createElement('canvas'), kep = new Image();
+                kep.onload = () => {
+                    c.width = kep.naturalWidth; c.height = kep.naturalHeight;
+                    const x = c.getContext('2d'); x.filter = 'brightness(1.35) contrast(1.35)'; x.drawImage(kep, 0, 0);
+                    c.complete = true; kesz(null, c);
+                };
+                kep.onerror = () => { c.complete = true; kesz(new Error('hiányzó csempe'), c); };
+                kep.src = this.getTileUrl(coords);
+                return c;
+            };
+            l.redraw();
+        });
+        map.getPane('tilePane').classList.add('kesz');
+    }
     const evReteg = L.svgOverlay(evVaszon, [[TER.a0, TER.o0], [TER.a1, TER.o1]], { pane: 'evszak' }).addTo(map);
     const evAtlatszosag = () => { const z = map.getZoom(); evReteg.setOpacity(z >= 13.5 ? 0 : Math.max(0.12, Math.min(0.25, 0.25 - (z - 9) * 0.035)));   // csak színezi a háttértérképet, nem takarja
         evVaszon.style.display = z >= 13.5 ? 'none' : ''; };
@@ -482,7 +538,8 @@
         if (evRaf) return;
         evUtolso = performance.now();
         const lep = (n) => {
-            const c = cel(), k = 1 - Math.exp(-Math.min(60, n - evUtolso) / 420);
+            if (n - evUtolso < (isPlaying ? 90 : 45)) { evRaf = requestAnimationFrame(lep); return; }
+            const c = cel(), k = 1 - Math.exp(-Math.min(120, n - evUtolso) / 420);
             evUtolso = n;
             sulyok = sulyok.map((v, i) => v + (c[i] - v) * k);
             if (Math.max(...sulyok.map((v, i) => Math.abs(v - c[i]))) < .004) { sulyok = c.slice(); evRaf = 0; return evszakRajz(); }
@@ -1497,7 +1554,8 @@
         fejlec(); jelmagyarazat(); balesetJelek(); idovonal(); gomb(); nezet();
         if (VTT_TRIANON.fut() && (Q < TRIANON - 1 || Q > TRIANON + 11 || !tulLatszik())) VTT_TRIANON.megall();
         else if (utolsoQ !== null && utolsoQ < TRIANON - 1 && Q >= TRIANON - 1 && (Q === TRIANON - 1 || Q - utolsoQ <= 12) && trianon(egesz)) { /* a kamerát a végén az animáció viszi a mai országra */ }
-        else if (egesz && utolsoQ !== null && (utolsoQ < TRIANON - 1) !== (Q < TRIANON - 1)) orszag('repul');
+        else if (egesz && utolsoQ === null) orszag(false);      // megosztott linkről nyitva a link időpontjához illő országnézet
+        else if (egesz && (utolsoQ < TRIANON - 1) !== (Q < TRIANON - 1)) orszag('repul');
         if (ujIdo) { evszak(); if (utolsoQ !== null) atadasok(utolsoQ, Q); }
         utolsoQ = Q;
         const a = tab === 'h' ? aktualis() : ek;

@@ -3345,14 +3345,21 @@
         if (animRafId != null) return;
         animRafId = requestAnimationFrame(animTick);
     }
+    /* A villogás és a felvillanás nem igényel képkockánkénti rajzolást: másodpercenként kb. 30, illetve 12 lépés elég, közösen, egyszerre */
+    let animUtolso = 0, villogUtem = -1;
     function animTick(now) {
         animRafId = null;
         if (!animLayers.size) return;
+        if (now - animUtolso < 30) { if (!document.hidden) animRafId = requestAnimationFrame(animTick); return; }
+        animUtolso = now;
+        const utem = Math.floor(now / 80), villog = utem !== villogUtem;
+        villogUtem = utem;
         animLayers.forEach(layer => {
             if (!layer.visible || !layer.baseStyle) { animLayers.delete(layer); layer.animKind = null; return; }
             const b = layer.baseStyle;
             if (layer.animKind === 'blink') {
-                const ph = ((now - layer.animStart) % BLINK_MS) / BLINK_MS;      // 0..1
+                if (!villog) return;
+                const ph = (utem * 80 % BLINK_MS) / BLINK_MS;                    // 0..1, minden vonalon egyszerre
                 const k = 0.6 + 0.4 * Math.cos(ph * 2 * Math.PI);                // 0.2 .. 1
                 layer.baseLine.setStyle({ opacity: b.opacity * k });
                 layer.animDirty = true;
