@@ -785,6 +785,7 @@
         </div>
         <div id="chartsContainer">
             <div class="chart-wrapper"><canvas id="chartBuilt"></canvas></div>
+            <div id="chartVals"></div>
         </div>
     </div>
     <div id="leftPanelFilters" class="left-panel-pane">
@@ -4322,6 +4323,13 @@
         chartBuilt.data.datasets[1].data = fullChartData.electrified.slice(0, sliceIndex);
         chartBuilt.data.datasets[2].data = fullChartData.closed.slice(0, sliceIndex);
         chartBuilt.update('none');
+        const vals = document.getElementById('chartVals');
+        if (vals) {
+            const i = Math.max(0, sliceIndex - 1), f = (x) => (parseFloat(x) || 0).toLocaleString('hu-HU', { maximumFractionDigits: 1 });
+            vals.innerHTML = `<div><b style="color:#2ED573">${f(fullChartData.built[i])}</b> km<span>átadva ${fullChartData.labels[i] || ''}-ben</span></div>` +
+                `<div><b style="color:#00a8ff">${f(fullChartData.electrified[i])}</b> km<span>villamosítva</span></div>` +
+                `<div><b style="color:#ff4757">${f(fullChartData.closed[i])}</b> km<span>bezárva</span></div>`;
+        }
     }
 
     function updateMap(fullUpdate) {

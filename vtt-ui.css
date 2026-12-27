@@ -418,3 +418,7 @@ body:has(#sidebarLeft.open) .leaflet-bottom.leaflet-left { left: calc(var(--side
 #vttMutatok { flex: none; overflow: visible; }
 .chart-wrapper { height: 150px; }
 .chart-wrapper { height: 250px; }
+#chartVals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-family: 'Montserrat', sans-serif; text-align: center; }
+#chartVals div { background: rgba(255,255,255,.04); border-radius: 8px; padding: 5px 2px; font-size: 11px; color: #ccc; }
+#chartVals b { font-size: 15px; font-variant-numeric: tabular-nums; }
+#chartVals span { display: block; font-size: 9.5px; color: #888; }
