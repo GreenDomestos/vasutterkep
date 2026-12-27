@@ -12,7 +12,23 @@
         return Papa.parse(text.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true }).data;
     }
 
+    /* Magyarország mai határa (adatok/magyarorszag_hatar.json): a „Csak Magyarország” szűrőhöz */
+    let huGyuru = null;
+    window.VTT_huBenne = function (lat, lng) {
+        if (!huGyuru) return true;   // amíg a határ nem töltődött be, semmit nem szűrünk ki
+        let be = false;
+        for (let i = 0, j = huGyuru.length - 1; i < huGyuru.length; j = i++) {
+            const xi = huGyuru[i][0], yi = huGyuru[i][1], xj = huGyuru[j][0], yj = huGyuru[j][1];
+            if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) be = !be;
+        }
+        return be;
+    };
+
     async function betolt() {
+        try {
+            const hj = await fetch('adatok/magyarorszag_hatar.json', { cache: 'no-cache' }).then(r => r.json());
+            huGyuru = hj.gyuru;
+        } catch (e) { console.warn('Magyarország határa nem töltődött be:', e); }
         const szovegek = await Promise.all(TABLAK.map(t =>
             fetch('adatok/' + t + '.csv', { cache: 'no-cache' }).then(r => {
                 if (!r.ok) throw new Error(t + '.csv: ' + r.status);
@@ -35,6 +51,55 @@
             szakaszByKey.set(s.vonal_szam + '|' + s.hova_id + '|' + s.honnan_id, s);
             if (!szakaszokVonalon.has(s.vonal_szam)) szakaszokVonalon.set(s.vonal_szam, []);
             szakaszokVonalon.get(s.vonal_szam).push(s);
+        });
+
+        // Dátum nélküli vonal: egyetlen szakaszának sincs nyitási dátuma (alapból rejtett, a „Dátum nélküli vonalak” pipával lila)
+        window.VTT_datumNelkuliVonalak = new Set([...vonal.keys()].filter(k =>
+            !(szakaszokVonalon.get(k) || []).some(s => !ures(s.nyitas))));
+
+        /* Vonal állapota az állomásaiból (MODSZERTAN: „Vonal állapota az állomásokból”).
+           Csak olyan vonalra, amelynek egyetlen szakaszán sincs bezárás/elbontás (a kézzel megadott állapot erősebb).
+           szellem = valószínűleg megszűnt: minden (vagy ≥80%) saját állomása megszűnt, vagy a végpont megszűnt és legalább fele;
+           resz = részben megszűnt (csak tájékoztatás). */
+        window.VTT_vonalAllapot = new Map();
+        window.VTT_tablakBetoltve = true;
+        // Bizonytalan forrású állomások (AI-val keresett hely): a „Bizonytalan forrású adatok” pipa jelöli ki
+        window.VTT_bizonytalanAllomasok = new Set(allomasok.filter(a => /AI által keresett|bizonytalan forrású/.test(a.megjegyzes || '')).map(a => a.nev));
+        // Keskeny nyomtávú kisvasút (becsült): a vonalnak van nyomtáv-jelölése (nem normál), és 3xx/4xx számú
+        window.VTT_keskenyVonalak = new Set(vonalak.filter(v => !ures(v.nyomtav) && !/^normál/.test(v.nyomtav) && /^[34]/.test(v.vonal_szam)).map(v => v.vonal_szam));
+        const vaVonalon = new Map();
+        va.slice().sort((x, y) => parseFloat(x.sorrend) - parseFloat(y.sorrend)).forEach(r => {
+            if (!vaVonalon.has(r.vonal_szam)) vaVonalon.set(r.vonal_szam, []);
+            vaVonalon.get(r.vonal_szam).push(r);
+        });
+        const vonalakSzama = new Map();
+        va.forEach(r => vonalakSzama.set(r.allomas_id, (vonalakSzama.get(r.allomas_id) || 0) + 1));
+        const allomasZart = (r) => {
+            const a = allomas.get(r.allomas_id) || {};
+            return !ures(a.bezarasok) || !ures(r.bezaras_intervallum) || /^megszűnt/.test(a.tipus || '');
+        };
+        const zarasEv = (r) => {
+            const a = allomas.get(r.allomas_id) || {};
+            const m = String(a.bezarasok || '').split(';').map(x => (x.match(/(\d{4})/) || [])[1]).filter(Boolean).map(Number);
+            return m.length ? Math.max(...m) : null;
+        };
+        vaVonalon.forEach((sor, vk) => {
+            const szs = szakaszokVonalon.get(vk) || [];
+            if (!szs.length || szs.some(s => !ures(s.bezarasok) || !ures(s.elbontas))) return;
+            const sajat = sor.filter(r => vonalakSzama.get(r.allomas_id) === 1);
+            const vizsgalt = sajat.length ? sajat : sor;
+            const zartak = vizsgalt.filter(allomasZart);
+            if (!zartak.length) return;
+            const arany = zartak.length / vizsgalt.length;
+            const vegZart = allomasZart(sor[0]) || allomasZart(sor[sor.length - 1]);
+            const evek = sor.map(zarasEv).filter(Boolean);
+            const ev = evek.length ? Math.max(...evek) : null;
+            const szam = zartak.length + ' / ' + vizsgalt.length;
+            if (arany >= 0.8 || (vegZart && arany >= 0.5)) {
+                window.VTT_vonalAllapot.set(vk, { allapot: 'szellem', ev, ok: szam + ' állomás megszűnt' + (vegZart ? ', köztük a végpont' : '') });
+            } else {
+                window.VTT_vonalAllapot.set(vk, { allapot: 'resz', ev, ok: szam + ' állomás megszűnt' });
+            }
         });
 
         const rendezett = va.slice().sort((a, b) =>
@@ -151,6 +216,8 @@
         // az állomás bezárása nem zárja le a pályát, ezért a bezárt állomást áthidaló vonalra sincs szükség.
         if (meta.isBridge && szakaszByKey.size) return 'none';
         if (!meta.szakasz) return eredetiStatus(meta, t);
+        // Nyitási dátum nélküli szakasz: alapból nem látszik; a pipával lila, az időtől függetlenül
+        if (meta.maxOpen === Infinity) return (window.mapDisplayFilters || mapDisplayFilters).unknownDate.show ? 'unknown' : 'none';
         if (t < meta.maxOpen) {
             if (meta.maxBuild !== Infinity && t >= meta.maxBuild) return 'building';
             return 'none';
@@ -161,6 +228,13 @@
             if (meta.szakaszTurisztikai.some(c => isClosedInClosureInterval(c, t))) return 'tourist';
             if (meta.szakaszTeher.some(c => isClosedInClosureInterval(c, t))) return 'freight';
             return 'closed';
+        }
+        // Állomásokból következtetett állapot: a vonal valószínűleg megszűnt (halvány). A nyitástól fix 50% átlátszósággal látszik.
+        const va = window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(meta.line.key);
+        if (va && va.allapot === 'szellem') {
+            // A jelenben (az idei évtől) már biztosan nem működik: piros; korábban 50%-os halvány zöld
+            window.VTT_jelenHonap = window.VTT_jelenHonap || getAbsoluteMonths(parseCustomDateExt(new Date().getFullYear() + '.01.01.'));
+            return t >= window.VTT_jelenHonap ? 'closed' : 'ghost';
         }
         return 'open';
     };

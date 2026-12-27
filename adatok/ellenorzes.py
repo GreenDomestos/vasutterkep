@@ -213,6 +213,7 @@ def ellenoriz():
         for nv in {n for *_, n in lst}:
             sor = [a for _, a, n in lst if n in ('', nv)]
             szomszedok[vsz] |= set(zip(sor, sor[1:]))
+    datumos_vonalak = {x['vonal_szam'] for x in (sz or []) if x.get('nyitas', '').strip()}
     for s in sz or []:
         k = f"{s['vonal_szam']}:{s['honnan_id']}-{s['hova_id']}"
         if k in seen:
@@ -227,7 +228,10 @@ def ellenoriz():
         ep = datum_mezo('szakaszok', k, 'epites_kezdete', s.get('epites_kezdete'))
         ny = datum_mezo('szakaszok', k, 'nyitas', s.get('nyitas'))
         if not s.get('nyitas', '').strip() and not s.get('tervezes', '').strip():
-            r(HIBA, 'szakaszok', k, 'nyitas', '', 'nincs nyitási dátum: a szakasz nem jelenik meg a térképen')
+            if s['vonal_szam'] in datumos_vonalak:
+                r(HIBA, 'szakaszok', k, 'nyitas', '', 'nincs nyitási dátum: a szakasz nem jelenik meg a térképen')
+            else:   # az egész vonalnak nincs dátuma: ismeretlen idejű réteg (a térképen pipával, lilán)
+                r(FIGY, 'szakaszok', k, 'nyitas', '', 'dátum nélküli vonal: csak a „Dátum nélküli vonalak” pipával látszik (lila)')
         if ep and ny and kesobb(ep, ny):
             r(HIBA, 'szakaszok', k, 'epites_kezdete', s['epites_kezdete'], 'építés a nyitás után')
         if 'villamositas' in s:

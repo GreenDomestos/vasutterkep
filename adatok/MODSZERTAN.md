@@ -483,3 +483,15 @@ A `vonal_allomasok.bezaras_intervallum` csak a több vonalon szereplő állomás
 ### Szakasz státusza a térképen
 
 A szakasz állapota nem külön mező, hanem a meglévő időszakokból következik, ebben a sorrendben: felszedett (`elbontas`, szürke pontozott vékony vonal) → turisztikai (kék) → teher (sárga) → bezárt, nincs forgalom (`bezarasok`, piros) → nyitott, személyforgalom (zöld). Az épülő szakasz narancssárga és villog. Alapértelmezés: minden szakasz a nyitásától személyforgalmú; a `teher` és a `turisztikai` csak a kivételeket tartalmazza, ezért üresek, amíg valaki nem tölti ki őket. A kilométerszámláló csak a személyforgalmú (zöld) szakaszokat számolja.
+
+## Vonal állapota az állomásaiból (térkép és szerkesztő)
+
+Ha egy vonal egyetlen szakaszán sincs bezárás vagy elbontás (a kézzel megadott állapot mindig erősebb), a térkép az állomásaiból következtet. Csak a vonal saját állomásait nézi (a más vonalakkal közösöket nem).
+
+- **Valószínűleg megszűnt** (halvány (50% átlátszó) zöld, külön jelmagyarázat): a saját állomások legalább 80%-a megszűnt, vagy a végpont megszűnt és legalább a fele. A vonal a nyitásától fix 50% átlátszósággal látszik, a saját állomásaival együtt (nincs időzítés), és a múltban beleszámít a km-összegbe. A jelenben (idei évtől) piros, mert ma már biztosan nem működik.
+- **Részben megszűnt**: van megszűnt állomás, de kevesebb a fenti küszöbnél. A térképen nyitottként látszik, a szerkesztő a vonal tetején jelzi.
+- A szerkesztő a vonal tetején kiírja, miért kapta az állapotot. Az adatot ez nem írja át, csak megjelenítés.
+
+## Bezárási dátumok az irodalomkereső javaslatából
+
+`eszkozok/bezarasok_beirasa.py` a szakaszok üres `bezarasok` mezőjébe írja a javasolt bezárási dátumot (kézi érték nem íródik felül; más vonallal közös szakasz nem zárul le). A „kb.” évszám évként kerül be `ÉÉÉÉ.? -` alakban, az „1970-es évek” az évtized elejére. A szakasz megjegyzése őrzi a forrást és a megbízhatóságot. A gyenge forrásúak (alacsony megbízhatóság, Gemini, kb. dátum) „bizonytalan forrású” jelzést kapnak, ezeket a térkép „Bizonytalan forrású adatok” pipája jelöli ki (az AI-val keresett helyű állomásokkal együtt). A 944 és a 961b nem kapott bezárást; a HÉV-átalakítások (254, 254a, 256) csak megjegyzést.

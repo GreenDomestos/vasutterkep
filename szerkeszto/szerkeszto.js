@@ -1166,6 +1166,21 @@ function vonalNezet(vszam, fokuszKulcs) {
 
   r.append(el('h2', {}, v.vonal_nev), el('div', { class: 'alcim' }, allomasok.length + ' állomás, ' + Math.max(0, allomasok.length - 1) + ' szakasz'));
   const vh = 'Vonal';
+  { // Vonal állapota az állomásaiból (ugyanaz a szabály, mint a térképen); a szakaszokra kézzel írt bezárás erősebb
+    const sz = T.szakaszok.filter(x => x.vonal_szam === vszam);
+    const kezi = sz.some(x => (x.bezarasok || '').trim() || (x.elbontas || '').trim());
+    const sajat = allomasok.filter(x => (IDX.allomasVonalai.get(x.allomas_id) || []).length === 1);
+    const vizs = sajat.length ? sajat : allomasok;
+    const zart = a => { const al = IDX.allomas.get(a.allomas_id) || {}; return (al.bezarasok || '').trim() || (a.bezaras_intervallum || '').trim() || /^megszűnt/.test(al.tipus || ''); };
+    const zdb = vizs.filter(zart).length, arany = vizs.length ? zdb / vizs.length : 0;
+    const vegZart = allomasok.length && (zart(allomasok[0]) || zart(allomasok[allomasok.length - 1]));
+    let szoveg = '';
+    if (kezi) szoveg = 'Állapot: a szakaszokra kézzel megadott bezárás/elbontás dönt (az állomásokból nem következtetünk).';
+    else if (zdb && (arany >= 0.8 || (vegZart && arany >= 0.5))) szoveg = 'Állapot: valószínűleg megszűnt (a térképen halvány), mert ' + zdb + ' / ' + vizs.length + ' állomása megszűnt' + (vegZart ? ', köztük a végpont' : '') + '. A szakaszokra írt bezárási dátum felülírja.';
+    else if (zdb) szoveg = 'Állapot: részben megszűnt (' + zdb + ' / ' + vizs.length + ' állomás megszűnt); a vonal a térképen nyitottként látszik.';
+    if (szoveg) r.append(el('div', { class: 'alcim' }, szoveg));
+    if ((v.nyomtav || '').trim() && !/^normál/.test(v.nyomtav) && /^[34]/.test(vszam)) r.append(el('div', { class: 'alcim' }, 'Keskeny nyomtávú kisvasút (becsült: nyomtáv-jelölés + 3xx/4xx vonalszám): a térképen vékony vonal.'));
+  }
   r.append(el('div', { class: 'vonalfej' },
     el('label', { class: 'szeles2' }, el('span', {}, 'Vonal neve'), cella('vonalak', v, 'vonal_nev', vh)),
     el('label', {}, el('span', {}, 'Építés kezdete (vonal)'), cella('vonalak', v, 'epites_kezdete', vh, { ph: 'ÉÉÉÉ', cim: 'Építés kezdete (vonal)', beallit: vonalDatumBeallit })),

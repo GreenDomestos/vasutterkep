@@ -42,6 +42,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--letoltes', required=True)
     ap.add_argument('--vonaldatumok'); ap.add_argument('--csak-magyar', action='store_true'); ap.add_argument('--szaraz', action='store_true'); ap.add_argument('--csak-datumos', action='store_true', help='csak azok a vonalak, amelyeknek van nyitási dátuma')
     ap.add_argument('--datum-nelkuliek', help='ide írja a kihagyott, dátum nélküli vonalak listáját (CSV)')
+    ap.add_argument('--helyek', help='adatok/irodalom/helyek_telepulesbol.csv: a koordináta nélküli állomások helye a település nevéből (csak a „beirva” sorok)')
     ap.add_argument('--strach', help='JSON: vonal -> [{azs, datum, forras}] (Strach-szakaszok); az ilyen vonalak csak a könyvben datált szakaszaikkal kerülnek be')
     a = ap.parse_args(); D = a.letoltes
     import json
@@ -64,6 +65,13 @@ def main():
     ujak = {n: [] for n in T}
     # becsült koordináták a vonal szomszédaiból (km szerint)
     coord = {az: (float(r['szelesseg']), float(r['hosszusag'])) for az, r in S.items() if r['szelesseg']}
+    telep = {}   # település nevéből becsült hely (OSM) a koordináta nélküli állomásokra
+    if a.helyek:
+        for h in olvas(a.helyek):
+            if h['dontes'] == 'beirva' and h['allomas_id'] in S and h['allomas_id'] not in coord:
+                telep[h['allomas_id']] = (float(h['szelesseg']), float(h['hosszusag']), h['talalat'].split(',')[0])
+    coord_eredeti = dict(coord)
+    for az_, t_ in telep.items(): coord[az_] = t_[:2]   # a településből becsült hely támpont a köztes állomások becsléséhez
     becs = {}
     for ln, it in va.items():
         it.sort(); idx = [i for i, (s, az, km) in enumerate(it) if az in coord]
@@ -81,7 +89,7 @@ def main():
     uj_all = set(); kihagyott = []
     for ln, nev in vonalak.items():
         if ln in van_vonal or ln not in va: continue
-        azs = [az for s, az, km in sorted(va[ln]) if az in S and (az in coord or az in becs or az in van_all)]   # koordináta nélküli állomás kimarad
+        azs = [az for s, az, km in sorted(va[ln]) if az in S and S[az]['nev'].strip() and (az in coord or az in telep or az in becs or az in van_all)]   # koordináta nélküli állomás kimarad
         szt = strach.get(ln)
         pardat = {}   # (x, y) -> (dátum, forrás) a könyvből
         if szt:
@@ -110,12 +118,13 @@ def main():
                 else: tip_ki = tip
                 c = coord.get(az) or becs.get(az)
                 megj = []
-                if az in becs and az not in coord: megj.append('hely becsült a vonal szomszédos állomásaiból (km szerint)')
+                if az in telep: megj.append('hely a település nevéből becsült (OpenStreetMap: %s)' % telep[az][2])
+                elif az in becs and az not in coord_eredeti: megj.append('hely becsült a vonal szomszédos állomásaiból (km szerint)')
                 if kk: megj.append('kisvasúti állomás')
                 if r['orszag']: megj.append('ország: ' + r['orszag'])
                 ujak['allomasok'].append({'allomas_id': az, 'nev': r['nev'], 'alternativ_nevek': r['alt_nevek'].replace('\n', ' ').strip(),
                     'tipus': tip_ki, 'uzemelteto': '', 'szelesseg': f'{c[0]:.6f}' if c else '', 'hosszusag': f'{c[1]:.6f}' if c else '',
-                    'koordinata_becsult': 'igen' if (az in becs and az not in coord) else '',
+                    'koordinata_becsult': 'igen' if ((az in becs or az in telep) and az not in coord_eredeti) else '',
                     'allomas_nyitas': datum(mezok[az].get('Megnyitás dátuma', '')), 'allomas_epites': '', 'bezarasok': zar,
                     'megjegyzes': '; '.join(megj), 'forras_link': f'http://www.vasutallomasok.hu/allomas.php?az={az}', 'forras': FORRAS,
                     'wikipedia_cikk': '', 'wikipedia_vonalak': '', 'wikipedia_vonal_szamok': '', 'ellenorzes_allapot': 'nyers', 'ellenorizte': '', 'modositva': '2026.12.26.'})

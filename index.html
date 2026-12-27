@@ -230,6 +230,8 @@
         .legend-swatch-line--open { border-top-color: #2ED573; }
         .legend-swatch-line--building { border-top-color: #FF8A00; animation: villog 1.2s ease-in-out infinite; }
         .legend-swatch-line--closed { border-top-color: #ff4757; }
+        .legend-swatch-line--narrow { border-top-color: #2ED573; border-top-width: 1px; }
+        .legend-swatch-line--ghost { border-top-color: #2ED573; opacity: 0.5; }
         .legend-swatch-line--freight { border-top-color: #FFD60A; }
         .legend-swatch-line--tourist { border-top-color: #2f8cff; }
         .legend-swatch-line--removed { border-top-color: #ff4757; border-top-style: dashed; }
@@ -404,6 +406,7 @@
         .marker-inner.marker-shape-square.marker-station-open-dot::after,
         .marker-inner.marker-shape-square.marker-selected-dot::after { border-radius: 1px; }
 
+        .marker-unknown-date { background-color: #a855f7; border: 2px solid #7e22ce; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-orange { background-color: #FFA502; border: 2px solid #CC8400; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-green { background-color: #2ED573; border: 2px solid #1E904B; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-never-existed {
@@ -760,6 +763,14 @@
             </label>
         </div>
         <div class="map-filter-group">
+            <div class="map-filter-title">Bizonytalan forrású adatok</div>
+            <p class="map-filter-desc">Kijelöli azokat a vonalakat és állomásokat, amelyeknek az adata gyenge forrásból van: AI-keresés (Gemini, helykeresés), „kb.” dátum vagy alacsony megbízhatóság. Ezek ellenőrizendők, de jobbak a semminél.</p>
+            <label class="map-filter-option map-filter-option--highlight">
+                <input type="checkbox" id="filterUncertainHighlight" />
+                <span>Kijelölés (rózsaszín)</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
             <div class="map-filter-title">Sosem létezett</div>
             <p class="map-filter-desc">Tervezett, de meg nem épült megálló/állomás – pl. „sosem létezett megállóhely”.</p>
             <label class="map-filter-option">
@@ -769,6 +780,22 @@
             <label class="map-filter-option map-filter-option--highlight">
                 <input type="checkbox" id="filterNeverExistedHighlight" />
                 <span>Kijelölés (rózsaszín)</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
+            <div class="map-filter-title">Terület</div>
+            <p class="map-filter-desc">Bekapcsolva csak a mai Magyarország területén lévő vonalak és állomások látszanak; kikapcsolva a határon túliak is.</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterOnlyHungaryShow" checked />
+                <span>Csak Magyarország (mai határok)</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
+            <div class="map-filter-title">Dátum nélküli vonalak</div>
+            <p class="map-filter-desc">Olyan vonalak és állomások, amelyeknek még nincs nyitási dátuma. Alapból rejtettek; bekapcsolva lilával látszanak, az időcsúszkától függetlenül.</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterUnknownDateShow" />
+                <span>Megjelenítés (lila)</span>
             </label>
         </div>
         <div id="politicalPanel" class="map-filter-group">
@@ -820,6 +847,14 @@
         <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--building"></span>
             <span>Épülő szakasz (narancssárga, villog)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--narrow"></span>
+            <span>Keskeny nyomtávú kisvasút (becsült), vékony vonal</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--ghost"></span>
+            <span>Valószínűleg megszűnt (halvány: a múltban; ma már piros)</span>
         </div>
         <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--closed"></span>
@@ -1062,7 +1097,10 @@
 
     const mapDisplayFilters = {
         discontinuedStations: { show: true, highlight: false },
-        neverExisted: { show: true, highlight: false }
+        uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
+        neverExisted: { show: true, highlight: false },
+        unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
+        onlyHungary: { show: true }    // csak a mai Magyarország területe (alapból be)
     };
 
     function switchLeftPanel(panelId) {
@@ -1102,10 +1140,23 @@
             scheduleUpdateMap(false);
         });
     }
+    bindMapDisplayFilter('filterUncertainHighlight', 'uncertain', 'highlight');
     bindMapDisplayFilter('filterDiscontinuedShow', 'discontinuedStations', 'show');
     bindMapDisplayFilter('filterDiscontinuedHighlight', 'discontinuedStations', 'highlight');
     bindMapDisplayFilter('filterNeverExistedShow', 'neverExisted', 'show');
     bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
+    bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
+    bindMapDisplayFilter('filterOnlyHungaryShow', 'onlyHungary', 'show');
+    /* Mai Magyarország: az állomás (vagy a szakasz mindkét vége) a mai határon belül van-e */
+    function isCoordsInHungary(c) { return !c || !window.VTT_huBenne || window.VTT_huBenne(c[0], c[1]); }
+    function isStationInHungary(st) {
+        if (st._huCache === undefined) st._huCache = isCoordsInHungary(st.coords);
+        return st._huCache;
+    }
+    function isSegmentInHungary(meta) {
+        if (meta._huCache === undefined) meta._huCache = isStationInHungary(meta.s1) && isStationInHungary(meta.s2);
+        return meta._huCache;
+    }
 
     document.getElementById('sortTime').addEventListener('click', (e) => {
         e.stopPropagation(); sortMode = 'time';
@@ -2253,6 +2304,7 @@
     }
 
     function shouldShowStationOnMap(station, currentTotalMonths) {
+        if (mapDisplayFilters.onlyHungary.show && !isStationInHungary(station)) return false;
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
 
@@ -2269,6 +2321,8 @@
             if (isMegszuntTypedStation(station) || isStationBypassedOnAnyLine(station, currentTotalMonths)) {
                 return true;
             }
+            // Az adatbázis-táblákban a bezárt állomás pályája nem zárul le automatikusan, ezért a piros állomás is látszik.
+            if (window.VTT_tablakBetoltve) return true;
             return isStationClosedWithVisibleRedSegment(station, currentTotalMonths);
         }
 
@@ -2276,6 +2330,8 @@
     }
 
     function isClosedSegmentFilterHighlight(meta, currentTotalMonths) {
+        if (mapDisplayFilters.uncertain.highlight && meta.szakasz
+            && /bizonytalan forrású|Gemini/.test((meta.szakasz.megjegyzes || '') + (meta.szakasz.forras || ''))) return true;
         return mapDisplayFilters.discontinuedStations.highlight
             && mapDisplayFilters.discontinuedStations.show
             && isClosedSegmentAtTime(meta, currentTotalMonths);
@@ -2284,6 +2340,7 @@
     function isStationFilterHighlight(station, currentTotalMonths) {
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
+        if (mapDisplayFilters.uncertain.highlight && window.VTT_bizonytalanAllomasok && window.VTT_bizonytalanAllomasok.has(station.name)) return true;
 
         if (stationHasNeverExistedType(station)) {
             return mapDisplayFilters.neverExisted.highlight
@@ -2845,6 +2902,7 @@
 
     /** Kijelölt vonal: még nem látható időben lévő szakasz szürke előnézetként. */
     function getSegmentRenderStatus(meta, currentTotalMonths) {
+        if (mapDisplayFilters.onlyHungary.show && !isSegmentInHungary(meta)) return 'none';
         if (isAnyPoliticalFilterActive()) {
             if (!isLineAffectedByPoliticalFilter(meta.line)) return 'none';
             if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
@@ -3027,6 +3085,12 @@
         if (anyOpen) status = 'open';
         else if (anyClosed) status = 'closed';
         else if (anyBuilding) status = 'building';
+        /* Csak dátum nélküli vonalon álló állomás: alapból rejtett, a pipával lilán látszik (az időtől függetlenül). */
+        const undated = window.VTT_datumNelkuliVonalak;
+        if (undated && undated.size && station.perLine && station.perLine.size
+            && [...station.perLine.keys()].every(k => undated.has(k))) {
+            status = mapDisplayFilters.unknownDate.show ? 'unknown' : 'none';
+        }
 
         /* Az állomás színét kizárólag az adatbázis dönti el (saját és vonalankénti bezárás), a szomszéd szakaszok színe nem számít. */
         return { status };
@@ -3059,6 +3123,12 @@
             baseColor = '#7a7a7a';
             opacity = 0.55;
             dashArray = '8, 10';
+        } else if (segStatus === 'ghost') {
+            baseColor = '#2ED573';
+            opacity = 0.5;
+        } else if (segStatus === 'unknown') {
+            baseColor = '#a855f7';
+            opacity = 0.9;
         } else if (segStatus === 'closed') {
             baseColor = rose ? '#e84393' : '#ff4757';
         } else if (segStatus === 'freight') {
@@ -3075,6 +3145,10 @@
             baseColor = rose ? '#e84393' : '#2ED573';
             if (showElectrifiedStyle) weight = LINE_WEIGHT_ELECTRIFIED;
         }
+
+        /* Keskeny nyomtávú kisvasút (becsült: a vonal nyomtáv-jelölése + 3xx/4xx vonalszám): vékony vonal */
+        const kesk = window.VTT_keskenyVonalak;
+        if (kesk && layer.meta && layer.meta.line && kesk.has(layer.meta.line.key) && weight < 6) weight = rose ? 2.5 : 1.5;
 
         const dashClass = segStatus === 'building' ? 'blinking-line' : '';
         /* Csak akkor állítjuk át a stílust, ha tényleg változott (a legtöbb szakasz két képkocka között nem változik). */
@@ -3132,6 +3206,11 @@
         if (segStatus === 'building') {
             const buildSpan = `${formatDate(line.summary.bObj)} - ${formatDate(line.summary.oObj)}`;
             layer.baseLine.bindTooltip(`Épül: ${line.name}<br>${buildSpan}`, { sticky: true, className: 'line-building-tooltip' });
+        } else if (segStatus === 'ghost') {
+            const ua = (window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(line.key)) || {};
+            layer.baseLine.bindTooltip(`Valószínűleg megszűnt vonal: ${line.name}<br>${ua.ok || ''}; a megszűnés dátuma nincs meg`, { sticky: true, className: 'line-closed-tooltip' });
+        } else if (segStatus === 'unknown') {
+            layer.baseLine.bindTooltip(`Ismeretlen idejű szakasz (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>Nyitási dátuma még nincs meg`, { sticky: true, className: 'line-building-tooltip' });
         } else if (segStatus === 'closed') {
             const n = line.stations.length;
             let closedSt = meta.s1;
@@ -3265,7 +3344,7 @@
             updateSegmentTooltip(layer, segStatus, currentTotalMonths);
             applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight);
 
-            if (segStatus === 'open' && !politicalView) {
+            if ((segStatus === 'open' || segStatus === 'ghost') && !politicalView) {
                 line.currentKm += meta.dist;
                 if (!countedSegments.has(meta.segId)) {
                     globalTotalKm += meta.dist;
@@ -3381,8 +3460,12 @@
                     }
                 } else if (isSelected || isFilterHighlight) {
                     innerClass = 'marker-selected';
+                } else if (status === 'unknown') {
+                    innerClass = 'marker-unknown-date';
                 } else if (neverExisted) {
                     innerClass = 'marker-never-existed';
+                } else if (stationHasRegiLabel(sl.station)) {
+                    innerClass = 'marker-gray';
                 } else if (status === 'closed') {
                     innerClass = 'marker-red';
                 } else if (megszuntTyped) {
@@ -3394,6 +3477,11 @@
                 } else if (status === 'open') {
                     innerClass = 'marker-green';
                 }
+
+                const vAll0 = window.VTT_vonalAllapot;
+                if (!politicalView && !isSelected && !stationHasRegiLabel(sl.station) && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
+                    && sl.station.perLine && sl.station.perLine.size
+                    && [...sl.station.perLine.keys()].every(k => vAll0.get(k) && vAll0.get(k).allapot === 'szellem')) innerClass = 'marker-red';
 
                 const useSquare = !!sl.station.coordsInterpolated;
                 /* Kicsinyítve a sima, zöld, kisebb állomásokat elrejtjük; a különleges állapotúak (bezárt, épülő, kijelölt, becsült helyű) és a nagyobbak maradnak. */
@@ -3410,6 +3498,11 @@
                     sl.lastSquare = useSquare;
                 }
                 sl.marker.setZIndexOffset(isSelected ? 2000 : 1000);
+                /* „Valószínűleg megszűnt” vonal állomásai: 50% átlátszóság, a vonallal együtt */
+                const vAll = window.VTT_vonalAllapot;
+                const szellemAll = !!(vAll && sl.station.perLine && sl.station.perLine.size
+                    && [...sl.station.perLine.keys()].every(k => vAll.get(k) && vAll.get(k).allapot === 'szellem'));
+                if (sl.lastGhost !== szellemAll) { sl.marker.setOpacity(szellemAll ? 0.5 : 1); sl.lastGhost = szellemAll; }
 
                 if (!sl.visible) {
                     stationLayerGroup.addLayer(sl.marker);
@@ -4003,6 +4096,7 @@
 
     function updateSidebar(currentTotalMonths) {
         let visibleLines = linesData.filter(l => currentTotalMonths >= l.summary.minB);
+        if (mapDisplayFilters.onlyHungary.show) visibleLines = visibleLines.filter(l => l.stations.some(isStationInHungary));
 
         if (isAnyPoliticalFilterActive()) {
             visibleLines = visibleLines.filter(l => lineHasPoliticalActivity(l));
