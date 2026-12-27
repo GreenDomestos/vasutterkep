@@ -50,6 +50,8 @@
 
     /* ========== Váz ========== */
     const TU = '<svg class="tu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5C8 16.5 5 13 5 9.5a7 7 0 0 1 14 0c0 3.5-3 7-7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
+    /* szürke kép fényképezőgéppel, ahol (még) nincs fotó */
+    const NINCSKEP = '<div class="nk" role="img" aria-label="Nincs kép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h4l1.7-2.5h6.6L17 7.5h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg></div>';
     const LEJATSZ = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>';
     const NAGYITO = '<svg class="nagyito" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
     const gyoker = document.createElement('div');
@@ -906,7 +908,7 @@
     /* ========== Panel: Történet ========== */
     const tenyek = (l) => `<div class="tn">${l.map(([v, t]) => `<div><b>${v}</b>${t}</div>`).join('')}</div>`;
     const aldozat = (e) => [e.halott != null && [e.halott || 'Nincs', 'halálos áldozat'], e.serult && [e.serult, 'sérült']].filter(Boolean);
-    const tomb = (e) => (e.g ? (aldozat(e).length ? `<div class="n baleset">${aldozat(e).map(([v, t]) => `<div><b>${v}</b>${t}</div>`).join('')}</div>` : '') : `<div class="n ${esc(e.k)}">${esc(e.b)}</div>`);
+    const tomb = (e) => (e.g ? (aldozat(e).length ? `<div class="n baleset">${aldozat(e).map(([v, t]) => `<div><b>${v}</b>${t}</div>`).join('')}</div>` : NINCSKEP) : `<div class="n ${esc(e.k)}">${esc(e.b)}</div>`);
     /* a letöltött képek a kepek mappából jönnek, a többi közvetlenül a Wikimedia Commonsról */
     const kepCim = (k) => k.helyi || `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(k.fajl)}?width=960`;
     const foto = (e) => (e.kep ? `<figure class="ph" data-e="${e.i}"><img src="${esc(kepCim(e.kep))}" alt="${esc(e.kep.felirat || e.t)}"><figcaption>${e.kep.felirat ? esc(e.kep.felirat) + '. ' : ''}Kép: ${esc(e.kep.szerzo || 'ismeretlen')}, <a href="${esc(e.kep.link)}" target="_blank" rel="noopener">${/public domain/i.test(e.kep.licenc) ? 'közkincs' : esc(e.kep.licenc)}</a></figcaption></figure>` : tomb(e));
@@ -1070,7 +1072,7 @@
         const wiki = st.wikiCikk ? 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(st.wikiCikk.replace(/ /g, '_')) : '', src = /^https?:\/\//.test(st.forrasLink || '') ? st.forrasLink : '';
         /* sorrend: kép, adatok egy táblában, életút, megjegyzés, mi történt itt, hová lehet továbbmenni, forrás */
         const adatok = [...d.map(o => [o[1], szepDatum(o[2]) || '–', o[0]]), f.tipus && ['Típusa', f.tipus], f.altNames && ['Régi nevei', f.altNames]].filter(Boolean);
-        return `<div class="in">${st.wikiCikk ? `<figure class="foto" id="f-foto" data-title="${esc(st.wikiCikk)}"></figure>` : ''}
+        return `<div class="in"><figure class="foto"${st.wikiCikk ? ` id="f-foto" data-title="${esc(st.wikiCikk)}"` : ''}>${NINCSKEP}</figure>
             ${adatok.length ? `<dl>${adatok.map(([k, v, c]) => `<dt class="${c || ''}">${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}<canvas id="f-sf"></canvas>
             ${f.notes.length ? `<p class="mj">${f.notes.map(esc).join('<br>')}</p>` : ''}
             ${(allomasBaj[st.name] || []).length ? `<h5>Itt történt</h5>${allomasBaj[st.name].map(e => `<button type="button" class="ev" data-e="${e.i}"><i class="di"></i><span>${e.y}: ${esc(e.t)}</span></button>`).join('')}` : ''}
@@ -1095,6 +1097,7 @@
         vonalSav(l, $('lf'), 70, true);
         const st = selectedStationName && stationsMap.get(selectedStationName);
         if (st && $('sf')) allomasSav(st, $('sf'));
+        if (st && $('foto')) $('foto').addEventListener('error', () => setTimeout(() => { if ($('foto')) $('foto').innerHTML = NINCSKEP; }), true);      // elromlott képfájl
         if (st && $('foto')) window.VTT_UI.loadPhoto(st.wikiCikk, $('foto'));
     }
 
