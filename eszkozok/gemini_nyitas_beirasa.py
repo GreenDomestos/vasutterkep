@@ -20,9 +20,9 @@ for s in S:
     r = jav.get(s['vonal_szam'])
     if not r or s['nyitas'].strip(): continue
     s['nyitas'] = SZAKASZ.get((s['vonal_szam'], int(s['sorrend'])), r['nyitas'])
-    uj = 'nyitás: ' + r['nyitas'] + (' (' + r['megjegyzes'] + ')' if r['megjegyzes'] else '') + ' [forrás: ' + ('Gemini AI-keresés: ' if r['bizonytalan'] == 'igen' else 'hu.wikipedia (Gemini-keresés után ellenőrizve): ') + r['forras'] + ']' + ('; bizonytalan forrású' if r['bizonytalan'] == 'igen' else '')
+    uj = 'nyitás: ' + r['nyitas'] + (' (' + r['megjegyzes'] + ')' if r['megjegyzes'] else '') + ' [forrás: ' + ('' if r['forras'].startswith('Gemini-becslés') else 'Gemini AI-keresés: ' if r['bizonytalan'] == 'igen' else 'hu.wikipedia (Gemini-keresés után ellenőrizve): ') + r['forras'] + ']' + ('; bizonytalan forrású' if r['bizonytalan'] == 'igen' else '')
     s['megjegyzes'] = (s['megjegyzes'] + '; ' if s['megjegyzes'] else '') + uj
-    s['forras'] = (s['forras'] + '; ' if s['forras'] else '') + ('Gemini AI-keresés (Dömötör másolta be)' if r['bizonytalan'] == 'igen' else 'hu.wikipedia.org')
+    s['forras'] = (s['forras'] + '; ' if s['forras'] else '') + (r['forras'] if r['forras'].startswith('Gemini-becslés') else 'Gemini AI-keresés (Dömötör másolta be)' if r['bizonytalan'] == 'igen' else 'hu.wikipedia.org')
     if s['ellenorzes_allapot'] in ('', 'nyers'): s['ellenorzes_allapot'] = 'ellenorzendo'
     ns += 1
 ir(pv, hv, V); ir(ps, hs, S); print('vonal:', n, '| szakasz:', ns)
