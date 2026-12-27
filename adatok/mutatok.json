@@ -92,5 +92,29 @@
     }
    ]
   }
+ ],
+ "kocsiallomany": [
+  {
+   "ev": 1880,
+   "honap": 12,
+   "ertek": "618 személykocsi",
+   "megj": "MÁV, mellette 2684 fedett teherkocsi, 152 kalauzkocsi, 53 postakocsi, 1880.",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 77. o."
+    }
+   ]
+  },
+  {
+   "ev": 1920,
+   "honap": 6,
+   "ertek": "17 070 kocsi",
+   "megj": "Magyarország, Trianon után (előtte 34 170 db), 1920.",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o."
+    }
+   ]
+  }
  ]
 }

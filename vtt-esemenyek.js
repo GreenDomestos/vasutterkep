@@ -163,6 +163,8 @@
         const mz = (mut.mozdonyallomany || []).filter(p => absOf(p) <= now).pop();
         h += row('Mozdonyállomány', mz ? mz.db.toLocaleString('hu-HU') + ' db' : '–',
             mz ? `${esc(mz.tipus)}, ${esc(mz.kinek)}, ${mz.ev}. Ismert adatpont, nem becsült.` : 'Nincs elegendő forrásadat az időszakból.');
+        const kc = (mut.kocsiallomany || []).filter(p => absOf(p) <= now).pop();
+        h += row('Kocsiállomány', kc ? esc(kc.ertek) : '–', kc ? `${esc(kc.megj)} Ismert adatpont, nem becsült.` : 'Nincs elegendő forrásadat az időszakból.');
         box.innerHTML = h;
     }
 
