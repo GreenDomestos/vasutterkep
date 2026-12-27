@@ -1,5 +1,5 @@
 tabla,kulcs,megjegyzes,forras,atugras,helyettesito
-allomas,biar,"Biatorbágy régi: a vonal nyomvonala megváltozott, az új Biatorbágy állomás váltotta ki (a megszűnés éve még ismeretlen)",vasutallomasok.hu,,
+allomas,biar,"Biatorbágy régi: a vonal nyomvonala megváltozott, az új Biatorbágy állomás váltotta ki (a megszűnés éve még ismeretlen)",vasutallomasok.hu,igen,biat
 allomas,oszk,"Oszkó: 1976-ban nyomvonal-korrekció miatt a vonat már nem megy be az állomásra, nem a vonal szűnt meg",vasutallomasok.hu,igen,
 allomas,orsr,"Őriszentpéter régi: a 922-es vonal régi nyomvonalának állomása, az új Őriszentpéter váltotta ki",vasutallomasok.hu; hu.wikipedia: Magyarország megszűnt vasútvonalainak listája,,
 allomas,fjan,Felsőjánosfa régi: a 922-es vonal régi nyomvonalán,vasutallomasok.hu,,
@@ -28,3 +28,17 @@ allomas,szal,"Szolnok-Alcsi régi: régi állomás, az új Szolnok-Alcsi váltot
 allomas,matr,"Mátészalka régi: régi állomás, az új Mátészalka váltotta ki",vasutallomasok.hu,igen,mats
 allomas,pitr,"Pitvaros régi: régi állomás, az új Pitvaros váltotta ki",vasutallomasok.hu,igen,pitv
 allomas,ktap,"Kistapolca régi: régi állomás, az új Kistapolca váltotta ki",vasutallomasok.hu,igen,tanm
+epules_nelkul_allomas,biat,"Biatorbágy: új állomás, a régi (Biatorbágy régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,szar,"Szár: új állomás, a régi (Szár régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,zliv,"Zalaszentiván: új állomás, a régi (Zalaszentiván régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,zlol,"Zalaegerszeg-Ola: új állomás, a régi (Zalaegerszeg-Ola régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,andh,"Andráshida: új állomás, a régi (Andráshida régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,bled,"Balatonederics: új állomás, a régi (Balatonederics régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,smjd,"Somogyjád: új állomás, a régi (Somogyjád régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,ngkr,"Nagykarácsony: új állomás, a régi (Nagykarácsony régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,pcuu,"Pécsudvard: új állomás, a régi (Pécsudvard régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,mrbe,"Máriabesnyő: új állomás, a régi (Máriabesnyő régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,szai,"Szolnok-Alcsi: új állomás, a régi (Szolnok-Alcsi régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,mats,"Mátészalka: új állomás, a régi (Mátészalka régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,pitv,"Pitvaros: új állomás, a régi (Pitvaros régi) bezárásáig nem látszik",vasutallomasok.hu,,
+epules_nelkul_allomas,tanm,"Kistapolca: új állomás, a régi (Kistapolca régi) bezárásáig nem látszik",vasutallomasok.hu,,

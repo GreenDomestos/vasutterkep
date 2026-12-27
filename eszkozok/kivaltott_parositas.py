@@ -51,6 +51,10 @@ def beallit(xid, yid, megj):
     s['atugras'] = 'igen'; s['helyettesito'] = yid
 for xid, (yid, xn, yn) in uj.items():
     beallit(xid, yid, f'{xn}: régi állomás, az új {yn} váltotta ki')
+for xid, (yid, xn, yn) in uj.items():   # az új állomás a váltás előtt nem látszik (sem „épülőként”)
+    if ('epules_nelkul_allomas', yid) not in by_kulcs:
+        sor = {'tabla': 'epules_nelkul_allomas', 'kulcs': yid, 'megjegyzes': f'{yn}: új állomás, a régi ({xn}) bezárásáig nem látszik', 'forras': 'vasutallomasok.hu'}
+        sorok.append(sor); by_kulcs[('epules_nelkul_allomas', yid)] = sor
 beallit('oszk', '', '')   # Oszkó: helyettesítő nélkül, a bezárástól átugorja a vonal
 with open(ut, 'w', encoding='utf-8', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fej, lineterminator='\n', restval='')

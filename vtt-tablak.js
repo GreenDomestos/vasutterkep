@@ -322,7 +322,12 @@
         // az állomás bezárása nem zárja le a pályát, ezért a bezárt állomást áthidaló vonalra sincs szükség.
         if (meta.isBridge && szakaszByKey.size) return 'none';
         if (!meta.szakasz) return eredetiStatus(meta, t);
-        if (meta.erak && !meta.erak.some(([e0, e1]) => t >= e0 && t < e1)) return 'none';   // átugrott állomás körüli pár: csak a saját korszakában látszik
+        if (meta.erak && !meta.erak.some(([e0, e1]) => t >= e0 && t < e1)) {
+            // Átugrott állomás körüli pár: csak a saját korszakában látszik. Kivétel: két szomszédos régi (kiváltott) állomás között a régi pálya barnán megmarad.
+            const kv = window.VTT_kivaltottAllomasok;
+            if (kv && kv.has(meta.s1.name) && kv.has(meta.s2.name) && t >= meta.maxOpen) return 'replaced';
+            return 'none';
+        }
         // Nyitási dátum nélküli szakasz: alapból nem látszik; a pipával lila, az időtől függetlenül
         if (meta.maxOpen === Infinity) return (window.mapDisplayFilters || mapDisplayFilters).unknownDate.show ? 'unknown' : 'none';
         if (t < meta.maxOpen) {
