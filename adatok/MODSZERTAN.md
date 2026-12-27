@@ -488,6 +488,6 @@ A szakasz állapota nem külön mező, hanem a meglévő időszakokból követke
 
 Ha egy vonal egyetlen szakaszán sincs bezárás vagy elbontás (a kézzel megadott állapot mindig erősebb), a térkép az állomásaiból következtet. Csak a vonal saját állomásait nézi (a más vonalakkal közösöket nem).
 
-- **Valószínűleg megszűnt** (halvány, pontozott zöld, külön jelmagyarázat): a saját állomások legalább 80%-a megszűnt, vagy a végpont megszűnt és legalább a fele. A dátum a legkésőbbi állomásbezárás éve; ha nincs, 2000-től látszik halványan.
+- **Valószínűleg megszűnt** (halvány (50% átlátszó) zöld, külön jelmagyarázat): a saját állomások legalább 80%-a megszűnt, vagy a végpont megszűnt és legalább a fele. A vonal a nyitásától fix 50% átlátszósággal látszik, a saját állomásaival együtt (nincs időzítés), és beleszámít a km-összegbe.
 - **Részben megszűnt**: van megszűnt állomás, de kevesebb a fenti küszöbnél. A térképen nyitottként látszik, a szerkesztő a vonal tetején jelzi.
 - A szerkesztő a vonal tetején kiírja, miért kapta az állapotot. Az adatot ez nem írja át, csak megjelenítés.

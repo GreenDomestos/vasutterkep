@@ -225,9 +225,9 @@
             if (meta.szakaszTeher.some(c => isClosedInClosureInterval(c, t))) return 'freight';
             return 'closed';
         }
-        // Állomásokból következtetett állapot: a vonal valószínűleg megszűnt (halvány). Dátum nélkül csak 2000 után.
+        // Állomásokból következtetett állapot: a vonal valószínűleg megszűnt (halvány). A nyitástól fix 50% átlátszósággal látszik.
         const va = window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(meta.line.key);
-        if (va && va.allapot === 'szellem' && t >= getAbsoluteMonths(parseCustomDateExt(String(va.ev || 2000) + '.01.01.'))) return 'ghost';
+        if (va && va.allapot === 'szellem') return 'ghost';
         return 'open';
     };
 

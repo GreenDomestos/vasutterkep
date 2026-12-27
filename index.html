@@ -230,7 +230,7 @@
         .legend-swatch-line--open { border-top-color: #2ED573; }
         .legend-swatch-line--building { border-top-color: #FF8A00; animation: villog 1.2s ease-in-out infinite; }
         .legend-swatch-line--closed { border-top-color: #ff4757; }
-        .legend-swatch-line--ghost { border-top-color: #2ED573; border-top-style: dotted; opacity: 0.4; }
+        .legend-swatch-line--ghost { border-top-color: #2ED573; opacity: 0.5; }
         .legend-swatch-line--freight { border-top-color: #FFD60A; }
         .legend-swatch-line--tourist { border-top-color: #2f8cff; }
         .legend-swatch-line--removed { border-top-color: #ff4757; border-top-style: dashed; }
@@ -3107,8 +3107,7 @@
             dashArray = '8, 10';
         } else if (segStatus === 'ghost') {
             baseColor = '#2ED573';
-            opacity = 0.3;
-            dashArray = '2, 7';
+            opacity = 0.5;
         } else if (segStatus === 'unknown') {
             baseColor = '#a855f7';
             opacity = 0.9;
@@ -3470,6 +3469,11 @@
                     sl.lastSquare = useSquare;
                 }
                 sl.marker.setZIndexOffset(isSelected ? 2000 : 1000);
+                /* „Valószínűleg megszűnt” vonal állomásai: 50% átlátszóság, a vonallal együtt */
+                const vAll = window.VTT_vonalAllapot;
+                const szellemAll = !!(vAll && sl.station.perLine && sl.station.perLine.size
+                    && [...sl.station.perLine.keys()].every(k => vAll.get(k) && vAll.get(k).allapot === 'szellem'));
+                if (sl.lastGhost !== szellemAll) { sl.marker.setOpacity(szellemAll ? 0.5 : 1); sl.lastGhost = szellemAll; }
 
                 if (!sl.visible) {
                     stationLayerGroup.addLayer(sl.marker);
