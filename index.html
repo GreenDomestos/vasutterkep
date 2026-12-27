@@ -803,6 +803,13 @@
             </label>
         </div>
         <div class="map-filter-group">
+            <div class="map-filter-title">Kisvasutak</div>
+            <p class="map-filter-desc">A keskeny nyomtávú kisvasutak és állomásaik ki- vagy bekapcsolása.</p>
+            <label class="map-filter-option"><input type="radio" name="filterNarrow" value="all" checked /><span>Minden vonal</span></label>
+            <label class="map-filter-option"><input type="radio" name="filterNarrow" value="hide" /><span>Kisvasutak elrejtése</span></label>
+            <label class="map-filter-option"><input type="radio" name="filterNarrow" value="only" /><span>Csak a kisvasutak</span></label>
+        </div>
+        <div class="map-filter-group">
             <div class="map-filter-title">Terület</div>
             <p class="map-filter-desc">Bekapcsolva a mai Magyarország területét érintő vonalak látszanak, végig a végpontjukig (a határon túli részükkel együtt); kikapcsolva minden vonal.</p>
             <label class="map-filter-option">
@@ -1121,7 +1128,8 @@
         neverExisted: { show: true, highlight: false },
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
         onlyHungary: { show: true },   // csak a mai Magyarország területe (alapból be)
-        stations: { show: true }       // állomások megjelenítése (alapból be)
+        stations: { show: true },      // állomások megjelenítése (alapból be)
+        narrow: { mode: 'all' }        // kisvasutak: 'all' = mind, 'hide' = elrejtve, 'only' = csak a kisvasutak
     };
 
     function switchLeftPanel(panelId) {
@@ -1169,6 +1177,29 @@
     bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
     bindMapDisplayFilter('filterOnlyHungaryShow', 'onlyHungary', 'show');
     bindMapDisplayFilter('filterStationsShow', 'stations', 'show');
+    document.querySelectorAll('input[name="filterNarrow"]').forEach(el => el.addEventListener('change', () => {
+        if (el.checked) { mapDisplayFilters.narrow.mode = el.value; stationVisibilityDirty(); scheduleUpdateMap(true); }
+    }));
+    function stationVisibilityDirty() { /* a sidebar és a térkép is újrarajzolódik */ }
+    /* Kisvasút-szűrő: a vonal (kulcsa) keskeny nyomtávú kisvasút-e, és a szűrő szerint látszik-e */
+    function isNarrowLine(line) {
+        const k = window.VTT_keskenyVonalak;
+        return !!(k && k.has(line.key));
+    }
+    function narrowFilterAllowsLine(line) {
+        const m = mapDisplayFilters.narrow.mode;
+        if (m === 'all') return true;
+        return (m === 'only') === isNarrowLine(line);
+    }
+    function narrowFilterAllowsStation(station) {
+        const m = mapDisplayFilters.narrow.mode;
+        if (m === 'all') return true;
+        const k = window.VTT_keskenyVonalak;
+        if (!k || !station.perLine || !station.perLine.size) return m === 'hide';
+        let anyNarrow = false, anyNormal = false;
+        for (const key of station.perLine.keys()) { if (k.has(key)) anyNarrow = true; else anyNormal = true; }
+        return m === 'only' ? anyNarrow : anyNormal;
+    }
     /* Mai Magyarország: az állomás (vagy a szakasz mindkét vége) a mai határon belül van-e */
     function isCoordsInHungary(c) { return !c || !window.VTT_huBenne || window.VTT_huBenne(c[0], c[1]); }
     function isStationInHungary(st) {
@@ -1234,8 +1265,8 @@
     let mapLayersBuilt = false;
 
     const LINE_WEIGHT_NORMAL = 4;
-    const LINE_WEIGHT_ELECTRIFIED = 8;
-    const LINE_WEIGHT_ELECTRIFIED_DASH = 4;
+    const LINE_WEIGHT_ELECTRIFIED = 4;        // ugyanolyan vékony, mint a normál vonal; a szaggatott jel jelzi a villamosítást
+    const LINE_WEIGHT_ELECTRIFIED_DASH = 2;
     const LINE_CAP_STYLE = 'butt';
     const LINE_JOIN_STYLE = 'miter';
 
@@ -2361,6 +2392,7 @@
 
     function shouldShowStationOnMap(station, currentTotalMonths) {
         if (mapDisplayFilters.onlyHungary.show && !isStationShownInHungaryFilter(station)) return false;
+        if (!narrowFilterAllowsStation(station)) return false;
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
 
@@ -2958,6 +2990,7 @@
 
     function clearMapLayers() {
         lineLayerGroup.clearLayers();
+        elecRunLayers.clear();
         stationLayerGroup.clearLayers();
         borderLayerGroup.clearLayers();
         borderMarkers = [];
@@ -3000,6 +3033,7 @@
     /** Kijelölt vonal: még nem látható időben lévő szakasz szürke előnézetként. */
     function getSegmentRenderStatus(meta, currentTotalMonths) {
         if (mapDisplayFilters.onlyHungary.show && !isSegmentInHungary(meta)) return 'none';
+        if (!narrowFilterAllowsLine(meta.line)) return 'none';
         if (isAnyPoliticalFilterActive()) {
             if (!isLineAffectedByPoliticalFilter(meta.line)) return 'none';
             if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
@@ -3039,36 +3073,44 @@
         segmentLayers.push({ meta, baseLine, overlay: null, visible: false, overlayVisible: false, lastStatus: null });
     }
 
-    /* A villamosított vonal szaggatott jele a szakaszok határán is folytonos legyen: minden szakasz a vonal elejétől mért
-       (képpontban számolt) távolságnak megfelelő ponton kezdi a mintát. Nagyításváltáskor újraszámoljuk. */
-    const DASH_PERIOD = 13;
-    function computeDashPhases() {
-        const z = map.getZoom();
-        linesData.forEach(line => {
-            const cum = [0];
-            for (let i = 0; i < line.stations.length - 1; i++) {
-                const a = line.stations[i].coords, b = line.stations[i + 1].coords;
-                cum.push(cum[i] + (hasValidCoords(a) && hasValidCoords(b) ? map.project(L.latLng(a), z).distanceTo(map.project(L.latLng(b), z)) : 0));
+    /* A villamosított vonal szaggatott jele: az egymás után következő villamosított szakaszokat egyetlen vonallá fűzzük,
+       így a minta folytonos marad (az állomások láthatóságától és a nagyítástól függetlenül). Csak akkor építjük újra, ha a szakaszok köre változik. */
+    const elecRunLayers = new Map();   // kulcs -> polyline
+    function updateElectrifiedRuns() {
+        const want = new Map();
+        const byLine = new Map();
+        for (let i = 0; i < segmentLayers.length; i++) {
+            const layer = segmentLayers[i];
+            if (!layer.elecFlag) continue;
+            layer.idx = i;
+            if (layer.meta.isBridge) { want.set('b' + i, [layer]); continue; }
+            let a = byLine.get(layer.meta.line); if (!a) byLine.set(layer.meta.line, a = []);
+            a.push(layer);
+        }
+        byLine.forEach(layers => {
+            layers.sort((x, y) => x.meta.segIndex - y.meta.segIndex);
+            let run = [];
+            const flush = () => { if (run.length) want.set(run[0].idx + '-' + run[run.length - 1].idx + '-' + run.length, run); run = []; };
+            for (const l of layers) {
+                if (run.length && run[run.length - 1].meta.s2 !== l.meta.s1) flush();
+                run.push(l);
             }
-            line._cumPx = cum;
+            flush();
         });
-        for (const layer of segmentLayers) {
-            const m = layer.meta, c = m.line._cumPx;
-            const i = m.segIndex;
-            layer.dashPhase = c && c[i] != null ? c[i] % DASH_PERIOD : 0;
-            if (layer.overlay) layer.overlay.setStyle({ dashOffset: String(layer.dashPhase) });
-        }
-    }
-    map.on('zoomend', () => { if (mapLayersBuilt) computeDashPhases(); });
-    function ensureSegmentOverlay(layer) {
-        if (!layer.overlay) {
-            layer.overlay = L.polyline(layer.meta.coords, {
-                color: '#111', weight: LINE_WEIGHT_ELECTRIFIED_DASH, dashArray: '6, 7', dashOffset: String(layer.dashPhase || 0),
-                lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE,
-                opacity: 0.95, interactive: false
+        elecRunLayers.forEach((poly, key) => {
+            if (!want.has(key)) { lineLayerGroup.removeLayer(poly); elecRunLayers.delete(key); }
+        });
+        want.forEach((run, key) => {
+            if (elecRunLayers.has(key)) return;
+            const pts = [run[0].meta.coords[0]];
+            run.forEach(l => pts.push(l.meta.coords[1]));
+            const poly = L.polyline(pts, {
+                color: '#111', weight: LINE_WEIGHT_ELECTRIFIED_DASH, dashArray: '4, 5',
+                lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE, opacity: 0.95, interactive: false
             });
-        }
-        return layer.overlay;
+            lineLayerGroup.addLayer(poly);
+            elecRunLayers.set(key, poly);
+        });
     }
 
     /**
@@ -3157,7 +3199,6 @@
             } else {
                 indexStationSegments();
                 buildBorderMarkers();
-                computeDashPhases();
                 mapLayersBuilt = true;
                 if (onDone) onDone();
             }
@@ -3335,18 +3376,6 @@
             animLayers.delete(layer);
             if (layer.animDirty) { layer.animDirty = false; layer.baseLine.setStyle(layer.baseStyle); }
         }
-        if (layer.overlayVisible && !layer.overlayStyled) {
-            layer.overlayStyled = true;
-            layer.overlay.setStyle({
-                color: '#111',
-                weight: LINE_WEIGHT_ELECTRIFIED_DASH,
-                opacity: 0.95,
-                dashArray: '6, 7',
-                dashOffset: String(layer.dashPhase || 0),
-                lineCap: LINE_CAP_STYLE,
-                lineJoin: LINE_JOIN_STYLE
-            });
-        }
     }
 
     /* --- Országhatár-jelek: ahol egy vonal átlépi a mai határt --- */
@@ -3409,15 +3438,7 @@
         }
     }
 
-    function setElectrifiedDashOnMap(layer, onMap) {
-        if (onMap && !layer.overlayVisible) {
-            lineLayerGroup.addLayer(ensureSegmentOverlay(layer));
-            layer.overlayVisible = true;
-        } else if (!onMap && layer.overlayVisible) {
-            lineLayerGroup.removeLayer(layer.overlay);
-            layer.overlayVisible = false;
-        }
-    }
+    function setElectrifiedDashOnMap(layer, onMap) { layer.elecFlag = onMap; }
 
     function updateSegmentTooltip(layer, segStatus, currentTotalMonths) {
         const selKey = (selectedLineName || '') + '|' + (selectedStationName || '');
@@ -3590,6 +3611,7 @@
             setElectrifiedDashOnMap(layer, showPoliticalElecDash || (isElectrified && !politicalView));
         }
 
+        updateElectrifiedRuns();
         updateBorderMarkers();
         updateStatsDisplayLabels(politicalView);
         if (politicalView) {
@@ -4348,6 +4370,7 @@
     function updateSidebar(currentTotalMonths) {
         let visibleLines = linesData.filter(l => currentTotalMonths >= l.summary.minB);
         if (mapDisplayFilters.onlyHungary.show) visibleLines = visibleLines.filter(isLineInHungary);
+        visibleLines = visibleLines.filter(narrowFilterAllowsLine);
 
         if (isAnyPoliticalFilterActive()) {
             visibleLines = visibleLines.filter(l => lineHasPoliticalActivity(l));
