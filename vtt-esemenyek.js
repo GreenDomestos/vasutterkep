@@ -146,12 +146,6 @@
         // 1) villamosított arány (a térkép saját adataiból)
         const tot = num('totalKm'), el = num('elecKm');
         h += row('Villamosított vonalak aránya', tot ? (100 * el / tot).toFixed(1).replace('.', ',') + ' %' : '–', 'A térkép saját vonaladataiból számolva.');
-        // 2) vontatás
-        const vt = (mut.vontatas || []).filter(x => absOf(x) <= now);
-        if (vt.length) {
-            const chips = vt.map(x => `${x.nev}: ${x.ev}-től` + (x.vege && now >= x.vege * 12 + 6 ? ` (személyvonatnál ${x.vege}-ig)` : '')).join(' · ');
-            h += row('Vontatás', esc(vt.map(x => x.nev).join(' · ')), chips + '. Az első üzembe állás éve.');
-        }
         // 3) legnagyobb mért sebesség a gyűjtött adatokban
         const sp = events.filter(e => e.kmh && e._abs <= now).sort((a, b) => b.kmh - a.kmh)[0];
         h += row('Legnagyobb mért sebesség', sp ? sp.kmh + ' km/h' : '–', sp ? `${esc(sp.cim)} (${sp.ev}). Csak a gyűjtött próbafutások adatai.` : 'Még nincs gyűjtött próbafutás.');
