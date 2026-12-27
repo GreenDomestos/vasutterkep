@@ -330,3 +330,37 @@ body:has(#sidebarLeft.open) .leaflet-bottom.leaflet-left { left: calc(var(--side
     #controls h3 { display: none; }
     #controls { grid-template-columns: auto auto auto auto minmax(80px, 1fr) auto auto auto; }
 }
+
+/* Jobb oldali sáv: „Aktív vonalak” / „Történelem” fülek és a történelmi események kártyái */
+.vtt-sidetabs { display: flex; gap: 5px; margin-bottom: 10px; }
+.vtt-sidetabs button {
+    flex: 1; background: #333; color: #aaa; border: none; padding: 8px 6px; border-radius: 6px; cursor: pointer;
+    font: 700 11px 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; transition: 0.2s;
+}
+.vtt-sidetabs button:hover { background: #3d3d3d; color: #eee; }
+.vtt-sidetabs button.active { background: #2ED573; color: #111; }
+#historyList { flex-grow: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+#historyList[hidden] { display: none; }
+#historyList::-webkit-scrollbar { width: 4px; }
+#historyList::-webkit-scrollbar-thumb { background: #555; border-radius: 2px; }
+.vtt-ev-empty { color: #888; font-size: 12px; line-height: 1.5; margin: 6px 4px; }
+.vtt-ev {
+    flex: none; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-left: 3px solid #2ED573; border-radius: 8px; padding: 10px 12px; color: #e8e8e8; font-family: 'Montserrat', sans-serif;
+}
+.vtt-ev--gyartas { border-left-color: #FFA502; }
+.vtt-ev--villamositas { border-left-color: #5DADE2; }
+.vtt-ev--jarmu { border-left-color: #e84393; }
+.vtt-ev--sebesseg { border-left-color: #ff4757; }
+.vtt-ev-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.vtt-ev-when { font-weight: 700; font-size: 12px; color: #fff; }
+.vtt-ev-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #999; }
+.vtt-ev h3 { margin: 0 0 6px; font-size: 13px; line-height: 1.3; color: #fff; }
+.vtt-ev p { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #cfcfcf; }
+.vtt-ev figure { margin: 0; }
+.vtt-ev img { display: block; width: 100%; max-height: 150px; object-fit: cover; border-radius: 6px; background: #222; }
+.vtt-ev figcaption { font-size: 9px; color: #777; margin-top: 3px; line-height: 1.3; }
+.vtt-ev figcaption a, .vtt-ev-src a { color: #8ab4f8; text-decoration: none; }
+.vtt-ev-src { margin-top: 6px; font-size: 10px; color: #777; line-height: 1.4; }
+.vtt-ev--new { animation: vttEvIn .5s ease-out; }
+@keyframes vttEvIn { from { opacity: 0; transform: translateY(-14px); background: rgba(46,213,115,0.25); } to { opacity: 1; transform: none; } }
