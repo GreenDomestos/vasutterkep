@@ -230,6 +230,7 @@
         .legend-swatch-line--open { border-top-color: #2ED573; }
         .legend-swatch-line--building { border-top-color: #FF8A00; animation: villog 1.2s ease-in-out infinite; }
         .legend-swatch-line--closed { border-top-color: #ff4757; }
+        .legend-swatch-line--ghost { border-top-color: #2ED573; border-top-style: dotted; opacity: 0.4; }
         .legend-swatch-line--freight { border-top-color: #FFD60A; }
         .legend-swatch-line--tourist { border-top-color: #2f8cff; }
         .legend-swatch-line--removed { border-top-color: #ff4757; border-top-style: dashed; }
@@ -837,6 +838,10 @@
         <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--building"></span>
             <span>Épülő szakasz (narancssárga, villog)</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--ghost"></span>
+            <span>Valószínűleg megszűnt (állomásai megszűntek, a dátuma nincs meg)</span>
         </div>
         <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--closed"></span>
@@ -3098,6 +3103,10 @@
             baseColor = '#7a7a7a';
             opacity = 0.55;
             dashArray = '8, 10';
+        } else if (segStatus === 'ghost') {
+            baseColor = '#2ED573';
+            opacity = 0.3;
+            dashArray = '2, 7';
         } else if (segStatus === 'unknown') {
             baseColor = '#a855f7';
             opacity = 0.9;
@@ -3174,6 +3183,9 @@
         if (segStatus === 'building') {
             const buildSpan = `${formatDate(line.summary.bObj)} - ${formatDate(line.summary.oObj)}`;
             layer.baseLine.bindTooltip(`Épül: ${line.name}<br>${buildSpan}`, { sticky: true, className: 'line-building-tooltip' });
+        } else if (segStatus === 'ghost') {
+            const ua = (window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(line.key)) || {};
+            layer.baseLine.bindTooltip(`Valószínűleg megszűnt vonal: ${line.name}<br>${ua.ok || ''}; a megszűnés dátuma nincs meg`, { sticky: true, className: 'line-closed-tooltip' });
         } else if (segStatus === 'unknown') {
             layer.baseLine.bindTooltip(`Ismeretlen idejű szakasz (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>Nyitási dátuma még nincs meg`, { sticky: true, className: 'line-building-tooltip' });
         } else if (segStatus === 'closed') {

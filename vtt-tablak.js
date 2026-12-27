@@ -57,6 +57,46 @@
         window.VTT_datumNelkuliVonalak = new Set([...vonal.keys()].filter(k =>
             !(szakaszokVonalon.get(k) || []).some(s => !ures(s.nyitas))));
 
+        /* Vonal állapota az állomásaiból (MODSZERTAN: „Vonal állapota az állomásokból”).
+           Csak olyan vonalra, amelynek egyetlen szakaszán sincs bezárás/elbontás (a kézzel megadott állapot erősebb).
+           szellem = valószínűleg megszűnt: minden (vagy ≥80%) saját állomása megszűnt, vagy a végpont megszűnt és legalább fele;
+           resz = részben megszűnt (csak tájékoztatás). */
+        window.VTT_vonalAllapot = new Map();
+        const vaVonalon = new Map();
+        va.slice().sort((x, y) => parseFloat(x.sorrend) - parseFloat(y.sorrend)).forEach(r => {
+            if (!vaVonalon.has(r.vonal_szam)) vaVonalon.set(r.vonal_szam, []);
+            vaVonalon.get(r.vonal_szam).push(r);
+        });
+        const vonalakSzama = new Map();
+        va.forEach(r => vonalakSzama.set(r.allomas_id, (vonalakSzama.get(r.allomas_id) || 0) + 1));
+        const allomasZart = (r) => {
+            const a = allomas.get(r.allomas_id) || {};
+            return !ures(a.bezarasok) || !ures(r.bezaras_intervallum) || /^megszűnt/.test(a.tipus || '');
+        };
+        const zarasEv = (r) => {
+            const a = allomas.get(r.allomas_id) || {};
+            const m = String(a.bezarasok || '').split(';').map(x => (x.match(/(\d{4})/) || [])[1]).filter(Boolean).map(Number);
+            return m.length ? Math.max(...m) : null;
+        };
+        vaVonalon.forEach((sor, vk) => {
+            const szs = szakaszokVonalon.get(vk) || [];
+            if (!szs.length || szs.some(s => !ures(s.bezarasok) || !ures(s.elbontas))) return;
+            const sajat = sor.filter(r => vonalakSzama.get(r.allomas_id) === 1);
+            const vizsgalt = sajat.length ? sajat : sor;
+            const zartak = vizsgalt.filter(allomasZart);
+            if (!zartak.length) return;
+            const arany = zartak.length / vizsgalt.length;
+            const vegZart = allomasZart(sor[0]) || allomasZart(sor[sor.length - 1]);
+            const evek = sor.map(zarasEv).filter(Boolean);
+            const ev = evek.length ? Math.max(...evek) : null;
+            const szam = zartak.length + ' / ' + vizsgalt.length;
+            if (arany >= 0.8 || (vegZart && arany >= 0.5)) {
+                window.VTT_vonalAllapot.set(vk, { allapot: 'szellem', ev, ok: szam + ' állomás megszűnt' + (vegZart ? ', köztük a végpont' : '') });
+            } else {
+                window.VTT_vonalAllapot.set(vk, { allapot: 'resz', ev, ok: szam + ' állomás megszűnt' });
+            }
+        });
+
         const rendezett = va.slice().sort((a, b) =>
             ((vonalSorrend.get(a.vonal_szam) ?? 1e9) - (vonalSorrend.get(b.vonal_szam) ?? 1e9))
             || (parseFloat(a.sorrend) - parseFloat(b.sorrend)));
@@ -184,6 +224,9 @@
             if (meta.szakaszTeher.some(c => isClosedInClosureInterval(c, t))) return 'freight';
             return 'closed';
         }
+        // Állomásokból következtetett állapot: a vonal valószínűleg megszűnt (halvány). Dátum nélkül csak 2000 után.
+        const va = window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(meta.line.key);
+        if (va && va.allapot === 'szellem' && t >= getAbsoluteMonths(parseCustomDateExt(String(va.ev || 2000) + '.01.01.'))) return 'ghost';
         return 'open';
     };
 
