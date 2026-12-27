@@ -239,16 +239,16 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 
     .mt { list-style: none; margin: 0; padding: 0;
         li { position: relative; padding-left: 34px; }
-        li::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 6px; background: #434d54; }
+        li::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 6px; background: #434d54; }
         li:first-child::before { top: 20px; } li:last-child::before { bottom: auto; height: 20px; }
-        li::after { content: ""; position: absolute; left: 3px; top: 12px; width: 16px; height: 16px; border-radius: 50%; background: #6b747b; border: 3px solid #15191c; }
+        li::after { content: ""; position: absolute; left: 3px; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: #6b747b; border: 3px solid #15191c; }
         .open::after { background: var(--f-zold); } .building::after { background: #ffa63d; } .unknown::after { background: #b978ff; } .closed::after { background: #15191c; border-color: var(--f-piros); }
         button[aria-expanded], li > span { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; background: none; border: 0; padding: 0; text-align: left; font-weight: 500; }
         li > span { font-size: 14px; color: #b4bcc2; }
         em { margin-left: auto; font-style: normal; color: #b4bcc2; font-size: 14px; font-weight: 500; } button[aria-expanded] .di { margin: 0; flex: none; }
 /* a kijelölt állomás saját lapot kap */
-        .on { margin: 10px -10px 14px -4px; padding: 6px 16px 14px 38px; border-radius: 12px; background: #242c31; &::before { left: 12px; top: -10px; bottom: -14px; border-radius: 0; } &:first-child::before { top: 28px; } &:last-child::before { height: 38px; } }
-        .on::after { left: 3px; top: 15px; width: 24px; height: 24px; border-color: #fff; } .on > button { min-height: 44px; font-weight: 800; font-size: 20px; line-height: 1.2; } }
+        .on { margin: 10px -10px 14px -4px; padding: 6px 16px 14px 38px; border-radius: 12px; background: #242c31; &::before { left: 15px; top: -10px; bottom: -14px; border-radius: 0; } &:first-child::before { top: 28px; } &:last-child::before { height: 38px; } }
+        .on::after { left: 3px; top: 13px; width: 24px; height: 24px; border-color: #fff; } .on > button { min-height: 44px; font-weight: 800; font-size: 20px; line-height: 1.2; } }
     .in { padding: 4px 0 18px; canvas { width: 100%; display: block; } p { margin-bottom: 8px; } }
     .mt .in { padding: 4px 0 0;
         dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 14px; font-size: 14px; line-height: 1.4; } dt, dd { margin: 0; padding: 6px 0; border-bottom: 1px solid #39434a; } dt { padding-right: 16px; color: #b4bcc2; } dd { font-weight: 700; text-align: right; }

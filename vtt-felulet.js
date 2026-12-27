@@ -654,6 +654,11 @@
         const l = [...st.lineNames].map(vonalNevre).filter(Boolean);
         return l.find(v => { const i = v.stations.findIndex(s => s.name === st.name); return i > 0 && i < v.stations.length - 1; }) || l[0] || null;
     }
+    /* a kamera a teljes vonalra áll, a dátum, a jelmagyarázat és a gombok mellé */
+    function vonalra(l) {
+        const hatar = L.latLngBounds(vonalLista(l).flatMap(a => a.meta.coords));
+        if (hatar.isValid()) map.flyToBounds(hatar, { paddingTopLeft: [300, 80], paddingBottomRight: [50, 80], maxZoom: 12, duration: NYUGODT ? 0 : .9, animate: !NYUGODT });
+    }
     function valasztAllomas(st, mozdul) {
         megall(); ek = null; kezdo = false;
         if (!(selectedLineName && st.lineNames.has(selectedLineName))) { const l = foVonal(st); selectedLineName = l ? l.name : null; }
@@ -666,12 +671,18 @@
         const st = selectedStationName && stationsMap.get(selectedStationName);
         if (!(st && st.lineNames.has(l.name))) selectedStationName = null;
         selectedLineName = l.name; selectedStationLines = null; tab = 'l';
-        const hatar = L.latLngBounds(vonalLista(l).flatMap(a => a.meta.coords));
-        if (igazit && hatar.isValid()) map.fitBounds(hatar, { padding: [60, 60], maxZoom: 12 });
+        if (igazit) vonalra(l);
         scheduleUpdateMap(true); writeHash();
     }
-    window.selectStationFromMap = (st, e) => { if (e) L.DomEvent.stopPropagation(e); valasztAllomas(st); };
-    window.selectLineFromMap = (l) => { selectedStationName = null; valasztVonal(l); };
+    /* térképi kattintásra a kamera a vonalra áll; ha már ez a vonal van kijelölve, a nézet marad */
+    window.selectStationFromMap = (st, e) => {
+        if (e) L.DomEvent.stopPropagation(e);
+        const elobb = selectedLineName;
+        valasztAllomas(st);
+        const l = vonalNevre(selectedLineName);
+        if (l && l.name !== elobb) vonalra(l);
+    };
+    window.selectLineFromMap = (l) => { const uj = l.name !== selectedLineName; selectedStationName = null; valasztVonal(l, uj); };
     function torol() {
         if (tab === 'd' && ek) { ek = null; }
         else if (selectedLineName || selectedStationName) { clearMapSelection(); keres = ''; }
