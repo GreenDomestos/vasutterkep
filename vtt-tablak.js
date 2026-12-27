@@ -62,6 +62,16 @@
         // Kiváltott állomások (név szerint) és szakaszok (a jelölt vonal minden szakasza)
         window.VTT_kivaltottAllomasok = new Set(kivaltott.filter(k => k.tabla === 'allomas' && allomas.get(k.kulcs)).map(k => allomas.get(k.kulcs).nev));
         window.VTT_epulesNelkulAllomasok = new Set(kivaltott.filter(k => k.tabla === 'epules_nelkul_allomas' && allomas.get(k.kulcs)).map(k => allomas.get(k.kulcs).nev));
+        // Átugrás (kivaltott.csv, atugras = igen): a régi állomás a váltás után, az új állomás a váltás előtt kimarad a vonal összekötéséből.
+        // Váltás ideje: a régi állomás első bezárása, ennek hiányában az új állomás nyitása.
+        const elsoDatum = (t) => { const m = String(t || '').match(/^\s*(\d{4}(?:\.\d{1,2}(?:\.\d{1,2})?)?)/); return m ? getAbsoluteMonths(parseCustomDateExt(m[1] + '.')) : Infinity; };
+        window.VTT_atugrasok = kivaltott.filter(k => k.tabla === 'allomas' && /^igen$/i.test(k.atugras || '') && allomas.get(k.kulcs)).map(k => {
+            const x = allomas.get(k.kulcs), y = ures(k.helyettesito) ? null : allomas.get(k.helyettesito);
+            let T = elsoDatum(x.bezarasok);
+            if (T === Infinity && y) T = elsoDatum(y.allomas_nyitas);
+            return { x: x.allomas_id, y: y ? y.allomas_id : null, T };
+        }).filter(p => p.T !== Infinity);
+
         // Építési jelzés nélküli új szakasz: kulcs = vonalszám|sorrend (a nyitás előtt nem villog „épülőként”)
         kivaltott.filter(k => k.tabla === 'epules_nelkul').forEach(k => {
             const [v, so] = String(k.kulcs).split('|');
@@ -173,8 +183,79 @@
        nyomvonal (pl. „régi”) az üres és a saját nevét viselő állomásokon. Pályadarab csak ott van,
        ahol a szakaszok tábla az állomáspárt ismeri: amit még nem vittek fel, az nem rajzolódik ki. */
     const eredetiParok = getLineSegmentPairs;
+
+    /* Átugrás: a vonal állomássorából időszakonként (korszakonként) kimarad a váltás előtti új, illetve a váltás utáni régi állomás.
+       Minden korszak szomszédos aktív állomáspárjából pályadarab lesz; a pár csak a saját korszakaiban látszik (meta.erak).
+       Ahol a szakaszok tábla nem ismeri a párt (két kimaradt állomás közti áthidalás), a láncban köztük lévő szakaszokból készül. */
+    function atugrasParok(line) {
+        const ps = window.VTT_atugrasok;
+        if (!ps || !ps.length) return null;
+        const st = line.stations;
+        const idx = new Map();
+        st.forEach((s, i) => { if (s.allomasId) idx.set(s.allomasId, i); });
+        const tilt = st.map(() => null);
+        const hatarok = new Set();
+        ps.forEach(p => {
+            if (!idx.has(p.x) || (p.y && !idx.has(p.y))) return;
+            tilt[idx.get(p.x)] = [p.T, Infinity];
+            if (p.y) tilt[idx.get(p.y)] = [-Infinity, p.T];
+            hatarok.add(p.T);
+        });
+        if (!hatarok.size) return null;
+        const hat = [...hatarok].sort((a, b) => a - b);
+        const erak = [[-Infinity, hat[0]]].concat(hat.map((h, i) => [h, i + 1 < hat.length ? hat[i + 1] : Infinity]));
+        const parok = new Map();   // "i|j" → [korszak, …]
+        erak.forEach(([e0, e1]) => {
+            const t = e0 === -Infinity ? e1 - 1 : e0;
+            let elozo = -1;
+            st.forEach((s, i) => {
+                if (tilt[i] && t >= tilt[i][0] && t < tilt[i][1]) return;
+                if (elozo >= 0) {
+                    const k = elozo + '|' + i;
+                    if (!parok.has(k)) parok.set(k, []);
+                    parok.get(k).push([e0, e1]);
+                }
+                elozo = i;
+            });
+        });
+        const lista = [];
+        const erakKulcs = new Map();
+        parok.forEach((ervek, k) => {
+            const [i, j] = k.split('|').map(Number);
+            const a = st[i], b = st[j];
+            if (!a.allomasId || !b.allomasId) return;
+            let kulcs = line.key + '|' + a.allomasId + '|' + b.allomasId;
+            if (!szakaszByKey.has(kulcs)) {
+                // áthidalás: a lánc köztes szakaszaiból (nyitás: a legkésőbbi, a többi az első szakaszé)
+                const sorok = [];
+                for (let m = i; m < j; m++) {
+                    const r = szakaszByKey.get(line.key + '|' + st[m].allomasId + '|' + st[m + 1].allomasId);
+                    if (r) sorok.push(r);
+                }
+                if (!sorok.length) return;
+                let nyit = sorok[0];
+                sorok.forEach(r => { if (getAbsoluteMonths(parseCustomDateExt(r.nyitas)) > getAbsoluteMonths(parseCustomDateExt(nyit.nyitas))) nyit = r; });
+                const uj = Object.assign({}, sorok[0], {
+                    honnan_id: a.allomasId, hova_id: b.allomasId, honnan: a.name, hova: b.name,
+                    nyitas: nyit.nyitas, bezarasok: '', elbontas: '', teher: '', turisztikai: '', kivaltva: '',
+                    megjegyzes: 'áthidalt szakasz (kimaradt állomás: ' + st.slice(i + 1, j).map(x => x.name).join(', ') + ')'
+                });
+                szakaszByKey.set(kulcs, uj);
+                szakaszByKey.set(line.key + '|' + b.allomasId + '|' + a.allomasId, uj);
+            }
+            // minden korszakban jelen van: nincs időkorlát
+            const mind = ervek.length === erak.length;
+            erakKulcs.set(a.allomasId + '|' + b.allomasId, mind ? null : ervek);
+            lista.push([i, j]);
+        });
+        line._parEra = erakKulcs;
+        return lista;
+    }
+
     window.getLineSegmentPairs = function (line) {
         if (!szakaszByKey.size) return eredetiParok(line);
+        const atugras = atugrasParok(line);
+        if (atugras) return atugras;
         const st = line.stations;
         const parok = [];
         const latott = new Set();
@@ -207,6 +288,7 @@
         const sz = szakaszByKey.get(line.key + '|' + s1.allomasId + '|' + s2.allomasId);
         if (!sz) return meta;
         meta.szakasz = sz;
+        meta.erak = (line._parEra && line._parEra.get(s1.allomasId + '|' + s2.allomasId)) || (line._parEra && line._parEra.get(s2.allomasId + '|' + s1.allomasId)) || null;
         const nyitas = getAbsoluteMonths(parseCustomDateExt(sz.nyitas));
         const epites = getAbsoluteMonths(parseCustomDateExt(sz.epites_kezdete));
         // A szakasztábla a mérvadó: nyitási dátum nélkül a szakasz nem jelenik meg
@@ -240,6 +322,7 @@
         // az állomás bezárása nem zárja le a pályát, ezért a bezárt állomást áthidaló vonalra sincs szükség.
         if (meta.isBridge && szakaszByKey.size) return 'none';
         if (!meta.szakasz) return eredetiStatus(meta, t);
+        if (meta.erak && !meta.erak.some(([e0, e1]) => t >= e0 && t < e1)) return 'none';   // átugrott állomás körüli pár: csak a saját korszakában látszik
         // Nyitási dátum nélküli szakasz: alapból nem látszik; a pipával lila, az időtől függetlenül
         if (meta.maxOpen === Infinity) return (window.mapDisplayFilters || mapDisplayFilters).unknownDate.show ? 'unknown' : 'none';
         if (t < meta.maxOpen) {

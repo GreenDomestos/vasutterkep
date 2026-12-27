@@ -1,20 +1,30 @@
-tabla,kulcs,megjegyzes,forras
-allomas,biar,"Biatorbágy régi: a vonal nyomvonala megváltozott, az új Biatorbágy állomás váltotta ki (a megszűnés éve még ismeretlen)",vasutallomasok.hu
-allomas,oszk,"Oszkó: 1976-ban nyomvonal-korrekció miatt a vonat már nem megy be az állomásra, nem a vonal szűnt meg",vasutallomasok.hu
-allomas,orsr,"Őriszentpéter régi: a 922-es vonal régi nyomvonalának állomása, az új Őriszentpéter váltotta ki",vasutallomasok.hu; hu.wikipedia: Magyarország megszűnt vasútvonalainak listája
-allomas,fjan,Felsőjánosfa régi: a 922-es vonal régi nyomvonalán,vasutallomasok.hu
-allomas,ngrr,Nagyrákos régi: a 922-es vonal régi nyomvonalán,vasutallomasok.hu
-vonal,922,"A 922-es vonal (Zalalövő–Őriszentpéter régi–Bajánsenye) a régi nyomvonal; 1980-ban az új nyomvonal váltotta ki (25-ös vonal, Őriszentpéter)",hu.wikipedia: Magyarország megszűnt vasútvonalainak listája
-allomas,zleo,"Zalaegerszeg-Ola régi: 2009-ben az új Zalaegerszeg-Ola megállóhely váltotta ki",vasutallomasok.hu
-allomas,anhi,"Andráshida régi: 2009-ben az új Andráshida állomás váltotta ki",vasutallomasok.hu
-allomas,zlir,"Zalaszentiván régi: az új Zalaszentiván állomás váltotta ki (a megszűnés éve még nincs az adatban)",vasutallomasok.hu
-allomas,pozr,"Pózva régi: a vonal nyomvonala megváltozott (a megszűnés éve még nincs az adatban)",vasutallomasok.hu
-allomas,turr,"Türje régi: a vonal nyomvonala megváltozott (az évek még nincsenek az adatban)",vasutallomasok.hu
-epules_nelkul,25|35,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör
-epules_nelkul,25|36,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör
-epules_nelkul,25|37,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör
-epules_nelkul,25|38,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör
-epules_nelkul,25|39,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör
-epules_nelkul_allomas,feja,Új nyomvonal állomása: 2000.12.-ig nem látszik,Dömötör
-epules_nelkul_allomas,ngra,Új nyomvonal állomása: 2000.12.-ig nem látszik,Dömötör
-epules_nelkul_allomas,orsz,Új nyomvonal állomása: 2000.12.-ig nem látszik,Dömötör
+tabla,kulcs,megjegyzes,forras,atugras,helyettesito
+allomas,biar,"Biatorbágy régi: a vonal nyomvonala megváltozott, az új Biatorbágy állomás váltotta ki (a megszűnés éve még ismeretlen)",vasutallomasok.hu,,
+allomas,oszk,"Oszkó: 1976-ban nyomvonal-korrekció miatt a vonat már nem megy be az állomásra, nem a vonal szűnt meg",vasutallomasok.hu,igen,
+allomas,orsr,"Őriszentpéter régi: a 922-es vonal régi nyomvonalának állomása, az új Őriszentpéter váltotta ki",vasutallomasok.hu; hu.wikipedia: Magyarország megszűnt vasútvonalainak listája,,
+allomas,fjan,Felsőjánosfa régi: a 922-es vonal régi nyomvonalán,vasutallomasok.hu,,
+allomas,ngrr,Nagyrákos régi: a 922-es vonal régi nyomvonalán,vasutallomasok.hu,,
+vonal,922,"A 922-es vonal (Zalalövő–Őriszentpéter régi–Bajánsenye) a régi nyomvonal; 1980-ban az új nyomvonal váltotta ki (25-ös vonal, Őriszentpéter)",hu.wikipedia: Magyarország megszűnt vasútvonalainak listája,,
+allomas,zleo,Zalaegerszeg-Ola régi: 2009-ben az új Zalaegerszeg-Ola megállóhely váltotta ki,vasutallomasok.hu,igen,zlol
+allomas,anhi,Andráshida régi: 2009-ben az új Andráshida állomás váltotta ki,vasutallomasok.hu,igen,andh
+allomas,zlir,Zalaszentiván régi: az új Zalaszentiván állomás váltotta ki (a megszűnés éve még nincs az adatban),vasutallomasok.hu,igen,zliv
+allomas,pozr,Pózva régi: a vonal nyomvonala megváltozott (a megszűnés éve még nincs az adatban),vasutallomasok.hu,,
+allomas,turr,Türje régi: a vonal nyomvonala megváltozott (az évek még nincsenek az adatban),vasutallomasok.hu,,
+epules_nelkul,25|35,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör,,
+epules_nelkul,25|36,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör,,
+epules_nelkul,25|37,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör,,
+epules_nelkul,25|38,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör,,
+epules_nelkul,25|39,Új nyomvonal: 2000.12.-ig nem látszik (építési idő nem ismert),Dömötör,,
+epules_nelkul_allomas,feja,Új nyomvonal állomása: 2000.12.-ig nem látszik,Dömötör,,
+epules_nelkul_allomas,ngra,Új nyomvonal állomása: 2000.12.-ig nem látszik,Dömötör,,
+epules_nelkul_allomas,orsz,Új nyomvonal állomása: 2000.12.-ig nem látszik,Dömötör,,
+allomas,szrr,"Szár régi: régi állomás, az új Szár váltotta ki",vasutallomasok.hu,igen,szar
+allomas,bler,"Balatonederics régi: régi állomás, az új Balatonederics váltotta ki",vasutallomasok.hu,igen,bled
+allomas,smjr,"Somogyjád régi: régi állomás, az új Somogyjád váltotta ki",vasutallomasok.hu,igen,smjd
+allomas,ngkw,"Nagykarácsony régi: régi állomás, az új Nagykarácsony váltotta ki",vasutallomasok.hu,igen,ngkr
+allomas,pcud,"Pécsudvard régi: régi állomás, az új Pécsudvard váltotta ki",vasutallomasok.hu,igen,pcuu
+allomas,mrbn,"Máriabesnyő régi: régi állomás, az új Máriabesnyő váltotta ki",vasutallomasok.hu,igen,mrbe
+allomas,szal,"Szolnok-Alcsi régi: régi állomás, az új Szolnok-Alcsi váltotta ki",vasutallomasok.hu,igen,szai
+allomas,matr,"Mátészalka régi: régi állomás, az új Mátészalka váltotta ki",vasutallomasok.hu,igen,mats
+allomas,pitr,"Pitvaros régi: régi állomás, az új Pitvaros váltotta ki",vasutallomasok.hu,igen,pitv
+allomas,ktap,"Kistapolca régi: régi állomás, az új Kistapolca váltotta ki",vasutallomasok.hu,igen,tanm
