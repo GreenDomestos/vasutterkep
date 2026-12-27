@@ -70,6 +70,7 @@
         <section id="f-side" aria-label="Részletek">
             <div id="f-tabs" role="tablist"><button type="button" role="tab" data-t="h">Történet</button><button type="button" role="tab" data-t="l">${NAGYITO}Adatbázis</button><button type="button" role="tab" data-t="d">Balesetek</button><button type="button" role="tab" data-t="s">Statisztika</button></div>
             <div id="f-pn" role="tabpanel"></div>
+            <button type="button" id="f-tv">Tovább</button>
         </section>
         <section id="f-tl" aria-label="Idővonal">
             <div id="f-vz" role="group" aria-label="Lejátszás">
@@ -532,8 +533,8 @@
     $('lc').addEventListener('click', (e) => { const h = jelAlatt(e); if (h) megnyit(h[0]); });
 
     /* ========== Idő és vezetett túra ========== */
-    /* szunet: a néző állította meg a lejátszást (böngészésre megszűnik); tart: a lejátszó egy eseménynél vár. Mindkettőt sárga keret és gomb jelzi. */
-    let szunet = false, tart = false;
+    /* szunet: a néző állította meg a lejátszást (böngészésre megszűnik); tart: a lejátszó egy eseménynél vár. Mindkettőt sárga gomb jelzi, a várakozást a panel sárga kerete is. */
+    let szunet = false, tart = false, olvas = false, utolsoKep = 0;
     const megall = () => { if (isPlaying) togglePlay(); szunet = false; gomb(); };
     function ugras(q) {
         slider.value = String(Math.max(0, Math.min(parseInt(slider.max, 10), Math.round(q) - QS)));
@@ -542,7 +543,9 @@
     const kezzel = (q) => { megall(); ek = null; kezdo = false; ugras(q); };
 
     /* A lejátszó a fő szkripté; itt csak a tempó és az eseményeknél tartott szünet dől el (ms) */
-    const HONAP_MS = [260, 130, 45], NAGY = [5500, 3800, 2200], KICSI = [3200, 1900, 900];
+    const HONAP_MS = [260, 130, 45], OLVASO = [1.3, 1, .6];
+    /* az eseménynél annyi ideig vár, amennyi alatt a szöveg kényelmesen elolvasható (kb. 17 betű másodpercenként) */
+    const olvasas = (e) => Math.max(4000, Math.min(16000, 2500 + (e.t.length + (e.x || '').length) * 58)) * OLVASO[tempo];
     let tempo = 1, tartEddig = 0, megallo = true;
     const megalloBe = (v) => { megallo = v; if (!v) tartEddig = 0; $('me').setAttribute('aria-checked', v); };
     megalloBe(megallo);
@@ -552,6 +555,8 @@
     tempoBe(1);
     window.VTT_tempo = {
         faktor(pos, n) {
+            if (tart && olvas) tartEddig += n - utolsoKep;      // amíg az egér a szövegen van, nem telik az idő
+            utolsoKep = n;
             if (tart !== n < tartEddig) { tart = !tart; gomb(); }
             return tart ? 0 : 1;
         },
@@ -562,10 +567,9 @@
         },
         elertem(v, n) {
             if (!megallo) return;
-            const l = TORTENET.filter(e => e.q - QS === v);
-            if (!l.length) return;
-            const ms = (l.some(e => e.kep || e.halott >= 20) ? NAGY : KICSI)[tempo];
-            tartEddig = n + ms; $('pl').style.setProperty('--f-var', ms + 'ms');
+            if (!TORTENET.some(e => e.q - QS === v)) return;
+            const ms = olvasas(TORTENET.filter(e => e.q - QS === v).reduce((a, b) => (b.kep && !a.kep ? b : a)));
+            tartEddig = n + ms; $('m').style.setProperty('--f-var', ms + 'ms');
         }
     };
     const eredetiLejatszas = togglePlay;
@@ -589,6 +593,9 @@
         $('pl').title = isPlaying ? '' : Q >= MA ? 'A történet 1846-tól indul' : 'Innen folytatódik: ' + ev() + '. ' + HONAP[Q % 12];
     }
     $('pl').addEventListener('click', () => togglePlay());
+    $('tv').addEventListener('click', () => { tartEddig = 0; });
+    $('pn').addEventListener('pointerenter', () => { olvas = true; $('m').classList.add('olvas'); });
+    $('pn').addEventListener('pointerleave', () => { olvas = false; $('m').classList.remove('olvas'); });
     $('lp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kezzel(Q + Number(b.dataset.d)); });
     $('tm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) tempoBe(Number(b.dataset.m)); });
     $('r').addEventListener('input', (e) => kezzel(Number(e.target.value)));
@@ -1140,7 +1147,7 @@
         const p = $('pn'), gorg = p.scrollTop;
         document.querySelectorAll('#f-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
         p.className = tab;
-        if (tab === 'h') { tortenet(p); elfer(p); }
+        if (tab === 'h') { tortenet(p); elfer(p); if (!marad && !kezdo) { p.classList.add('uj'); } }
         else if (tab === 'd') balesetek(p);
         else if (tab === 's') szamokFul(p);
         else if (selectedLineName && vonalNevre(selectedLineName)) vonalKartya(p);
