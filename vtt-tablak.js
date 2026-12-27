@@ -227,7 +227,11 @@
         }
         // Állomásokból következtetett állapot: a vonal valószínűleg megszűnt (halvány). A nyitástól fix 50% átlátszósággal látszik.
         const va = window.VTT_vonalAllapot && window.VTT_vonalAllapot.get(meta.line.key);
-        if (va && va.allapot === 'szellem') return 'ghost';
+        if (va && va.allapot === 'szellem') {
+            // A jelenben (az idei évtől) már biztosan nem működik: piros; korábban 50%-os halvány zöld
+            window.VTT_jelenHonap = window.VTT_jelenHonap || getAbsoluteMonths(parseCustomDateExt(new Date().getFullYear() + '.01.01.'));
+            return t >= window.VTT_jelenHonap ? 'closed' : 'ghost';
+        }
         return 'open';
     };
 

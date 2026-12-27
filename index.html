@@ -841,7 +841,7 @@
         </div>
         <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--ghost"></span>
-            <span>Valószínűleg megszűnt (állomásai megszűntek, a dátuma nincs meg)</span>
+            <span>Valószínűleg megszűnt (halvány: a múltban; ma már piros)</span>
         </div>
         <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--closed"></span>
@@ -3453,6 +3453,11 @@
                 } else if (status === 'open') {
                     innerClass = 'marker-green';
                 }
+
+                const vAll0 = window.VTT_vonalAllapot;
+                if (!politicalView && !isSelected && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
+                    && sl.station.perLine && sl.station.perLine.size
+                    && [...sl.station.perLine.keys()].every(k => vAll0.get(k) && vAll0.get(k).allapot === 'szellem')) innerClass = 'marker-red';
 
                 const useSquare = !!sl.station.coordsInterpolated;
                 /* Kicsinyítve a sima, zöld, kisebb állomásokat elrejtjük; a különleges állapotúak (bezárt, épülő, kijelölt, becsült helyű) és a nagyobbak maradnak. */
