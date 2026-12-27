@@ -10,7 +10,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 31. o."
    }
-  ]
+  ],
+  "kiemelt": "33 km"
  },
  {
   "id": "e02",
@@ -29,7 +30,8 @@
    "szerzo": "Johann Baptist Clarot",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:Opening_of_the_railway_from_Pest_to_Szolnok_by_Archduke_Stephen,_1_September_1847_(Illustrirte_Zeitung).jpg",
-   "felirat": "A megnyitó korabeli rajza"
+   "felirat": "A megnyitó korabeli rajza",
+   "helyi": "kepek/e02.jpg"
   }
  },
  {
@@ -43,7 +45,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 34. o."
    }
-  ]
+  ],
+  "kiemelt": "176 km"
  },
  {
   "id": "e04",
@@ -56,7 +59,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 38. o."
    }
-  ]
+  ],
+  "kiemelt": "7 mérföld/óra"
  },
  {
   "id": "e05",
@@ -69,7 +73,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 38. o."
    }
-  ]
+  ],
+  "kiemelt": "8 óra 47 perc"
  },
  {
   "id": "e06",
@@ -82,7 +87,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 68. o."
    }
-  ]
+  ],
+  "kiemelt": "III. osztály"
  },
  {
   "id": "e07",
@@ -100,7 +106,8 @@
    "lat": 47.491949,
    "lon": 19.133455,
    "nev": "Kőbánya (kb.)"
-  }
+  },
+  "kiemelt": "Kőbánya"
  },
  {
   "id": "e08",
@@ -116,7 +123,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 70. o."
    }
-  ]
+  ],
+  "kiemelt": "Bécsből"
  },
  {
   "id": "e09",
@@ -129,7 +137,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 77. o."
    }
-  ]
+  ],
+  "kiemelt": "Gyorsvonat"
  },
  {
   "id": "e10",
@@ -142,7 +151,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 77. o."
    }
-  ]
+  ],
+  "kiemelt": "232 mozdony"
  },
  {
   "id": "e11",
@@ -160,7 +170,8 @@
    "lat": 45.558708,
    "lon": 18.70373,
    "nev": "Eszék, Dráva-híd"
-  }
+  },
+  "kiemelt": "Eszék"
  },
  {
   "id": "e12",
@@ -187,7 +198,8 @@
    "licenc": "CC BY 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:Route_of_the_Orient_Express_Part_1.png",
    "felirat": "Az Orient expressz útvonala"
-  }
+  },
+  "kiemelt": "Orient expressz"
  },
  {
   "id": "e13",
@@ -206,7 +218,8 @@
    "szerzo": "Ralf Roletschek - Fahrradtechnik und Fotografie",
    "licenc": "GFDL 1.2",
    "link": "https://commons.wikimedia.org/wiki/File:14-05-06-budapest-RalfR-11.jpg",
-   "felirat": "A Keleti pályaudvar ma"
+   "felirat": "A Keleti pályaudvar ma",
+   "helyi": "kepek/e13.jpg"
   }
  },
  {
@@ -220,7 +233,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 97. o."
    }
-  ]
+  ],
+  "kiemelt": "14 övezet"
  },
  {
   "id": "e15",
@@ -240,8 +254,10 @@
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_Ie_734.jpg",
    "felirat": "I. e. osztályú mozdony",
-   "mozdony": true
-  }
+   "mozdony": true,
+   "helyi": "kepek/e15.jpg"
+  },
+  "kiemelt": "I. e."
  },
  {
   "id": "e16",
@@ -254,7 +270,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 101. o."
    }
-  ]
+  ],
+  "kiemelt": "11 301 km"
  },
  {
   "id": "e17",
@@ -272,7 +289,8 @@
    "lat": 47.8876,
    "lon": 19.3692,
    "nev": "Nógrádkövesd–Becske"
-  }
+  },
+  "kiemelt": "Becske"
  },
  {
   "id": "e18",
@@ -285,7 +303,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 134. o."
    }
-  ]
+  ],
+  "kiemelt": "Milánó"
  },
  {
   "id": "e19",
@@ -298,7 +317,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 133. o."
    }
-  ]
+  ],
+  "kiemelt": "1100 korona"
  },
  {
   "id": "e20",
@@ -316,7 +336,8 @@
    "lat": 47.493876,
    "lon": 18.744893,
    "nev": "Herceghalom"
-  }
+  },
+  "kiemelt": "Herceghalom"
  },
  {
   "id": "e21",
@@ -329,7 +350,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 157. o."
    }
-  ]
+  ],
+  "kiemelt": "8141 km"
  },
  {
   "id": "e22",
@@ -349,7 +371,8 @@
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:MAV_328.jpg",
    "felirat": "328-as sorozatú gőzmozdony",
-   "mozdony": true
+   "mozdony": true,
+   "helyi": "kepek/e22.jpg"
   },
   "kmh": 122
  },
@@ -364,7 +387,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o."
    }
-  ]
+  ],
+  "kiemelt": "−61,5%"
  },
  {
   "id": "e24",
@@ -386,7 +410,8 @@
    "szerzo": "ismeretlen szerző",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:Kand%C3%B3_K%C3%A1lm%C3%A1n.jpg",
-   "felirat": "Kandó Kálmán"
+   "felirat": "Kandó Kálmán",
+   "helyi": "kepek/e24.jpg"
   }
  },
  {
@@ -411,7 +436,8 @@
    "licenc": "CC BY 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_424-009.jpg",
    "felirat": "424-es gőzmozdony",
-   "mozdony": true
+   "mozdony": true,
+   "helyi": "kepek/e25.jpg"
   },
   "kmh": 100
  },
@@ -432,7 +458,8 @@
    "szerzo": "ismeretlen szerző",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_22.jpg",
-   "felirat": "22-es sorozatú mozdony"
+   "felirat": "22-es sorozatú mozdony",
+   "helyi": "kepek/e26.jpg"
   },
   "kmh": 90
  },
@@ -453,7 +480,8 @@
    "szerzo": "ismeretlen fényképész",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:Biatorbagy,_Hongarije,_september_1931.jpg",
-   "felirat": "A helyszín 1931 szeptemberében"
+   "felirat": "A helyszín 1931 szeptemberében",
+   "helyi": "kepek/e27.jpg"
   },
   "hely": {
    "lat": 47.4736,
@@ -472,7 +500,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 175. o."
    }
-  ]
+  ],
+  "kiemelt": "5000."
  },
  {
   "id": "e29",
@@ -485,7 +514,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 175. o."
    }
-  ]
+  ],
+  "kiemelt": "−75%"
  },
  {
   "id": "e30",
@@ -509,9 +539,11 @@
    "licenc": "CC BY-SA 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:Kando_mozdony.jpg",
    "felirat": "V40-es (Kandó-) mozdony",
-   "mozdony": true
+   "mozdony": true,
+   "helyi": "kepek/e30.jpg"
   },
-  "kmh": 100
+  "kmh": 100,
+  "kiemelt": "V40"
  },
  {
   "id": "e31",
@@ -524,7 +556,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 178. o."
    }
-  ]
+  ],
+  "kiemelt": "2 óra 58 perc"
  },
  {
   "id": "e32",
@@ -544,7 +577,8 @@
    "licenc": "CC BY-SA 4.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_242.jpg",
    "felirat": "242-es sorozatú mozdony",
-   "mozdony": true
+   "mozdony": true,
+   "helyi": "kepek/e32.jpg"
   },
   "kmh": 145
  },
@@ -559,7 +593,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 182. o."
    }
-  ]
+  ],
+  "kiemelt": "Kassa"
  },
  {
   "id": "e34",
@@ -573,7 +608,8 @@
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 184. o."
    }
   ],
-  "kmh": 128
+  "kmh": 128,
+  "kiemelt": "128 km/h"
  },
  {
   "id": "e35",
@@ -589,7 +625,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 187. o."
    }
-  ]
+  ],
+  "kiemelt": "8691 km"
  },
  {
   "id": "e36",
@@ -602,7 +639,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 191. o."
    }
-  ]
+  ],
+  "kiemelt": "658 perc"
  },
  {
   "id": "e37",
@@ -615,7 +653,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 195. o."
    }
-  ]
+  ],
+  "kiemelt": "5000 billió pengő"
  },
  {
   "id": "e38",
@@ -636,7 +675,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_411_a_Magyar_Vas%C3%BAtt%C3%B6rt%C3%A9neti_parkban.jpg",
    "felirat": "411-es sorozatú gőzmozdony",
    "mozdony": true
-  }
+  },
+  "kiemelt": "411"
  },
  {
   "id": "e39",
@@ -657,7 +697,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_303_a_Magyar_Vas%C3%BAtt%C3%B6rt%C3%A9neti_parkban.jpg",
    "felirat": "303-as sorozatú mozdony",
    "mozdony": true
-  }
+  },
+  "kiemelt": "303"
  },
  {
   "id": "e40",
@@ -678,7 +719,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:V55.jpg",
    "felirat": "V55-ös sorozatú mozdony",
    "mozdony": true
-  }
+  },
+  "kiemelt": "V55"
  },
  {
   "id": "e41",
@@ -696,7 +738,8 @@
    "lat": 47.520203,
    "lon": 21.628526,
    "nev": "Debrecen"
-  }
+  },
+  "kiemelt": "Debrecen"
  },
  {
   "id": "e42",
@@ -714,7 +757,8 @@
    "lat": 47.488657,
    "lon": 19.173348,
    "nev": "Rákos állomás"
-  }
+  },
+  "kiemelt": "Rákos"
  },
  {
   "id": "e43",
@@ -732,7 +776,8 @@
    "lat": 47.52093,
    "lon": 19.037738,
    "nev": "Buda-Császárfürdő"
-  }
+  },
+  "kiemelt": "Császárfürdő"
  },
  {
   "id": "e44",
@@ -745,7 +790,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 220. o."
    }
-  ]
+  ],
+  "kiemelt": "Hargita"
  },
  {
   "id": "e45",
@@ -758,7 +804,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 228. o."
    }
-  ]
+  ],
+  "kiemelt": "Utolsó gőzös"
  },
  {
   "id": "e46",
@@ -771,7 +818,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 229. o."
    }
-  ]
+  ],
+  "kiemelt": "3 forint"
  },
  {
   "id": "e47",
@@ -792,7 +840,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:V42_527_2010.jpg",
    "felirat": "V42-es sorozatú mozdony",
    "mozdony": true
-  }
+  },
+  "kiemelt": "V42"
  },
  {
   "id": "e48",
@@ -814,7 +863,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_V43_1001_original_color.jpg",
    "felirat": "V43-as sorozatú mozdony",
    "mozdony": true
-  }
+  },
+  "kiemelt": "V43"
  },
  {
   "id": "e49",
@@ -839,7 +889,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:Budapest_Magyar_Vas%C3%BAtt%C3%B6rt%C3%A9neti_park_2013_9.jpg",
    "felirat": "M61-es sorozatú mozdony",
    "mozdony": true
-  }
+  },
+  "kiemelt": "Nohab"
  },
  {
   "id": "e50",
@@ -860,7 +911,8 @@
    "link": "https://commons.wikimedia.org/wiki/File:M62_-_628_305.jpeg",
    "felirat": "M62-es sorozatú mozdony (szovjet gyártású)",
    "mozdony": true
-  }
+  },
+  "kiemelt": "M62"
  },
  {
   "id": "e51",
@@ -873,7 +925,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 245. o."
    }
-  ]
+  ],
+  "kiemelt": "Kelet–nyugat"
  },
  {
   "id": "e52",
@@ -886,7 +939,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 254. o."
    }
-  ]
+  ],
+  "kiemelt": "Gőz nélkül"
  },
  {
   "id": "e53",
@@ -899,7 +953,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 254. o."
    }
-  ]
+  ],
+  "kiemelt": "Bécs–Hegyeshalom"
  },
  {
   "id": "e54",
@@ -912,7 +967,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 265. o."
    }
-  ]
+  ],
+  "kiemelt": "Utolsó járat"
  },
  {
   "id": "e55",
@@ -925,7 +981,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 269. o."
    }
-  ]
+  ],
+  "kiemelt": "EuroCity"
  },
  {
   "id": "e56",
@@ -938,7 +995,8 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 274. o."
    }
-  ]
+  ],
+  "kiemelt": "InterCity"
  },
  {
   "id": "e57",
@@ -951,6 +1009,7 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 291. o."
    }
-  ]
+  ],
+  "kiemelt": "120 perc"
  }
 ]

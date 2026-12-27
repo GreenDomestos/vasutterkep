@@ -2,6 +2,7 @@
    Adatok: esemenyek.js (<- adatok/esemenyek.json és adatok/mutatok.json). Az új események mindig felül jelennek meg. */
 (function () {
     'use strict';
+    if (window.VTT_ASZTALI) return;   // asztali gépen a vtt-felulet.js mutatja az eseményeket
     const events = (window.VTT_ESEMENYEK || []).slice();
     const mut = window.VTT_MUTATOK || {};
     const sidebar = document.getElementById('sidebar');

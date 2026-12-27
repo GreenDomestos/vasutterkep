@@ -12,6 +12,72 @@
     const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const $ = (id) => document.getElementById(id);
 
+    function fmt(d) { return d ? formatTooltipDate(d) : ''; }
+
+    /* ---------- Közös segédek (az asztali felület is ezeket használja) ---------- */
+    const photoCache = new Map();
+    function loadPhoto(title, holder) {
+        if (!title) return;
+        const done = (data) => {
+            if (!holder.isConnected || holder.dataset.title !== title || !data || !data.src) return;
+            holder.innerHTML = '';
+            const img = new Image();
+            img.alt = title;
+            img.loading = 'lazy';
+            img.src = data.src;
+            img.onerror = () => { holder.innerHTML = ICON_IMG; };
+            const cap = document.createElement('figcaption');
+            const a = document.createElement('a');
+            a.href = data.page; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Fotó: Wikipédia';
+            cap.appendChild(a);
+            holder.append(img, cap);
+        };
+        if (photoCache.has(title)) { done(photoCache.get(title)); return; }
+        fetch('https://hu.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
+            .then(r => r.ok ? r.json() : null)
+            .then(j => {
+                const data = j && j.thumbnail ? {
+                    src: (j.originalimage && j.originalimage.width <= 1200 ? j.originalimage.source : j.thumbnail.source),
+                    page: (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || ('https://hu.wikipedia.org/wiki/' + encodeURIComponent(title))
+                } : null;
+                photoCache.set(title, data);
+                done(data);
+            })
+            .catch(() => photoCache.set(title, null));
+    }
+
+    function stationFields(st) {
+        let altNames = String(st.altNames || '').trim();
+        let tipus = String(st.tipus || '').trim();
+        let notes = [];
+        String(st.megjegyzes || '').split(/\||\n/).map(s => s.trim()).filter(Boolean).forEach(line => {
+            const alt = line.match(/^Alternat[ií]v nevek:\s*(.+)$/i);
+            const tip = line.match(/^T[ií]pus:\s*(.+)$/i);
+            if (alt) { if (!altNames) altNames = alt[1].trim(); }
+            else if (tip) { if (!tipus) tipus = tip[1].trim(); }
+            else if (!notes.includes(line)) notes.push(line);
+        });
+        return { altNames, tipus, notes };
+    }
+
+    /* Az állomás dátumai egy adott vonalon: [jel, felirat, dátum] */
+    function stationDates(entry) {
+        const tl = [];
+        if (entry.lineBuild) tl.push(['c-build', 'Építés kezdete', fmt(entry.lineBuild)]);
+        const open = entry.stationOpen || entry.lineOpen;
+        if (open) tl.push(['c-open', 'Megnyitás', fmt(open)]);
+        if (entry.electrifyDate) tl.push(['c-elec', 'Villamosítás', fmt(entry.electrifyDate)]);
+        (entry.closures || []).forEach(c => {
+            tl.push(['c-close', 'Bezárás', fmt(c.start)]);
+            if (c.reopen) tl.push(['c-open', 'Újranyitás', fmt(c.reopen)]);
+            else if (c.permanent) tl.push(['c-close', 'Végleg megszűnt', '']);
+        });
+        return tl;
+    }
+
+    window.VTT_UI = { stationFields, stationDates, loadPhoto };
+    if (window.VTT_ASZTALI) return;   // asztali gépen a vtt-felulet.js rajzolja a paneleket
+
     const panels = document.createElement('div');
     panels.id = 'vttPanels';
     panels.innerHTML = `
@@ -36,7 +102,6 @@
     function currentMonths() {
         return getAbsoluteMonths(getMonthYearFromSliderValue(parseInt(slider.value, 10)));
     }
-    function fmt(d) { return d ? formatTooltipDate(d) : ''; }
     function lineKeyOf(name) {
         const l = linesData.find(x => x.name === name);
         return l ? l.key : null;
@@ -93,51 +158,6 @@
     });
 
     /* ---------- Állomáspanel ---------- */
-    const photoCache = new Map();
-    function loadPhoto(title, holder) {
-        if (!title) return;
-        const done = (data) => {
-            if (!holder.isConnected || holder.dataset.title !== title || !data || !data.src) return;
-            holder.innerHTML = '';
-            const img = new Image();
-            img.alt = title;
-            img.loading = 'lazy';
-            img.src = data.src;
-            img.onerror = () => { holder.innerHTML = ICON_IMG; };
-            const cap = document.createElement('figcaption');
-            const a = document.createElement('a');
-            a.href = data.page; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Fotó: Wikipédia';
-            cap.appendChild(a);
-            holder.append(img, cap);
-        };
-        if (photoCache.has(title)) { done(photoCache.get(title)); return; }
-        fetch('https://hu.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title.replace(/ /g, '_')))
-            .then(r => r.ok ? r.json() : null)
-            .then(j => {
-                const data = j && j.thumbnail ? {
-                    src: (j.originalimage && j.originalimage.width <= 1200 ? j.originalimage.source : j.thumbnail.source),
-                    page: (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || ('https://hu.wikipedia.org/wiki/' + encodeURIComponent(title))
-                } : null;
-                photoCache.set(title, data);
-                done(data);
-            })
-            .catch(() => photoCache.set(title, null));
-    }
-
-    function stationFields(st) {
-        let altNames = String(st.altNames || '').trim();
-        let tipus = String(st.tipus || '').trim();
-        let notes = [];
-        String(st.megjegyzes || '').split(/\||\n/).map(s => s.trim()).filter(Boolean).forEach(line => {
-            const alt = line.match(/^Alternat[ií]v nevek:\s*(.+)$/i);
-            const tip = line.match(/^T[ií]pus:\s*(.+)$/i);
-            if (alt) { if (!altNames) altNames = alt[1].trim(); }
-            else if (tip) { if (!tipus) tipus = tip[1].trim(); }
-            else if (!notes.includes(line)) notes.push(line);
-        });
-        return { altNames, tipus, notes };
-    }
-
     function renderStation() {
         const st = selectedStationName ? stationsMap.get(selectedStationName) : null;
         const panel = $('vttStation');
@@ -154,16 +174,7 @@
 
         const f = stationFields(st);
         const entry = st.perLine.get(viewKey) || {};
-        const tl = [];
-        if (entry.lineBuild) tl.push(['c-build', 'Építés kezdete', fmt(entry.lineBuild)]);
-        const open = entry.stationOpen || entry.lineOpen;
-        if (open) tl.push(['c-open', 'Megnyitás', fmt(open)]);
-        if (entry.electrifyDate) tl.push(['c-elec', 'Villamosítás', fmt(entry.electrifyDate)]);
-        (entry.closures || []).forEach(c => {
-            tl.push(['c-close', 'Bezárás', fmt(c.start)]);
-            if (c.reopen) tl.push(['c-open', 'Újranyitás', fmt(c.reopen)]);
-            else if (c.permanent) tl.push(['c-close', 'Végleg megszűnt', '']);
-        });
+        const tl = stationDates(entry);
         const coord = hasValidCoords(st.coords)
             ? `${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°`
             : '';

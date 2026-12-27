@@ -1,0 +1,914 @@
+/* VTT – asztali felület: egyetlen képernyő, balra a térkép, jobbra a panel (Történet, Hálózat, Balesetek, Számok), alul az idővonal.
+   A fő szkript (index.html) térképére, adataira és állapotára épül: az idő mindig a #timeSlider állása, a kijelölés a
+   selectedLineName / selectedStationName. Minden változás az updateMap végén jut el ide (frissit).
+   Adatok: esemenyek.js (<- adatok/esemenyek.json, adatok/balesetek.json, adatok/mutatok.json). */
+(function () {
+    'use strict';
+    if (!window.VTT_ASZTALI) return;
+
+    /* ========== Alapok ========== */
+    const $ = (id) => document.getElementById('f-' + id);
+    const esc = (s) => escapeHtml(s == null ? '' : String(s)).replace(/"/g, '&quot;');
+    const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const nev = (s) => String(s).replace(/\s+-\s+|(?<=[a-záéíóöőúüű])\s?-\s?(?=[A-ZÁÉÍÓÖŐÚÜŰ])/g, '–');   // vonalnév nagykötőjellel
+    const HONAP = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+    const HO = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+    const BETU = 'Montserrat, sans-serif';
+    const ZOLD = '#38d982', VILAGOS = '#d8fff0', PIROS = '#e0505c', PIROS_TOMPA = '#8a3a43', SZOVEG = '#c3cacf', SOTET = '#0b0d0f', ROZSA = '#ff5fb0';
+    const NYUGODT = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Az időt itt végig egy szám jelöli: Q = év * 12 + hónap (0–11) */
+    const A = startYear, B = endYear, QS = A * 12;
+    const most = new Date();
+    const MA = most.getFullYear() * 12 + most.getMonth();
+    const TURA_ELEJE = 1846 * 12 + 2;
+    const KORSZAK = [[A, 'Az első vonalak'], [1867, 'Osztrák–Magyar Monarchia'], [1918, 'Két háború közt'], [1945, 'Szocializmus'], [1989, '1989 óta']];
+    const MAGYARORSZAG = L.latLngBounds([45.74, 16.11], [48.59, 22.9]);
+
+    let Q = QS, tab = 'h', keres = '', csoport = '';
+    let ek = null;                 // kiválasztott esemény vagy baleset
+    let kezdo = !location.hash.startsWith('#t=');   // nyitókép: amíg a látogató nem nyúl semmihez
+    let evszakKi = false;
+
+    const ev = () => Math.floor(Q / 12);
+    const honapok = () => Q + 1;   // a fő szkript abszolút hónapszáma (év * 12 + 1–12)
+    const kerek = (v) => (v < 100 ? Math.round(v) : Math.round(v / 100) * 100).toLocaleString('hu-HU');
+
+    /* „1865.09.15.” -> „1865. szeptember 15.” */
+    const szepDatum = (s) => String(s || '').replace(/(\d{4})\.(\d{1,2})(?:\.(\d{1,2}))?\.?/g, (m, e, h, n) => (HONAP[h - 1] ? `${e}. ${HONAP[h - 1]}${n ? ` ${Number(n)}.` : ''}` : m));
+
+    function vaszon(c, w, h) {
+        const d = window.devicePixelRatio || 1;
+        c.width = Math.round(w * d); c.height = Math.round(h * d);
+        c.style.width = w + 'px'; c.style.height = h + 'px';
+        const x = c.getContext('2d');
+        x.setTransform(d, 0, 0, d, 0, 0);
+        return x;
+    }
+
+    /* ========== Váz ========== */
+    const gyoker = document.createElement('div');
+    gyoker.id = 'f-m';
+    gyoker.innerHTML = `
+        <main id="f-mp">
+            <h1>Magyar Vasúttörténeti Térkép</h1>
+            <section id="f-leg" aria-label="Jelmagyarázat"><b>Mit látsz most?</b><div id="f-sorok"></div>
+                <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok">Szűrők és minden jel</button></section>
+            <p id="f-zh">Görgess a közelítéshez, és megjelennek az állomások</p>
+            <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-zr" hidden>Egész ország</button></div>
+            <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>
+        </main>
+        <section id="f-side" aria-label="Részletek">
+            <div id="f-yr"><input id="f-y" type="number" min="${A}" max="${B}" aria-label="Év, átírható"><div id="f-km"></div><div id="f-mo" role="group" aria-label="Hónap"></div></div>
+            <div id="f-tabs" role="tablist"><button type="button" role="tab" data-t="h">Történet</button><button type="button" role="tab" data-t="l">Hálózat</button><button type="button" role="tab" data-t="d">Balesetek</button><button type="button" role="tab" data-t="s">Számok</button></div>
+            <div id="f-pn" role="tabpanel"></div>
+        </section>
+        <section id="f-tl" aria-label="Idővonal">
+            <div id="f-ll"><span>Események</span><span>Balesetek</span><div>
+                <button id="f-pl" type="button"></button>
+                <div id="f-lp" role="group" aria-label="Léptetés"><button type="button" data-d="-12" aria-label="Egy évvel vissza">−1 év</button><button type="button" data-d="-1" aria-label="Egy hónappal vissza">−1 hó</button><button type="button" data-d="1" aria-label="Egy hónappal előre">+1 hó</button><button type="button" data-d="12" aria-label="Egy évvel előre">+1 év</button></div>
+                <div id="f-tm" role="group" aria-label="Tempó"><button type="button" data-m="0">Lassú</button><button type="button" data-m="1">Közepes</button><button type="button" data-m="2">Gyors</button></div>
+            </div></div>
+            <div><div id="f-lb"><canvas id="f-lc"></canvas><div id="f-tp" hidden></div></div>
+                <div id="f-bx"><canvas id="f-tc" aria-hidden="true"></canvas><input id="f-r" type="range" min="${QS}" max="${B * 12 + 11}" step="1" aria-label="Idő"></div></div>
+        </section>`;
+    document.body.insertBefore(gyoker, document.getElementById('loadingOverlay'));
+    $('mp').prepend(document.getElementById('map'));
+    $('mo').innerHTML = HONAP.map((h, i) => `<button type="button" class="s${Math.floor((i + 1) % 12 / 3)}" data-m="${i}" aria-label="${h}" title="${h}">${HO[i].replace('.', '').slice(0, 3)}</button>`).join('');
+
+    /* A meglévő szűrők és a teljes jelmagyarázat a fiókba költöznek, a működésük nem változik */
+    ['leftPanelFilters', 'leftPanelLegend'].forEach(id => $('ft').appendChild(document.getElementById(id)));
+    document.getElementById('leftPanelLegend').classList.add('open');
+    $('ft').appendChild(document.getElementById('refreshDataBtn'));
+    document.getElementById('refreshDataBtn').textContent = '↻ Adatok frissítése';
+    [['electrified', 'Villamosított vonal (vastag, világos közepű)'], ['closed', 'Bezárt szakasz, nincs forgalom (vékony, szaggatott)'], ['removed', 'Felszedett pálya (pontozott)'],
+        ['highlight', 'Kijelölt vonal (rózsaszín kerettel)']].forEach(([k, t]) => {
+        const e = document.querySelector('.legend-swatch-line--' + k);
+        if (e && e.nextElementSibling) e.nextElementSibling.textContent = t;
+    });
+
+    /* A rejtett régi listákat és grafikonokat nem számoljuk tovább */
+    window.updateSidebar = () => {};
+    window.updateElectrifiedRuns = () => {};      // a villamosított vonalat a világos mag jelzi, nem szaggatás
+    window.updateChartsForCurrentYear = () => {};
+
+    /* ========== Térkép ========== */
+    map.options.zoomSnap = 0.25;
+    map.options.renderer = L.canvas({ tolerance: 6 });   // a vékony vonalakat sem kell pontosan eltalálni
+    map.attributionControl.setPrefix(false);
+    map.invalidateSize({ animate: false });
+    const orszag = (anim) => map.fitBounds(MAGYARORSZAG, { animate: anim !== false, paddingTopLeft: [190, 30], paddingBottomRight: [10, 20] });   // balra a jelmagyarázatnak marad hely
+    orszag(false);
+    const alapZoom = () => map.getBoundsZoom(MAGYARORSZAG, false, L.point(200, 50));
+    new ResizeObserver(() => map.invalidateSize({ animate: false })).observe($('mp'));
+    const repul = (c, z) => (NYUGODT ? map.setView(c, z, { animate: false }) : map.flyTo(c, z, { duration: 0.7 }));
+    const kozelben = () => map.getZoom() > alapZoom() + 0.3;
+
+    /* Egy vonaldarab több rétegben: sötét szegély, rózsaszín udvar (kijelölt), alapszín, világos mag (villamosított) */
+    const alapRajz = L.Canvas.prototype._fillStroke;
+    L.Canvas.include({
+        _fillStroke(ctx, layer) {
+            const o = layer.options;
+            if (o.szegely == null) return alapRajz.call(this, ctx, layer);
+            const huz = (szin, vastag, atl, dash) => {
+                ctx.setLineDash(dash || []); ctx.globalAlpha = atl; ctx.lineWidth = vastag; ctx.strokeStyle = szin; ctx.stroke();
+            };
+            ctx.lineJoin = 'round'; ctx.lineCap = o._dashArray ? 'butt' : 'round';
+            huz(o.color, o.weight, o.opacity, o._dashArray);
+            if (o.mag) huz(VILAGOS, o.mag, o.opacity);
+            /* a szegély és az udvar minden eddigi vonal alá kerül, így a szakaszok találkozásánál nem vág bele a szomszédba */
+            ctx.globalCompositeOperation = 'destination-over';
+            if (o.udvar) huz(ROZSA, o.weight + o.udvar, 1);
+            else if (o.szegely) huz(SOTET, o.weight + o.szegely, o.opacity * 0.6);
+            ctx.globalCompositeOperation = 'source-over';
+        }
+    });
+    const STILUS = {
+        open: [ZOLD, 2.2], ghost: [ZOLD, 2, null, 0.5], closed: [PIROS, 1.5, '3, 4'], removed: [PIROS, 1.5, '1, 5'], replaced: ['#b07340', 1.6, '3, 4'],
+        freight: ['#ffd60a', 2.2], tourist: ['#4d9dff', 2.2], building: ['#ffa63d', 2.8], unknown: ['#b978ff', 2], future: ['#98a1a8', 1.6, '6, 7', 0.7],
+        'political-open': [ZOLD, 3], 'political-electrified': [ZOLD, 4.4], 'political-closed': [PIROS, 3], 'political-dim': ['#6b747b', 1.2, null, 0.45]
+    };
+    window.VTT_vonalStilus = (layer, status, villamos, kijelolt, talalat, vanKijeloles) => {
+        const st = STILUS[status] || STILUS.open;
+        const kisvasut = window.VTT_keskenyVonalak && window.VTT_keskenyVonalak.has(layer.meta.line.key);
+        const m = Math.max(0.9, Math.min(1.9, 1 + (map.getZoom() - 7.5) * 0.13)) * (kisvasut ? 0.6 : 1);
+        const vill = villamos || status === 'political-electrified';
+        const vastag = (vill ? 4.4 : st[1]) * m;
+        if (kijelolt && !layer.elol) { layer.elol = true; layer.baseLine.bringToFront(); } else if (!kijelolt) layer.elol = false;
+        return {
+            color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null,
+            opacity: (st[3] || 1) * (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1),
+            szegely: evszakKi ? 0 : 2.4, mag: vill && !talalat ? vastag * 0.5 : 0, udvar: kijelolt ? 6 : 0
+        };
+    };
+
+    /* ========== Jelmagyarázat: csak az látszik, ami éppen a térképen van ========== */
+    const RETEG = [['open', 'Járható'], ['elec', 'Villamosított'], ['building', 'Épül'], ['freight', 'Csak teher'], ['tourist', 'Turista, múzeumi'], ['ghost', 'Talán megszűnt'],
+        ['replaced', 'Régi nyomvonal'], ['closed', 'Bezárt'], ['removed', 'Felszedett'], ['unknown', 'Dátum nélküli'], ['political-open', 'Megnyitva'], ['political-electrified', 'Villamosítva'], ['political-closed', 'Bezárva']];
+    const rejtett = new Set();
+    let kmNyers = {}, latott = new Set(), kmMost = {};
+    const jel = (k) => {
+        const s = STILUS[k === 'elec' ? 'open' : k], v = k === 'elec' || k === 'political-electrified';
+        return `<svg width="30" height="8" aria-hidden="true"><path d="M0 4h30" stroke="${s[0]}" stroke-width="${v ? 5 : Math.max(2, s[1])}" stroke-dasharray="${s[2] || ''}" opacity="${s[3] || 1}"/>${v ? `<path d="M0 4h30" stroke="${VILAGOS}" stroke-width="2.4"/>` : ''}</svg>`;
+    };
+    $('sorok').innerHTML = RETEG.map(([k, t]) => `<label data-k="${k}" hidden><input type="checkbox" checked>${jel(k)}${t}<span></span></label>`).join('')
+        + '<label data-k="evszak"><input type="checkbox" checked><i id="f-sw"></i>Évszakok<span id="f-sn"></span></label>';
+    const reteg = (status, villamos) => (status === 'open' && villamos ? 'elec' : status);
+    window.VTT_reteg = (layer, status, villamos) => {
+        const k = reteg(status, villamos), id = k + '|' + layer.meta.segId;
+        if (!latott.has(id)) { latott.add(id); kmNyers[k] = (kmNyers[k] || 0) + layer.meta.dist; }
+        return !rejtett.has(k);
+    };
+    const eredetiLatvany = updateMapVisuals;
+    window.updateMapVisuals = function (t) {
+        kmNyers = {}; latott = new Set();
+        eredetiLatvany(t);
+        kmMost = kmNyers;
+    };
+    const bezartSzuro = document.getElementById('filterDiscontinuedShow');
+    function jelmagyarazat() {
+        $('sorok').querySelectorAll('label').forEach(l => {
+            const k = l.dataset.k;
+            if (k === 'evszak') return;
+            const km = kmMost[k] || 0, be = l.querySelector('input'), kikapcsolt = k === 'closed' ? !bezartSzuro.checked : rejtett.has(k);
+            be.checked = !kikapcsolt;
+            l.hidden = !(km >= 1 || kikapcsolt);
+            l.lastElementChild.textContent = km >= 1 ? kerek(km) + ' km' : 'kikapcsolva';
+        });
+    }
+    $('sorok').addEventListener('change', (e) => {
+        const k = e.target.closest('label').dataset.k, be = e.target.checked;
+        if (k === 'evszak') { evszakKi = !be; evszak(); }
+        else if (k === 'closed') { bezartSzuro.checked = be; bezartSzuro.dispatchEvent(new Event('change')); }   // ugyanaz, mint a fiókban lévő szűrő
+        else if (be) rejtett.delete(k); else rejtett.add(k);
+        scheduleUpdateMap(true);
+    });
+    const fiok = (nyit) => {
+        $('fiok').hidden = !nyit; $('tobb').setAttribute('aria-expanded', nyit);
+        (nyit ? $('fx') : $('tobb')).focus({ preventScroll: true });
+    };
+    $('tobb').addEventListener('click', () => fiok(true));
+    $('fx').addEventListener('click', () => fiok(false));
+
+    /* ========== Évszakok: lágyan úszó színek a vonalak alatt, a hó a hegyek és észak felől terjed ========== */
+    const SULY = [[0, 0, 0, 1], [.1, 0, 0, .9], [.65, 0, 0, .35], [1, 0, 0, 0], [.75, .25, 0, 0], [.2, .8, 0, 0], [0, 1, 0, 0], [0, .9, .1, 0], [0, .4, .6, 0], [0, 0, 1, 0], [0, 0, .8, .2], [0, 0, .3, .7]];
+    const EVSZAK_SZIN = [[45, 68, 36], [14, 44, 27], [66, 44, 26], [27, 33, 38]], EVSZAK_NEV = ['tavasz', 'nyár', 'ősz', 'tél'];
+    const TER = { o0: 12, o1: 27, a0: 43.8, a1: 50.6, w: 360, h: 260 }, HO_LEPES = 12;
+    const evVaszon = document.createElement('canvas');
+    evVaszon.width = TER.w * 2; evVaszon.height = TER.h * 2;
+    map.createPane('evszak').style.zIndex = 250;                    // a háttértérkép fölött, a feliratok és a vonalak alatt
+    map.getPane('evszak').style.pointerEvents = 'none';
+    const feliratok = map.createPane('feliratok');
+    feliratok.style.zIndex = 260; feliratok.style.pointerEvents = 'none';
+    map.eachLayer(l => {
+        if (l instanceof L.TileLayer && /Reference/.test(l._url)) { map.removeLayer(l); l.options.pane = 'feliratok'; l.addTo(map); }
+    });
+    const evReteg = L.svgOverlay(evVaszon, [[TER.a0, TER.o0], [TER.a1, TER.o1]], { pane: 'evszak' }).addTo(map);
+    const evAtlatszosag = () => { const z = map.getZoom(); evReteg.setOpacity(z >= 13.5 ? 0 : Math.max(0.35, Math.min(0.86, 0.86 - (z - 9) * 0.12))); evVaszon.style.display = z >= 13.5 ? 'none' : ''; };
+    map.on('zoomend', evAtlatszosag); evAtlatszosag();
+    let hoKepek = null, hegyArnyek = null, sulyok = null, evRaf = 0, evUtolso = 0;
+    function mintak() {
+        const { w, h } = TER, veletlen = [];
+        for (let i = 0; i < 4096; i++) veletlen.push((Math.sin(i * 127.1 + 311.7) * 43758.5453 % 1 + 1) % 1);
+        const zaj = (a, b) => {
+            const i = Math.floor(a), j = Math.floor(b), u = a - i, t = b - j, f = u * u * (3 - 2 * u), g = t * t * (3 - 2 * t), q = (m, n) => veletlen[(m * 57 + n * 131) & 4095];
+            return (q(i, j) * (1 - f) + q(i + 1, j) * f) * (1 - g) + (q(i, j + 1) * (1 - f) + q(i + 1, j + 1) * f) * g;
+        };
+        /* hegységek nagyjából: hosszúság, szélesség, kiterjedés, erősség */
+        const HEGY = [[20, 49.2, 2.2, .6, 1], [23.6, 48.6, 1.3, .6, 1], [24.6, 47, 1.3, 1.3, .9], [15, 47.4, 1.5, .9, 1], [20.2, 48, .8, .25, .6], [17.8, 47.15, .6, .25, .5], [18.3, 46.15, .35, .15, .45], [22.7, 46.4, .7, .6, .8], [18.9, 47.75, .4, .2, .4], [18.9, 48.7, 1, .5, .9]];
+        const kuszob = new Float32Array(w * h), arnyek = new Float32Array(w * h);
+        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+            const o = TER.o0 + (i + .5) / w * (TER.o1 - TER.o0), a = TER.a1 - (j + .5) / h * (TER.a1 - TER.a0);
+            const n = zaj(o * 2.2, a * 3.1) * .55 + zaj(o * 5.5 + 9, a * 8 + 3) * .3 + zaj(o * 13, a * 19) * .15;
+            let m = 0;
+            for (const [x, y, p, r, k] of HEGY) m = Math.max(m, k * Math.exp(-(((o - x) / p) ** 2 + ((a - y) / r) ** 2)));
+            arnyek[j * w + i] = m * .7 + n * .3;
+            kuszob[j * w + i] = .62 - .42 * m - .05 * (a - 47.2) + .45 * (n - .5);
+        }
+        const kep = (f) => {
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            const x = c.getContext('2d'), d = x.createImageData(w, h);
+            for (let k = 0; k < w * h; k++) d.data.set(f(k), k * 4);
+            x.putImageData(d, 0, 0);
+            return c;
+        };
+        hegyArnyek = kep(k => [0, 0, 0, Math.round(110 * Math.min(1, arnyek[k] * 1.1))]);
+        hoKepek = [];
+        for (let l = 0; l <= HO_LEPES; l++) hoKepek.push(kep(k => {
+            const t = Math.max(0, Math.min(1, (l / HO_LEPES * 1.25 - kuszob[k]) / .28));
+            return [206, 220, 234, Math.round(t * t * (3 - 2 * t) * 106)];
+        }));
+    }
+    function evszakRajz() {
+        const x = evVaszon.getContext('2d'), w = evVaszon.width, h = evVaszon.height;
+        x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, w, h);
+        const s = sulyok.reduce((a, b) => a + b, 0);
+        if (s < .01) return;
+        if (!hoKepek) mintak();
+        const szin = [0, 1, 2].map(i => Math.round(EVSZAK_SZIN.reduce((a, b, k) => a + b[i] * sulyok[k], 0) / s));
+        const er = Math.min(1, s), rak = (kep, a) => { if (a > .003) { x.globalAlpha = a * er; x.drawImage(kep, 0, 0, w, h); } };
+        x.globalAlpha = er; x.fillStyle = `rgb(${szin})`; x.fillRect(0, 0, w, h);
+        rak(hegyArnyek, .75 - .45 * sulyok[3] / s);
+        const l = Math.max(0, Math.min(HO_LEPES, sulyok[3] * HO_LEPES)), i = Math.floor(l);
+        rak(hoKepek[i], 1 - (l - i)); if (i < HO_LEPES) rak(hoKepek[i + 1], l - i);
+        /* a széle elhalványul, hogy ne legyen éles határa */
+        x.globalCompositeOperation = 'destination-in'; x.globalAlpha = 1;
+        [[w, 0], [0, h]].forEach(([a, b]) => {
+            const g = x.createLinearGradient(0, 0, a, b);
+            [[0, 0], [.1, 1], [.9, 1], [1, 0]].forEach(([p, o]) => g.addColorStop(p, `rgba(0,0,0,${o})`));
+            x.fillStyle = g; x.fillRect(0, 0, w, h);
+        });
+    }
+    function evszak() {
+        const cel = () => (evszakKi ? [0, 0, 0, 0] : SULY[Q % 12]);
+        const m = SULY[Q % 12];
+        $('sn').textContent = EVSZAK_NEV[m.indexOf(Math.max(...m))];
+        if (!sulyok || NYUGODT) { sulyok = cel().slice(); return evszakRajz(); }
+        if (evRaf) return;
+        evUtolso = performance.now();
+        const lep = (n) => {
+            const c = cel(), k = 1 - Math.exp(-Math.min(60, n - evUtolso) / 420);
+            evUtolso = n;
+            sulyok = sulyok.map((v, i) => v + (c[i] - v) * k);
+            if (Math.max(...sulyok.map((v, i) => Math.abs(v - c[i]))) < .004) { sulyok = c.slice(); evRaf = 0; return evszakRajz(); }
+            evszakRajz();
+            evRaf = requestAnimationFrame(lep);
+        };
+        evRaf = requestAnimationFrame(lep);
+    }
+
+    /* ========== Események és balesetek közös listája ========== */
+    const E = (window.VTT_ESEMENYEK || []).map(e => ({
+        id: e.id, y: e.ev, h: e.honap, t: e.cim, x: e.szoveg, k: e.tipus, b: e.kiemelt || String(e.ev), kep: e.kep || null, src: e.forras || [],
+        g: e.tipus === 'baleset' ? 'vonat' : '', n: e.hely && e.hely.nev, hely: e.hely, kmh: e.kmh
+    }));
+    (window.VTT_BALESETEK || []).forEach(b => {
+        let o = b.esemeny && E.find(e => e.id === b.esemeny);
+        if (!o) { o = { id: b.id, y: b.ev, t: b.cim || b.nev + (b.csoport === 'veszelyeztetes' ? ', veszélyeztetés' : ', baleset'), x: b.szoveg || '', k: 'baleset', src: [] }; E.push(o); }
+        Object.assign(o, { g: b.csoport, n: b.nev, h: b.honap || o.h, nap: b.nap, halott: b.halott, serult: b.serult, allomas: b.allomas, hely: b.hely || o.hely, src: o.src.concat(b.forras || []) });
+    });
+    E.forEach((e, i) => { e.i = i; e.q = e.y * 12 + (e.h || 1) - 1; });
+    /* Történet: események és a leírással rendelkező balesetek; idővonal: minden, ami nem puszta veszélyeztetés */
+    const TORTENET = E.filter(e => !e.g || (e.g !== 'veszelyeztetes' && e.x)).sort((a, b) => a.q - b.q);
+    const JELOLT = E.filter(e => e.g !== 'veszelyeztetes');
+    const BALESET = E.filter(e => e.g).sort((a, b) => a.q - b.q);
+    const allomasBaj = {};
+    BALESET.forEach(e => { if (e.allomas) (allomasBaj[e.allomas] = allomasBaj[e.allomas] || []).push(e); });
+    const friss = (e) => Q >= e.q && Q - e.q < 12;
+    const datum = (e) => e.y + (e.h ? `. ${HONAP[e.h - 1]}${e.nap ? ` ${e.nap}.` : ''}` : '');
+    const aktualis = () => ek || TORTENET.filter(e => e.q <= Q).reduce((a, b) => (!a || b.q > a.q || (b.q === a.q && (b.kep ? 1 : 0) >= (a.kep ? 1 : 0)) ? b : a), null) || TORTENET[0];
+    const listazott = () => BALESET.filter(e => (csoport ? e.g === csoport : e.g !== 'veszelyeztetes'));
+    function hol(e) {
+        const st = e.allomas && stationsMap.get(e.allomas);
+        return st && hasValidCoords(st.coords) ? st.coords : e.hely ? [e.hely.lat, e.hely.lon] : null;
+    }
+    const sugar = (e) => 4.5 + Math.min(6, Math.sqrt(e.halott || 0) * .75);
+
+    /* Balesetjelek a térképen: a Balesetek fülön mind, máshol csak az éppen olvasott */
+    const bajReteg = L.layerGroup().addTo(map);
+    let bajKulcs = '';
+    function balesetJelek() {
+        const a = tab === 'h' ? (kezdo ? null : aktualis()) : ek;
+        const l = tab === 'd' ? listazott() : a && a.g && friss(a) ? [a] : [];
+        const kulcs = l.map(e => e.i + (e.q <= Q ? 'm' : 'j') + (e === a && friss(e) ? '!' : '')).join();
+        if (kulcs === bajKulcs) return;
+        bajKulcs = kulcs;
+        bajReteg.clearLayers();
+        l.forEach(e => {
+            const c = hol(e);
+            if (!c) return;
+            const kiemelt = e === a && friss(e), r = Math.round(sugar(e) * 1.5) + (kiemelt ? 4 : 0);
+            L.marker(c, {
+                icon: L.divIcon({ className: 'f-baj' + (kiemelt ? ' on' : '') + (e.q > Q ? ' jovo' : ''), iconSize: [r, r], html: `<i></i>${kiemelt ? `<b>${e.y} ${esc(e.n)}</b>` : ''}` }),
+                zIndexOffset: kiemelt ? 6000 : 4000, title: `${datum(e)}: ${e.t}`, alt: e.t
+            }).on('click', (o) => { L.DomEvent.stopPropagation(o); megnyit(e); }).addTo(bajReteg);
+        });
+    }
+
+    /* ========== Hosszak évről évre ========== */
+    /* Minden szakasz év végi állapota egyszer számolódik ki: 0 nincs, 1 járható, 2 villamosított, 3 bezárt, 4 talán megszűnt, 5 épül */
+    const EVEK = B - A + 1;
+    const KOD = { open: 1, closed: 3, removed: 3, replaced: 3, freight: 3, tourist: 3, ghost: 4, building: 5 };
+    let adat = null;               // { layers, vonal: Map(vonal -> [{km, s}]), net, uj, zart, max }
+    let osszesitesKulcs = '';
+    function ujAdat() {
+        const layers = segmentLayers;
+        adat = { layers, vonal: new Map(), net: null };
+        allomasTar.clear(); keresoTar = null; osszesitesKulcs = '';
+        const lista = layers.filter(l => !l.meta.isBridge);
+        let i = 0;
+        const adag = () => {
+            if (adat.layers !== layers) return;
+            const veg = performance.now() + 12;
+            for (; i < lista.length && performance.now() < veg; i++) {
+                const m = lista[i].meta, s = new Uint8Array(EVEK);
+                for (let y = 0; y < EVEK; y++) {
+                    const t = Math.min((A + y) * 12 + 12, MA + 1);
+                    const st = KOD[getSegmentStatus(m, t)] || 0;
+                    s[y] = st === 1 && t >= m.maxEl ? 2 : st;
+                }
+                if (!adat.vonal.has(m.line)) adat.vonal.set(m.line, []);
+                adat.vonal.get(m.line).push({ km: m.dist, s, meta: m });
+            }
+            if (i < lista.length) return setTimeout(adag, 0);
+            adat.kesz = true; osszesit(); idovonal(); if (tab !== 'h') panel(true);
+        };
+        adag();
+    }
+    /* Az országos összeg követi a „Csak Magyarország” és a kisvasút-szűrőt; a több vonalhoz tartozó szakaszt egyszer számolja */
+    function osszesit() {
+        if (!adat || !adat.kesz) return;
+        const h = mapDisplayFilters.onlyHungary, kulcs = `${h.show}|${h.clip}|${mapDisplayFilters.narrow.mode}`;
+        if (kulcs === osszesitesKulcs) return;
+        osszesitesKulcs = kulcs;
+        const RANG = [0, 4, 5, 2, 3, 1], egyedi = new Map();
+        adat.vonal.forEach((lista, line) => {
+            if (!narrowFilterAllowsLine(line) || (h.show && !isLineInHungary(line))) return;
+            lista.forEach(({ km, s, meta }) => {
+                if (h.show && h.clip && !(isStationInHungary(meta.s1) && isStationInHungary(meta.s2))) return;
+                const o = egyedi.get(meta.segId);
+                if (!o) egyedi.set(meta.segId, { km, s: s.slice() });
+                else for (let y = 0; y < EVEK; y++) if (RANG[s[y]] > RANG[o.s[y]]) o.s[y] = s[y];
+            });
+        });
+        const ures = () => new Float64Array(EVEK);
+        const net = [ures(), ures(), ures()], uj = ures(), zart = ures();   // net: járható, villamosított, bezárt
+        egyedi.forEach(({ km, s }) => {
+            for (let y = 0; y < EVEK; y++) {
+                const v = s[y], e = y ? s[y - 1] : 0;
+                if (v === 1 || v === 4) net[0][y] += km; else if (v === 2) net[1][y] += km; else if (v === 3) net[2][y] += km;
+                if (v && v !== 5 && (!e || e === 5)) uj[y] += km;
+                if (v === 3 && (e === 1 || e === 2)) zart[y] += km;          // a „talán megszűnt” vonal bezárási éve ismeretlen, ezért kimarad
+            }
+        });
+        Object.assign(adat, { net, uj, zart, max: Math.max(...uj, ...zart, 1) });
+    }
+    const vonalLista = (line) => (adat && adat.vonal.get(line)) || [];
+    const vonalKm = (line) => vonalLista(line).reduce((a, b) => a + b.km, 0);
+
+    /* ========== Idővonal ========== */
+    const X = (y, w) => 8 + (y - A) / (B + 1 - A) * (w - 16);
+    function idovonal() {
+        const w = $('bx').clientWidth, H = 126, kozep = 68;
+        if (!w) return;
+        const x = vaszon($('tc'), w, H), osz = Math.max(1.5, (w - 16) / EVEK - 1);
+        jelolok();
+        x.font = '600 13px ' + BETU;
+        KORSZAK.forEach(([y, t], i) => {
+            const u = X(KORSZAK[i + 1] ? KORSZAK[i + 1][0] : B + 1, w) - X(y, w);
+            x.fillStyle = i % 2 ? '#1c2226' : '#222a2f'; x.fillRect(X(y, w), 0, u, H - 20);
+            x.fillStyle = '#b4bcc2'; if (x.measureText(t).width < u - 10) x.fillText(t, X(y, w) + 6, 15);
+        });
+        if (adat && adat.uj) for (let i = 0; i < EVEK; i++) {
+            const a = adat.uj[i] / adat.max * 40, z = adat.zart[i] / adat.max * 34, volt = A + i <= ev(), bx = X(A + i + .5, w) - osz / 2;
+            x.fillStyle = volt ? ZOLD : '#3d6b54'; x.fillRect(bx, kozep - a, osz, a);
+            x.fillStyle = volt ? PIROS : '#74404a'; x.fillRect(bx, kozep + 1, osz, z);
+        }
+        x.fillStyle = '#b4bcc2'; x.textAlign = 'center';
+        for (const y of [1850, 1875, 1900, 1925, 1950, 1975, 2000, 2025]) x.fillText(y, Math.min(w - 16, Math.max(16, X(y, w))), H - 4);
+        const u = X(Q / 12, w);
+        x.fillStyle = '#fff'; x.fillRect(u - 1, 0, 2, H - 20); x.beginPath(); x.arc(u, kozep, 8, 0, 7); x.fill();
+    }
+    /* kör = esemény (sárga: fotó is van), rombusz = baleset (mérete a halálos áldozatok száma, üres: nincs leírás) */
+    let helyek = [], ramutat = null;
+    const rombusz = (x, a, b, k) => { x.beginPath(); x.moveTo(a, b - k); x.lineTo(a + k, b); x.lineTo(a, b + k); x.lineTo(a - k, b); x.closePath(); };
+    function jelolok() {
+        const w = $('lb').clientWidth, x = vaszon($('lc'), w, 52), akt = (tab === 'h' && !kezdo) || ek ? aktualis() : null, csop = {};
+        JELOLT.forEach(e => { const k = e.y + (e.g ? 'b' : 'e'); (csop[k] = csop[k] || []).push(e); });
+        x.fillStyle = '#2a3035'; x.fillRect(8, 13, w - 16, 1); x.fillRect(8, 39, w - 16, 1);
+        x.fillStyle = '#fff'; x.fillRect(X(Q / 12, w) - 1, 0, 2, 52);
+        helyek = [];
+        for (const k in csop) csop[k].forEach((e, i, a) => helyek.push([e, X((e.q + .5) / 12, w), (e.g ? 39 : 13) + (i - (a.length - 1) / 2) * (a.length > 2 ? 7 : 10)]));
+        const egy = ([e, a, b], kiemelt) => {
+            x.globalAlpha = kiemelt || e.q <= Q ? 1 : .5; x.lineWidth = 1.5;
+            if (e.g) {
+                rombusz(x, a, b, Math.min(9, sugar(e)) + (kiemelt ? 2 : 0));
+                x.fillStyle = e.x ? PIROS : '#15191c'; x.strokeStyle = kiemelt ? '#fff' : e.x ? '#15191c' : PIROS;
+            } else {
+                x.beginPath(); x.arc(a, b, (e.kep ? 6 : 4.5) + (kiemelt ? 2 : 0), 0, 7);
+                x.fillStyle = kiemelt ? '#fff' : e.kep ? '#ffd166' : '#cfd6da'; x.strokeStyle = '#15191c';
+            }
+            x.fill(); x.stroke(); x.globalAlpha = 1;
+        };
+        helyek.forEach(h => egy(h));
+        helyek.filter(h => (h[0] === akt && friss(akt)) || h[0] === ramutat).forEach(h => egy(h, true));
+    }
+    const jelAlatt = (e) => {
+        const r = $('lc').getBoundingClientRect(), a = e.clientX - r.left, b = e.clientY - r.top;
+        let d = 230, o = null;
+        for (const h of helyek) { const u = (h[1] - a) ** 2 + (h[2] - b) ** 2; if (u < d) { d = u; o = h; } }
+        return o;
+    };
+    $('lc').addEventListener('pointermove', (e) => {
+        const h = jelAlatt(e), n = h && h[0];
+        $('lc').style.cursor = n ? 'pointer' : 'default';
+        if (n === ramutat) return;
+        ramutat = n; jelolok();
+        $('tp').hidden = !n;
+        if (n) { $('tp').innerHTML = `<b>${datum(n)}</b> ${esc(n.t)}`; $('tp').style.left = Math.max(130, Math.min($('lc').clientWidth - 130, h[1])) + 'px'; }
+    });
+    $('lc').addEventListener('pointerleave', () => { ramutat = null; $('tp').hidden = true; jelolok(); });
+    $('lc').addEventListener('click', (e) => { const h = jelAlatt(e); if (h) megnyit(h[0]); });
+
+    /* ========== Idő és vezetett túra ========== */
+    const megall = () => { if (isPlaying) togglePlay(); };
+    function ugras(q) {
+        slider.value = String(Math.max(0, Math.min(parseInt(slider.max, 10), Math.round(q) - QS)));
+        slider.dispatchEvent(new Event('input'));
+    }
+    const kezzel = (q) => { megall(); ek = null; kezdo = false; ugras(q); };
+
+    /* A lejátszó a fő szkripté; itt csak a tempó és az eseményeknél tartott szünet dől el (ms) */
+    const HONAP_MS = [260, 130, 45], NAGY = [5500, 3800, 2200], KICSI = [3200, 1900, 900];
+    let tempo = 1, tartEddig = 0;
+    speedSelect.innerHTML = HONAP_MS.map(v => `<option value="${v}">${v}</option>`).join('');
+    const tempoBe = (i) => { tempo = i; speedSelect.selectedIndex = i; [...$('tm').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+    tempoBe(1);
+    window.VTT_tempo = {
+        faktor: (pos, n) => (n < tartEddig ? 0 : 1),
+        nemUgrik(elobb, pos) {
+            const e = TORTENET.find(o => o.q - QS > Math.floor(elobb) && o.q - QS <= Math.floor(pos));
+            return e ? e.q - QS : pos;
+        },
+        elertem(v, n) {
+            const l = TORTENET.filter(e => e.q - QS === v);
+            if (l.length) tartEddig = n + (l.some(e => e.kep || e.halott >= 20) ? NAGY : KICSI)[tempo];
+        }
+    };
+    let turazott = false;
+    const eredetiLejatszas = togglePlay;
+    window.togglePlay = function () {
+        if (!isPlaying) {
+            if (isPoliticalTimeLocked()) korszakKi();
+            if (Q >= MA) slider.value = String(TURA_ELEJE - QS);
+            clearMapSelection(); ek = null; kezdo = false; turazott = true; tartEddig = 0; tab = 'h'; panelKulcs = '';
+            if (kozelben()) orszag();
+        }
+        eredetiLejatszas();
+        if (isPlaying) scheduleUpdateMap(true);
+        gomb();
+    };
+    function gomb() {
+        const mikor = ev() + '. ' + HO[Q % 12];
+        $('pl').innerHTML = (isPlaying ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>')
+            + `<span>${isPlaying ? 'Szünet' : turazott && Q < MA ? 'Túra folytatása' : 'Vezetett túra'}<small>${isPlaying ? 'éppen ' + mikor : Q >= MA ? '1846-tól' : 'innen: ' + mikor}</small></span>`;
+    }
+    $('pl').addEventListener('click', () => togglePlay());
+    $('lp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kezzel(Q + Number(b.dataset.d)); });
+    $('tm').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) tempoBe(Number(b.dataset.m)); });
+    $('r').addEventListener('input', (e) => kezzel(Number(e.target.value)));
+    $('y').addEventListener('input', (e) => { const v = Number(e.target.value); if (v >= A && v <= B) kezzel(v * 12 + Q % 12); });
+    $('y').addEventListener('blur', () => { $('y').value = ev(); });
+    $('mo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) kezzel(ev() * 12 + Number(b.dataset.m)); });
+
+    function korszakKi() {
+        document.querySelectorAll('#politicalPanel input[type=checkbox]').forEach(c => { if (c.checked) c.click(); });
+        scheduleUpdateMap(true);
+    }
+    function fejlec() {
+        if (document.activeElement !== $('y')) $('y').value = ev();
+        $('r').value = Q; $('r').setAttribute('aria-valuetext', `${ev()}. ${HONAP[Q % 12]}`);
+        [...$('mo').children].forEach((b, i) => b.setAttribute('aria-pressed', i === Q % 12));
+        const zarolt = isPoliticalTimeLocked();
+        $('m').classList.toggle('zarolt', zarolt);
+        const km = (id) => kerek(Number(document.getElementById(id).textContent) || 0);
+        $('km').innerHTML = zarolt
+            ? `Politikai korszak nézete<button type="button" data-act="korszak">Vissza az időhöz</button>`
+            : `kb. ${km('totalKm')} km járható<small>${KORSZAK.filter(k => k[0] <= ev()).pop()[1]}</small>`;
+    }
+    $('km').addEventListener('click', (e) => { if (e.target.closest('button')) korszakKi(); });
+
+    /* ========== Kijelölés ========== */
+    /* Állomásra kattintva a vonala is kijelölődik: a kettő együtt látszik */
+    const vonalNevre = (n) => linesData.find(l => l.name === n);
+    function foVonal(st) {
+        const l = [...st.lineNames].map(vonalNevre).filter(Boolean);
+        return l.find(v => { const i = v.stations.findIndex(s => s.name === st.name); return i > 0 && i < v.stations.length - 1; }) || l[0] || null;
+    }
+    function valasztAllomas(st, mozdul) {
+        megall(); ek = null; kezdo = false;
+        if (!(selectedLineName && st.lineNames.has(selectedLineName))) { const l = foVonal(st); selectedLineName = l ? l.name : null; }
+        selectedStationName = st.name; selectedStationLines = null; tab = 'l';
+        if (mozdul && hasValidCoords(st.coords)) repul(st.coords, Math.max(map.getZoom(), 11));
+        scheduleUpdateMap(true); writeHash();
+    }
+    function valasztVonal(l, igazit) {
+        megall(); ek = null; kezdo = false;
+        const st = selectedStationName && stationsMap.get(selectedStationName);
+        if (!(st && st.lineNames.has(l.name))) selectedStationName = null;
+        selectedLineName = l.name; selectedStationLines = null; tab = 'l';
+        if (igazit && l.summary.bounds.isValid()) map.fitBounds(l.summary.bounds, { padding: [60, 60], maxZoom: 12 });
+        scheduleUpdateMap(true); writeHash();
+    }
+    window.selectStationFromMap = (st, e) => { if (e) L.DomEvent.stopPropagation(e); valasztAllomas(st); };
+    window.selectLineFromMap = (l) => { selectedStationName = null; valasztVonal(l); };
+    function torol() {
+        if (tab === 'd' && ek) { ek = null; }
+        else if (selectedLineName || selectedStationName) { clearMapSelection(); keres = ''; }
+        else return;
+        panelKulcs = ''; scheduleUpdateMap(true); writeHash();
+    }
+    map.on('click', torol);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { if (!$('fiok').hidden) fiok(false); else torol(); return; }
+        if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === '[' || e.key === ']') {
+            const l = e.key === ']' ? TORTENET.find(o => o.q > Q) : TORTENET.filter(o => o.q < Q).pop();
+            if (l) { e.preventDefault(); megnyit(l); }
+        }
+    });
+    /* Az idővonalról a Történet nyílik; a Balesetek fülön a baleset helyben nyílik ki */
+    function megnyit(e) {
+        const helyben = tab === 'd' && e.g && listazott().includes(e);
+        if (helyben && ek === e) return torol();
+        megall(); clearMapSelection(); kezdo = false; ek = e;
+        if (!helyben) tab = 'h';
+        panelKulcs = '';
+        ugras(e.q); scheduleUpdateMap(true);
+        const c = hol(e);
+        if (e.g && c) repul(c, Math.max(9.25, Math.min(map.getZoom(), 12)));
+        else if (kozelben()) orszag();
+    }
+
+    $('zi').addEventListener('click', () => map.zoomIn(1));
+    $('zo').addEventListener('click', () => map.zoomOut(1));
+    $('zr').addEventListener('click', () => orszag());
+    const nezet = () => { $('zr').hidden = !kozelben(); $('zh').hidden = map.getZoom() >= 8.25 || !mapDisplayFilters.stations.show; };
+    map.on('zoomend', nezet);
+    let nezetIdo = 0;
+    map.on('moveend', () => { clearTimeout(nezetIdo); nezetIdo = setTimeout(() => { if (tab === 'l' && !selectedLineName) lista(); }, 120); });
+
+    /* Nevek a térképen: a kijelölt vonal állomásai, közelebbről a fontosabbak, egészen közelről mind; egymást nem takarhatják */
+    const nevReteg = L.layerGroup().addTo(map);
+    let nevKulcs = '';
+    window.updateStationLabels = function () {
+        const z = map.getZoom(), meret = map.getSize(), jelek = [];
+        if (mapLayersBuilt && mapDisplayFilters.stations.show) for (const sl of stationLayers) {
+            if (!sl.visible) continue;
+            const p = map.latLngToContainerPoint(sl.station.coords);
+            if (p.x < 0 || p.y < 0 || p.x > meret.x || p.y > meret.y) continue;
+            const kij = sl.station.name === selectedStationName, vonalon = selectedLineName && sl.station.lineNames.has(selectedLineName), fontos = isImportantStation(sl.station);
+            const latszik = kij || (vonalon && z >= 8.25) || (!selectedLineName && ((fontos && z >= 8.75) || z >= 11.5));
+            jelek.push({ st: sl.station, p, latszik, rang: kij ? 0 : vonalon ? (fontos ? 1 : 2) : fontos ? 3 : 4 });
+        }
+        const kell = jelek.filter(j => j.latszik).sort((a, b) => a.rang - b.rang);
+        const c = map.getCenter(), kulcs = [z, c.lat, c.lng, jelek.length, kell.map(j => j.st.name).join('|')].join();
+        if (kulcs === nevKulcs) return;
+        nevKulcs = kulcs;
+        nevReteg.clearLayers();
+        const foglalt = jelek.map(j => ({ x: j.p.x - 6, y: j.p.y - 6, w: 12, h: 12 }));
+        const utkozik = (r) => foglalt.some(q => r.x < q.x + q.w && r.x + r.w > q.x && r.y < q.y + q.h && r.y + r.h > q.y);
+        for (const j of kell) {
+            const w = Math.ceil(j.st.name.length * 7.4) + 6, h = 16;
+            for (const [dx, dy] of [[9, -8], [-9 - w, -8], [8, -8 - h], [8, 8], [-8 - w, -8 - h], [-8 - w, 8]]) {
+                const r = { x: j.p.x + dx, y: j.p.y + dy, w, h };
+                if (r.x < 0 || r.y < 0 || r.x + w > meret.x || r.y + h > meret.y || utkozik(r)) continue;
+                foglalt.push(r);
+                nevReteg.addLayer(L.marker(j.st.coords, {
+                    icon: L.divIcon({ className: 'stn-label' + (dx < -8 ? ' bal' : ''), html: `<span>${esc(j.st.name)}</span>`, iconSize: [w, h], iconAnchor: [-dx, -dy] }),
+                    interactive: false, keyboard: false, zIndexOffset: 3000
+                }));
+                break;
+            }
+        }
+    };
+    /* gyűrű a kijelölt állomás körül */
+    let gyuru = null;
+    function allomasGyuru() {
+        const st = selectedStationName && stationsMap.get(selectedStationName);
+        if (gyuru) { gyuru.remove(); gyuru = null; }
+        if (st && hasValidCoords(st.coords)) gyuru = L.marker(st.coords, { icon: L.divIcon({ className: 'vtt-ring', html: '<span></span>', iconSize: [34, 34], iconAnchor: [17, 17] }), interactive: false, keyboard: false, zIndexOffset: -1000 }).addTo(map);
+    }
+
+    /* ========== Panel: Történet ========== */
+    const szamok = (e) => [e.halott != null ? (e.halott ? e.halott + ' halott' : 'halálos áldozat nélkül') : '', e.serult ? e.serult + ' sérült' : ''].filter(Boolean).join(', ');
+    const tomb = (e) => (e.g ? (e.halott ? `<div class="n baleset"><b>${e.halott}</b>halálos áldozat</div>` : '') : `<div class="n ${esc(e.k)}">${esc(e.b)}</div>`);
+    /* a letöltött képek a kepek mappából jönnek, a többi közvetlenül a Wikimedia Commonsról */
+    const kepCim = (k) => k.helyi || `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(k.fajl)}?width=960`;
+    const foto = (e) => (e.kep ? `<figure class="ph" data-e="${e.i}"><img src="${esc(kepCim(e.kep))}" alt="${esc(e.kep.felirat || e.t)}"><figcaption>${e.kep.felirat ? esc(e.kep.felirat) + '. ' : ''}Kép: ${esc(e.kep.szerzo || 'ismeretlen')}, <a href="${esc(e.kep.link)}" target="_blank" rel="noopener">${/public domain/i.test(e.kep.licenc) ? 'közkincs' : esc(e.kep.licenc)}</a></figcaption></figure>` : tomb(e));
+    const forrasok = (e) => (e.src.length ? `<p class="src">Forrás: ${e.src.map(f => (f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nev)}</a>` : esc(f.nev))).join(' · ')}</p>` : '');
+    const leiras = (e) => `<p>${esc(e.x) || 'Erről még nincs leírás, csak annyit tudunk, hol és mikor történt.'}</p>${e.g && szamok(e) ? `<p class="hs">${szamok(e)}</p>` : ''}${e.allomas && stationsMap.has(e.allomas) ? `<div class="chs"><button type="button" data-s="${esc(e.allomas)}">${esc(e.allomas)} állomás és vonala</button></div>` : ''}${forrasok(e)}`;
+    /* ha egy kép nem töltődik be, a helyére az esemény kiemelt száma kerül */
+    $('pn').addEventListener('error', (o) => { const f = o.target.closest && o.target.closest('.ph'); if (f) f.outerHTML = f.dataset.e ? tomb(E[f.dataset.e]) : ''; }, true);
+
+    const NYITO = ['e01', 'e12', 'e21', 'e30', 'e54'].map(id => E.find(e => e.id === id)).filter(Boolean);
+    function nyitokep(p) {
+        const k = E.find(e => e.id === 'e02');
+        p.innerHTML = `${k ? foto(k) : ''}<h3>180 év vasúttörténete egy térképen</h3><p>Most a mai hálózatot látod. Húzd lent az idővonalat, vagy hagyd, hogy a térkép magától mesélje el, hogyan épült ki, és mi tűnt el belőle.</p>
+            <button type="button" class="nagy" data-act="tura">Nézd végig 1846-tól</button>
+            <h4>Ugorj egy fontos pillanathoz</h4>${NYITO.map(e => `<button type="button" class="ev" data-e="${e.i}"><i class="do"></i><span>${e.y}: ${esc(e.t)}</span></button>`).join('')}
+            <h4>Mikor ért hozzátok a vasút?</h4><div class="chs"><button type="button" data-act="kereso">Állomás keresése</button></div>`;
+    }
+    function tortenet(p) {
+        if (kezdo) return nyitokep(p);
+        const e = aktualis(), i = TORTENET.indexOf(e), k = i >= 0 ? i : TORTENET.findIndex(a => a.q >= e.q);
+        const elozo = TORTENET[(k < 0 ? TORTENET.length : k) - 1], kov = k < 0 ? null : TORTENET[i >= 0 ? k + 1 : k], evi = JELOLT.filter(a => a.y === e.y && a !== e);
+        p.innerHTML = `${foto(e)}<div class="yr">${friss(e) ? '' : e.q > Q ? 'Az első esemény: ' : 'Legutóbbi esemény: '}${datum(e)}</div><h3>${esc(e.t)}</h3>${leiras(e)}
+            ${evi.length ? `<h4>Ugyanebben az évben</h4>${evi.map(a => `<button type="button" class="ev" data-e="${a.i}"><i class="${a.g ? 'di' : 'do'}"></i><span>${esc(a.t)}</span></button>`).join('')}` : ''}
+            <div class="nv ft"><button type="button" ${elozo ? `data-e="${elozo.i}"` : 'disabled'}>‹ ${elozo ? `${elozo.y}<small>${esc(elozo.t)}</small>` : 'Ez az első'}</button><button type="button" ${kov ? `data-e="${kov.i}"` : 'disabled'}>${kov ? `${kov.y} ›<small>${esc(kov.t)}</small>` : 'Ez az utolsó'}</button></div>`;
+    }
+
+    /* ========== Panel: Balesetek ========== */
+    const CSOPORT = [['', 'Mind'], ['vonat', 'Vonat'], ['busz', 'Busz átjáróban'], ['merenylet', 'Merénylet'], ['egyeb', 'Bánya, villamos'], ['veszelyeztetes', 'Veszélyeztetés']];
+    function balesetek(p) {
+        const l = listazott(), mx = Math.max(...l.map(e => e.halott || 0), 1);
+        p.innerHTML = `<div class="chs fl">${CSOPORT.map(([k, t]) => `<button type="button" data-g="${k}" aria-pressed="${csoport === k}">${t}</button>`).join('')}</div>
+            <p>${l.length} eset a magyar Wikipédia listája és Frisnyák Zsuzsa krónikája alapján. A sáv a halálos áldozatok számát mutatja, a szürkékről még nincs leírás.</p>`
+            + l.map(e => `<div class="ac${e === ek ? ' on' : ''}${e.x ? '' : ' no'}"><button type="button" data-e="${e.i}" aria-expanded="${e === ek}"><b>${e.y}</b><span>${esc(e.n)}</span><i><u style="width:${(e.halott || 0) / mx * 100}%"></u></i><em>${e.halott != null ? e.halott : ''}</em></button>${e === ek ? `<div class="in">${e.kep ? foto(e) : ''}${e.h ? `<p class="hs">${datum(e)}</p>` : ''}${leiras(e)}</div>` : ''}</div>`).join('');
+    }
+
+    /* ========== Panel: Hálózat ========== */
+    const ALL_SZIN = { building: '#ffa63d', open: ZOLD, closed: PIROS_TOMPA, unknown: '#b978ff' };
+    /* Egy állomás állapotváltásai hónapra pontosan: [[Q, állapot], …] */
+    const allomasTar = new Map();
+    function allomasElet(st) {
+        let t = allomasTar.get(st.name);
+        if (t) return t;
+        t = [];
+        const G = (q) => getStationStatus(st, q + 1).status;
+        let elozoVeg = 'none', utolso = 'none';
+        for (let y = A; y <= B; y++) {
+            const veg = G(y * 12 + 11);
+            if (veg !== elozoVeg) for (let q = y * 12; q < y * 12 + 12; q++) { const s = G(q); if (s !== utolso) { t.push([q, s]); utolso = s; } }
+            elozoVeg = veg;
+        }
+        allomasTar.set(st.name, t);
+        return t;
+    }
+    const tengely = (x, w, y) => { x.fillStyle = SZOVEG; x.font = '600 13px ' + BETU; [1850, 1900, 1950, 2000].forEach(v => x.fillText(v, (v - A) / EVEK * w, y)); };
+    function allomasSav(st, c) {
+        const w = c.clientWidth || 380, H = 14, x = vaszon(c, w, H + 20), u = (q) => (q / 12 - A) / EVEK * w, t = allomasElet(st);
+        x.fillStyle = '#20272c'; x.fillRect(0, 0, w, H);
+        t.forEach(([q, s], i) => { if (ALL_SZIN[s]) { x.fillStyle = ALL_SZIN[s]; const v = t[i + 1] ? t[i + 1][0] : (B + 1) * 12; x.fillRect(u(q), 0, u(v) - u(q), H); } });
+        x.fillStyle = '#fff'; x.fillRect(u(Q) - 1, 0, 2, H);
+        tengely(x, w, H + 17);
+    }
+    /* Egy vonal élete: évente mennyi volt járható, villamosított, bezárt */
+    function vonalSav(l, c, h, feliratos) {
+        const w = c.clientWidth || 120, x = vaszon(c, w, h), H = h - (feliratos ? 20 : 0), s = vonalLista(l), km = vonalKm(l) || 1;
+        x.fillStyle = '#20272c'; x.fillRect(0, 0, w, H);
+        for (let i = 0; i < EVEK; i++) {
+            const k = [0, 0, 0];
+            for (const a of s) { const v = a.s[i]; if (v === 2) k[0] += a.km; else if (v === 1 || v === 4) k[1] += a.km; else if (v === 3) k[2] += a.km; }
+            let u = H;
+            [[k[0], VILAGOS], [k[1], ZOLD], [k[2], PIROS_TOMPA]].forEach(([v, szin]) => { const q = v / km * H; x.fillStyle = szin; x.fillRect(i / EVEK * w, u - q, w / EVEK + .6, q); u -= q; });
+        }
+        x.fillStyle = '#fff'; x.fillRect((Q / 12 - A) / EVEK * w - 1, 0, 2, H);
+        if (feliratos) tengely(x, w, h - 3);
+    }
+    let keresoTar = null;
+    const kereso = () => keresoTar || (keresoTar = {
+        all: [...stationsMap.values()].filter(st => hasValidCoords(st.coords)).map(st => ({ st, n: fold(st.name), r: fold(window.VTT_UI.stationFields(st).altNames), f: isImportantStation(st) ? 1 : 0 })),
+        von: linesData.map(l => ({ l, n: fold(nev(l.name) + ' ' + l.name + ' ' + (l.wikiName || '')), km: vonalKm(l) })).sort((a, b) => b.km - a.km)
+    });
+    const kesik = (l) => (!mapDisplayFilters.onlyHungary.show || isLineInHungary(l)) && narrowFilterAllowsLine(l);
+    let talalatok = [];
+    function lista() {
+        if (!$('ls') || !linesData.length) return;
+        const f = fold(keres).trim(), kozel = kozelben() && !f, hat = map.getBounds(), K = kereso(), t = honapok();
+        const a = (f ? K.all.filter(o => o.n.includes(f) || o.r.includes(f)).sort((x, y) => y.n.startsWith(f) - x.n.startsWith(f) || y.f - x.f)
+            : kozel ? K.all.filter(o => hat.contains(o.st.coords) && shouldShowStationOnMap(o.st, t)).sort((x, y) => y.f - x.f) : []).map(o => o.st);
+        const lat = kozel ? new Set(segmentLayers.filter(s => s.visible && hat.intersects(s.baseLine.getBounds())).map(s => s.meta.line)) : null;
+        talalatok = K.von.filter(o => (f ? o.n.includes(f) : kozel ? lat.has(o.l) : kesik(o.l))).map(o => o.l);
+        const hol2 = kozel ? ' a térkép látható részén' : '';
+        $('ls').innerHTML = (a.length ? `<h4>${a.length} állomás${hol2}</h4><div class="chs">${a.slice(0, 14).map(s => `<button type="button" data-s="${esc(s.name)}">${esc(s.name)}</button>`).join('')}</div>${a.length > 14 ? `<p class="s">Még ${a.length - 14}. ${f ? 'Írj be több betűt a szűkítéshez.' : 'Közelíts tovább a szűkítéshez.'}</p>` : ''}` : '')
+            + (talalatok.length ? `<h4>${talalatok.length} vonal${hol2}</h4>${talalatok.map((l, i) => `<button type="button" class="ln" data-l="${esc(l.key)}"><span>${esc(nev(l.name))}</span><canvas data-i="${i}"></canvas><span>${Math.round(vonalKm(l))} km</span></button>`).join('')}` : '')
+            || '<p>Nincs találat. Próbálj egy állomásnevet vagy vonalszámot.</p>';
+        const cs = $('ls').querySelectorAll('.ln canvas');
+        if (savFigyelo) savFigyelo.disconnect();
+        savFigyelo = new IntersectionObserver((es) => es.forEach(o => { if (o.isIntersecting) { vonalSav(talalatok[o.target.dataset.i], o.target, 26); savFigyelo.unobserve(o.target); } }), { root: $('pn'), rootMargin: '200px' });
+        cs.forEach(c => savFigyelo.observe(c));
+    }
+    let savFigyelo = null;
+    function halozat(p) {
+        p.innerHTML = '<input id="f-q" type="search" placeholder="Állomás vagy vonal keresése, régi néven is" aria-label="Állomás vagy vonal keresése" autocomplete="off"><div id="f-ls"></div>';
+        $('q').value = keres;
+        $('q').addEventListener('input', (e) => { keres = e.target.value; lista(); });
+        $('q').addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { keres = ''; e.target.value = ''; lista(); e.stopPropagation(); }
+            else if (e.key === 'Enter') { const b = $('ls').querySelector('button'); if (b) b.click(); }
+        });
+        lista();
+    }
+    /* A vonal kártyája; a kijelölt állomás helyben nyílik ki */
+    function allomasReszlet(st, l) {
+        const f = window.VTT_UI.stationFields(st), d = window.VTT_UI.stationDates(st.perLine.get(l.key) || [...st.perLine.values()][0] || {});
+        const mas = [...st.lineNames].filter(n => n !== l.name).map(vonalNevre).filter(Boolean);
+        const wiki = st.wikiCikk ? 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(st.wikiCikk.replace(/ /g, '_')) : '', src = /^https?:\/\//.test(st.forrasLink || '') ? st.forrasLink : '';
+        return `<div class="in">${st.wikiCikk ? `<figure class="foto" id="f-foto" data-title="${esc(st.wikiCikk)}"></figure>` : ''}<canvas id="f-sf"></canvas>
+            ${d.length ? `<dl>${d.map(o => `<dt class="${o[0]}">${esc(o[1])}</dt><dd>${esc(szepDatum(o[2]))}</dd>`).join('')}</dl>` : ''}
+            ${f.altNames ? `<p><b>Régi nevei:</b> ${esc(f.altNames)}</p>` : ''}${f.tipus ? `<p><b>Típusa:</b> ${esc(f.tipus)}</p>` : ''}${f.notes.length ? `<p>${f.notes.map(esc).join('<br>')}</p>` : ''}
+            ${(allomasBaj[st.name] || []).map(e => `<button type="button" class="ev" data-e="${e.i}"><i class="di"></i><span>${e.y}: ${esc(e.t)}</span></button>`).join('')}
+            ${mas.length ? `<p class="koz">Más vonalak ugyanitt</p><div class="chs">${mas.map(m => `<button type="button" data-l="${esc(m.key)}">${esc(nev(m.name))}</button>`).join('')}</div>` : ''}
+            <p class="src">${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">Képek és adatok: vasutallomasok.hu</a>` : ''}${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipédia</a>` : ''}${hasValidCoords(st.coords) ? `<span>${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°${st.coordsInterpolated ? ' (becsült hely)' : ''}</span>` : ''}</p></div>`;
+    }
+    function vonalKartya(p) {
+        const l = vonalNevre(selectedLineName), t = honapok(), k = { open: 0, elec: 0 }, km = vonalKm(l) || 1;
+        vonalLista(l).forEach(a => { const s = getSegmentStatus(a.meta, t); if (s === 'open' || s === 'ghost') { k.open += a.km; if (t >= a.meta.maxEl) k.elec += a.km; } });
+        const datumok = [l.summary.bObj && `az építés kezdete ${szepDatum(formatTooltipDate(l.summary.bObj))}`, l.summary.oObj && `a megnyitásé ${szepDatum(formatTooltipDate(l.summary.oObj))}`].filter(Boolean).join(', ');
+        const wiki = l.wikiName && !fold(nev(l.name)).includes(fold(nev(l.wikiName))) ? `<p>Mai neve: ${esc(l.wikiName)}</p>` : '';
+        p.innerHTML = `<div class="lh"><button type="button" class="bk" data-act="vissza">‹ Minden vonal</button><h3>${esc(nev(l.name))}</h3></div>
+            <p>${Math.round(km)} km${datumok ? ', ' + datumok : ''}<br>${ev()}. ${HONAP[Q % 12]}: ${Math.round(k.open / km * 100)}% járható, ${Math.round(k.elec / km * 100)}% villamosított.</p>${wiki}<canvas id="f-lf"></canvas>
+            <h4>${l.stations.length} állomás és megálló</h4><ol class="mt">${l.stations.map(s => {
+                const st = stationsMap.get(s.name);
+                if (!st) return `<li class="none"><span>${esc(s.name)}</span></li>`;
+                const c = getStationStatus(st, t).status, ny = s.stationOpen || s.openDate, on = s.name === selectedStationName;
+                return `<li class="${c}${on ? ' on' : ''}"><button type="button" data-s="${esc(s.name)}" aria-expanded="${on}"><span>${esc(s.name)}</span>${allomasBaj[s.name] ? '<i class="di" title="Baleset történt itt"></i>' : ''}<em>${c === 'closed' ? 'bezárva' : ny ? ny.year : ''}</em></button>${on ? allomasReszlet(st, l) : ''}</li>`;
+            }).join('')}</ol>`;
+        vonalSav(l, $('lf'), 70, true);
+        const st = selectedStationName && stationsMap.get(selectedStationName);
+        if (st && $('sf')) allomasSav(st, $('sf'));
+        if (st && $('foto')) window.VTT_UI.loadPhoto(st.wikiCikk, $('foto'));
+    }
+
+    /* ========== Panel: Számok ========== */
+    const P = (y, w) => (y - A) / (B - A) * w;
+    const evek = (x, w, h) => { x.fillStyle = SZOVEG; x.font = '600 13px ' + BETU; x.textAlign = 'left'; [1850, 1900, 1950, 2000].forEach(y => x.fillText(y, P(y, w), h - 3)); };
+    function hosszAbra(c) {
+        const w = c.clientWidth, h = 230, x = vaszon(c, w, h), H = h - 20, [j, v, z] = adat.net, ossz = (i, n) => (n === 0 ? j[i] + v[i] + z[i] : n === 1 ? j[i] + v[i] : v[i]);
+        let mx = 0; for (let i = 0; i < EVEK; i++) mx = Math.max(mx, ossz(i, 0));
+        const Y = (e) => H - e / mx * (H - 20);
+        [PIROS_TOMPA, ZOLD, VILAGOS].forEach((szin, n) => { x.fillStyle = szin; x.beginPath(); x.moveTo(0, H); for (let i = 0; i < EVEK; i++) x.lineTo(P(A + i, w), Y(ossz(i, n))); x.lineTo(w, H); x.fill(); });
+        x.font = '700 14px ' + BETU; x.fillStyle = '#08150e'; x.fillText('Járható', P(1912, w), H - 50);
+        x.textAlign = 'right'; x.fillText('Villamosított', w - 6, H - 12);
+        const u = 2012 - A; x.fillStyle = '#fff'; x.fillText('Bezárt', P(2016, w), Y(j[u] + v[u] + z[u] / 2) + 5);
+        x.fillRect(P(Q / 12, w) - 1, 0, 2, H); evek(x, w, h);
+    }
+    const evtizedek = () => {
+        const D = [];
+        for (let d = 1840; d <= B; d += 10) { let a = 0, b = 0; for (let y = d; y < d + 10 && y <= B; y++) { a += adat.uj[y - A] || 0; b += adat.zart[y - A] || 0; } D.push([d, a, b]); }
+        return D;
+    };
+    function evtizedAbra(c) {
+        const w = c.clientWidth, h = 230, x = vaszon(c, w, h), D = evtizedek(), ma = Math.max(...D.map(d => d[1])), mb = Math.max(...D.map(d => d[2])), u = w / D.length, k = (h - 60) / (ma + mb), m = 22 + ma * k;
+        x.textAlign = 'center'; x.font = '600 13px ' + BETU;
+        D.forEach(([d, a, b], i) => {
+            x.fillStyle = ZOLD; x.fillRect(i * u + 2, m - a * k, u - 4, a * k); x.fillStyle = PIROS; x.fillRect(i * u + 2, m + 2, u - 4, b * k);
+            x.fillStyle = '#fff'; if (a === ma) x.fillText(kerek(a), i * u + u / 2, m - a * k - 6); if (b === mb) x.fillText(kerek(b), i * u + u / 2, m + b * k + 18);
+            x.fillStyle = SZOVEG; if (!(i % 3)) x.fillText(d + '-es', Math.max(26, i * u + u / 2), h - 3);
+        });
+    }
+    function savAbra(c, sorok, szin) {
+        const w = c.clientWidth, g = 44, x = vaszon(c, w, sorok.length * g), mx = Math.max(...sorok.map(a => a[1]));
+        sorok.forEach(([t, v, cimke], i) => {
+            x.fillStyle = SZOVEG; x.font = '600 13px ' + BETU; x.fillText(t, 0, i * g + 13);
+            const u = v / mx * (w - 130); x.fillStyle = szin; x.fillRect(0, i * g + 19, u, 17);
+            x.fillStyle = '#fff'; x.font = '700 14px ' + BETU; x.fillText(cimke, u + 8, i * g + 33);
+        });
+    }
+    function vontatasAbra(c, l) {
+        const w = c.clientWidth, x = vaszon(c, w, l.length * 36 + 24), SZIN = ['#b9c0c5', VILAGOS, '#ffb74a'];
+        l.forEach((v, i) => {
+            const a = P(v.ev, w), b = P(v.vege || B, w); x.fillStyle = SZIN[i % 3]; x.fillRect(a, i * 36, b - a, 30);
+            x.fillStyle = SOTET; x.font = '700 14px ' + BETU; x.fillText(`${v.nev[0].toUpperCase() + v.nev.slice(1)}, ${v.ev}${v.vege ? '–' + v.vege : ' óta'}`, a + 10, i * 36 + 20);
+        });
+        x.fillStyle = '#fff'; x.fillRect(P(Q / 12, w) - 1, 0, 2, l.length * 36 - 6); evek(x, w, l.length * 36 + 24);
+    }
+    const M = window.VTT_MUTATOK || {};
+    const ido = (p) => `${Math.floor(p / 60)} ó ${String(p % 60).padStart(2, '0')} p`;
+    const MENETIDO = (M.menetido_budapest_becs || []).map(a => [a.ev + (a.megj ? ', ' + a.megj : ''), a.perc, ido(a.perc)]);
+    const SEBESSEG = E.filter(e => e.kmh).map(e => [`${e.y}, ${e.t.replace(/:? ?\d+ km\/h ?/, '')}`, e.kmh, e.kmh + ' km/h']);
+    const MOZDONY = (M.mozdonyallomany || []).map(a => [`${a.ev}, ${a.kinek.replace(/ \(.*/, '')} (${a.tipus})`, a.db, a.db.toLocaleString('hu-HU') + ' db']);
+    const resz = (r) => (r > .45 ? 'közel a fele' : r > .37 ? 'több mint a harmada' : r > .29 ? 'közel a harmada' : r > .21 ? 'közel a negyede' : `${Math.round(r * 100)}%-a`);
+    function szamAbrak() {
+        if (!adat || !adat.net || !$('g1')) return;
+        hosszAbra($('g1')); evtizedAbra($('g2')); vontatasAbra($('g5'), M.vontatas || []);
+    }
+    function szamokFul(p) {
+        if (!adat || !adat.net) { p.innerHTML = '<p>Az ábrák mindjárt elkészülnek…</p>'; return; }
+        const el = Array.from(adat.net[0], (v, i) => v + adat.net[1][i]), cs = el.indexOf(Math.max(...el)), fogy = 1 - el[EVEK - 1] / el[cs], ep = evtizedek().reduce((a, b) => (b[1] > a[1] ? b : a));
+        const gy = MENETIDO.length > 1 ? MENETIDO[0][1] / MENETIDO[MENETIDO.length - 1][1] : 0;
+        const abra = (cim, al, id) => `<div><h4>${cim}</h4><p>${al}</p><canvas id="f-${id}" role="img" aria-label="${cim}"></canvas></div>`;
+        p.innerHTML = '<div class="gr">' + abra(`${A + cs}-${rag(A + cs)} volt a leghosszabb, azóta ${resz(fogy)} bezárt`, 'A hálózat hossza a térkép eddigi adatai szerint', 'g1')
+            + abra(`Az ${ep[0]}-es évek építettek a legtöbbet`, 'Átadott (zöld) és bezárt (piros) kilométerek évtizedenként', 'g2')
+            + (gy ? abra(`Budapest–Bécs ${gy > 3.6 && gy < 4.6 ? 'negyedannyi' : 'töredék'} idő alatt`, 'Menetidő', 'g3') : '')
+            + (SEBESSEG.length ? abra('Milyen gyorsan mentek a próbafutásokon?', 'A gyűjtött próbák legnagyobb mért sebessége', 'g4') : '')
+            + abra('Mi húzta a vonatokat?', 'Gőz: a menetrend szerinti személyvonatok végéig, teherben 1987-ig', 'g5')
+            + (MOZDONY.length ? abra('Hány mozdony volt?', `Csak a forrásból ismert évek${(M.kocsiallomany || []).map(k => `. ${k.ev}-${rag(k.ev)} ${k.ertek}`).join('')}.`, 'g6') : '') + '</div>';
+        szamAbrak();
+        if ($('g3')) savAbra($('g3'), MENETIDO, '#5aa7ff');
+        if ($('g4')) savAbra($('g4'), SEBESSEG, '#ffb74a');
+        if ($('g6')) savAbra($('g6'), MOZDONY, '#b9c0c5');
+    }
+    /* évszám ragja: 1957-ben, 1960-ban */
+    function rag(y) {
+        const v = y % 10, t = Math.floor(y / 10) % 10;
+        if (v) return [3, 6, 8].includes(v) ? 'ban' : 'ben';
+        if (t) return [2, 3, 6, 8].includes(t) ? 'ban' : 'ben';
+        return y % 1000 ? 'ban' : 'ben';
+    }
+
+    /* ========== Panel vezérlése ========== */
+    function panel(marad) {
+        const p = $('pn'), gorg = p.scrollTop;
+        document.querySelectorAll('#f-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+        p.className = tab;
+        if (tab === 'h') tortenet(p);
+        else if (tab === 'd') balesetek(p);
+        else if (tab === 's') szamokFul(p);
+        else if (selectedLineName && vonalNevre(selectedLineName)) vonalKartya(p);
+        else halozat(p);
+        if (marad) { p.scrollTop = gorg; return; }
+        p.scrollTop = 0;
+        const o = p.querySelector('.mt .on, .ac.on');
+        if (o) p.scrollTop = o.getBoundingClientRect().top - p.getBoundingClientRect().top - ((p.querySelector('.lh') || {}).offsetHeight || 0) - 60;
+    }
+    $('tabs').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        megall(); tab = b.dataset.t; kezdo = false; panelKulcs = '';
+        if (tab !== 'l') clearMapSelection();
+        if (tab === 'l' || tab === 's') ek = null;
+        scheduleUpdateMap(true); writeHash();
+    });
+    $('pn').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const d = b.dataset;
+        if (d.act === 'tura') togglePlay();
+        else if (d.act === 'kereso') { $('tabs').querySelector('[data-t=l]').click(); requestAnimationFrame(() => requestAnimationFrame(() => $('q') && $('q').focus())); }
+        else if (d.act === 'vissza') { clearMapSelection(); panelKulcs = ''; scheduleUpdateMap(true); writeHash(); }
+        else if (d.g != null) { csoport = d.g; ek = null; panelKulcs = ''; scheduleUpdateMap(true); }
+        else if (d.s) {
+            if (d.s === selectedStationName) { selectedStationName = null; marad = true; scheduleUpdateMap(true); writeHash(); }
+            else if (stationsMap.has(d.s)) valasztAllomas(stationsMap.get(d.s), true);
+        } else if (d.l) { const l = linesByKey.get(d.l); if (l) valasztVonal(l, !selectedStationName); }
+        else if (d.e) megnyit(E[d.e]);
+    });
+
+    /* ========== Összehangolás a térképpel ========== */
+    let panelKulcs = '', utolsoQ = null, utolsoKij = '', marad = false, keses = 0;
+    function frissit() {
+        if (!mapLayersBuilt || !linesData.length) return;
+        if (!adat || adat.layers !== segmentLayers) ujAdat();
+        osszesit();
+        Q = QS + parseInt(slider.value, 10);
+        if (ek && ek.q !== Q) ek = null;
+        const kij = `${selectedLineName}|${selectedStationName}`;
+        if (kij !== utolsoKij) {
+            /* kijelölés máshonnan is jöhet (megosztott link) */
+            if (selectedLineName || selectedStationName) { tab = 'l'; kezdo = false; ek = null; }
+            utolsoKij = kij; allomasGyuru();
+        }
+        const ujIdo = Q !== utolsoQ;
+        fejlec(); jelmagyarazat(); balesetJelek(); idovonal(); gomb(); nezet();
+        if (ujIdo) evszak();
+        utolsoQ = Q;
+        const a = tab === 'h' ? aktualis() : ek;
+        const kulcs = [tab, tab === 'h' ? (kezdo ? 'nyito' : a.i + '|' + friss(a)) : tab === 'l' ? kij : tab === 'd' ? (ek ? ek.i : '') + csoport : ''].join('/');
+        if (kulcs !== panelKulcs) { panelKulcs = kulcs; panel(marad); marad = false; }
+        else if (ujIdo && tab !== 'h') {
+            clearTimeout(keses);
+            keses = setTimeout(() => { if (tab === 's') szamAbrak(); else if (tab === 'l' && !selectedLineName) lista(); else if (tab !== 'h') panel(true); }, 60);
+        }
+    }
+    const eredetiUpdateMap = updateMap;
+    window.updateMap = function (teljes) { eredetiUpdateMap(teljes); frissit(); };
+
+    /* Nyitókép: a mai hálózat; megosztott linknél a link állása érvényes */
+    if (kezdo) slider.value = String(Math.min(parseInt(slider.max, 10), MA - QS));
+    Q = QS + parseInt(slider.value, 10);
+    new ResizeObserver(() => { idovonal(); if (tab !== 'h' && panelKulcs) panel(true); }).observe($('tl'));
+    if (document.fonts) document.fonts.ready.then(idovonal);
+    gomb();
+})();
