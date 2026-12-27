@@ -2306,6 +2306,8 @@
             if (isMegszuntTypedStation(station) || isStationBypassedOnAnyLine(station, currentTotalMonths)) {
                 return true;
             }
+            // Az adatbázis-táblákban a bezárt állomás pályája nem zárul le automatikusan, ezért a piros állomás is látszik.
+            if (window.VTT_tablakBetoltve) return true;
             return isStationClosedWithVisibleRedSegment(station, currentTotalMonths);
         }
 
@@ -3321,7 +3323,7 @@
             updateSegmentTooltip(layer, segStatus, currentTotalMonths);
             applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight);
 
-            if (segStatus === 'open' && !politicalView) {
+            if ((segStatus === 'open' || segStatus === 'ghost') && !politicalView) {
                 line.currentKm += meta.dist;
                 if (!countedSegments.has(meta.segId)) {
                     globalTotalKm += meta.dist;

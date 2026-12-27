@@ -62,6 +62,7 @@
            szellem = valószínűleg megszűnt: minden (vagy ≥80%) saját állomása megszűnt, vagy a végpont megszűnt és legalább fele;
            resz = részben megszűnt (csak tájékoztatás). */
         window.VTT_vonalAllapot = new Map();
+        window.VTT_tablakBetoltve = true;
         const vaVonalon = new Map();
         va.slice().sort((x, y) => parseFloat(x.sorrend) - parseFloat(y.sorrend)).forEach(r => {
             if (!vaVonalon.has(r.vonal_szam)) vaVonalon.set(r.vonal_szam, []);
