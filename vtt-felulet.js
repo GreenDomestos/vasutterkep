@@ -57,7 +57,7 @@
     const gyoker = document.createElement('div');
     gyoker.id = 'f-m';
     gyoker.innerHTML = `
-        <main id="f-mp">
+        <main id="f-mp"><div id="f-3d" hidden></div>
             <div id="f-dt"><h1>Magyar Vasúttörténeti Térkép</h1>
                 <input id="f-y" type="number" min="${A}" max="${B}" aria-label="Év, átírható" title="Kattints rá, és írd át az évet">
                 <div id="f-ms" role="group" aria-label="Hónapok">${HONAP.map((h, i) => `<button type="button" tabindex="-1" data-m="${i}" aria-label="${h}" title="${h}"><i></i></button>`).join('')}</div>
@@ -67,9 +67,10 @@
             <section id="f-leg" aria-label="Jelmagyarázat"><button type="button" id="f-lh" aria-expanded="true" aria-controls="f-lt">Mit látsz most?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="f-lt"><div id="f-sorok"></div>
                 <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Színtévesztő mód<em class="kap"></em></label>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></div></section>
-            <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-zr" hidden>Egész ország</button><button type="button" id="f-su" aria-label="Bemutató" title="Hogyan működik?">?</button></div>
+            <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-3g" aria-pressed="false" title="Domborzat 3D-ben">3D</button><button type="button" id="f-zr" hidden>Egész ország</button><button type="button" id="f-su" aria-label="Bemutató" title="Hogyan működik?">?</button></div>
             <section id="f-ko" aria-label="Vonalbezárások kormányonként" hidden></section>
             <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>
+            <div id="f-3s" role="status" hidden></div>
             <div id="f-hov" role="status" hidden></div>
         </main>
         <div id="f-fk" role="tooltip" hidden></div>
@@ -819,15 +820,28 @@
         else if (kozelben()) orszag();
     }
 
-    $('zi').addEventListener('click', () => map.zoomIn(1));
-    $('zo').addEventListener('click', () => map.zoomOut(1));
+    const D3 = window.VTT_3D;
+    $('zi').addEventListener('click', () => (D3.be() ? D3.nagyit(1) : map.zoomIn(1)));
+    $('zo').addEventListener('click', () => (D3.be() ? D3.nagyit(-1) : map.zoomOut(1)));
     $('zr').addEventListener('click', () => orszag());
     /* az „Egész ország” gomb bármilyen elmozdulásnál ott van, nemcsak közelítéskor */
     const nezet = () => {
         const h = map._getBoundsCenterZoom(MAGYARORSZAG, KERET);
-        $('zr').hidden = Math.abs(map.getZoom() - h.zoom) < .05 && map.latLngToContainerPoint(h.center).distanceTo(map.getSize().divideBy(2)) < 12;
+        $('zr').hidden = D3.be() ? D3.orszagos() : Math.abs(map.getZoom() - h.zoom) < .05 && map.project(h.center).distanceTo(map.project(map.getCenter())) < 12;
     };
     map.on('moveend zoomend resize', nezet);
+    /* 2D / 3D váltás */
+    D3.indit({ doboz: $('3d'), evszak: () => (evszakKi ? null : SULY[Q % 12]), valtozott: nezet, orszag: () => map._getBoundsCenterZoom(MAGYARORSZAG, KERET) });
+    let uzenetIdo = 0;
+    const uzenet = (t) => { clearTimeout(uzenetIdo); $('3s').textContent = t; $('3s').hidden = !t; if (t) uzenetIdo = setTimeout(() => { $('3s').hidden = true; }, 6000); };
+    let sugottam = false;
+    $('3g').addEventListener('click', async () => {
+        const g = $('3g');
+        kartyaEl(); g.disabled = true; g.textContent = D3.be() ? '2D' : '…';
+        try { await D3.valt(); if (D3.be() && !sugottam) { sugottam = true; uzenet('Forgatás és döntés: jobb egérgombbal húzva'); } else uzenet(''); }
+        catch (h) { console.warn(h); $('3d').hidden = true; uzenet('A 3D nézet ezen a gépen vagy hálózaton most nem elérhető.'); }
+        g.disabled = false; g.textContent = D3.be() ? '2D' : '3D'; g.title = D3.be() ? 'Vissza a lapos térképre' : 'Domborzat 3D-ben'; g.setAttribute('aria-pressed', D3.be());
+    });
     let nezetIdo = 0;
     map.on('moveend', () => { clearTimeout(nezetIdo); nezetIdo = setTimeout(() => { if (tab === 'l' && !selectedLineName) lista(); }, 120); });
 
@@ -1437,7 +1451,7 @@
         }
     }
     const eredetiUpdateMap = updateMap;
-    window.updateMap = function (teljes) { eredetiUpdateMap(teljes); frissit(); };
+    window.updateMap = function (teljes) { eredetiUpdateMap(teljes); frissit(); D3.frissit(); };
 
     /* Nyitókép: a mai hálózat; megosztott linknél a link állása érvényes */
     if (kezdo) slider.value = String(Math.min(parseInt(slider.max, 10), MA - QS));

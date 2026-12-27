@@ -81,6 +81,12 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 #f-zm { position: absolute; right: 16px; bottom: 24px; display: flex; flex-direction: row-reverse; gap: 6px; }
 #f-zm button { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: #1d2226; padding: 0 14px; }
 #f-zm button:hover { background: #2c3338; }
+#f-3g[aria-pressed=true] { background: #fff; color: #0b0d0f; } #f-3g[aria-pressed=true]:hover { background: #dfe3e5; }
+/* 3D nézet: a lapos térkép helyén, a kezelőszervek alatt */
+#f-3d { position: absolute; inset: 0; isolation: isolate; background: #0b0f12; .maplibregl-ctrl-attrib { background: #0b0d0f99; color: #98a1a8; font: 10px Montserrat, sans-serif; a { color: inherit; } } }
+#f-3d[hidden] { display: none; }
+.vtt-3j { width: 0; height: 0; }
+#f-3s { position: absolute; left: 50%; top: 72px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; background: #fff; color: #14191c; font-size: 14px; font-weight: 600; pointer-events: none; } #f-3s[hidden] { display: none; }
 #f-zi, #f-zo { font-size: 22px !important; padding: 0 !important; }
 
 #f-fiok { position: absolute; inset: 0 auto 0 0; width: 370px; background: #14191c; border-right: 1px solid #2a3035; display: flex; flex-direction: column; z-index: 2; }
