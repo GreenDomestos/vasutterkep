@@ -60,6 +60,19 @@
  },
  {
   "id": "e05",
+  "ev": 1852,
+  "honap": 8,
+  "tipus": "sebesseg",
+  "cim": "Gyorsvonat Bécs–Pest: 8 óra 47 perc",
+  "szoveg": "Az 1852-es gyorsvonat menetideje a két város között. Ma ez az út 2 óra körül van (lásd 1997).",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 38. o."
+   }
+  ]
+ },
+ {
+  "id": "e06",
   "ev": 1873,
   "honap": null,
   "tipus": "gyartas",
@@ -72,7 +85,7 @@
   ]
  },
  {
-  "id": "e06",
+  "id": "e07",
   "ev": 1873,
   "honap": 5,
   "tipus": "baleset",
@@ -82,10 +95,15 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 67. o."
    }
-  ]
+  ],
+  "hely": {
+   "lat": 47.491949,
+   "lon": 19.133455,
+   "nev": "Kőbánya (kb.)"
+  }
  },
  {
-  "id": "e07",
+  "id": "e08",
   "ev": 1874,
   "honap": null,
   "tipus": "mozdony",
@@ -101,7 +119,7 @@
   ]
  },
  {
-  "id": "e08",
+  "id": "e09",
   "ev": 1880,
   "honap": 5,
   "tipus": "vonal",
@@ -114,7 +132,7 @@
   ]
  },
  {
-  "id": "e09",
+  "id": "e10",
   "ev": 1880,
   "honap": 12,
   "tipus": "statisztika",
@@ -127,7 +145,25 @@
   ]
  },
  {
-  "id": "e10",
+  "id": "e11",
+  "ev": 1882,
+  "honap": 9,
+  "tipus": "baleset",
+  "cim": "Leszakad az eszéki vasúti híd",
+  "szoveg": "Az árvíz alámosta a fából épített híd egyik cölöpét, és a híd egy éppen áthaladó vonat alatt leszakadt. A vonat a Drávába esett, 22-en meghaltak.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 80. o."
+   }
+  ],
+  "hely": {
+   "lat": 45.558708,
+   "lon": 18.70373,
+   "nev": "Eszék, Dráva-híd"
+  }
+ },
+ {
+  "id": "e12",
   "ev": 1883,
   "honap": 6,
   "tipus": "vonal",
@@ -154,7 +190,7 @@
   }
  },
  {
-  "id": "e11",
+  "id": "e13",
   "ev": 1884,
   "honap": 8,
   "tipus": "vonal",
@@ -174,7 +210,7 @@
   }
  },
  {
-  "id": "e12",
+  "id": "e14",
   "ev": 1889,
   "honap": 8,
   "tipus": "jegyar",
@@ -187,7 +223,7 @@
   ]
  },
  {
-  "id": "e13",
+  "id": "e15",
   "ev": 1890,
   "honap": null,
   "tipus": "mozdony",
@@ -207,7 +243,7 @@
   }
  },
  {
-  "id": "e14",
+  "id": "e16",
   "ev": 1890,
   "honap": null,
   "tipus": "statisztika",
@@ -220,7 +256,25 @@
   ]
  },
  {
-  "id": "e15",
+  "id": "e17",
+  "ev": 1898,
+  "honap": 11,
+  "tipus": "baleset",
+  "cim": "Vasúti baleset Nógrádkövesd és Becske között",
+  "szoveg": "A baleset 5 halálos áldozatot követelt.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 123. o."
+   }
+  ],
+  "hely": {
+   "lat": 47.8876,
+   "lon": 19.3692,
+   "nev": "Nógrádkövesd–Becske"
+  }
+ },
+ {
+  "id": "e18",
   "ev": 1906,
   "honap": null,
   "tipus": "mozdony",
@@ -233,7 +287,7 @@
   ]
  },
  {
-  "id": "e16",
+  "id": "e19",
   "ev": 1906,
   "honap": 1,
   "tipus": "jegyar",
@@ -246,7 +300,25 @@
   ]
  },
  {
-  "id": "e17",
+  "id": "e20",
+  "ev": 1916,
+  "honap": 12,
+  "tipus": "baleset",
+  "cim": "Összeütközés Herceghalomnál",
+  "szoveg": "A Ferenc József bécsi temetéséről hazatérőket szállító gyorsvonat összeütközött egy személyvonattal. A baleset 71 halálos áldozatot követelt.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 147. o."
+   }
+  ],
+  "hely": {
+   "lat": 47.493876,
+   "lon": 18.744893,
+   "nev": "Herceghalom"
+  }
+ },
+ {
+  "id": "e21",
   "ev": 1920,
   "honap": null,
   "tipus": "statisztika",
@@ -259,7 +331,7 @@
   ]
  },
  {
-  "id": "e18",
+  "id": "e22",
   "ev": 1920,
   "honap": 4,
   "tipus": "mozdony",
@@ -276,10 +348,24 @@
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:MAV_328.jpg",
    "felirat": "328-as sorozatú gőzmozdony"
-  }
+  },
+  "kmh": 122
  },
  {
-  "id": "e19",
+  "id": "e23",
+  "ev": 1920,
+  "honap": 6,
+  "tipus": "statisztika",
+  "cim": "Trianon után: 8434 helyett 2032 gőzmozdony",
+  "szoveg": "A békeszerződés után a gőzmozdonyokból 2032 maradt az országban, a vasúti kocsik száma 34 170-ről 17 070-re csökkent. A vasúthálózat 61,5%-a elveszett.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o."
+   }
+  ]
+ },
+ {
+  "id": "e24",
   "ev": 1923,
   "honap": 10,
   "tipus": "villamositas",
@@ -302,7 +388,7 @@
   }
  },
  {
-  "id": "e20",
+  "id": "e25",
   "ev": 1924,
   "honap": 4,
   "tipus": "gyartas",
@@ -323,10 +409,11 @@
    "licenc": "CC BY 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_424-009.jpg",
    "felirat": "424-es gőzmozdony"
-  }
+  },
+  "kmh": 100
  },
  {
-  "id": "e21",
+  "id": "e26",
   "ev": 1928,
   "honap": 3,
   "tipus": "sebesseg",
@@ -343,10 +430,11 @@
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_22.jpg",
    "felirat": "22-es sorozatú mozdony"
-  }
+  },
+  "kmh": 90
  },
  {
-  "id": "e22",
+  "id": "e27",
   "ev": 1931,
   "honap": 9,
   "tipus": "baleset",
@@ -363,10 +451,15 @@
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:Biatorbagy,_Hongarije,_september_1931.jpg",
    "felirat": "A helyszín 1931 szeptemberében"
+  },
+  "hely": {
+   "lat": 47.4736,
+   "lon": 18.8246,
+   "nev": "Biatorbágy (kb.)"
   }
  },
  {
-  "id": "e23",
+  "id": "e28",
   "ev": 1932,
   "honap": 3,
   "tipus": "gyartas",
@@ -379,7 +472,7 @@
   ]
  },
  {
-  "id": "e24",
+  "id": "e29",
   "ev": 1932,
   "honap": 3,
   "tipus": "jegyar",
@@ -392,7 +485,7 @@
   ]
  },
  {
-  "id": "e25",
+  "id": "e30",
   "ev": 1932,
   "honap": 8,
   "tipus": "villamositas",
@@ -413,10 +506,11 @@
    "licenc": "CC BY-SA 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:Kando_mozdony.jpg",
    "felirat": "V40-es (Kandó-) mozdony"
-  }
+  },
+  "kmh": 100
  },
  {
-  "id": "e26",
+  "id": "e31",
   "ev": 1934,
   "honap": 12,
   "tipus": "sebesseg",
@@ -429,7 +523,7 @@
   ]
  },
  {
-  "id": "e27",
+  "id": "e32",
   "ev": 1937,
   "honap": 4,
   "tipus": "mozdony",
@@ -446,10 +540,11 @@
    "licenc": "CC BY-SA 4.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_242.jpg",
    "felirat": "242-es sorozatú mozdony"
-  }
+  },
+  "kmh": 145
  },
  {
-  "id": "e28",
+  "id": "e33",
   "ev": 1939,
   "honap": 2,
   "tipus": "jarmu",
@@ -462,7 +557,7 @@
   ]
  },
  {
-  "id": "e29",
+  "id": "e34",
   "ev": 1944,
   "honap": 3,
   "tipus": "sebesseg",
@@ -472,10 +567,11 @@
    {
     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 184. o."
    }
-  ]
+  ],
+  "kmh": 128
  },
  {
-  "id": "e30",
+  "id": "e35",
   "ev": 1945,
   "honap": null,
   "tipus": "statisztika",
@@ -491,7 +587,7 @@
   ]
  },
  {
-  "id": "e31",
+  "id": "e36",
   "ev": 1945,
   "honap": 2,
   "tipus": "erdekesseg",
@@ -504,7 +600,7 @@
   ]
  },
  {
-  "id": "e32",
+  "id": "e37",
   "ev": 1946,
   "honap": 7,
   "tipus": "jegyar",
@@ -517,7 +613,7 @@
   ]
  },
  {
-  "id": "e33",
+  "id": "e38",
   "ev": 1948,
   "honap": 6,
   "tipus": "mozdony",
@@ -537,7 +633,7 @@
   }
  },
  {
-  "id": "e34",
+  "id": "e39",
   "ev": 1951,
   "honap": 9,
   "tipus": "mozdony",
@@ -557,7 +653,7 @@
   }
  },
  {
-  "id": "e35",
+  "id": "e40",
   "ev": 1951,
   "honap": 9,
   "tipus": "villamositas",
@@ -577,7 +673,61 @@
   }
  },
  {
-  "id": "e36",
+  "id": "e41",
+  "ev": 1951,
+  "honap": 9,
+  "tipus": "baleset",
+  "cim": "Baleset Debrecen állomáson",
+  "szoveg": "A tiszalöki személyvonat beleütközött egy motorkocsiba. A baleset 11 halálos áldozatot követelt.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 211. o."
+   }
+  ],
+  "hely": {
+   "lat": 47.520203,
+   "lon": 21.628526,
+   "nev": "Debrecen"
+  }
+ },
+ {
+  "id": "e42",
+  "ev": 1952,
+  "honap": 6,
+  "tipus": "baleset",
+  "cim": "Két személyvonat ütközik Rákos állomáson",
+  "szoveg": "A baleset 23 halálos áldozatot követelt, 114-en megsebesültek.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 214. o."
+   }
+  ],
+  "hely": {
+   "lat": 47.488657,
+   "lon": 19.173348,
+   "nev": "Rákos állomás"
+  }
+ },
+ {
+  "id": "e43",
+  "ev": 1952,
+  "honap": 12,
+  "tipus": "baleset",
+  "cim": "Baleset Buda-Császárfürdő állomáson",
+  "szoveg": "A beérkező helyiérdekű szerelvény belerohant az indulásra váró esztergomi vonatba. A baleset 26 halálos áldozatot követelt, 57-en megsebesültek.",
+  "forras": [
+   {
+    "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 215. o."
+   }
+  ],
+  "hely": {
+   "lat": 47.52093,
+   "lon": 19.037738,
+   "nev": "Buda-Császárfürdő"
+  }
+ },
+ {
+  "id": "e44",
   "ev": 1954,
   "honap": null,
   "tipus": "jarmu",
@@ -590,7 +740,7 @@
   ]
  },
  {
-  "id": "e37",
+  "id": "e45",
   "ev": 1959,
   "honap": 3,
   "tipus": "gyartas",
@@ -603,7 +753,7 @@
   ]
  },
  {
-  "id": "e38",
+  "id": "e46",
   "ev": 1960,
   "honap": 5,
   "tipus": "jegyar",
@@ -616,7 +766,7 @@
   ]
  },
  {
-  "id": "e39",
+  "id": "e47",
   "ev": 1962,
   "honap": 4,
   "tipus": "villamositas",
@@ -636,7 +786,7 @@
   }
  },
  {
-  "id": "e40",
+  "id": "e48",
   "ev": 1963,
   "honap": null,
   "tipus": "villamositas",
@@ -657,7 +807,7 @@
   }
  },
  {
-  "id": "e41",
+  "id": "e49",
   "ev": 1963,
   "honap": 5,
   "tipus": "mozdony",
@@ -681,7 +831,7 @@
   }
  },
  {
-  "id": "e42",
+  "id": "e50",
   "ev": 1968,
   "honap": 1,
   "tipus": "mozdony",
@@ -701,7 +851,7 @@
   }
  },
  {
-  "id": "e43",
+  "id": "e51",
   "ev": 1970,
   "honap": 12,
   "tipus": "villamositas",
@@ -714,7 +864,7 @@
   ]
  },
  {
-  "id": "e44",
+  "id": "e52",
   "ev": 1976,
   "honap": 5,
   "tipus": "mozdony",
@@ -727,7 +877,7 @@
   ]
  },
  {
-  "id": "e45",
+  "id": "e53",
   "ev": 1976,
   "honap": 5,
   "tipus": "vonal",
@@ -740,7 +890,7 @@
   ]
  },
  {
-  "id": "e46",
+  "id": "e54",
   "ev": 1984,
   "honap": 6,
   "tipus": "mozdony",
@@ -753,7 +903,7 @@
   ]
  },
  {
-  "id": "e47",
+  "id": "e55",
   "ev": 1988,
   "honap": 5,
   "tipus": "vonal",
@@ -766,7 +916,7 @@
   ]
  },
  {
-  "id": "e48",
+  "id": "e56",
   "ev": 1991,
   "honap": 6,
   "tipus": "vonal",
@@ -779,7 +929,7 @@
   ]
  },
  {
-  "id": "e49",
+  "id": "e57",
   "ev": 1997,
   "honap": 7,
   "tipus": "sebesseg",

@@ -756,6 +756,8 @@
     </div>
 </div>
 
+<div id="vttDateBar" aria-hidden="true"><span id="vttDateText">1840. január</span></div>
+
 <div id="sidebar" class="open">
     <div id="sidebarToggle">></div>
     <div class="sidebar-header">
@@ -1373,7 +1375,10 @@
         let last = performance.now();
         const tick = (now) => {
             if (!isPlaying) return;
-            const msPerMonth = parseInt(speedSelect.value, 10);
+            let msPerMonth = parseInt(speedSelect.value, 10);
+            const tempo = window.VTT_tempo ? window.VTT_tempo.faktor(pos, now) : 1;   // 0 = olvasási szünet, >1 = üres időszak, gyorsítunk
+            if (tempo <= 0) { last = now; playRafId = requestAnimationFrame(tick); return; }
+            msPerMonth /= tempo;
             pos += Math.min(now - last, 250) / msPerMonth;   // egy hosszú kihagyás után sem ugrik nagyot
             last = now;
             const max = parseInt(slider.max, 10);
@@ -1381,6 +1386,7 @@
             if (next !== parseInt(slider.value, 10)) {
                 slider.value = String(next);
                 scheduleUpdateMap(false);
+                if (window.VTT_tempo) window.VTT_tempo.elertem(next, now);   // új hónap: ha esemény van benne, olvasási szünet
             }
             if (next >= max) { togglePlay(); return; }
             playRafId = requestAnimationFrame(tick);
