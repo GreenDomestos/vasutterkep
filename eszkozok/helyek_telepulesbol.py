@@ -105,16 +105,17 @@ def cmd_szabaly(letoltes=None):
         t = 0 if L == 0 else max(0, min(1, ((px-ax)*dx+(py-ay)*dy)/L))
         return math.hypot(px-(ax+t*dx), py-(ay+t*dy))*111
     def jo(az, ln):
+        """Megbízható horgony = a vonal azon állomása, amelynek a helye nem becsült. Az ellenőrzés a két legközelebbi horgonyhoz képest történik,
+        így a szomszédos, szintén névből kapott (és ugyanúgy elcsúszott) helyek nem igazolják egymást."""
         azs = [r['allomas_id'] for r in vonalon[ln]]; i = azs.index(az); P = hely(B[az])
-        prv = azs[i-1] if i > 0 else None; nxt = azs[i+1] if i+1 < len(azs) else None
-        if prv and nxt:
-            a, b = hely(B[prv]), hely(B[nxt])
-            return dseg(P, a, b) <= 6 and tav(a, P) + tav(P, b) <= 1.5*tav(a, b) + 6
-        nb = prv or nxt
-        if not nb: return True
-        kd = abs(km.get((ln, az), 0) - km.get((ln, nb), 0)) if km else 0
-        lim = 1.6*kd + 4 if kd > 0 else 25
-        return tav(P, hely(B[nb])) <= lim
+        fix = lambda j: B[azs[j]]['koordinata_becsult'] != 'igen'
+        p = next((j for j in range(i-1, -1, -1) if fix(j)), None); n = next((j for j in range(i+1, len(azs)) if fix(j)), None)
+        if p is not None and n is not None:
+            a, b = hely(B[azs[p]]), hely(B[azs[n]]); L = tav(a, b)
+            return dseg(P, a, b) <= 6 + 0.1*L and tav(a, P) + tav(P, b) <= 1.4*L + 8
+        q = p if p is not None else n
+        if q is None: return True
+        return tav(P, hely(B[azs[q]])) <= 3*abs(i-q) + 5
     elvetett = []
     for az, a in B.items():
         if 'a település nevéből becsült' not in a['megjegyzes']: continue
