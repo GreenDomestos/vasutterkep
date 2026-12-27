@@ -843,6 +843,11 @@
                 <input type="checkbox" id="filterOnlyHungaryShow" checked />
                 <span>Csak Magyarország (mai határok)</span>
             </label>
+            <label class="map-filter-option" style="margin-left:22px;">
+                <input type="checkbox" id="filterHungaryClip" />
+                <span>Vonalak levágása a határnál</span>
+            </label>
+            <p class="map-filter-desc" style="margin:2px 0 0 22px;">A határon átlépő vonalak a határ előtti utolsó állomásig látszanak, a túloldali rész és állomásai nem.</p>
         </div>
         <div class="map-filter-group">
             <div class="map-filter-title">Dátum nélküli vonalak</div>
@@ -1175,7 +1180,7 @@
         uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
         neverExisted: { show: false, highlight: false },   // sosem épült állomások: alapból rejtve, külön szűrővel látszanak
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
-        onlyHungary: { show: true },   // csak a mai Magyarország területe (alapból be)
+        onlyHungary: { show: true, clip: false },   // csak a mai Magyarország területe (alapból be); clip: a vonalak a határnál le is vannak vágva
         stations: { show: true },      // állomások megjelenítése (alapból be)
         narrow: { mode: 'all' }        // kisvasutak: 'all' = mind, 'hide' = elrejtve, 'only' = csak a kisvasutak
     };
@@ -1224,6 +1229,7 @@
     bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
     bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
     bindMapDisplayFilter('filterOnlyHungaryShow', 'onlyHungary', 'show');
+    bindMapDisplayFilter('filterHungaryClip', 'onlyHungary', 'clip');
     bindMapDisplayFilter('filterStationsShow', 'stations', 'show');
     document.querySelectorAll('input[name="filterNarrow"]').forEach(el => el.addEventListener('change', () => {
         if (el.checked) { mapDisplayFilters.narrow.mode = el.value; stationVisibilityDirty(); scheduleUpdateMap(true); }
@@ -1378,7 +1384,9 @@
             const tempo = window.VTT_tempo ? window.VTT_tempo.faktor(pos, now) : 1;   // 0 = olvasási szünet, >1 = üres időszak, gyorsítunk
             if (tempo <= 0) { last = now; playRafId = requestAnimationFrame(tick); return; }
             msPerMonth /= tempo;
+            const posElobb = pos;
             pos += Math.min(now - last, 250) / msPerMonth;   // egy hosszú kihagyás után sem ugrik nagyot
+            if (window.VTT_tempo) pos = window.VTT_tempo.nemUgrik(posElobb, pos);   // gyors tempónál sem ugrunk át eseményhónapot
             last = now;
             const max = parseInt(slider.max, 10);
             const next = Math.min(max, Math.floor(pos));
@@ -2435,6 +2443,7 @@
 
     function shouldShowStationOnMap(station, currentTotalMonths) {
         if (mapDisplayFilters.onlyHungary.show && !isStationShownInHungaryFilter(station)) return false;
+        if (mapDisplayFilters.onlyHungary.show && mapDisplayFilters.onlyHungary.clip && !isStationInHungary(station)) return false;
         if (!narrowFilterAllowsStation(station)) return false;
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
@@ -3077,6 +3086,7 @@
     /** Kijelölt vonal: még nem látható időben lévő szakasz szürke előnézetként. */
     function getSegmentRenderStatus(meta, currentTotalMonths) {
         if (mapDisplayFilters.onlyHungary.show && !isSegmentInHungary(meta)) return 'none';
+        if (mapDisplayFilters.onlyHungary.show && mapDisplayFilters.onlyHungary.clip && !(isStationInHungary(meta.s1) && isStationInHungary(meta.s2))) return 'none';
         if (!narrowFilterAllowsLine(meta.line)) return 'none';
         if (isAnyPoliticalFilterActive()) {
             if (!isLineAffectedByPoliticalFilter(meta.line)) return 'none';

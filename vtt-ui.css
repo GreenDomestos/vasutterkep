@@ -426,3 +426,9 @@ body:has(#sidebarLeft.open) .leaflet-bottom.leaflet-left { left: calc(var(--side
 .vtt-lep[hidden] { display: none; }
 .vtt-lep button { flex: 1; background: #333; color: #eee; border: 0; border-radius: 6px; padding: 7px 4px; cursor: pointer; font: 700 11px 'Montserrat', sans-serif; }
 .vtt-lep button:hover { background: #444; }
+.vtt-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 12px; border-bottom: 1px solid rgba(255,255,255,.05); flex: none; }
+.vtt-chips[hidden] { display: none; }
+.vtt-chip { border: 1px solid rgba(255,255,255,.14); background: transparent; color: #777; border-radius: 12px; padding: 3px 8px; cursor: pointer; font: 700 10px 'Montserrat', sans-serif; }
+.vtt-chip.on { background: rgba(46,213,115,.18); border-color: #2ED573; color: #e8e8e8; }
+.vtt-ev { cursor: pointer; }
+.vtt-ev:hover { background: rgba(255,255,255,.08); }

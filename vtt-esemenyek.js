@@ -15,6 +15,8 @@
 
     events.forEach(e => { e._abs = e.ev * 12 + (e.honap || 1); });
     events.sort((a, b) => a._abs - b._abs);
+    const aktiv = new Set(Object.keys(TIPUSOK));
+    const vis = () => events.filter(e => aktiv.has(e.tipus));   // a típusszűrő szerint látható események
     const absOfValue = (v) => sy() * 12 + v + 1;           // csúszkaérték -> év*12+hónap
     const valueOfAbs = (a) => a - sy() * 12 - 1;
 
@@ -32,14 +34,19 @@
     const tempoBar = document.createElement('div');
     tempoBar.className = 'vtt-tempo';
     tempoBar.innerHTML = '<label title="Az események körül lelassít, az üres időszakokban gyorsít"><input type="checkbox" id="vttSmart" checked> Okos tempó</label>' +
+        '<label title="Lejátszás közben baleseteknél megáll a lejátszás; a ▶ gombbal folytatható"><input type="checkbox" id="vttStopBaleset"> Baleset után megáll</label>' +
         '<label>Olvasási idő <select id="vttRead"><option value="2500">gyors</option><option value="4500" selected>normál</option><option value="8000">lassú</option></select></label>';
     const lep = document.createElement('div');
     lep.className = 'vtt-lep';
     lep.innerHTML = '<button type="button" id="vttElozo" title="Előző esemény ( [ )">‹ Előző esemény</button><button type="button" id="vttKovetkezo" title="Következő esemény ( ] )">Következő esemény ›</button>';
+    const chips = document.createElement('div');
+    chips.className = 'vtt-chips';
+    chips.innerHTML = Object.keys(TIPUSOK).map(k => `<button type="button" class="vtt-chip on" data-t="${k}">${TIPUSOK[k]}</button>`).join('');
     const hist = document.createElement('div');
     hist.id = 'historyList';
     sidebar.appendChild(tempoBar);
     sidebar.appendChild(lep);
+    sidebar.appendChild(chips);
     sidebar.appendChild(hist);
     if (window.L && L.DomEvent) { L.DomEvent.disableScrollPropagation(hist); }
 
@@ -52,6 +59,7 @@
         hist.hidden = t !== 'history';
         tempoBar.hidden = t !== 'history';
         lep.hidden = t !== 'history';
+        chips.hidden = t !== 'history';
         if (t === 'history') render(true);
     }
     tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
@@ -110,23 +118,48 @@
         const cur = parseInt(slider.value, 10);
         const now = absOfValue(cur);
         let n = 0;
-        while (n < events.length && events[n]._abs <= now) n++;
+        const V = vis();
+        while (n < V.length && V[n]._abs <= now) n++;
         if (!force && n === shownCount) return;
         const prev = shownCount;
         shownCount = n;
         indicators(now);
         if (tab !== 'history') return;
         if (!n) { hist.innerHTML = '<p class="vtt-ev-empty">Mozgasd az idővonalat vagy nyomd meg a lejátszást: az első esemény 1846 körül jelenik meg.</p>'; return; }
-        const list = events.slice(0, n).reverse();
+        const list = V.slice(0, n).reverse();
         hist.innerHTML = list.map(cardHtml).join('');
         const grew = n - prev;
         const engedett = fx !== false && Date.now() > huzasVege;
         if (prev >= 0 && grew > 0 && grew <= 3) {
             hist.querySelectorAll('.vtt-ev').forEach((el, i) => { if (i < grew) el.classList.add('vtt-ev--new'); });
             hist.scrollTop = 0;
-            if (engedett) events.slice(prev, n).forEach(flash);
+            if (engedett) V.slice(prev, n).forEach(flash);
         }
     }
+
+    chips.addEventListener('click', (e) => {
+        const b = e.target.closest('.vtt-chip'); if (!b) return;
+        const t = b.dataset.t;
+        if (aktiv.has(t)) { if (aktiv.size > 1) aktiv.delete(t); } else aktiv.add(t);
+        chips.querySelectorAll('.vtt-chip').forEach(c => c.classList.toggle('on', aktiv.has(c.dataset.t)));
+        frissEvValues(); effektTorles(); shownCount = -1; render(true, false);
+    });
+
+    /* Kártyára kattintva az idővonal az eseményhez ugrik (és a kamera a helyszínre, ha van) */
+    hist.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const card = e.target.closest('.vtt-ev'); if (!card) return;
+        const ev = events.find(x => x.id === card.dataset.id); if (!ev) return;
+        if (typeof isPlaying !== 'undefined' && isPlaying && typeof togglePlay === 'function') togglePlay();
+        huzasVege = 0;
+        slider.value = String(Math.max(0, Math.min(parseInt(slider.max, 10), valueOfAbs(ev._abs))));
+        last = slider.value;
+        if (typeof formatSliderDateDisplay === 'function' && dateEl) dateEl.innerText = formatSliderDateDisplay(getMonthYearFromSliderValue(parseInt(slider.value, 10)));
+        if (typeof scheduleUpdateMap === 'function') scheduleUpdateMap(false);
+        effektTorles(); render(false, false);
+        if (ev.hely) flash(ev);
+        hist.scrollTop = 0;
+    });
 
     /* ---------- Léptetés eseményről eseményre ---------- */
     function esemenyreUgras(irany) {
@@ -143,7 +176,7 @@
         render(false, true);
         hist.scrollTop = 0;
     }
-    const evValuesSorted = () => [...new Set(events.map(e => valueOfAbs(e._abs)))].sort((a, b) => a - b);
+    const evValuesSorted = () => evValues;
     document.getElementById('vttElozo').addEventListener('click', () => esemenyreUgras(-1));
     document.getElementById('vttKovetkezo').addEventListener('click', () => esemenyreUgras(1));
     document.addEventListener('keydown', (ev) => {
@@ -155,8 +188,10 @@
 
     /* ---------- Okos tempó ---------- */
     const smooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-    const evValues = [...new Set(events.map(e => valueOfAbs(e._abs)))].sort((a, b) => a - b);
-    const countAt = (v) => events.filter(e => valueOfAbs(e._abs) === v).length;
+    let evValues = [];
+    const frissEvValues = () => { evValues = [...new Set(vis().map(e => valueOfAbs(e._abs)))].sort((a, b) => a - b); };
+    frissEvValues();
+    const countAt = (v) => vis().filter(e => valueOfAbs(e._abs) === v).length;
     let heldFor = -1, holdUntil = 0, easeFrom = 0;
     const smartOn = () => document.getElementById('vttSmart').checked && tab === 'history';
     window.VTT_tempo = {
@@ -167,10 +202,18 @@
             if (v !== heldFor && evValues.includes(v)) {
                 const read = parseInt(document.getElementById('vttRead').value, 10);
                 heldFor = v;
-                const balesetVan = events.some(e => e.hely && valueOfAbs(e._abs) === v);   // a kamera odarepül és visszatér: ennyi idő kell neki
+                const balesetVan = vis().some(e => e.hely && valueOfAbs(e._abs) === v);   // a kamera odarepül és visszatér: ennyi idő kell neki
                 holdUntil = nowMs + Math.max(balesetVan ? 8500 : 0, read * (1 + 0.4 * (countAt(v) - 1)));
                 easeFrom = holdUntil;
+                if (balesetVan && document.getElementById('vttStopBaleset').checked && typeof isPlaying !== 'undefined' && isPlaying && typeof togglePlay === 'function') togglePlay();
             }
+        },
+        nemUgrik(elobb, pos) {
+            if (!smartOn()) return pos;
+            const a = Math.floor(elobb), b = Math.floor(pos);
+            if (b <= a) return pos;
+            const v = evValues.find(x => x > a && x <= b);
+            return v == null ? pos : v;
         },
         faktor(pos, nowMs) {
             if (!smartOn()) return 1;
