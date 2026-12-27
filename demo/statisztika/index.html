@@ -42,7 +42,7 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 </head>
 <body>
 <div class="wrap">
-<span class="badge">⚠ Látványterv – szemléltető, becsült adatok, nem forrásellenőrzött</span>
+<span class="badge">⚠ Látványterv – km-adatok szemléltetők · jegyár: kevés, de valódi, forrásolt pont</span>
 <h1>Statisztika ablak</h1>
 <p class="sub">Így nézhetne ki a térkép mellett egy kis ablak, ami az idővel együtt „halad”: melyik társaságnak mennyi vonala van, és mennyibe került a jegy. Húzd a csúszkát!</p>
 
@@ -68,13 +68,18 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
   </div>
   <div class="card full">
     <h2>Mennyibe került a jegy?</h2>
-    <p class="n">III. osztályú egyszeri jegy, koronában, inflációs korrekció nélkül (a forintos árakat 1 Ft = 2 K-val átszámolva). A vonal a megnyitása után indul.</p>
+    <p class="n"><b>Valódi, forrással megadott adatpontok</b> (III. osztály, korona, inflációs korrekció nélkül). A szaggatott szakasz: <b>nincs adat</b>, ott csak a két pont közötti egyenes látszik.</p>
     <svg id="pr" viewBox="0 0 1000 280"></svg>
     <div class="pr" id="prleg"></div>
-    <p class="tip">💡 1889-ben bevezették a zónatarifát, ami látványosan leszállította a jegyárakat – ezért nem folyamatos emelkedés a grafikon.</p>
+    <p class="tip">💡 1889-ben a zónatarifa a 225 km-nél hosszabb utakat egységesen 4 koronára vitte le (korábban Magyarország az egyik legdrágább vasúti jegyárú ország volt Európában), 1903-ra viszont az árak nagyjából megduplázódtak. <small>Források: Godena Albert disszertációja, 40–41. o.; Vasúttörténet, KTSZ 2021/1.</small></p>
+    <h2 style="margin-top:16px">És ma?</h2>
+    <p class="n">Forint-korszak, a pengő és a háború utáni pénzek miatt a koronával nem vonható össze egy grafikonra.</p>
+    <div id="mai"></div>
+    <p class="tip">Közbenső időszakok (nincs számszerű adat): 1912 új díjszabás · 1927 korona → pengő (÷12 500) · 1946 forint · 1951–1980 változatlan díjtábla · 1991 +80%. <small>Forrás: iho.hu, „Száztíz éves a vasúti személyszállítás tarifarendszere”.</small></p>
   </div>
 </div>
-<p class="note">Minden szám szemléltető: a végleges változatban a Strach-kötetek és a menetrendek alapján, forrásmegjelöléssel töltjük fel. Itt csak az elrendezést és a hangulatot lehet kipróbálni.</p>
+</div>
+<p class="note">A <b>kilométer-grafikon</b> és a társaságok számai szemléltetők, becsültek. A <b>jegyár</b> pontjai valódiak, forrásmegjelöléssel; a hiányzó szakaszokat nem pótoltuk ki.</p>
 </div>
 
 <script>
@@ -95,10 +100,13 @@ const KM={ // év: [állam,déli,tisza,af,ko,egyéb]
  1900:[9300,950,0,0,0,4550],
  1910:[12000,880,0,0,0,6500],
  1914:[13100,900,0,0,0,7000]};
-const PR={ // vonal: [[év, korona]]
- 'Budapest–Bécs':{c:'--c1',dx:0,dy:22,a:'middle',p:[[1850,13],[1870,14],[1890,9],[1910,9.5],[1914,10]]},
- 'Budapest–Kolozsvár':{c:'--c2',dx:-10,dy:4,a:'end',p:[[1870,22],[1890,12],[1910,14],[1914,14.5]]},
- 'Budapest–Fiume':{c:'--c3',dx:0,dy:-10,a:'middle',p:[[1890,13],[1910,16],[1914,16.5]]}};
+const PR={ // [év, korona] – valódi pontok, forrás: Godena A. disszertáció 40–41. o.
+ '226–300 km (pl. Budapest–Bécs)':{c:'--c1',dx:0,dy:-12,a:'middle',p:[[1889,4],[1903,8]]},
+ '401 km felett (pl. Budapest–Kolozsvár)':{c:'--c3',dx:0,dy:-12,a:'middle',p:[[1889,4],[1903,10]]}};
+const MAI=[['2023','Budapest–Debrecen, II. osztály','4 940 Ft',4940,'Pénzcentrum (MÁV-adat)'],
+ ['2027. jan. 9-től','200 km, teljes ár','3 410 Ft',3410,'MÁV távolság alapú díjtábla'],
+ ['2027. jan. 9-től','220 km, teljes ár','3 690 Ft',3690,'MÁV távolság alapú díjtábla'],
+ ['2027. jan. 9-től','500 km felett','6 400 Ft',6400,'MÁV távolság alapú díjtábla']];
 // ----
 const Y=Object.keys(KM).map(Number),Y0=1850,Y1=1914,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
@@ -124,19 +132,18 @@ function drawList(y){const a=at(y),tot=a.reduce((p,c)=>p+c,0);document.getElemen
  document.getElementById('list').innerHTML=CO.map((c,j)=>`<div class="row"><span class="dot" style="background:${css(c.c)}"></span><span class="nm">${c.n}</span><span class="v">${a[j]<1?'–':'≈ '+fmt(Math.round(a[j]/10)*10)+' km'}</span></div><div class="track"><i style="width:${tot?a[j]/MAX*100*1.3:0}%;background:${css(c.c)}"></i></div>`).join('');
  document.getElementById('tot').textContent='≈ '+fmt(Math.round(tot/10)*10)+' km'}
 // ---- jegyár ----
-const pr=document.getElementById('pr'),PW=1000,PH=280,PL=62,PR_=20,PT=12,PB=26,PM=26;
-const PX=y=>PL+(y-Y0)/(Y1-Y0)*(PW-PL-PR_),PY=v=>PT+(1-v/PM)*(PH-PT-PB);
+const pr=document.getElementById('pr'),PW=1000,PH=280,PL=62,PR_=20,PT=12,PB=26,PM=12,P0=1880,P1=1914;
+const PX=y=>PL+(y-P0)/(P1-P0)*(PW-PL-PR_),PY=v=>PT+(1-v/PM)*(PH-PT-PB);
 document.getElementById('prleg').innerHTML=Object.entries(PR).map(([n,o])=>`<span style="--c:${css(o.c)}">${n}</span>`).join('');
-function drawPr(y){let s='';for(let v=0;v<=PM;v+=5)s+=`<line x1="${PL}" x2="${PW-PR_}" y1="${PY(v)}" y2="${PY(v)}" stroke="#2a3544"/><text x="${PL-6}" y="${PY(v)+4}" text-anchor="end">${v} K</text>`;
- for(const q of [1850,1860,1870,1880,1890,1900,1910])s+=`<text x="${PX(q)}" y="${PH-8}" text-anchor="middle">${q}</text>`;
- if(y>=1889)s+=`<line x1="${PX(1889)}" x2="${PX(1889)}" y1="${PT}" y2="${PH-PB}" stroke="#6b7a8d" stroke-dasharray="2 4"/><text x="${PX(1889)+5}" y="${PT+11}">1889: zónatarifa</text>`;
- for(const [n,o] of Object.entries(PR)){const col=css(o.c);const pts=o.p.filter(p=>p[0]<=y);if(!pts.length)continue;
-  let line=pts.map(p=>[PX(p[0]),PY(p[1])]);
-  // az aktuális évig kinyújtjuk az utolsó ponttól a következő felé
-  const nx=o.p.find(p=>p[0]>y);if(nx){const pv=pts[pts.length-1],t=(y-pv[0])/(nx[0]-pv[0]);line.push([PX(y),PY(pv[1]+(nx[1]-pv[1])*t)])}
-  s+=`<path d="M${line.map(p=>p.join(',')).join('L')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
-  for(const p of pts)s+=`<circle cx="${PX(p[0])}" cy="${PY(p[1])}" r="5" fill="${col}"/><text x="${PX(p[0])+o.dx}" y="${PY(p[1])+o.dy}" text-anchor="${o.a}" style="fill:${col};font-weight:600">${p[1]} K</text>`}
- s+=`<line x1="${PX(y)}" x2="${PX(y)}" y1="${PT}" y2="${PH-PB}" stroke="#fff" stroke-dasharray="3 3"/>`;pr.innerHTML=s}
+document.getElementById('mai').innerHTML=MAI.map(m=>`<div class="row"><span class="nm">${m[1]} <small style="color:var(--mut)">· ${m[0]} · ${m[4]}</small></span><span class="v">${m[2]}</span></div><div class="track" style="margin-left:0"><i style="width:${m[3]/6400*100}%;background:var(--acc)"></i></div>`).join('')+'<p class="tip">⚠ A 2023-as Debrecen-ár és a 2027-es táblázat első ránézésre nem fér össze (talán eltérő jegytípus); ezt még tisztázni kell.</p>';
+function drawPr(y){let s='';for(let v=0;v<=PM;v+=2)s+=`<line x1="${PL}" x2="${PW-PR_}" y1="${PY(v)}" y2="${PY(v)}" stroke="#2a3544"/><text x="${PL-6}" y="${PY(v)+4}" text-anchor="end">${v} K</text>`;
+ for(let q=1880;q<=1910;q+=10)s+=`<text x="${PX(q)}" y="${PH-8}" text-anchor="middle">${q}</text>`;
+ s+=`<rect x="${PX(P0)}" y="${PT}" width="${PX(1889)-PX(P0)}" height="${PH-PT-PB}" fill="#ffffff" opacity=".04"/><text x="${PX(P0)+8}" y="${PH-PB-8}">nincs adat (1889 előtt)</text>`;
+ s+=`<rect x="${PX(1903)}" y="${PT}" width="${PX(P1)-PX(1903)}" height="${PH-PT-PB}" fill="#ffffff" opacity=".04"/><text x="${PX(1903)+8}" y="${PH-PB-8}">nincs adat (1903 után)</text>`;
+ for(const [n,o] of Object.entries(PR)){const col=css(o.c);
+  s+=`<path d="M${o.p.map(p=>PX(p[0])+','+PY(p[1])).join('L')}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="8 6" opacity=".9"/>`;
+  for(const p of o.p)s+=`<circle cx="${PX(p[0])}" cy="${PY(p[1])}" r="6" fill="${col}"/><text x="${PX(p[0])+o.dx}" y="${PY(p[1])+o.dy}" text-anchor="${o.a}" style="fill:${col};font-weight:700;font-size:15px">${p[1]} K (${p[0]})</text>`}
+ if(y>=P0&&y<=P1)s+=`<line x1="${PX(y)}" x2="${PX(y)}" y1="${PT}" y2="${PH-PB}" stroke="#fff" stroke-dasharray="3 3"/>`;pr.innerHTML=s}
 function upd(){const y=+sl.value;yr.textContent=y;drawKm(y);drawList(y);drawPr(y)}
 sl.addEventListener('input',()=>{stop();upd()});
 let timer=null;const pb=document.getElementById('play');
