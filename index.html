@@ -1080,6 +1080,7 @@
             selectedStationLines = new Set(station.lineNames);
             selectedLineName = null;
             sidebarScrollToTop = true;
+            fitToStationLines(station);
         }
         scheduleUpdateMap(true);
     }
@@ -3334,7 +3335,9 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden && animLayers.size) startAnimLoop(); });
 
     function applySegmentStyle(layer, segStatus, isElectrified, isSelected, isFilterHighlight) {
-        const rose = isSelected || isFilterHighlight;
+        /* A kijelölt vonal megtartja a saját színét (nem lesz rózsaszín); a többi vonal halványul. Rózsaszín csak a szűrős kiemelés. */
+        const rose = isFilterHighlight;
+        const hasSel = !!(selectedLineName || selectedStationLines);
         let baseColor;
         let opacity = rose ? 1 : 0.9;
         let dashArray = null;
@@ -3385,8 +3388,9 @@
 
         /* Keskeny nyomtávú kisvasút (becsült: a vonal nyomtáv-jelölése + 3xx/4xx vonalszám): vékony vonal */
         const kesk = window.VTT_keskenyVonalak;
-        if (kesk && layer.meta && layer.meta.line && kesk.has(layer.meta.line.key) && weight < 6) weight = rose ? 2.5 : 1.5;
+        if (kesk && layer.meta && layer.meta.line && kesk.has(layer.meta.line.key) && weight < 6) weight = (rose || isSelected) ? 2.5 : 1.5;
 
+        if (hasSel && !rose) opacity = isSelected ? 1 : opacity * 0.3;
         const dashClass = '';
         /* Csak akkor állítjuk át a stílust, ha tényleg változott (a legtöbb szakasz két képkocka között nem változik). */
         const styleKey = baseColor + '|' + weight + '|' + opacity + '|' + (dashArray || '') + '|' + dashClass;
@@ -3734,7 +3738,9 @@
                     continue;
                 }
                 const isFilterHighlight = isStationFilterHighlight(sl.station, currentTotalMonths);
-                const isSelected = isStationHighlighted(sl.station) || isFilterHighlight;
+                const inSel = isStationHighlighted(sl.station);
+                const hasSelSt = !!(selectedLineName || selectedStationName);
+                const isSelected = (selectedStationName === sl.station.name) || isFilterHighlight;
                 const followsClosedLine = !politicalView && stationFollowsClosedLine(sl, currentTotalMonths);
                 if (followsClosedLine && !mapDisplayFilters.discontinuedStations.show) {
                     if (sl.visible) { stationLayerGroup.removeLayer(sl.marker); sl.visible = false; }
@@ -3791,7 +3797,7 @@
                 const useSquare = !!sl.station.coordsInterpolated;
                 /* Kicsinyítve a sima, zöld, kisebb állomásokat elrejtjük; a különleges állapotúak (bezárt, épülő, kijelölt, becsült helyű) és a nagyobbak maradnak. */
                 /* Kicsinyítve (9-es szint) csak az elágazó és a végállomások látszanak, színtől függetlenül (a kijelöltek mindig). */
-                if (onlyImportant && !isSelected && !politicalView && !isImportantStation(sl.station)) {
+                if (onlyImportant && !inSel && !isSelected && !politicalView && !isImportantStation(sl.station)) {
                     if (sl.visible) {
                         stationLayerGroup.removeLayer(sl.marker);
                         sl.visible = false;
@@ -3805,12 +3811,13 @@
                     sl.lastSquare = useSquare;
                     sl.lastSmall = useSmall;
                 }
-                sl.marker.setZIndexOffset(isSelected ? 2000 : 1000);
+                sl.marker.setZIndexOffset(isSelected ? 2500 : (inSel ? 2000 : 1000));
                 /* „Valószínűleg megszűnt” vonal állomásai: 50% átlátszóság, a vonallal együtt */
                 const vAll = window.VTT_vonalAllapot;
                 const szellemAll = !!(vAll && sl.station.perLine && sl.station.perLine.size
                     && [...sl.station.perLine.keys()].every(k => vAll.get(k) && vAll.get(k).allapot === 'szellem'));
-                if (sl.lastGhost !== szellemAll) { sl.marker.setOpacity(szellemAll ? 0.5 : 1); sl.lastGhost = szellemAll; }
+                const wantOp = (szellemAll ? 0.5 : 1) * ((hasSelSt && !inSel) ? 0.3 : 1);
+                if (sl.lastOp !== wantOp) { sl.marker.setOpacity(wantOp); sl.lastOp = wantOp; }
 
                 if (!sl.visible) {
                     stationLayerGroup.addLayer(sl.marker);
@@ -3832,9 +3839,10 @@
     const labelLayerGroup = L.layerGroup().addTo(map);
     function updateStationLabels() {
         labelLayerGroup.clearLayers();
-        if (!selectedLineName || !mapLayersBuilt || map.getZoom() < 10 || !mapDisplayFilters.stations.show) return;
-        const line = linesData.find(l => l.name === selectedLineName);
-        if (!line) return;
+        if (!(selectedLineName || selectedStationName) || !mapLayersBuilt || map.getZoom() < 10 || !mapDisplayFilters.stations.show) return;
+        const names = selectedLineName ? [selectedLineName] : [...(selectedStationLines || [])];
+        const selLines = linesData.filter(l => names.includes(l.name));
+        if (!selLines.length) return;
         const size = map.getSize();
         const slByName = new Map();
         for (const sl of stationLayers) slByName.set(sl.station.name, sl);
@@ -3850,7 +3858,8 @@
         /* fontossági sorrend: elágazás/végpont előbb, aztán a többi */
         const cands = [];
         const seen = new Set();
-        line.stations.forEach((st, idx) => {
+        const allSt = []; selLines.forEach(l => l.stations.forEach(st => allSt.push(st)));
+        allSt.forEach((st, idx) => {
             if (seen.has(st.name) || !hasValidCoords(st.coords)) return;
             seen.add(st.name);
             const sl = slByName.get(st.name);
@@ -4363,6 +4372,16 @@
         return { status, statusText, statusColor, detailText };
     }
 
+    /* Állomásra kattintva a térkép ráillik az állomás vonalaira (de legalább akkora nagyításon, hogy a nevek kiférjenek). */
+    function fitToStationLines(station) {
+        const b = L.latLngBounds([station.coords, station.coords]);
+        station.lineNames.forEach(n => { const l = linesData.find(x => x.name === n); if (l && l.summary.bounds.isValid()) b.extend(l.summary.bounds); });
+        const pad = [90, 90];
+        const z = map.getBoundsZoom(b, false, L.point(pad));
+        if (z < 11) map.setView(station.coords, Math.max(map.getZoom(), 11), { animate: true });
+        else map.fitBounds(b, { padding: pad, maxZoom: 12 });
+    }
+
     /* Vonalra kattintás a térképen: kijelöli a vonalat, a térkép illeszkedik hozzá, és kiírja az állomások nevét. */
     function selectLineFromMap(l) {
         selectedStationName = null; selectedStationLines = null; sidebarScrollToTop = false;
@@ -4465,6 +4484,7 @@
         return el;
     }
 
+    let lastSidebarScrollKey = null;
     function updateSidebar(currentTotalMonths) {
         let visibleLines = linesData.filter(l => currentTotalMonths >= l.summary.minB);
         if (mapDisplayFilters.onlyHungary.show) visibleLines = visibleLines.filter(isLineInHungary);
@@ -4523,8 +4543,11 @@
                 list.scrollTop = 0;
                 sidebarScrollToTop = false;
             } else if (scrollTarget) {
-                scrollTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                /* csak új kijelölésnél görgetünk (lejátszás közben ne rángassa a listát) */
+                const key = scrollTarget.dataset.lineName || scrollTarget.id || '';
+                if (key !== lastSidebarScrollKey) { lastSidebarScrollKey = key; scrollTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
             }
+            if (!scrollTarget) lastSidebarScrollKey = null;
         });
     }
 
@@ -4629,11 +4652,16 @@
     slider.addEventListener('change', writeHash);
     playBtn.addEventListener('click', writeHash);
 
+    /* A szóköz a fókuszban lévő gombot is „megnyomná” (felengedéskor), ami másodszor is átváltotta a lejátszást: ezt megakadályozzuk. */
+    document.addEventListener('keyup', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if ((e.key === ' ' || e.code === 'Space') && !/INPUT|SELECT|TEXTAREA/.test(tag)) e.preventDefault();
+    });
     /* --- Billentyűk: szóköz = lejátszás/megállítás, ←/→ = egy hónap, Shift+←/→ = egy év --- */
     document.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) || '';
         if (/INPUT|SELECT|TEXTAREA/.test(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); togglePlay(); }
+        if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) togglePlay(); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); stepTimeSlider(e.shiftKey ? 12 : 1); writeHash(); }
         else if (e.key === 'ArrowLeft') { e.preventDefault(); stepTimeSlider(e.shiftKey ? -12 : -1); writeHash(); }
     });
