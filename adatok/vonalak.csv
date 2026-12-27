@@ -201,7 +201,7 @@
 253a,Cinkota-Csömör,,,,,
 260,Városmajor - Széchenyi-hegy,,,Budapesti fogaskerekű vasút,,1874.06.24.
 264V,Vasas-Hird - Hosszúheténybánya,,,,,
-278L,Nógrádszakál-Nagykürtös,,,,,
+278L,Nógrádszakál-Nagykürtös,,,,,1871.05.04.?
 280q,Mezőkeresztes-Mezőnyárád - Bükkábrány,,,,,
 281L,Selyp - Selyp-Bányatelep,,,,,
 281M,Salgótarján külső-Acélgyártelep,,,,,
@@ -217,6 +217,7 @@
 317,Kismaros-Királyrét,egyéb,,Királyréti Erdei Vasút,,1893.?
 319,Kemence-Feketevölgy,egyéb,,Kemencei Erdei Múzeumvasút,,1910.?
 321,Felsőtárkány-Stimeczház,egyéb,,,,
+323,Szilvásvárad - Szalajkavölgy-Lovaspálya - Szalajka-Fátyolvízesés,egyéb,,,,
 324,Gyöngyös-Gyöngyössolymos-Lajosháza-Szalajkaház,egyéb,,,,
 325,Gyöngyös-Mátrafüred,egyéb,,,,
 330,Miskolc-Lillafüred-Garadna,egyéb,,Lillafüredi Állami Erdei Vasút,,1920.?
@@ -235,7 +236,7 @@
 512,Zágráb-Zapresic-Zabok-Varasd-Csáktornya,,,,,
 513,Zabok-Krapina-Rogatec,,,,,
 514,Zabok - Gornja-Stubica,,,,,
-515,Csáktornya-Varasd-Golubovec,,,,,
+515,Csáktornya-Varasd-Golubovec,,,,,1886.?
 516,Kapronca-Varasd,,,,,
 521,Körös-Belovár-Kloštar,,,,,
 530,Kapronca-Klostar-Verőce-Suhopolje-Slatina-Nasic-Eszék-Dálja,,,,,
@@ -253,29 +254,29 @@
 551,Károlyváros-Verginmost-Caprag-Sziszek,,,,,
 552,Sunja-Volinja-Doberlin,,,,,
 561,Károlyváros-Bubnjarci-Metlika,,,,,
-570,Ogulin-Vrhovine-Gospic-Gracac-Knin,,,,,
-613,Zohor-Magyarfalu,,,,,
+570,Ogulin-Vrhovine-Gospic-Gracac-Knin,,,,,1914.10.14.?
+613,Zohor-Magyarfalu,,,,,1911.11.15.?
 614,Jókút-Holics-Szakolca,,,,,
 615,Holics-Hodonín(CZ),,,,,
-616,Nagyszombat-Jablánc-Jókút,,,,,
-617,Jablánc-Berezó,,,,,
+616,Nagyszombat-Jablánc-Jókút,,,,,1980.12.18.?
+617,Jablánc-Berezó,,,,,1899.09.06.?
 620,Pozsony-Nagyszombat-Lipótvár - Hőlak-Trencsénteplic - Zsolna,,,,,
 621,Vágújhely-Verbóc,,,,,
 622,Hőlak-Trencsénteplic - Trencsén-Teplicfürdő,egyéb,,,,
-623,Hőlak-Trencsénteplic - Nemsó - Vláraszoros,,,,,
-625,Puhó-Kocskóc - Strelenka,,,,,
-626,Zsolna-Rajec,,,,,
-627,Zsolna-Csáca,,,,,
-628,Csaca-Trencsénmakó,,,,,
-629,Csáca-Sziklaszoros-Zwardon,,,,,
-631,Pozsony-Dunaszerdahely-Révkomárom,,,,,
-633,Galánta-Szered-Lipótvár,,,,,
+623,Hőlak-Trencsénteplic - Nemsó - Vláraszoros,,,,,1888.10.28.?
+625,Puhó-Kocskóc - Strelenka,,,,,1928.?
+626,Zsolna-Rajec,,,,,1883.?
+627,Zsolna-Csáca,,,,,1871.01.08.?
+628,Csaca-Trencsénmakó,,,,,1914.07.09.?
+629,Csáca-Sziklaszoros-Zwardon,,,,,1884.11.03.?
+631,Pozsony-Dunaszerdahely-Révkomárom,,,,,1895.08.23.?
+633,Galánta-Szered-Lipótvár,,,,,1883.11.01.?
 633a,Szered-Nagyszombat,,,,,
-634,Vágsellye-Negyed,,,,,
+634,Vágsellye-Negyed,,,,,1909.10.17.?
 635,Komárom-Révkomárom-Érsekújvár,,,,,
-636,Révkomárom-Gúta,,,,,
+636,Révkomárom-Gúta,,,,,1914.11.09.?
 640,Érsekújvár-Nagysurány-Nyitra - Privigye-Bajmóc - Németpróna,,,,,
-641,Lipótvár-Üzbég-Aranyosmarót-Garamkovácsi,,,,,
+641,Lipótvár-Üzbég-Aranyosmarót-Garamkovácsi,,,,,1898.?
 643,Nagytapolcsány-Nagybossány-Trencsén,,,,,
 645,Privigye-Bajmóc - Nyitrabánya - Felsőstubnya,,,,,
 650,Érsekújvár-Nagysurány-Zsitvafödémes-Léva-Garamkovácsi-Garamberzence,,,,,
@@ -284,18 +285,18 @@
 652,Párkánynána-Csata-Léva,,,,,
 654,Garamberzence-Selmecbánya,,,,,
 662,Losonc-Ipolyberzence-Poltár-Rimakokova,,,,,
-663,Ipolyberzence-Katalinhuta,,,,,
-664,Pelsőc-Murányalja,,,,,
+663,Ipolyberzence-Katalinhuta,,,,,1901.11.24.?
+664,Pelsőc-Murányalja,,,,,1893.11.21.?
 665,Bánréve-Sajólénártfalva-Feled-Fülek,,,,,
-666,Pelsőc-Nagyszabos,,,,,
+666,Pelsőc-Nagyszabos,,,,,1894.11.13.?
 670,Besztercebánya-Felsőstubnya,,,,,
 671,Fülek-Losonc-Zólyom-Garamberzence-Felsőstubnya-Ruttka,,,,,
 672,Zólyom-Besztercebánya-Breznóbánya-Tiszolc,,,,,
-681,Kralován-Trsztena-Szuchahora,,,,,
-682,Csorba-Csorbató,,,,,
+681,Kralován-Trsztena-Szuchahora,,,,,1898.12.04.?
+682,Csorba-Csorbató,,,,,1970.02.20.?
 683,Poprádfelka-Tátrafüred-Csorbató,egyéb,,,,
 684,Tátrafüred-Tátralomnic,,,,,
-685,Poprádfelka-Tarpatak-Késmárk-Podolin-Palocsa-Orló,,,,,
+685,Poprádfelka-Tarpatak-Késmárk-Podolin-Palocsa-Orló,,,,,1892.06.06.?
 685a,Tarpatak-Tátralomnic,,,,,
 689a,Kalsa-Tőketerebes,,,,,
 690,Sátoraljaújhely-Perbenyik-Csap-Bátyu-Munkács-Kisszolyva,,,,,
@@ -304,58 +305,58 @@
 694,Eperjes-Bártfa,,,,,
 702,Máramarossziget-Aknasugatag,egyéb,,,,
 703,Máramarossziget-Rónaszék,egyéb,,,,
-710,Arad-Temesvár,,,,,
-711,Arad-Szentanna-Pankota-Borosjenő-Borossebes-Brád,,,,,
+710,Arad-Temesvár,,,,,1871.04.06.?
+711,Arad-Szentanna-Pankota-Borosjenő-Borossebes-Brád,,,,,1877.02.01.?
 712,Borosjenő-Csermő,,,,,
 715,Arad-Ópécska-Nagylak,,,,,
-716,Arad-Perjámos-Lovrin-Nagykikinda,,,,,
+716,Arad-Perjámos-Lovrin-Nagykikinda,,,,,1857.?
 716a,Lovrin-Nyerő,,,,,
 718,Temesvár-Lovrin-Nagyszentmiklós-Apátfalva,,,,,
-719,Gyulafehérvár-Zalatna,,,,,
-720,Arad-Máriaradna-Marosillye-Piski-Alvincz-Tövis,,,,,
+719,Gyulafehérvár-Zalatna,,,,,1895.?
+720,Arad-Máriaradna-Marosillye-Piski-Alvincz-Tövis,,,,,1868.?
 722,Piski-Őrváralja-Petrozsény-Lupény,,,,,
 722a,Livezeni-országhatár,,,,,
 724,Brassó-Fogaras-Felek-Nagyszeben,,,,,
-724b,Olthid-Verestorony,,,,,
+724b,Olthid-Verestorony,,,,,1981.?
 726,Alkenyér-Kudsír,,,,,
-727,Piski-Vajdahunyad-Retyisova,,,,,
-733,Arad-Újszentanna-Nadab-Illye-Nagyszalonta-Nagyvárad,,,,,
+727,Piski-Vajdahunyad-Retyisova,,,,,1884.06.01.?
+733,Arad-Újszentanna-Nadab-Illye-Nagyszalonta-Nagyvárad,,,,,1871.09.14.?
 734,Küküllőszög-Parajd,,,,,
 735,Héjjasfalva-Székelyudvarhely,,,,,
-736,Nagyvárad-Szombatság-Pusztahollód-Vaskóh,,,,,
-736a,Szombatság-Bihardobrosd-Lunka Sprie,,,,,
+736,Nagyvárad-Szombatság-Pusztahollód-Vaskóh,,,,,1885.05.14.?
+736a,Szombatság-Bihardobrosd-Lunka Sprie,,,,,1885.05.14.?
 739,Kötegyán-Illye-Pusztahollód,,,,,
 741,Bethlen-Szálva-Naszód-Kisilva-Nagyilva,,,,,
 742,Nagyvárad-Érmihályfalva-Nagykároly-Szatmárnémeti-Királyháza-Huszt-Máramarossziget-Visóvölgy-Körösmező,,,,,
 743,Szászhermány-Bodzaforduló,,,,,
-745,Székelykocsárd-Marosludas-Marosvásárhely-Szászrégen-Déda,,,,,
+745,Székelykocsárd-Marosludas-Marosvásárhely-Szászrégen-Déda,,,,,1871.?
 746,Székelykocsárd-Marosludas-Mezőméhes-Sajómagyaros,,,,,
 746a,Székelykocsárd-Marosújvár,,,,,
-747,Kovászna-Térrét,egyéb,,,,
-749,Szálva-Telcs-Alsóvisó,,,,,
-751,Madéfalva-Gyimesbükk,,,,,
+747,Kovászna-Térrét,egyéb,,,,1882.?
+749,Szálva-Telcs-Alsóvisó,,,,,1872.?
+751,Madéfalva-Gyimesbükk,,,,,1884.?
 766,Szeretfalva-Beszterce-Borgóprund-Borgóbeszterce,,,,,
-768,Kisilva-Óradna,,,,,
+768,Kisilva-Óradna,,,,,1886.?
 769,Borgóprund-Marosborgó-Kisdorna-Floreni,,,,,
 770,Szatmárnémeti-Nagybánya-Felsőbánya,,,,,
 771a,Sülelmed-Szilágycseh,,,,,
-771,Zsibó-Sülelmed-Nagybánya,,,,,
-772,Nagykároly-Sarmaság-Zilah-Dés,,,,,
+771,Zsibó-Sülelmed-Nagybánya,,,,,1884.?
+772,Nagykároly-Sarmaság-Zilah-Dés,,,,,1887.?
 773,Székelyhíd-Szilágysomlyó-Sarmaság,,,,,
 774,Nagybánya-Alsófernezely,,,,,
 777,Szatmárnémeti-Bikszád,,,,,
-779,Visóvölgy-Leordina-Felsővisó-Majszin-Borsa,,,,,
+779,Visóvölgy-Leordina-Felsővisó-Majszin-Borsa,,,,,1872.?
 781,Széphely-Bóka,,,,,
-782,Széphely-Liebling,,,,,
+782,Széphely-Liebling,,,,,1906.03.03.?
 783,Zsidovin-Oravicabánya,,,,,
 786,Temesvár-Módos,,,,,
 788,Temesvár-Kissoda-Buziásfürdő,,,,,
 790,Szeged-Valkány-Nagykikinda-Zsombolya-Temesvár-Lugos-Karánsebes-Orsova,,,,,
-792,Lugos-Marosillye,,,,,
-793,Temesvár-Máriaradna,,,,,
+792,Lugos-Marosillye,,,,,1898.09.17.?
+793,Temesvár-Máriaradna,,,,,1897.05.29.?
 795,Karánsebes-Resicabánya,,,,,
 796,Lugos-Buziásfürdő-Gátalja-Versec,,,,,
-797,Karánsebes-Baucár-Zajkány-Hátszeg-Őrváralja,,,,,
+797,Karánsebes-Baucár-Zajkány-Hátszeg-Őrváralja,,,,,1882.?
 798,Lovrin-Zsombolya,,,,,
 810,India-Ruma-Mitrovica-Sid-Ilaca-Vinkovci,,,,,
 811,Vukovár-Ilaca-Šid-Rača,,,,,
@@ -368,7 +369,7 @@
 843,Nagybecskerek-Torontálszécsány-Versec,,,,,
 844,Versec-Alibunár-Petre-Pancsova,,,,,
 845,Zsombolya - Módos - Torontál-Szécsány,,,,,
-845a,Gyertyámos–Jánosfölde,,,,,
+845a,Gyertyámos–Jánosfölde,,,,,1895.12.05.?
 854,Pancsova-Belgrád,,,,,
 1002,Gradec - Szentiván-Zsabnó,,,,,
 202,Miskolc-Diósgyőr,,,,,1873.10.19.
@@ -414,6 +415,7 @@
 451,Győrszemere-Koroncó,egyéb,,,,
 452,Ercsi MÁV-Ercsi Marx tér,egyéb,,,,
 453,Ercsi-Szentlászló,egyéb,,,,
+455,Lepsény-Mátyásdomb-Dég,egyéb,,,,
 455a,Szabadbattyán-Kálóz,egyéb,,,,
 456,Battonya-Dombiratos,egyéb,,,,
 458,Csoma-Szabadi - Inám - Somogyszil,egyéb,,,,
@@ -439,7 +441,7 @@
 491,Szerencs-Prügy,egyéb,,,,
 492,Mezőkovácsháza-Dombiratos-Lőkösháza,egyéb,,,,
 498,Sajószentpéter-Kondó-Harica,egyéb,,,,
-505,Sérc - Ruszt-Szentmargitbánya,,,,,
+505,Sérc - Ruszt-Szentmargitbánya,,,,,1897.?
 519,Zágráb-Samobor,egyéb,,,,
 531,Eszék - Belisce - Dolnji-Miholjac - Moslavina-Crnac - Noskovci,egyéb,,,,
 532,Bizovac-Belisce,,,,,
@@ -451,44 +453,44 @@
 538,Mislavac(Vörösmajor) - Orahovica,egyéb,,,,
 539,Humljani-Drenovac,egyéb,,,,
 541a,Maslenjaca - Koncanica-Zdenci,,,,,
-612,Zohor-Detrekőszentmiklós,,,,,
+612,Zohor-Detrekőszentmiklós,,,,,1911.11.15.?
 618,Dévénytó - Stomfa-Mászt,,,,,
-624,Hőlak-Trencsénteplic - Nemsó - Lednicróna,,,,,
+624,Hőlak-Trencsénteplic - Nemsó - Lednicróna,,,,,1910.10.25.?
 631a,Úszor-Somorja,,,,,
-638,Pöstyén-Verbó,,,,,
+638,Pöstyén-Verbó,,,,,1905.?
 638a,Vágterbete-Rakovice,,,,,
-642,Nyitra-Üzbég-Radosna,,,,,
+642,Nyitra-Üzbég-Radosna,,,,,1909.11.26.?
 654r,Garamberzence-Selmecbánya (régi nyomvonal),egyéb,,,,
-661,Losonc-Gács,,,,,
+661,Losonc-Gács,,,,,1945.11.09.?
 662b,Losonctamási-Kálnó,,,,,
-667,Rozsnyó-Dobsina,,,,,
+667,Rozsnyó-Dobsina,,,,,1874.06.01.?
 668,Szepsi-Mecenzéf,,,,,
-668a,Ferenctelep-Luciabánya,,,,,
-675,Rimaszombat-Poltár,,,,,
-676,Rózsahegy-Koritnicai fürdő,egyéb,,,,
+668a,Ferenctelep-Luciabánya,,,,,1890.10.12.?
+675,Rimaszombat-Poltár,,,,,1913.11.06.?
+676,Rózsahegy-Koritnicai fürdő,egyéb,,,,1908.06.05.?
 678,Gölnicbánya-Szomolnokhuta,egyéb,,,,
 679,Zólyombrézó-Kisgaram,,,,,
 685b,Szepesbéla Elágazás - Szepesbéla-Barlangliget,,,,,
 686,Igló-Lőcse,,,,,
 687,Szepesolaszi-Szepesváralja,,,,,
-695,Ungvár-Nagykapos-Vaján-Bánóc,,,,,
+695,Ungvár-Nagykapos-Vaján-Bánóc,,,,,1921.10.20.?
 713,Borossebes-Menyházafürdő,egyéb,,,,
-719r,Gyulafehérvár-Zalatna (régi nyomvonal),,,,,
+719r,Gyulafehérvár-Zalatna (régi nyomvonal),,,,,1895.?
 721a,Hortobágyfalva-Vurpód,egyéb,,,,
 724a,Nagyszeben-Nagydisznód,,,,,
-729,Déva-Brád,,,,,
+729,Déva-Brád,,,,,1963.?
 729a,Păulis Lunca-Păulis Lunca Gr. T.,,,,,
 731,Aranyosgyéres-Torda,,,,,
 732,Torda–Abrudbánya,egyéb,,,,
-736b,Nagyvárad-Püspökfürdő,,,,,
+736b,Nagyvárad-Püspökfürdő,,,,,1885.05.14.?
 738,Bánffyhunyad-Kiskalota,,,,,
 754,Vajdahunyad-Retyisova,egyéb,,,,
-756,Marosvásárhely-Mezőbánd-Szászlekence,egyéb,,,,
+756,Marosvásárhely-Mezőbánd-Szászlekence,egyéb,,,,1871.?
 773a,Érábrány-Papfalva,,,,,
 775,Gilvács-Erdőd-Nagysomkút,egyéb,,,,
 776,Szatmárnémeti-Szatmárlippa-Erdőd,egyéb,,,,
 776a,Szatmárlippa-Szatmárhegy,egyéb,,,,
-778,Dés-Désakna,,,,,
+778,Dés-Désakna,,,,,1881.09.15.?
 791,Nagykikinda-Nyerő,,,,,
 814,Ruma-Vrdnik,,,,,
 819,Pétervárad-Beocin,,,,,

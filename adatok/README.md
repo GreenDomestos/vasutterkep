@@ -33,3 +33,10 @@ nem hibát, hanem figyelmeztetést ad. Amint egy szakasz nyitási dátumot kap, 
 A Szűrők → „Csak Magyarország (mai határok)” pipa alapból be van kapcsolva: ekkor csak a mai Magyarország területén lévő állomások és azok a szakaszok látszanak,
 amelyeknek mindkét vége a határon belül van (a határt az `adatok/magyarorszag_hatar.json` adja, a böngésző számolja ki az állomások koordinátájából).
 Kikapcsolva a határon túli vonalak is megjelennek. A „Dátum nélküli vonalak” pipától független.
+
+## Állomások helye a település nevéből
+
+Ahol az állomásnak nincs saját koordinátája, a hely becsült (`koordinata_becsult = igen`, a térképen négyzetes jel). Ezt a becslést két úton javítottuk:
+az állomás nevéből az OpenStreetMap keresőjével (`eszkozok/osm_helykereso.py`, majd `eszkozok/helyek_telepulesbol.py --dont/--beir`),
+a döntéseket a `irodalom/helyek_telepulesbol.csv` tartalmazza (`beirva` = beírt hely, `ellenorizendo` = több jelölt vagy messze esik a régi becsléstől, `nincs` = nem találtuk).
+A beírt helyek megjegyzése: „hely a település nevéből becsült (OpenStreetMap: …)”. Az egymásra eső becsült helyű állomásokat a `--szetszor` parancs a vonaluk irányában szétteríti (kb. 120 m-enként).

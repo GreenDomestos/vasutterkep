@@ -1,0 +1,1686 @@
+﻿allomas_id,nev,dontes,szelesseg,hosszusag,talalat,tipus,tavolsag_a_regi_becslestol_km
+koer,Kőérberek,beirva,47.449871,18.993768,"Kőérberek, XI. kerület, Budapest, Magyarország",boundary/administrative,0.7
+gyip,Győri ipartelepek,nincs,,,,,
+sovk,Sövénykút,beirva,47.361201,17.915942,"Sövénykút, Bakonyszentkirály, Zirci járás, Veszprém megye, D",place/farm,18.4
+emma,Emmamajor,nincs,,,,,
+vejk,Vejke,nincs,,,,,
+gor_,Gór,beirva,47.359853,16.804184,"Gór, Sárvári járás, Vas megye, Dunántúl, Magyarország",boundary/administrative,4.8
+cstm,Csatárimajor,beirva,47.658488,17.238765,"Csatárimajor, Csorna, Csornai járás, Győr-Moson-Sopron megye",place/farm,0.0
+szis,Szilsárkány,beirva,47.537983,17.255325,"Szilsárkány, Csornai járás, Győr-Moson-Sopron megye, Dunántú",boundary/administrative,3.8
+kani,Kanizsavár,nincs,,,,,
+mruf,Máriaújfalu,beirva,46.947310,16.314139,"Máriaújfalu, Szentgotthárd, Szentgotthárdi járás, Vas megye,",place/suburb,1.9
+zlbs,Zalabesenyő,beirva,46.811330,16.855132,"Zalabesenyő, Zalaegerszeg, Zalaegerszegi járás, Zala megye, ",place/suburb,0.4
+krif,Kristóffalva,beirva,46.442112,16.451442,"Kristóffalva, Csáktornya, Muraköz megye, Horvátország",boundary/administrative,0.3
+alib,Alibánfa,beirva,46.884646,16.920986,"Alibánfa, Zalaegerszegi járás, Zala megye, Dunántúl, Magyaro",boundary/administrative,0.8
+zlek,Zalaegerszeg külső kórház,nincs,,,,,
+kerk,Kerkaszabadhegy,beirva,46.806917,16.185101,"Kerkaszabadhegy, Péterhegy, 6203, Szlovénia",place/village,1.7
+musz,Musznya-Vaslak,nincs,,,,,
+mrhy,Murahely,beirva,46.601608,16.175779,"Murahely, Belatinc, 9241, Szlovénia",place/village,1.6
+lesi,Lesenceistvánd,beirva,46.870265,17.361009,"Lesenceistvánd, Tapolcai járás, Veszprém megye, Dunántúl, Ma",boundary/administrative,1.4
+asom,Alsósomlyó,nincs,,,,,
+fzfu,Fűzfőfürdő,nincs,,,,,
+viri,Balatonszepezd felső,beirva,46.851827,17.663757,"Balatonszepezd, Balatonfüredi járás, Veszprém megye, Dunántú",boundary/administrative,1.4
+borp,Börgöndpuszta,nincs,,,,,
+sste,Sóstelep,nincs,,,,,
+gama,Gamásza,beirva,46.941887,18.154298,"Gamásza, Sóstó, Siófok, Siófoki járás, Somogy megye, Dunántú",place/locality,1.4
+arpr,Aranypart,beirva,46.917541,18.074836,"Aranypart, Siófok, Siófoki járás, Somogy megye, Dunántúl, 86",place/suburb,0.2
+blbf,Balatonboglár felső,beirva,46.778537,17.655333,"Balatonboglár, Fonyódi járás, Somogy megye, Dunántúl, Magyar",boundary/administrative,1.2
+blfy,Balatonfenyves felső,beirva,46.717673,17.494531,"Balatonfenyves, Fonyódi járás, Somogy megye, Dunántúl, 8646,",boundary/administrative,0.2
+savt,Sávoly-Tőzegtelep,nincs,,,,,
+gyup,Gyurgyókapuszta,nincs,,,,,
+ngkw,Nagykarácsony régi,nincs,,,,,
+hers,Heresznye,beirva,46.055539,17.276040,"Heresznye, Barcsi járás, Somogy megye, Dunántúl, 7587, Magya",boundary/administrative,1.5
+kirc,Királyegyháza-Cementgyár,nincs,,,,,
+locc,Lőcs,nincs,,,,,
+csro,Csörögi szőlők,nincs,,,,,
+mikf,Mikosfalva,nincs,,,,,
+ohtv,Óhatvan,beirva,47.668062,19.686092,"Óhatvan, Hatvan, Hatvani járás, Heves megye, Alföld és Észak",place/suburb,0.5
+mzko,Mezőkövesd-Hőfürdő,nincs,,,,,
+klem,Klementina,nincs,,,,,
+kavb,Boldog,beirva,47.601200,19.695429,"Boldog, Hatvani járás, Heves megye, Alföld és Észak, 3016, M",boundary/administrative,2.9
+tpmj,Tápiómajor,nincs,,,,,
+halr,Halászaranyos,nincs,,,,,
+jasa,Jászszentandrási út,nincs,,,,,
+pkur,Pusztakürt,nincs,,,,,
+ngta,Nagytálya,beirva,47.817081,20.407621,"Nagytálya, Egri járás, Heves megye, Alföld és Észak, 3398, M",boundary/administrative,0.3
+hrsa,Hernádszentandrás,beirva,48.288776,21.096042,"Hernádszentandrás, Encsi járás, Borsod-Abaúj-Zemplén megye, ",boundary/administrative,2.2
+hrve,Hernádvécse,beirva,48.441661,21.168678,"Hernádvécse, Encsi járás, Borsod-Abaúj-Zemplén megye, Alföld",boundary/administrative,1.5
+trne,Tornyosnémeti,beirva,48.520494,21.250766,"Tornyosnémeti, Gönci járás, Borsod-Abaúj-Zemplén megye, Alfö",boundary/administrative,0.3
+ozdk,Ózd külső,beirva,48.219176,20.281073,"Ózd, Ózdi járás, Borsod-Abaúj-Zemplén megye, Alföld és Észak",boundary/administrative,2.2
+fjlt,Ferencz József laktanya,nincs,,,,,
+pszk,Pusztaszakállas,beirva,47.186796,20.517153,"Pusztaszakállas, Örményes, Törökszentmiklósi járás, Jász-Nag",place/hamlet,0.1
+turg,Turgony,nincs,,,,,
+karp,Karcagi puszta,nincs,,,,,
+keln,Kelenc,nincs,,,,,
+bene,Benedekvölgy,nincs,,,,,
+verv,Vérvölgy,nincs,,,,,
+ondd,Ondód,beirva,47.535905,21.491280,"Ondód, Debrecen, Debreceni járás, Hajdú-Bihar megye, Alföld ",place/suburb,7.1
+pall,Pallagpusztai major,nincs,,,,,
+kmic,Kismicske,nincs,,,,,
+tsnf,Tiszanagyfalu,beirva,48.093524,21.470518,"Tiszanagyfalu, Nyíregyházi járás, Szabolcs-Szatmár-Bereg meg",boundary/administrative,1.9
+frta,Ferenctanya,beirva,48.010222,21.575514,"Ferenctanya, Nyírtelek, Nyíregyházi járás, Szabolcs-Szatmár-",place/hamlet,1.5
+fnta,Feketenagytanya,nincs,,,,,
+arta,Ártánd,beirva,47.125299,21.757232,"Ártánd, Berettyóújfalui járás, Hajdú-Bihar megye, Alföld és ",boundary/administrative,0.4
+bazs,Bazsómajor,nincs,,,,,
+hevs,Hevesi szőlők,nincs,,,,,
+fulp,Fülekipuszta,nincs,,,,,
+csrh,Cserhát,nincs,,,,,
+pdom,Pusztadomaháza,beirva,47.590500,20.733325,"Pusztadomaháza, Tiszaszőlős, Tiszafüredi járás, Jász-Nagykun",place/neighbourhood,0.0
+debu,Debrecen-Újföld,nincs,,,,,
+tlkf,Telekföld,nincs,,,,,
+nyls,Nyulas mh.,nincs,,,,,
+istf,Istvánfürdő,nincs,,,,,
+hjst,Hajdúsámsoni tanyák,nincs,,,,,
+szky,Szakolykert,beirva,47.718193,21.915997,"Szakolykert, Nyíradony, Nyíradonyi járás, Hajdú-Bihar megye,",place/hamlet,0.8
+szlm,Szalmadpuszta,beirva,47.752810,21.997774,"Szalmadpuszta, Nyírgelse, Nyírbátori járás, Szabolcs-Szatmár",place/suburb,0.3
+zsur,Zsurk,beirva,48.410628,22.218435,"Zsurk, Záhonyi járás, Szabolcs-Szatmár-Bereg megye, Alföld é",boundary/administrative,3.4
+gyrl,Györgyliget,nincs,,,,,
+ngpl,Nagypeleske,nincs,,,,,
+laza,Lázári,beirva,47.854260,22.870836,"Lázári, Szatmár megye, 447170, Románia",place/village,2.0
+kopo,Koportos,nincs,,,,,
+gorb,Görbeháza,beirva,47.818830,21.237958,"Görbeháza, Hajdúnánási járás, Hajdú-Bihar megye, Alföld és É",boundary/administrative,7.9
+hjvo,Hajdúvölgy,nincs,,,,,
+opet,Ópécskai tanyák,nincs,,,,,
+magm,Mágori-majori rakodó,nincs,,,,,
+marh,Mariházi rakodó,nincs,,,,,
+gyug,Gyügér,nincs,,,,,
+tiut,Tiszai út,nincs,,,,,
+katr,Katraszél,nincs,,,,,
+gajd,Gajdospuszta,nincs,,,,,
+vajy,Vajháti kendergyár,nincs,,,,,
+fekt,Fekete,ellenorizendo,46.859135,19.312806,"Fekete, Fülöpszállás, Kiskőrösi járás, Bács-Kiskun megye, Al",place/locality,35.8
+pakt,Pákai-tanyák,nincs,,,,,
+szgl,Szeged-Feketehalom,nincs,,,,,
+szga,Szegedi halastó,nincs,,,,,
+benr,Belsőnyír,beirva,46.946347,19.623388,"Belsőnyír, Kecskemét, Kecskeméti járás, Bács-Kiskun megye, A",place/suburb,2.7
+mrka,Máriakápolna,nincs,,,,,
+szto,Széktó,nincs,,,,,
+vart,Vargatanya,nincs,,,,,
+muke,Műkert,nincs,,,,,
+kohk,Kohárykertek,nincs,,,,,
+mikc,Mikeccsárda,nincs,,,,,
+eotm,Eötvös major,nincs,,,,,
+gyps,Gyopárosi szőlők,nincs,,,,,
+bonu,Bonum,nincs,,,,,
+porf,Pörböly felső,beirva,46.205115,18.812365,"Pörböly, Szekszárdi járás, Tolna megye, Dunántúl, Magyarorsz",boundary/administrative,4.8
+bajs,Bajai szőlők,ellenorizendo,46.109994,19.626128,"Bajai szőlők, МЗ Пешчара, Szabadka, Szabadka városa, Észak-b",place/suburb,46.9
+borr,Borsod rakodó,nincs,,,,,
+bbot,Bácsborsódi tanyák,nincs,,,,,
+melk,Mélykúti tanyák,nincs,,,,,
+terz,Terézhalom,nincs,,,,,
+kply,Kopolya,nincs,,,,,
+halt,Halasi tanyák,nincs,,,,,
+knyd,Konyhadűlő,beirva,46.512744,19.703130,"Konyhadűlő, Kiskunmajsa, Kiskunmajsai járás, Bács-Kiskun meg",place/locality,0.0
+levn,Levenye,nincs,,,,,
+vajg,Vajszlói téglagyár,nincs,,,,,
+nadr,Nádiga rakodó,nincs,,,,,
+nadu,Nádújfalu,beirva,48.013743,19.972093,"Nádújfalu, Mátraterenye, Bátonyterenyei járás, Nógrád megye,",place/hamlet,1.6
+ravl,Ravaszlyuk,nincs,,,,,
+ilob,Ilonabánya,nincs,,,,,
+nmbi,Nemesbikk,beirva,47.887520,20.965631,"Nemesbikk, Tiszaújvárosi járás, Borsod-Abaúj-Zemplén megye, ",boundary/administrative,3.5
+sovh,Soványhát,beirva,46.845972,21.364535,"Soványhát, Sarkadkeresztúr, Sarkadi járás, Békés megye, Alfö",place/farm,23.3
+viso,Visontai Kombinát,beirva,47.784344,20.067635,"Visontai Kombinát, Erőmű út, Halmajugra, Gyöngyösi járás, He",railway/station,9.6
+wnio,Nagyirtás-Szent Orbán Erdei Hotel,nincs,,,,,
+wmak,Malomkert,beirva,47.832187,18.855434,"Malomkert, Malomkert telep, Szob, Szobi járás, Pest megye, 2",railway/stop,1.2
+wbrs,Barackos mh.,nincs,,,,,
+wpet,Petyeráktanya,nincs,,,,,
+wmrk,Máriakút,beirva,47.854013,18.853241,"Máriakút, 12108, Szob, Szobi járás, Pest megye, 2628, Magyar",railway/halt,3.6
+wmav,Malomvölgy,beirva,47.856580,18.853597,"Malomvölgy, 12108, Szob, Szobi járás, Pest megye, 2628, Magy",railway/stop,3.9
+wmra,Márianosztra,beirva,47.864804,18.871975,"Márianosztra, Szobi járás, Pest megye, 2629, Magyarország",boundary/administrative,4.9
+wbez,Bezinarét,nincs,,,,,
+msta,Mostanje 3. sz. őrház,nincs,,,,,
+zrno,Žrnovac,beirva,45.448499,14.941093,"Žrnovac, Općina Skrad, Tengermellék-Hegyvidék megye, Horváto",boundary/administrative,0.4
+kupj,Kupjak,beirva,45.393108,14.883994,"Kupjak, Općina Ravna Gora, Tengermellék-Hegyvidék megye, 513",boundary/administrative,1.9
+durt,Durvaytéglagyár,nincs,,,,,
+furw,Für,beirva,47.928481,18.401598,"Fűr, Érsekújvári járás, Nyitrai kerület, 941 36, Szlovákia",boundary/administrative,3.0
+nmks,Nemeskosút,beirva,48.171568,17.658203,"Nemeskosút, Galántai járás, Nagyszombati kerület, 925 09, Sz",boundary/administrative,2.3
+egeg,Egeg-Szalatnya,nincs,,,,,
+dudi,Dudince,nincs,,,,,
+ater,Alsóterény,beirva,48.178649,18.885467,"Alsóterény, Terény, Korponai járás, Besztercebányai kerület,",place/cadastral_community,3.2
+dvor,Dvorniky,beirva,48.198977,18.923761,"Dvorníky, 2556, Dvorníky, Teszér, Korponai járás, Beszterceb",railway/stop,1.6
+tese,Teszér,beirva,48.203621,18.922639,"Teszér, Korponai járás, Besztercebányai kerület, 962 68, Szl",boundary/administrative,1.6
+dome,Dömeháza,beirva,48.263855,18.990748,"Dömeháza, Korponai járás, Besztercebányai kerület, Szlovákia",boundary/administrative,2.7
+honn,Hontnémeti,beirva,48.285038,18.990569,"Hontnémeti, Korponai járás, Besztercebányai kerület, 962 65,",boundary/administrative,2.9
+devi,Devicse,beirva,48.308481,19.025558,"Devicse, Korponai járás, Besztercebányai kerület, Szlovákia",boundary/administrative,3.1
+bozo,Bozók,beirva,48.320317,19.090412,"Bozók, Korponai járás, Besztercebányai kerület, Szlovákia",boundary/administrative,7.0
+korp,Korpona,beirva,48.352728,19.069182,"Korpona, Korponai járás, Besztercebányai kerület, 963 01, Sz",boundary/administrative,5.4
+krup,Krupina predmestie,beirva,48.360485,19.067049,"Krupina predmestie, Plavárenská, Hozník, Korpona, Korponai j",railway/halt,4.5
+babi,Babiná,beirva,48.433873,19.076514,"Babiná, Bábaszék, Zólyomi járás, Besztercebányai kerület, Sz",place/cadastral_community,5.3
+bzov,Bzovská Lehôtka,beirva,48.402426,19.131763,"Bzovská Lehôtka, Bozókszabadi, Zólyomi járás, Besztercebánya",place/cadastral_community,6.7
+sasa,Sása-Pliešovce,beirva,48.427620,19.136871,"Sása-Pliešovce, 2464, Szászpelsőc, Zólyomi járás, Beszterceb",railway/stop,6.2
+dniz,Dobrá Niva zastávka,beirva,48.471038,19.104018,"Dobrá Niva zastávka, Námestie Slov. nár. povst., Dobronya, Z",railway/halt,2.3
+dniv,Dobrá Niva,beirva,48.472535,19.078826,"Dobrá Niva, Dobronya, Zólyomi járás, Besztercebányai kerület",place/cadastral_community,1.5
+podz,Podzámčok,beirva,48.513814,19.114867,"Podzámčok, Dobróváralja, Zólyomi járás, Besztercebányai kerü",place/cadastral_community,2.7
+brzi,Breziny,nincs,,,,,
+kmrc,Komaróc,beirva,48.573223,21.120492,"Komaróc, Kassa-környéki járás, Kassai kerület, 044 55, Szlov",place/village,2.7
+brcl,Bárca alsó,beirva,48.679261,21.276338,"Barca, Medená, Baraca, Kassai IV. járás, Kassa, Kassai kerül",railway/station,2.2
+vaco,Vacok,beirva,48.855866,19.806110,"Vacok, Breznóbányai járás, Besztercebányai kerület, Szlováki",boundary/administrative,2.0
+gmss,Garamsashegy,nincs,,,,,
+hrac,Hrachovo,beirva,48.459808,19.928574,"Hrachovo, Rimaráhó, Rimaszombati járás, Besztercebányai kerü",place/cadastral_community,2.5
+koci,Kociha,nincs,,,,,
+rimf,Rimafűrész,beirva,48.648536,19.944800,"Rimafűrész, Tiszolc, Rimaszombati járás, Besztercebányai ker",place/suburb,0.5
+tizv,Tisovec závody,beirva,48.669580,19.946127,"Tisovec závody, Daxnerova, Rimafűrész, Tiszolc, Rimaszombati",railway/halt,0.4
+kash,Kassahámor,beirva,48.828634,21.080121,"Kassahámor, Kassabéla, Kassa-környéki járás, Kassai kerület,",place/locality,7.4
+spso,Szepesszombat,beirva,49.065677,20.315421,"Szepesszombat, Poprád, Poprádi járás, Eperjesi kerület, 058 ",place/suburb,1.9
+lipt,Liptótarnóc,nincs,,,,,
+parh,Párisháza,nincs,,,,,
+hacz,Hažín nad Cirochou zastávka,nincs,,,,,
+asfa,Asszonyfalva,nincs,,,,,
+hasa,Hășag,nincs,,,,,
+kcsu,Kiscsűr,beirva,45.832060,24.057101,"Kiscsűr, Szeben megye, Románia",boundary/administrative,2.8
+buce,Bucerdea,nincs,,,,,
+km37,Km. 374+700,nincs,,,,,
+seim,Șeica Mică,nincs,,,,,
+brth,Baráthely,beirva,46.172371,24.430498,"Baráthely, Szeben megye, Románia",boundary/administrative,1.8
+hetu,Hétúr,beirva,46.268130,24.766801,"Hétúr, Segesvár, Maros megye, 545403, Románia",place/village,4.8
+bunw,Bún,beirva,46.265703,24.874823,"Bún, Fehéregyháza, Maros megye, 547027, Románia",place/village,2.9
+sske,Szászkézd,beirva,46.194125,24.961897,"Szászkézd, Maros megye, Románia",boundary/administrative,4.3
+flea,Feleag,nincs,,,,,
+darj,Dârju,nincs,,,,,
+pslo,Pálos,beirva,46.120936,25.233004,"Pálos, Kaca, Brassó megye, 507043, Románia",place/village,0.4
+homm,Homoród megálló,nincs,,,,,
+pavo,Pav. Oltul P.O.,nincs,,,,,
+kope,Köpec,beirva,46.041473,25.579062,"Köpec, Barót, Kovászna megye, 525103, Románia",place/village,3.2
+urms,Ürmös,beirva,46.004727,25.556830,"Ürmös, Brassó megye, 507150, Románia",boundary/administrative,2.2
+smun,Szamosújvárnémeti,beirva,47.054601,23.943993,"Szamosújvárnémeti, Kolozs megye, 407410, Románia",place/village,2.4
+nema,Néma,beirva,47.075940,23.867538,"Néma, Szamosújvárnémeti, Kolozs megye, 407412, Románia",place/village,3.9
+bita,Bita,beirva,45.834830,25.975443,"Bita, Réty, Kovászna megye, 527147, Románia",place/village,0.8
+zabf,Zabola-fűrésztelep,nincs,,,,,
+wmvg,Marosvásárhely Végkitérő,nincs,,,,,
+wmva,Marosvásárhely átrakó,nincs,,,,,
+wmgf,Meggyesfalva,beirva,46.524169,24.517944,"Meggyesfalva, Marosvásárhely, Marosvásárhely Metropoliszövez",boundary/administrative,1.1
+mrkt,Maroskeresztúr,beirva,46.502226,24.492061,"Maroskeresztúr, Marosvásárhely Metropoliszövezet, Maros megy",boundary/administrative,0.6
+wlkf,Lukafalva,beirva,46.463493,24.507830,"Lukafalva, Marosvásárhely Metropoliszövezet, Maros megye, Ro",boundary/administrative,1.2
+wfin,Fintaháza,beirva,46.460220,24.551038,"Fintaháza, Nyárádkarácson, Marosvásárhely Metropoliszövezet,",place/village,1.5
+wfol,Folyfalva,beirva,46.479961,24.599735,"Folyfalva, Nyárádkarácson, Marosvásárhely Metropoliszövezet,",place/village,1.0
+wbas,Backamadaras-Szentgerice,nincs,,,,,
+wnds,Nyárádszentlászló Szentháromság,nincs,,,,,
+wstm,Székelytompa,beirva,46.530192,24.766346,"Székelytompa, Nyárádszereda, Maros megye, 547417, Románia",place/village,0.8
+wjob,Jobbágyfalva,beirva,46.563287,24.796914,"Jobbágyfalva, Csíkfalva, Maros megye, 547629, Románia",place/village,2.3
+wcif,Csikfalva,beirva,46.579591,24.802139,"Csíkfalva, Maros megye, Románia",boundary/administrative,2.8
+wbuz,Búzaháza,beirva,46.599134,24.830486,"Búzaháza, Csíkfalva, Maros megye, 547626, Románia",place/village,2.0
+wdem,Deményháza,beirva,46.626122,24.860714,"Deményháza, Nyárádremete, Maros megye, 547213, Románia",place/village,1.7
+wnko,Nyárádköszvényes,beirva,46.652993,24.902375,"Nyárádköszvényes, Nyárádremete, Maros megye, 547214, Románia",place/village,0.5
+wvrm,Vármező,beirva,46.670427,25.013973,"Vármező, Nyárádremete, Maros megye, 547212, Románia",place/village,5.6
+wnhv,Nyárádhavas,nincs,,,,,
+wskd,Szakadát,beirva,46.634174,25.042143,"Szakadát, Szováta, Maros megye, 545503, Románia",place/village,2.5
+wviu,Valea Iuhodului P.O.,nincs,,,,,
+mila,Militics alsó,beirva,45.559439,19.203529,"Militics, Hódság község, Nyugat-bácskai körzet, Vajdaság, Sz",boundary/administrative,4.8
+plvy,Pelvayszállás,nincs,,,,,
+hdli,Hadikliget,nincs,,,,,
+kvor,Kisvörösegyháza,nincs,,,,,
+kvoh,Kisvörösegyháza mh.,nincs,,,,,
+pcrs,Pacséri szállás,nincs,,,,,
+arog,Alsóroglatica,nincs,,,,,
+andn,Andrásnépe,beirva,45.859026,19.635499,"Andrásnépe, Topolya község, Észak-bácskai körzet, Vajdaság, ",boundary/administrative,1.5
+kkee,Kiskér,beirva,45.500374,19.689268,"Kiskér, Verbász község, Dél-bácskai körzet, Vajdaság, 21465,",boundary/administrative,2.5
+krlc,Karlóca,beirva,45.203046,19.933834,"Karlóca község, Dél-bácskai körzet, Vajdaság, 21205, Szerbia",boundary/administrative,1.7
+krlv,Karlovački Vinogradi,nincs,,,,,
+crtd,Čortanovci Dunav,nincs,,,,,
+cort,Čortanovci,nincs,,,,,
+bska,Beska régi,nincs,,,,,
+indp,Inđija pustara,nincs,,,,,
+opaz,Ópazua,nincs,,,,,
+vjka,Vojka,nincs,,,,,
+upaz,Újpazua,nincs,,,,,
+batj,Batajnica,beirva,44.899122,20.271879,"Batajnica, Матрозова, Батајница, Zimony, Zimony városi közsé",railway/stop,3.6
+zimk,Zimony külváros,nincs,,,,,
+zemu,Zemun,nincs,,,,,
+zimo,Zimony régi,nincs,,,,,
+tosb,Tošin Bunar,nincs,,,,,
+nbeo,Novi Beograd,nincs,,,,,
+bcpr,Bečej Predgrađe,nincs,,,,,
+paph,Paphalom,beirva,46.177817,19.992778,"Paphalom, Röszke, Szegedi járás, Csongrád-Csanád megye, Alfö",place/locality,22.7
+grnb,Gornji Breg Kolonija,nincs,,,,,
+kupu,Kupuszina,nincs,,,,,
+srmj,Sárimajor,nincs,,,,,
+bufu,"Budafok, Antal utca",nincs,,,,,
+butk,"Budatétény, Községháza",nincs,,,,,
+brst,Baross Gábor-telep,beirva,47.416432,18.996876,"Baross Gábor-telep, XXII. kerület, Budapest, Magyarország",boundary/administrative,1.9
+dioa,Diósárok,beirva,47.507991,18.995593,"Diósárok, Istenhegy, XII. kerület, Budapest, 1125, Magyarors",place/neighbourhood,12.8
+wnma,Nagymágocs tanácsháza,nincs,,,,,
+wart,Árpádtelep,ellenorizendo,46.371327,20.861321,"Árpádtelep, Végegyháza, Mezőkovácsházai járás, Békés megye, ",place/hamlet,38.0
+wsen,Szendrei major,nincs,,,,,
+wbjt,Bojtártelek,nincs,,,,,
+webl,Erzsébet liget,nincs,,,,,
+wsal,Sallai telep,nincs,,,,,
+wffz,Fűzfás,nincs,,,,,
+wknt,Konta,nincs,,,,,
+wtur,Turgony GV,nincs,,,,,
+wbab,Babó I.,nincs,,,,,
+wbao,Babó II.,nincs,,,,,
+wnav,Nyakvágó,nincs,,,,,
+wcbm,Csorba magtár,nincs,,,,,
+wcob,Csorba fmsz. bolt,nincs,,,,,
+wcoa,Csorba alsó,beirva,47.151381,20.622787,"Csorba, Kisújszállás, Karcagi járás, Jász-Nagykun-Szolnok me",place/hamlet,9.0
+wcof,Csorba felső,beirva,47.151381,20.622787,"Csorba, Kisújszállás, Karcagi járás, Jász-Nagykun-Szolnok me",place/hamlet,8.8
+wmen,Menyecske,nincs,,,,,
+word,Ördögárka,nincs,,,,,
+wtuk,Tyúkfarm,nincs,,,,,
+wfeu,Fegyverneki út,nincs,,,,,
+wsht,Széleshát,nincs,,,,,
+wvsc,Vöröscsillag tsz. elágazás,nincs,,,,,
+wknm,Kisnamény,beirva,47.955352,22.693878,"Kisnamény, Fehérgyarmati járás, Szabolcs-Szatmár-Bereg megye",boundary/administrative,3.1
+wcho,Csaholc,beirva,47.984746,22.728854,"Csaholc, Fehérgyarmati járás, Szabolcs-Szatmár-Bereg megye, ",boundary/administrative,7.2
+wvmo,Vámosoroszi,beirva,47.992127,22.681776,"Vámosoroszi, Fehérgyarmati járás, Szabolcs-Szatmár-Bereg meg",boundary/administrative,5.9
+wvmf,Vámosoroszi felső,beirva,47.992127,22.681776,"Vámosoroszi, Fehérgyarmati járás, Szabolcs-Szatmár-Bereg meg",boundary/administrative,5.9
+wful,Fülesd,beirva,48.024678,22.675551,"Fülesd, Fehérgyarmati járás, Szabolcs-Szatmár-Bereg megye, A",boundary/administrative,9.3
+wkol,Kölcse,beirva,48.053641,22.715524,"Kölcse, Fehérgyarmati járás, Szabolcs-Szatmár-Bereg megye, A",boundary/administrative,13.1
+wdep,Depónia,nincs,,,,,
+wsce,Scheieri elágazás,nincs,,,,,
+wk18,18. kitérő,nincs,,,,,
+we18,18. és 35. elágazás,nincs,,,,,
+wm39,39. major,nincs,,,,,
+we47,47. és 57. elágazás,nincs,,,,,
+wk48,48. kitérő,nincs,,,,,
+wbgt,Balogh tanya,ellenorizendo,46.813223,21.369438,"Balogh tanya, Sarkadkeresztúr, Sarkadi járás, Békés megye, A",place/farm,66.6
+we52,52. majori elágazás,nincs,,,,,
+whag,Hagymás GV,nincs,,,,,
+wilk,Ilona kanyar,nincs,,,,,
+wmat,Madár tanya,nincs,,,,,
+wpau,Palotai úti iskola,nincs,,,,,
+wdot,Dózsa tsz,nincs,,,,,
+wsvb,Segesvár Bajor-utca,nincs,,,,,
+wsvv,Segesvár-Vásártér,nincs,,,,,
+wsvk,Segesvár-Képezde,nincs,,,,,
+wsvg,Segesvári téglagyár,nincs,,,,,
+w3oh,3. sz. őrház,nincs,,,,,
+wsgd,Segesd RO,beirva,46.155912,24.769136,"Segesd, Apold, Maros megye, 547042, Románia",place/village,3.1
+wvrd,Vérd,beirva,45.946034,24.602298,"Vérd, Kürpöd, Szeben megye, 557082, Románia",place/village,3.7
+wbnd,Bendorf,beirva,45.954979,24.501215,"Bendorf, Alcina, Szeben megye, 557006, Románia",place/village,2.7
+wvcd,Vecsérd,beirva,45.984048,24.455744,"Vecsérd, Bürkös, Szeben megye, 557039, Románia",place/village,6.5
+whrm,Hermány,beirva,45.778920,24.281174,"Hermány, Veresmart, Szeben megye, 557211, Románia",place/village,1.2
+wkvb,Kavicsbánya,nincs,,,,,
+wmh4,Móh 4. sz. őrház,nincs,,,,,
+wrzk,Rezső körút,nincs,,,,,
+wcmg,Cementgyár,nincs,,,,,
+whnt,Honterus,nincs,,,,,
+wmvk,MÁV keresztezés,nincs,,,,,
+wtks,Türkös,nincs,,,,,
+sikr,Sikara,nincs,,,,,
+svrk,Švrake,nincs,,,,,
+most,Mosztonga,nincs,,,,,
+flrp,Flórapuszta,nincs,,,,,
+blpu,Bélapuszta,nincs,,,,,
+nvku,Nova Kula,nincs,,,,,
+torz,Torzsa,beirva,45.504757,19.521704,"Torzsa, Verbász község, Dél-bácskai körzet, Vajdaság, Szerbi",boundary/administrative,2.3
+ursp,Úrszentiván-Pincéd,nincs,,,,,
+sibc,Szilbács,beirva,45.392933,19.461812,"Szilbács, Palánka község, Dél-bácskai körzet, Vajdaság, 2143",boundary/administrative,0.6
+splf,Szépliget felső,beirva,45.351201,19.445221,"Szépliget, Palánka község, Dél-bácskai körzet, Vajdaság, 214",boundary/administrative,0.5
+wekf,Wekerlefalva,beirva,45.329890,19.436432,"Wekerlefalva, Palánka község, Dél-bácskai körzet, Vajdaság, ",boundary/administrative,1.2
+slkr,Szőllőskert,nincs,,,,,
+cher,Chernelházadamonya,beirva,47.361443,16.839229,"Chernelházadamonya, Sárvári járás, Vas megye, Dunántúl, 9624",boundary/administrative,1.5
+repm,Répcemicske,beirva,47.456585,16.616069,"Répcemicske, Locsmánd, Felsőpulyai járás, Burgenland, 7361, ",place/village,0.8
+nyja,Nyírjákó,beirva,48.028998,22.074597,"Nyírjákó, Baktalórántházai járás, Szabolcs-Szatmár-Bereg meg",boundary/administrative,0.9
+wegd,Welgersdorf,nincs,,,,,
+obee,Oberwart Einkaufszentrum,nincs,,,,,
+orba,Orbánfalu,beirva,47.057988,16.372368,"Orbánfalu, Németújvár, Németújvári járás, Burgenland, 7540, ",place/village,0.8
+mors,Mór-Sporttelep,nincs,,,,,
+szth,Sztahanov,nincs,,,,,
+moru,Mór-Újtelep,nincs,,,,,
+pvaa,Pusztavám alsó,beirva,47.429346,18.227975,"Pusztavám, Móri járás, Fejér megye, Dunántúl, 8066, Magyaror",boundary/administrative,2.3
+ujvm,Újváros mh.,nincs,,,,,
+agyb,Agyagbánya,nincs,,,,,
+bald,Balladűlő,nincs,,,,,
+ortn,Öregtanyák,nincs,,,,,
+fcsm,Felsőcsemő,nincs,,,,,
+hoho,Hosszúhomok,nincs,,,,,
+fjar,Csemő felsőjárás,nincs,,,,,
+alxy,Táncsicstelep,nincs,,,,,
+csnf,Cserénfa,beirva,46.310833,17.883047,"Cserénfa, Kaposvári járás, Somogy megye, Dunántúl, 7472, Mag",boundary/administrative,0.9
+kpda,Kaposdada,beirva,46.333908,17.707105,"Kaposdada, Bárdudvarnok, Kaposvári járás, Somogy megye, Duná",place/hamlet,2.1
+bard,Bárdudvarnok,beirva,46.326803,17.685090,"Bárdudvarnok, Kaposvári járás, Somogy megye, Dunántúl, 7478,",boundary/administrative,0.9
+lipo,Lipótfa,beirva,46.281163,17.672488,"Lipótfa, Bárdudvarnok, Kaposvári járás, Somogy megye, Dunánt",place/hamlet,2.4
+kadk,Kadarkút,beirva,46.228555,17.617872,"Kadarkút, Kaposvári járás, Somogy megye, Dunántúl, 7530, Mag",boundary/administrative,0.7
+henc,Hencse-Hedrehely,nincs,,,,,
+neml,Lad,beirva,46.139667,17.645938,"Lad, Barcsi járás, Somogy megye, Dunántúl, 7535, Magyarorszá",boundary/administrative,4.8
+homg,Homokszentgyörgy,beirva,46.115998,17.568968,"Homokszentgyörgy, Barcsi járás, Somogy megye, Dunántúl, 7537",boundary/administrative,1.1
+kalm,Kálmáncsa,beirva,46.067210,17.618398,"Kálmáncsa, Barcsi járás, Somogy megye, Dunántúl, 7538, Magya",boundary/administrative,3.8
+aran,Aranyospuszta,beirva,46.000146,17.522708,"Aranyospuszta, Barcs, Barcsi járás, Somogy megye, Dunántúl, ",place/farm,2.1
+simg,Simongát,nincs,,,,,
+feer,Felsőerzsébetpuszta,nincs,,,,,
+gort,Görgeteg,beirva,46.146579,17.436411,"Görgeteg, Nagyatádi járás, Somogy megye, Dunántúl, 7553, Mag",boundary/administrative,1.3
+smvi,Csokonyavisonta felső,beirva,46.081740,17.444476,"Csokonyavisonta, Barcsi járás, Somogy megye, Dunántúl, 7555,",boundary/administrative,2.7
+csvi,Csokonyavisonta,beirva,46.081740,17.444476,"Csokonyavisonta, Barcsi járás, Somogy megye, Dunántúl, 7555,",boundary/administrative,0.9
+csva,Csokonyavisonta alsó,beirva,46.081740,17.444476,"Csokonyavisonta, Barcsi járás, Somogy megye, Dunántúl, 7555,",boundary/administrative,1.8
+smta,Somogytarnóca,beirva,46.007872,17.456468,"Somogytarnóca, Barcs, Barcsi járás, Somogy megye, Dunántúl, ",place/suburb,2.0
+bart,Barcstelep,nincs,,,,,
+pell,Pellérd,beirva,46.034858,18.153296,"Pellérd, Pécsi járás, Baranya megye, Dunántúl, 7831, Magyaro",boundary/administrative,2.9
+krpu,Keresztespuszta,beirva,45.992929,18.154843,"Keresztespuszta, Görcsöny, Pécsi járás, Baranya megye, Dunán",place/hamlet,0.4
+szav,Szava,beirva,45.902223,18.176514,"Szava, Siklósi járás, Baranya megye, Dunántúl, 7813, Magyaro",boundary/administrative,0.6
+trhe,Terehegy,beirva,45.861243,18.214978,"Terehegy, Harkány, Siklósi járás, Baranya megye, Dunántúl, 7",place/suburb,0.1
+szbt,Szabadkai tanyák,nincs,,,,,
+kelt,Kelebiai tanyák,nincs,,,,,
+hort,Horváth tanyák,nincs,,,,,
+szkg,Szabadka gyártelep,nincs,,,,,
+sosv,Sósvertike,beirva,45.835403,17.861713,"Sósvertike, Sellyei járás, Baranya megye, Dunántúl, Magyaror",boundary/administrative,0.5
+trip,Tripolisz,nincs,,,,,
+blfg,Fűzfő-Gyártelep,nincs,,,,,
+tabf,Táborfalva-Fenyves rakodó,beirva,47.075756,19.440145,"Táborfalva-Fenyves rakodó, 46113, Táborfalva, Dabasi járás, ",railway/station,3.9
+delb,Délegyháza-Újbánya,beirva,47.216329,19.094369,"Délegyháza-Újbánya, Galla tanya, Kiskunlacháza, Ráckevei jár",railway/yard,4.9
+beot,Beöthy utca,nincs,,,,,
+kenu,Kén utca,beirva,47.454911,19.086541,"Kén utca, Soroksári út, Külső-Ferencváros, IX. kerület, Buda",railway/halt,0.9
+timo,Timót utca,nincs,,,,,
+psef,Pesterzsébet felső,nincs,,,,,
+nsut,Nagy Sándor utca,nincs,,,,,
+toru,Torontál utca,beirva,47.423153,19.105227,"Torontál utca, Soroksár, XXIII. kerület, Budapest, 1238, Mag",railway/halt,3.0
+sorf,Soroksár felső,beirva,47.402292,19.123396,"Soroksár, 23, Tompaház utca, Ócsai-hegy, Soroksár, XXIII. ke",railway/station,4.8
+taru,"Soroksár, Tárcsás utca",nincs,,,,,
+sorh,"Soroksár, Hősök tere",nincs,,,,,
+stiu,"Soroksár, Szent István utca",nincs,,,,,
+milt,Milleniumtelep,nincs,,,,,
+dnhf,Dunaharaszti felső,beirva,47.354155,19.091220,"Dunaharaszti, Szigetszentmiklósi járás, Pest megye, 2330, Ma",boundary/administrative,3.9
+dnhk,Dunaharaszti külső,beirva,47.354155,19.091220,"Dunaharaszti, Szigetszentmiklósi járás, Pest megye, 2330, Ma",boundary/administrative,3.7
+dhif,Dunahíd forgalmi kitérő,nincs,,,,,
+szim,Szigetszentmiklós,beirva,47.348706,19.045241,"Szigetszentmiklós, Szigetszentmiklósi járás, Pest megye, 231",boundary/administrative,0.4
+jzst,József Attila-telep,beirva,47.340421,19.038053,"József Attila-telep, Bucka, Szigetszentmiklós, Szigetszentmi",place/neighbourhood,0.5
+szia,Szigetszentmiklós alsó,beirva,47.348706,19.045241,"Szigetszentmiklós, Szigetszentmiklósi járás, Pest megye, 231",boundary/administrative,2.6
+szsx,Szigetszentmiklós-Gyártelep IX. kapu,nincs,,,,,
+szhl,Szigethalom,beirva,47.324507,19.000188,"Szigethalom, Szigetszentmiklósi járás, Pest megye, 2315, Mag",boundary/administrative,0.3
+szha,Szigethalom alsó,beirva,47.324507,19.000188,"Szigethalom, Szigetszentmiklósi járás, Pest megye, 2315, Mag",boundary/administrative,1.0
+toko,Tököl,beirva,47.322679,18.963243,"Tököl, Szigetszentmiklósi járás, Pest megye, 2316, Magyarors",boundary/administrative,2.8
+szmj,Szigetmajor,beirva,47.286499,18.982594,"Szigetmajor, Tököl, Szigetszentmiklósi járás, Pest megye, 23",place/hamlet,2.4
+szic,Szigetcsép,beirva,47.267148,18.967267,"Szigetcsép, Ráckevei járás, Pest megye, 2317, Magyarország",boundary/administrative,0.7
+egta,Egyetemi Tangazdaság,beirva,47.258459,18.949416,"Egyetemi Tangazdaság, Tangazdaság utca, Szigetvin Családi Pi",railway/site,3.7
+sziu,Szigetszentmárton-Szigetújfalu,beirva,47.227292,18.946172,"Szigetszentmárton-Szigetújfalu, Állomás utca, Szigetszentmár",railway/stop,1.1
+hrgt,Horgásztanyák,beirva,47.213147,18.952967,"Horgásztanyák, 51107, Mártoni üdülő, Szigetszentmárton, Ráck",railway/stop,0.3
+angs,Angyalsziget,nincs,,,,,
+hhba,Hosszúheténybánya,nincs,,,,,
+buss,Bušince,nincs,,,,,
+mzli,Malé Zlievce,beirva,48.184998,19.438615,"Malé Zlievce, Alsózellő, Nagykürtösi járás, Besztercebányai ",place/cadastral_community,1.5
+selb,Selyp-Bányatelep,nincs,,,,,
+sgtc,Salgótarján-Acélgyártelep,beirva,48.117076,19.832338,"Salgótarján-Acélgyártelep, Salgó út, Művésztelep, Salgótarjá",railway/yard,4.4
+wkhh,Kis-Hárs-hegy,nincs,,,,,
+wlen,Lenti ÁEV,beirva,46.624015,16.542589,"Lenti, Lenti járás, Zala megye, Dunántúl, Magyarország",boundary/administrative,7.7
+wleg,Lenti-Gyöngyvirág u.,beirva,46.619258,16.541040,"Lenti-Gyöngyvirág utca, Gyöngyvirág utca, Mumor, Lenti, Lent",railway/halt,7.7
+wlem,Lentiszombathely-Mumor,beirva,46.611125,16.572713,"Lentiszombathely, Nyár utca, Lentiszombathely, Lenti, Lenti ",railway/halt,5.2
+wzaj,Zajda-Doboskert,nincs,,,,,
+wnyd,Nyúldomb,beirva,46.623777,16.615860,"Nyúldomb, 7537, Bördőce, Iklódbördőce, Lenti járás, Zala meg",railway/halt,2.7
+wcmt,Csömödéri-tó,beirva,46.615521,16.622164,"Csömödéri-tó, 7537, Bördőce, Iklódbördőce, Lenti járás, Zala",railway/halt,1.8
+wikl,Iklódbördőce temető,nincs,,,,,
+wpak,Páka,beirva,46.593333,16.649417,"Páka, Lenti járás, Zala megye, Dunántúl, 8956, Magyarország",boundary/administrative,0.4
+wtor,Törösznek,beirva,46.568303,16.698808,"Törösznek, 75144, Pördefölde, Lenti járás, Zala megye, Dunán",railway/halt,0.4
+wkup,Kuriapuszta,nincs,,,,,
+wbza,Bázakerettye alsó,beirva,46.524275,16.728532,"Bázakerettye, Letenyei járás, Zala megye, Dunántúl, Magyaror",boundary/administrative,0.6
+wbfz,Bázakerettye felső,beirva,46.524275,16.728532,"Bázakerettye, Letenyei járás, Zala megye, Dunántúl, Magyaror",boundary/administrative,0.9
+wktu,Kistolmács,beirva,46.485318,16.752758,"Kistolmács, Letenyei járás, Zala megye, Dunántúl, Magyarorsz",boundary/administrative,2.2
+wblt,Baláta-tó,nincs,,,,,
+wboj,Bojsza,beirva,46.307053,17.214570,"Bojsza, Lombkorona tanösvény, Szenta, Csurgói járás, Somogy ",railway/halt,0.3
+wsmp,Szentmártonpuszta,beirva,46.185666,17.902057,"Szentmártonpuszta, 66127, Szentmártonpuszta, Almamellék, Szi",railway/halt,0.9
+wjam,Jámborka,beirva,46.190558,17.899883,"Jámborka, 66127, Szentmártonpuszta, Almamellék, Szigetvári j",railway/halt,0.8
+wssm,Kikerics mh.,nincs,,,,,
+wssr,Sasrét,beirva,46.204770,17.889863,"Sasrét, Nezen járható!, Almamellék, Szigetvári járás, Barany",railway/station,1.1
+wssf,Sasrét-Fűrésztelep,nincs,,,,,
+wluk,Lukafa,beirva,46.205732,17.906008,"Lukafa, Nezen járható!, Almamellék, Szigetvári járás, Barany",railway/halt,1.0
+wpor,Pörböly ÁEV,beirva,46.205115,18.812365,"Pörböly, Szekszárdi járás, Tolna megye, Dunántúl, Magyarorsz",boundary/administrative,4.9
+wnrz,Nagyrezét,beirva,46.210767,18.838875,"Nagyrezét, 55, Pörböly, Szekszárdi járás, Tolna megye, Dunán",railway/halt,3.2
+wnle,Nyárilegelő,beirva,46.223833,18.864390,"Nyárilegelő, 55, Báta, Szekszárdi járás, Tolna megye, Dunánt",railway/halt,1.6
+wgyl,Gyöngyösoldal,beirva,46.255433,18.852291,"Gyöngyösoldal, 55, Pörböly, Szekszárdi járás, Tolna megye, D",railway/station,0.3
+wsod,Szomfovai delta,beirva,46.267956,18.861108,"Szomfovai delta, Diófa utca, Érsekcsanád, Bajai járás, Bács-",railway/halt,4.2
+wasa,Ásásduna forgalmi kitérő,nincs,,,,,
+wgmd,Gemenci delta,beirva,46.321541,18.900318,"Gemenci delta, Szent László híd, Fajsz, Kalocsai járás, Toln",railway/halt,6.4
+wgmu,Gemenc-Dunapart,beirva,46.320962,18.907793,"Gemenc-Dunapart, Dunaparti üdülők, Sükösd, Bajai járás, Bács",railway/halt,6.9
+wkes,Keselyűs,beirva,46.327969,18.848753,"Keselyűs, Szekszárd, Szekszárdi járás, Tolna megye, Dunántúl",place/hamlet,3.2
+wmes,Mesztegnyő EV,beirva,46.507498,17.433568,"Mesztegnyő EV, Árpád utca, Mesztegnyő, Marcali járás, Somogy",railway/station,6.4
+wgyb,Gyóta-Busvár,beirva,46.493112,17.442094,"Gyóta-Busvár, Petőfi Sándor utca, Mesztegnyő, Marcali járás,",railway/halt,5.3
+wsoe,Soponyai elágazás,nincs,,,,,
+wsuv,Szunyogvár,beirva,46.486263,17.466538,"Szúnyogvár, 67130, Mesztegnyő, Marcali járás, Somogy megye, ",railway/halt,3.3
+wmly,Mélyéger,beirva,46.479335,17.495396,"Mélyéger, Fő utca, Libickozma, Marcali járás, Somogy megye, ",railway/halt,1.1
+wmrg,Morgó,beirva,48.040283,18.940852,"Morgó, Bernecebaráti, Szobi járás, Pest megye, 2639, Magyaro",place/locality,23.1
+wbrg,Börzsönygyöngye,nincs,,,,,
+wskm,Szokolya-Mányoki,beirva,47.864396,19.005535,"Szokolya-Mányoki, Kossuth Lajos utca, Újtelep, Szokolya, Szo",railway/halt,0.3
+wskf,Szokolya-Riezner,beirva,47.866430,19.000769,"Szokolya-Riezner, Kossuth Lajos utca, Újtelep, Szokolya, Szo",railway/halt,0.4
+wpph,Paphegy,beirva,47.881803,18.985057,"Paphegy, Királyréti út, Királyrét, Szokolya, Szobi járás, Pe",railway/stop,0.4
+wkia,Királyrét alsó,beirva,47.895043,18.977865,"Királyrét, Szokolya, Szobi járás, Pest megye, 2624, Magyaror",place/suburb,1.0
+wpit,Pityur-rétje,beirva,47.988382,18.898013,"Pityur-rétje, Kemence, Szobi járás, Pest megye, 2638, Magyar",place/locality,1.3
+wfek,Feketevölgy,beirva,47.982610,18.897040,"Feketevölgy, Perőcsény, Szobi járás, Pest megye, 2637, Magya",place/locality,2.0
+wham,Hamuház,beirva,47.961964,18.898319,"Hamuház, Perőcsény, Szobi járás, Pest megye, 2637, Magyarors",place/locality,4.2
+whay,Halyagos,beirva,47.957839,18.905995,"Halyagos, Perőcsény, Szobi járás, Pest megye, 2637, Magyaror",place/locality,4.7
+wsti,Stimeczház,nincs,,,,,
+wkrd,Karoshíd,nincs,,,,,
+wnyj,Nyúlmály,beirva,47.797848,19.944971,"Nyúlmály, 24, Kakastánc, Gyöngyös, Gyöngyösi járás, Heves me",railway/halt,0.1
+wfbo,Farkasmály-Borpincék,nincs,,,,,
+wpip,Pipishegy,beirva,47.812845,19.958771,"Pipishegy, 24313, Pipishegy, Mátrafüred, Gyöngyös, Gyöngyösi",railway/halt,0.8
+wdiv,Diósgyőr-Városközpont,nincs,,,,,
+wpap,Papírgyár,beirva,48.112997,20.660725,"Papírgyár, Rigó utca, Majláth, Miskolc, Miskolci járás, Bors",railway/stop,0.5
+wpus,Puskaporos,nincs,,,,,
+wuos,Fazola-kohó,beirva,48.113637,20.588696,"Fazola-kohó, 2513, Újmassa, Miskolc, Miskolci járás, Borsod-",railway/halt,0.4
+wort,Ortástető,beirva,48.136497,20.611087,"Ortástető, Ponty utca, Varbó, Miskolci járás, Borsod-Abaúj-Z",railway/station,1.0
+wand,Andókút,beirva,48.138765,20.600514,"Andókút, Ponty utca, Varbó, Miskolci járás, Borsod-Abaúj-Zem",railway/halt,0.6
+wpal,Pálháza,beirva,48.471582,21.511081,"Pálháza, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemplén megye,",boundary/administrative,2.7
+wpai,Pálháza-Ipartelep,beirva,48.466953,21.497845,"Pálháza-Ipartelep, Ipartelep utca, Pálháza, Sátoraljaújhelyi",railway/station,1.6
+wkmp,Kemencepatak,beirva,48.447508,21.462881,"Kemencepatak, Kossuth Lajos utca, Kishuta, Sátoraljaújhelyi ",railway/halt,0.3
+komv,Komlósi-völgy,beirva,48.432003,21.458963,"Komlósi-völgy, Kerek-kő alatti suhanó, Nagyhuta, Sátoraljaúj",railway/halt,1.6
+wros,Rostalló,beirva,48.424299,21.428577,"Rostalló, Páfrány tanösvény, Regéc, Gönci járás, Borsod-Abaú",railway/station,0.9
+wsap,Szabadságtelep GV,beirva,47.528416,21.652983,"Szabadságtelep, Debrecen, Debreceni járás, Hajdú-Bihar megye",place/suburb,1.6
+wsam,Sámsoni út,nincs,,,,,
+whlp,Haláperdő,beirva,47.548031,21.817593,"Haláperdő, Vízitök utca, Haláp, Debrecen, Debreceni járás, H",railway/halt,0.9
+whht,Hármashegyi tó,beirva,47.552532,21.831029,"Hármashegyi-tó, Zsuzsi Erdei Vasút volt nyomvonala, Debrecen",railway/halt,0.6
+wnrf,Nyírmártonfalva,beirva,47.584888,21.898385,"Nyírmártonfalva, Nyíradonyi járás, Hajdú-Bihar megye, Alföld",boundary/administrative,5.7
+wnra,Nyírmártonfalva alsó,beirva,47.584888,21.898385,"Nyírmártonfalva, Nyíradonyi járás, Hajdú-Bihar megye, Alföld",boundary/administrative,5.7
+wgut,Guth,nincs,,,,,
+wnyc,Nyíracsád,beirva,47.602123,21.972289,"Nyíracsád, Nyíradonyi járás, Hajdú-Bihar megye, Alföld és És",boundary/administrative,11.5
+want,Angyaltelek,nincs,,,,,
+wtuh,Turistaház,nincs,,,,,
+wnlu,Nyírlugos,beirva,47.692050,22.041765,"Nyírlugos, Nyírbátori járás, Szabolcs-Szatmár-Bereg megye, A",boundary/administrative,21.6
+wnlf,Nyírlugos felső,beirva,47.692050,22.041765,"Nyírlugos, Nyírbátori járás, Szabolcs-Szatmár-Bereg megye, A",boundary/administrative,21.6
+wnba,Nyírbéltek alsó,beirva,47.699839,22.129791,"Nyírbéltek, Nyírbátori járás, Szabolcs-Szatmár-Bereg megye, ",boundary/administrative,27.3
+wnbt,Nyírbéltek,beirva,47.699839,22.129791,"Nyírbéltek, Nyírbátori járás, Szabolcs-Szatmár-Bereg megye, ",boundary/administrative,27.3
+whuk,Hunyadi akol,nincs,,,,,
+wknp,Kund puszta,nincs,,,,,
+wfkk,Feketeakol,nincs,,,,,
+wcss,Csiszta,nincs,,,,,
+wcsi,Buzsák-Csisztafürdő,nincs,,,,,
+wfvz,Fehérvízpuszta,beirva,46.646364,17.522140,"Fehérvízpuszta, Táska, Marcali járás, Somogy megye, Dunántúl",place/farm,2.0
+wtas,Táska,beirva,46.615912,17.521494,"Táska, Marcali járás, Somogy megye, Dunántúl, 8696, Magyaror",boundary/administrative,5.4
+wsof,Somogyszentpál felső,beirva,46.641615,17.473938,"Somogyszentpál, Marcali járás, Somogy megye, Dunántúl, 8705,",boundary/administrative,0.4
+wnyb,Nyíregyháza Beloiannisz tér,nincs,,,,,
+werk,Erdei kitérő,ellenorizendo,47.434304,21.692006,"Erdei Kiskertek, Hajdúbagos, Derecskei járás, Hajdú-Bihar me",place/allotments,63.3
+wkos,Kótaji szeszgyár,nincs,,,,,
+wbet,Bélatanya,ellenorizendo,48.294306,21.883637,"Bélatanya, Cigánd, Cigándi járás, Borsod-Abaúj-Zemplén megye",place/hamlet,30.4
+wfeh,Feketehalomtanya,beirva,48.083487,21.662127,"Feketehalomtanya, Feketehalom, Buj, Ibrányi járás, Szabolcs-",railway/site,0.3
+wgil,Gilányi,ellenorizendo,48.291593,21.461988,"Gilányi, Tolcsva, Sárospataki járás, Borsod-Abaúj-Zemplén me",place/locality,22.5
+wpas,Paszab,beirva,48.141528,21.665404,"Paszab, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, Alföld ",boundary/administrative,2.8
+wtbe,Tiszabercel,beirva,48.156524,21.649389,"Tiszabercel, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, Al",boundary/administrative,2.5
+wtbv,Tiszabercel-Vásártér,beirva,48.154688,21.638758,"Tiszabercel-Vásártér, Vásártér utca, Tiszabercel, Ibrányi já",railway/site,2.1
+wukt,Ujkitérő,nincs,,,,,
+wgvh,Gáva híd,nincs,,,,,
+wgav,Gávavencsellő,beirva,48.161011,21.593412,"Gávavencsellő, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, ",boundary/administrative,1.8
+wgaa,Gávavencsellő alsó,beirva,48.161011,21.593412,"Gávavencsellő, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, ",boundary/administrative,2.6
+wbat,Balsa-Tiszapart,beirva,48.175948,21.548624,"Balsa-Tiszapart, 3803, Tiszapart, Balsa, Ibrányi járás, Szab",railway/site,0.6
+wibt,Ibrány temető,nincs,,,,,
+wibr,Ibrány,beirva,48.122594,21.710216,"Ibrány, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, Alföld ",boundary/administrative,4.1
+wnhk,Nagyhalász-Kendergyár,beirva,48.134105,21.749358,"Nagyhalász-Kendergyár, Ibrányi utca, Felvég, Nagyhalász, Ibr",railway/site,7.3
+wnha,Nagyhalász,beirva,48.132242,21.759389,"Nagyhalász, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, Alf",boundary/administrative,7.9
+wneh,Neszehíd,beirva,48.159447,21.765862,"Neszehíd, Nagyhalász, Ibrányi járás, Szabolcs-Szatmár-Bereg ",place/hamlet,9.5
+werh,Érhát,beirva,48.171149,21.773755,"Érhát, Tiszatelek, Ibrányi járás, Szabolcs-Szatmár-Bereg meg",place/hamlet,10.7
+wkrk,Kétérköz,beirva,48.174637,21.786544,"Kétérköz, Tiszatelek, Ibrányi járás, Szabolcs-Szatmár-Bereg ",place/hamlet,11.8
+wtte,Tiszatelek,beirva,48.192136,21.795131,"Tiszatelek, Ibrányi járás, Szabolcs-Szatmár-Bereg megye, Alf",boundary/administrative,13.4
+wudo,Újdombrád,beirva,48.195110,21.866712,"Újdombrád, Kisvárdai járás, Szabolcs-Szatmár-Bereg megye, Al",boundary/administrative,18.1
+wbac,Barackos,nincs,,,,,
+wdom,Dombrád,beirva,48.225687,21.924448,"Dombrád, Kisvárdai járás, Szabolcs-Szatmár-Bereg megye, Alfö",boundary/administrative,23.6
+grdi,Gredice,beirva,46.031300,15.733451,"Gredice, Grad Klanjec, Krapina-Zagorje megye, 49290, Horváto",boundary/administrative,1.2
+zags,Zagorska Sela,beirva,46.097656,15.633663,"Zagorska Sela, Općina Zagorska Sela, Krapina-Zagorje megye, ",boundary/administrative,1.7
+krul,Krušljevac,nincs,,,,,
+svil,Sveti Ilija,beirva,46.245730,16.322354,"Sveti Ilija, Općina Sveti Ilija, Varasd megye, 42214, Horvát",boundary/administrative,2.5
+duko,Dukovec,beirva,46.097484,15.892906,"Dukovec, Općina Sveti Križ Začretje, Krapina-Zagorje megye, ",boundary/administrative,0.3
+ocur,Očura 13. sz. őrház,nincs,,,,,
+poln,Poljanka,beirva,45.974544,16.544635,"Poljanka, 2211, Gradska četvrt Donji grad, Poljana Križevačk",railway/halt,1.0
+mrkv,Markovac,ellenorizendo,45.810985,17.423294,"Markovac, Rezovac, Verőce, Verőce-Drávamente megye, 33000, H",place/hamlet,42.7
+vlam,Vlarislav megállóhely,nincs,,,,,
+plvm,Plavsinač megállóhely,beirva,46.091985,16.918348,"Plavšinac, Kamarcsa, Kapronca-Kőrös megye, 48325, Horvátorsz",place/village,1.4
+klom,Kloštar megállóhely,nincs,,,,,
+lade,Lađevac,beirva,45.281590,17.160583,"Lađevac, Okucsán, Bród-Szávamente megye, Horvátország",boundary/administrative,0.9
+vinp,Vinkovci Predgrađe,nincs,,,,,
+cigl,Ciglenik,beirva,45.350324,17.905297,"Ciglenik, Grad Kutjevo, Pozsega-Szlavónia megye, Horvátorszá",boundary/administrative,3.1
+knzc,Knežci,beirva,45.339351,17.897815,"Knežci, Grad Pleternica, Pozsega-Szlavónia megye, Horvátorsz",boundary/administrative,2.3
+zrlc,Zarilac,beirva,45.348043,17.873212,"Zarilac, Grad Pleternica, Pozsega-Szlavónia megye, Horvátors",boundary/administrative,4.0
+ivdv,Ivanin Dvor,nincs,,,,,
+bres,Brešće,nincs,,,,,
+reci,Rečica,beirva,45.508250,15.661763,"Rečica, Grad Karlovac, Károlyváros megye, Horvátország",boundary/administrative,3.6
+utiv,Utinja Vrelo,beirva,45.377818,15.744929,"Utinja Vrelo, Općina Vojnić, Károlyváros megye, Horvátország",boundary/administrative,0.8
+slpo,Slavsko Polje,beirva,45.366250,15.786787,"Slavsko Polje, Općina Gvozd, Sziszek-Monoszló megye, Horváto",boundary/administrative,1.2
+crev,Crevarska Strana,beirva,45.351718,15.821863,"Crevarska Strana, Općina Gvozd, Sziszek-Monoszló megye, Horv",boundary/administrative,0.8
+bacu,Bačuga,nincs,,,,,
+hrvc,Hrastovica,beirva,45.398602,16.288946,"Hrastovica, Petrinya, Sziszek-Monoszló megye, 44250, Horváto",place/village,1.3
+stac,Stanci,nincs,,,,,
+mosc,Mošćenica,beirva,45.439414,16.354324,"Mošćenica, Petrinya, Sziszek-Monoszló megye, Horvátország",boundary/administrative,1.3
+dnpo,Donje Pokupje,beirva,45.538109,15.542035,"Donje Pokupje, Károlyváros, Grad Karlovac, Károlyváros megye",place/suburb,0.6
+zalu,Zaluka,beirva,45.631458,15.459528,"Zaluka, Ozaly, Károlyváros megye, 47280, Horvátország",place/village,1.3
+plvd,Plavča Draga,beirva,45.057083,15.417951,"Plavča Draga, Jezero I Dio, Općina Plaški, Károlyváros megye",place/hamlet,2.4
+licc,Ličko Cerje,beirva,44.360338,15.690512,"Ličko Cerje, Općina Lovinac, Lika-Zengg megye, Horvátország",boundary/administrative,1.2
+prlj,Prljevo,beirva,44.155872,16.091823,"Prljevo, Općina Gračac, Zára megye, Horvátország",boundary/administrative,1.3
+hlbo,Hlboké,nincs,,,,,
+lubo,Luboka régi,nincs,,,,,
+terl,Terlény-Modor,nincs,,,,,
+buca,Bucsány,beirva,48.419041,17.699171,"Bucsány, Nagyszombati járás, Nagyszombati kerület, 919 28, S",boundary/administrative,2.4
+vgde,Vágdebrőd,beirva,48.515907,17.800858,"Vágdebrőd, Pöstyéni járás, Nagyszombati kerület, 922 41, Szl",boundary/administrative,4.0
+csej,Csejte-Vágszentkereszt,nincs,,,,,
+cacm,Csaca megálló,nincs,,,,,
+trrm,Trencsénrákó megálló,nincs,,,,,
+trra,Trencsénrákó,beirva,49.443205,18.734640,"Trencsénrákó, Csacai járás, Zsolnai kerület, 023 51, Szlovák",boundary/administrative,1.1
+stkz,Staškov zastávka,beirva,49.432629,18.706901,"Staškov zastávka, 2034, Szaniszlófalva, Csacai járás, Zsolna",railway/halt,0.6
+brac,Bratislava cintorín,nincs,,,,,
+nmne,Nemesnebojsza,beirva,48.220656,17.728394,"Nemesnebojsza, Galánta, Galántai járás, Nagyszombati kerület",place/hamlet,0.7
+kmdp,Komárom-Dunapart,nincs,,,,,
+snce,Szencse,beirva,48.105149,18.335999,"Szencse, Bellegszencse, Érsekújvári járás, Nyitrai kerület, ",place/hamlet,4.7
+pozb,Pozba,beirva,48.115694,18.386835,"Pozba, Érsekújvári járás, Nyitrai kerület, 941 51, Szlovákia",boundary/administrative,4.6
+bbes,Barsbese-Barsbaracska,nincs,,,,,
+jesu,Jesenské údolie,beirva,48.160816,18.418058,"Jesenské údolie, 1554, Setétkút, Lévai járás, Nyitrai kerüle",railway/halt,1.6
+gmlo,Garamlök,beirva,48.183627,18.459225,"Garamlök, Lévai járás, Nyitrai kerület, 935 38, Szlovákia",boundary/administrative,1.9
+nmfa,Nemesfalva,beirva,48.437421,19.704753,"Nemesfalva, Poltári járás, Besztercebányai kerület, Szlováki",boundary/administrative,3.1
+sinb,Szinóbánya,beirva,48.446490,19.649862,"Szinóbánya, Poltári járás, Besztercebányai kerület, 985 22, ",boundary/administrative,7.3
+sinv,Szinóbányai vasgyár,nincs,,,,,
+kata,Katalinhuta,beirva,48.463656,19.635792,"Katalinhuta, 2710, Katarínska Huta, Szinóbánya, Poltári járá",railway/halt,9.0
+jelv,Jelšava zastávka,nincs,,,,,
+rest,Restér,beirva,48.692512,20.350212,"Restér, Rozsnyói járás, Kassai kerület, 049 35, Szlovákia",boundary/administrative,2.0
+besm,Besztercebánya megálló,nincs,,,,,
+kstv,Kostiviarska,beirva,48.757416,19.145068,"Kostiviarska, Kostiviarska cesta, Kostiviarska, Besztercebán",railway/station,1.5
+stja,Szentjakabfalva,nincs,,,,,
+olma,Olmányfalva,nincs,,,,,
+herp,Hermánd papírgyár,nincs,,,,,
+harm,Harmanec,nincs,,,,,
+dhar,Dolný Harmanec,beirva,48.836640,19.039434,"Dolný Harmanec, Alsóhermánd, Besztercebányai járás, Beszterc",place/cadastral_community,5.1
+harj,Harmanec jaskyňa,beirva,48.822743,19.034128,"Harmanec jaskyňa, 14, Horný Harmanec, Alsóhermánd, Beszterce",railway/station,4.0
+crem,Čremošné,beirva,48.839942,18.951064,"Čremošné, 2195, Turócmeggyes, Stubnyafürdői járás, Zsolnai k",railway/station,1.7
+hsto,Horná Štubňa obec,beirva,48.831118,18.877674,"Horná Štubňa obec, 65, Alsóstubnya, Stubnyafürdő, Stubnyafür",railway/stop,2.1
+zvob,Zvolen-Bučina,nincs,,,,,
+zolv,Zólyomi vasgyár,nincs,,,,,
+illf,Illésfalva,nincs,,,,,
+podb,Podbrezová zastávka,nincs,,,,,
+brer,Brezno-Rohozná,beirva,48.794892,19.708758,"Brezno-Rohozná, Rohozná, Brezno - Rohozná, Breznóbánya, Brez",railway/stop,0.3
+micz,Michalová zastávka,beirva,48.773749,19.756937,"Michalová zastávka, 72, Breznóbánya, Breznóbányai járás, Bes",railway/halt,0.7
+micl,Michalová,beirva,48.779897,19.800485,"Michalová, Mihálytelek, Breznóbányai járás, Besztercebányai ",place/cadastral_community,2.5
+prez,Párnica zastávka,nincs,,,,,
+wnsl,Nagyszalók,beirva,49.093486,20.282184,"Nagyszalók, Poprádi járás, Eperjesi kerület, Szlovákia",boundary/administrative,1.2
+wpdl,Pod Lesom,beirva,49.128197,20.251418,"Pod lesom, Alsótátrafüred, Tátrafüred, Poprádi járás, Eperje",place/locality,0.6
+watf,Alsótátrafüred,beirva,49.132002,20.239684,"Alsótátrafüred, 3081, Alsótátrafüred, Tátrafüred, Poprádi já",railway/halt,0.4
+tatf,Tátrafüredek,nincs,,,,,
+wutf,Újtátrafüred,beirva,49.134246,20.210500,"Újtátrafüred, Tátrafüred, Poprádi járás, Eperjesi kerület, 0",place/suburb,0.6
+wsih,Szikraház,beirva,49.134794,20.210555,"Szikraház, Szabadság-út, Újtátrafüred, Tátrafüred, Poprádi j",railway/stop,1.2
+wtto,Tátraotthon,beirva,49.129024,20.198643,"Tátraotthon, Tátrafüred, Poprádi járás, Eperjesi kerület, 06",place/suburb,1.3
+wtts,Tátraszéplak,beirva,49.123318,20.186431,"Tátraszéplak, Tátrafüred, Poprádi járás, Eperjesi kerület, S",boundary/administrative,1.6
+wdnd,Danielov dom,beirva,49.118746,20.168172,"Danielov Dom, Szabadság-út, Újszéplak, Tátrafüred, Poprádi j",railway/halt,1.9
+wnvp,Nová Polianka,nincs,,,,,
+wfha,Felsőhági,beirva,49.118822,20.123213,"Felsőhági, Szabadság-út, Felsőhági, Tátrafüred, Poprádi járá",railway/station,1.3
+sepk,Szépkilátás,beirva,49.139274,20.232953,"Szépkilátás, Dagmar, Felsőtátrafüred, Tátrafüred, Poprádi já",railway/halt,0.5
+hsmo,Horný Smokovec,nincs,,,,,
+tatn,Tatranská Lesná,nincs,,,,,
+ferf,Felsőerdőfalva,beirva,49.136829,20.306630,"Felsőerdőfalva, Késmárki járás, Eperjesi kerület, Szlovákia",boundary/administrative,3.2
+tatl,Tátralomnic,beirva,49.164579,20.280602,"Tátralomnic, Tátrafüred, Poprádi járás, Eperjesi kerület, 05",place/suburb,0.9
+tarp,Tarpatak,beirva,49.109021,20.354999,"Tarpatak, Popradská, Kakaslomnic, Késmárki járás, Eperjesi k",railway/stop,2.0
+kklo,Kakaslomnic,beirva,49.116328,20.358655,"Kakaslomnic, Késmárki járás, Eperjesi kerület, 059 52, Szlov",boundary/administrative,2.6
+hunf,Hunfalva,beirva,49.115832,20.377862,"Hunfalva, Késmárki járás, Eperjesi kerület, 059 92, Szlováki",boundary/administrative,1.8
+kesm,Késmárk,beirva,49.136209,20.430870,"Késmárk, Késmárki járás, Eperjesi kerület, 060 01, Szlovákia",place/town,2.4
+kezm,Kežmarok zastávka,beirva,49.150232,20.429867,"Kežmarok zastávka, Nad traťou, Késmárk, Késmárki járás, Eper",railway/halt,3.6
+noor,Nagyőr,beirva,49.171699,20.460062,"Nagyőr, Popradská, Strážky, Szepesbéla, Késmárki járás, Eper",railway/stop,5.2
+noom,Strážky zastávka,beirva,49.171642,20.460059,"Strážky zastávka, Popradská, Strážky, Szepesbéla, Késmárki j",railway/halt,4.5
+elag,Elágazás,nincs,,,,,
+krfa,Keresztfalu-Szepesbéla,nincs,,,,,
+bsoc,Busóc,beirva,49.218407,20.486540,"Busóc, Késmárki járás, Eperjesi kerület, 059 93, Szlovákia",place/village,8.0
+pdkz,Podhorany pri Kežmarku,beirva,49.231210,20.491191,"Podhorany pri Kežmarku, 77, Busóc, Maldur, Késmárki járás, E",railway/station,9.1
+topr,Toporec,nincs,,,,,
+podo,Podolin,beirva,49.257115,20.533791,"Podolin, Ólublói járás, Eperjesi kerület, 065 03, Szlovákia",place/town,10.2
+nizn,Nižné Ružbachy,beirva,49.282043,20.581968,"Nižné Ružbachy, Alsózúgó, Ólublói járás, Eperjesi kerület, S",place/cadastral_community,11.0
+forb,Forbasy,beirva,49.283572,20.615427,"Forbasy, Poprádfalu, Ólublói járás, Eperjesi kerület, 065 01",place/cadastral_community,9.8
+stlu,Stará Ľubovňa,nincs,,,,,
+chme,Chmeľnica,beirva,49.285512,20.734849,"Chmeľnica, Komlóskert, Ólublói járás, Eperjesi kerület, Szlo",place/cadastral_community,6.3
+plav,Plavnica,nincs,,,,,
+hrom,Hromoš,beirva,49.246712,20.798860,"Hromoš, Kormos, Ólublói járás, Eperjesi kerület, Szlovákia",place/cadastral_community,1.5
+oroo,Örös,beirva,48.366119,21.867831,"Őrös, Tőketerebesi járás, Kassai kerület, Szlovákia",boundary/administrative,3.0
+agcs,Ágcsernyő,beirva,48.429822,22.110133,"Ágcsernyő, Tőketerebesi járás, Kassai kerület, Szlovákia",boundary/administrative,2.0
+zvit,Zastávka viťazstva-Polustanok pobedy,nincs,,,,,
+oszi,Oszikó,beirva,49.173842,21.262922,"Oszikó, Bártfai járás, Eperjesi kerület, Szlovákia",boundary/administrative,1.8
+wtgl,Téglagyár m.h.,nincs,,,,,
+wbrd,Bárdfalva,nincs,,,,,
+wfef,Fejérfalva,nincs,,,,,
+wmru,Máragyulafalva,beirva,47.821980,23.931328,"Máragyulafalva, Máramaros megye, Románia",boundary/administrative,7.3
+wakn,Aknasugatag,beirva,47.781321,23.939477,"Aknasúgatag, Máramaros megye, Románia",boundary/administrative,11.9
+wsgk,Szigetkert,nincs,,,,,
+wrok,Rónakert,nincs,,,,,
+waro,Alsóróna,beirva,47.924399,24.017606,"Alsóróna, Máramaros megye, 437245, Románia",boundary/administrative,7.3
+wron,Róna,nincs,,,,,
+wfro,Felsőróna,beirva,47.898334,24.037852,"Felsőróna, Máramaros megye, 437250, Románia",place/village,9.2
+wsne,Szenes,nincs,,,,,
+wrns,Rónaszék,beirva,47.879312,24.030317,"Rónaszék, Felsőróna, Máramaros megye, 437251, Románia",place/village,9.5
+barz,Barza,beirva,46.377767,22.072503,"Barza, Arad megye, Románia",boundary/administrative,2.5
+brbr,Borosberend,beirva,46.321022,22.160048,"Borosberend, Körösbökény, Arad megye, 317066, Románia",place/village,1.9
+vtba,Vata Băi,nincs,,,,,
+pech,Pecica h.,nincs,,,,,
+anba,Antestație Bărăbanț h.,nincs,,,,,
+brbn,Bărăbanț Nord,beirva,46.106631,23.581391,"Bărăbanț Nord h, Strada Cabanei, Borbánd, Gyulafehérvár, Feh",railway/halt,1.0
+ampi,Ampoița,nincs,,,,,
+ttfa,Tótfalud,beirva,46.095968,23.467467,"Tótfalud, Metesd, Fehér megye, 517457, Románia",place/village,5.2
+mets,Metesd,beirva,46.097360,23.424221,"Metesd, Fehér megye, 517445, Románia",place/village,8.0
+ompm,Ompolymező,beirva,46.088925,23.392912,"Ompolymező, Metesd, Fehér megye, 517452, Románia",place/village,10.6
+ompg,Ompolygyepü,beirva,46.096810,23.329868,"Ompolygyepű, Metesd, Fehér megye, 517454, Románia",place/village,14.9
+ompf,Ompolygalac-Fenes,nincs,,,,,
+ompk,Ompolykövesd,beirva,46.089561,23.263718,"Ompolykövesd, Zalatna, Fehér megye, 516109, Románia",place/village,20.0
+zlah,Zlatna h,beirva,46.107183,23.226457,"Zlatna h., Șoseaua de Centură, Suseni, Zalatna, Fehér megye,",railway/halt,22.5
+zltn,Zalatna,beirva,46.111353,23.224719,"Zalatna, Fehér megye, 516100, Románia",place/town,22.6
+rdba,Radnabaracka,nincs,,,,,
+akov,Alsóköves,beirva,46.033411,22.093358,"Alsóköves, Tótvárad, Arad megye, 317384, Románia",place/village,0.1
+ttvm,Tótvárad megálló,nincs,,,,,
+burz,Burzsuk,beirva,45.952238,22.486663,"Burzsuk, Hunyad megye, Románia",boundary/administrative,1.5
+stuh,Sântuhalm,nincs,,,,,
+saue,Săulesti,nincs,,,,,
+cntn,Canton,ellenorizendo,45.623603,23.522234,"Canton Carpa, Kudzsir, Fehér megye, Románia",place/locality,43.6
+simv,Simeria Veche,nincs,,,,,
+trds,Tordos,beirva,45.852868,23.123516,"Tordos, Hunyad megye, Románia",boundary/administrative,2.5
+pric,Pricaz,nincs,,,,,
+ssva,Szászváros,beirva,45.836764,23.195845,"Szászváros, Hunyad megye, 335700, Románia",boundary/administrative,6.5
+rmag,Romosz-Algyógyfürdő,nincs,,,,,
+aurv,Aurel Vlaicu,beirva,45.898951,23.270035,"Aurel Vlaicu, DN7, Bencenc, Algyógy, Hunyad megye, 335401, R",railway/station,1.5
+bncn,Bencenc régi,nincs,,,,,
+balc,Balomirul de Câmp,nincs,,,,,
+blan,Blandiana,nincs,,,,,
+lanc,Lancrăm,nincs,,,,,
+cnt1,Canton 1 P.O.,nincs,,,,,
+baci,Băcia h,nincs,,,,,
+bcsi,Bácsi,beirva,45.802582,23.006228,"Bácsi, Hunyad megye, Románia",boundary/administrative,1.6
+covr,Covragiu,nincs,,,,,
+ciop,Ciopea,nincs,,,,,
+ptrt,Petroșani Triaj P.O.,nincs,,,,,
+depp,Depou Petroșani,nincs,,,,,
+abar,Alsóbarbatyény,nincs,,,,,
+zsko,Zsilkorojesd,nincs,,,,,
+vlkn,Vulkán,beirva,45.374739,23.293795,"Vulkán, Hunyad megye, Románia",boundary/administrative,0.9
+paro,Paroșeni,nincs,,,,,
+vasc,Vâscoza,beirva,45.352593,23.201287,"Vâscoza, Strada Bucura, Lăpușneanu, Colonia Mică, Lupény, Hu",railway/halt,0.8
+srmb,Strâmbuța Hm.,nincs,,,,,
+ptla,Pietrele Albe Hm.,nincs,,,,,
+hber,Hosszúbérc,nincs,,,,,
+bojc,Bojca,beirva,45.634629,24.260245,"Bojca, Szeben megye, Románia",boundary/administrative,2.0
+cugu,Cugir Uzină,nincs,,,,,
+brcm,Bârcea Mare,nincs,,,,,
+cerk,Csernakeresztúr,beirva,45.825720,22.943124,"Csernakeresztur, Déva, Hunyad megye, 330003, Románia",place/village,5.8
+alpe,Alpestes,beirva,45.803034,22.927029,"Alpestes, Vajdahunyad, Hunyad megye, 331004, Románia",place/village,8.2
+hneh,Hunedoara h,nincs,,,,,
+lmip,Laminoare P.O.,nincs,,,,,
+vajd,Vajdahunyad,beirva,45.757454,22.907352,"Vajdahunyad, Hunyad megye, Románia",boundary/administrative,12.7
+nadm,Nadabi malom,nincs,,,,,
+sanc,Szancsal,beirva,46.200119,23.945760,"Szancsal, Fehér megye, 517670, Románia",place/village,1.4
+pana,Pănade,nincs,,,,,
+spme,Szépmező,beirva,46.219257,24.016047,"Szépmezö, Fehér megye, 517755, Románia",place/village,1.2
+btmi,Betlenszentmiklós,nincs,,,,,
+blka,Bolkács,beirva,46.191217,24.061395,"Bolkács, Zsidve, Fehér megye, 517386, Románia",place/village,4.6
+zidv,Zsidve,beirva,46.222448,24.110612,"Zsidve, Fehér megye, 517385, Románia",place/village,1.4
+feis,Feisa,nincs,,,,,
+kukv,Küküllővár,beirva,46.247938,24.172445,"Küküllővár, Fehér megye, 517235, Románia",place/village,0.6
+crai,Királyfalva,nincs,,,,,
+sovf,Sövényfalva,beirva,46.293151,24.211506,"Sövényfalva, Ádámos, Maros megye, 547017, Románia",place/village,3.7
+adku,Ádámos-Küküllődombó,nincs,,,,,
+tarv,Tărnaveni Vest,beirva,46.323794,24.268260,"Târnăveni Vest, Strada Avram Iancu, Boziaș, Dicsőszentmárton",railway/station,4.6
+dicm,Dicsőszentmárton,beirva,46.329528,24.280413,"Dicsőszentmárton, Maros megye, Románia",boundary/administrative,5.1
+sokf,Szőkefalva,beirva,46.330417,24.328823,"Szőkefalva, Vámosgálfalva, Maros megye, 547258, Románia",place/village,3.6
+abva,Abosfalva-Vámosgálfalva,nincs,,,,,
+desf,Désfalva,beirva,46.347107,24.402065,"Désfalva, Mikefalva, Maros megye, 547404, Románia",place/village,2.8
+mkef,Mikefalva,beirva,46.368046,24.412405,"Mikefalva, Maros megye, Románia",boundary/administrative,4.6
+bern,Bernadea,nincs,,,,,
+bnha,Bonyha,beirva,46.374045,24.479028,"Bonyha, Maros megye, Románia",boundary/administrative,3.4
+ohse,Oláhszentlászló,beirva,46.383960,24.540571,"Oláhszentlászló, Küküllőszéplak, Maros megye, 547582, Románi",place/village,2.4
+soim,Șoimuș,nincs,,,,,
+kdse,Kóródszentmárton,beirva,46.407661,24.602192,"Kóródszentmárton, Maros megye, Románia",boundary/administrative,3.0
+gyku,Gyulakuta,beirva,46.421441,24.768976,"Gyulakuta, Maros megye, 547235, Románia",place/village,1.9
+ergy,Erdőszentgyörgy,beirva,46.431444,24.842171,"Erdőszentgyörgy, Maros megye, Románia",boundary/administrative,4.1
+cokf,Csókfalva,beirva,46.470483,24.891897,"Csókfalva, Hármasfalu, Makfalva, Maros megye, 547270, Románi",place/hamlet,3.2
+makf,Makfalva,beirva,46.504928,24.925352,"Makfalva, Maros megye, Románia",boundary/administrative,1.2
+kibe,Kibéd,beirva,46.532876,24.962435,"Kibéd, Maros megye, 547268, Románia",boundary/administrative,0.6
+usek,Újszékely,beirva,46.261305,24.972114,"Újszékely, Hargita megye, Románia",boundary/administrative,0.6
+bete,Betești Est,beirva,46.282510,25.099461,"Betești Est, Erzsébetkút utca, Vadgalambfalva, Kisgalambfalv",railway/halt,2.5
+ngaf,Nagygalambfalva,beirva,46.273921,25.132714,"Nagygalambfalva, Hargita megye, Románia",boundary/administrative,0.5
+skud,Székelyudvarhely déli megálló,nincs,,,,,
+orae,Oradea Est Triaj,nincs,,,,,
+tope,Topești,nincs,,,,,
+zavc,Zăvoiul Crișana,nincs,,,,,
+szbo,Szombatsági őrház,nincs,,,,,
+podf,Podereia Feldrului,nincs,,,,,
+ramb,Ramificaţia Botiz,nincs,,,,,
+budi,Budila,nincs,,,,,
+teli,Keresztvár,beirva,45.698264,25.857778,"Keresztvár, Brassó megye, 507225, Románia",boundary/administrative,12.9
+valt,Valea Teliului,beirva,45.685416,25.891004,"Valea Teliului, Strada Tudor Vladimirescu, Keresztvár, Brass",railway/halt,15.5
+poif,Poiana Florilor,beirva,45.680910,25.934627,"Poiana Florilor, Strada Tudor Vladimirescu, Keresztvár, Bras",railway/halt,18.8
+pavc,Pavilionae C.F.R.,nincs,,,,,
+intb,Întorsura Buzăului,nincs,,,,,
+mrnl,Marosnagylak,beirva,46.404279,23.932844,"Marosnagylak, Fehér megye, 517515, Románia",place/village,2.7
+vdse,Vajdaszeg,beirva,46.429354,23.955528,"Vajdaszeg, Székelykocsárd, Fehér megye, 517406, Románia",place/village,1.2
+mrcu,Maroscsúcs,beirva,46.425040,23.995785,"Maroscsúcs, Marosnagylak, Fehér megye, 517519, Románia",place/village,3.1
+mrbo,Marosbogát,beirva,46.456408,24.119617,"Marosbogát, Maros megye, Románia",boundary/administrative,1.5
+ktyf,Kutyfalva,beirva,46.464269,24.156226,"Kutyfalva, Maros megye, Románia",boundary/administrative,0.8
+rdno,Radnót,beirva,46.450190,24.230670,"Radnót, Maros megye, Románia",boundary/administrative,3.0
+mrca,Maroscsapó,beirva,46.448757,24.277859,"Maroscsapó, Radnót, Maros megye, 545101, Románia",place/village,3.4
+mrug,Marosugra,beirva,46.446682,24.318044,"Marosugra, Maros megye, Románia",boundary/administrative,4.0
+krlp,Kerelőszentpál,beirva,46.452862,24.352463,"Kerelőszentpál, Marosvásárhely Metropoliszövezet, Maros megy",boundary/administrative,4.0
+chir,Chirileu,nincs,,,,,
+vdra,Vidrăsău,nincs,,,,,
+azom,Azomures,nincs,,,,,
+mrvf,Marosvásárhely északi pu.,nincs,,,,,
+mrsg,Marosszentgyörgy,beirva,46.576434,24.604207,"Marosszentgyörgy, Marosvásárhely Metropoliszövezet, Maros me",boundary/administrative,2.2
+nern,Nagyernye,beirva,46.605769,24.643766,"Nagyernye, Marosvásárhely Metropoliszövezet, Maros megye, Ro",boundary/administrative,2.8
+srom,Sáromberke,beirva,46.643141,24.635284,"Sáromberke, Nagyernye, Marosvásárhely Metropoliszövezet, Mar",place/village,0.7
+gern,Gernyeszeg,beirva,46.672842,24.644517,"Gernyeszeg, Marosvásárhely Metropoliszövezet, Maros megye, R",boundary/administrative,0.6
+krtf,Körtvélyfája,beirva,46.694223,24.663368,"Körtvélyfája, Gernyeszeg, Marosvásárhely Metropoliszövezet, ",place/village,1.4
+pete,Petele,beirva,46.730246,24.706961,"Petele, Maros megye, Románia",boundary/administrative,1.3
+ssre,Szászrégen,beirva,46.779689,24.700024,"Szászrégen, Maros megye, Románia",boundary/administrative,2.3
+idec,Idecsfürdő,beirva,46.817131,24.759075,"Idecsfürdő, DJ154A, Alsóidecs, Maros megye, 547360, Románia",railway/halt,0.8
+hltm,Holtmaros,beirva,46.874599,24.790733,"Holtmaros, Magyaró, Maros megye, 547037, Románia",place/village,1.1
+mgro,Magyaró,beirva,46.891566,24.814752,"Magyaró, Maros megye, Románia",boundary/administrative,1.2
+mror,Marosoroszfalu,beirva,46.915249,24.832819,"Marosoroszfalu, Monosfalu, Marosoroszfalu, Maros megye, 5475",place/village,0.3
+dedm,Déda megálló,nincs,,,,,
+bots,Bota Sat,beirva,46.660586,24.175737,"Bota Sat, DJ151, Kendeffytanya, Mezőméhes, Maros megye, 5474",railway/halt,3.1
+bozs,Bozsortanya,beirva,46.644947,24.168328,"Bozsortanya, Mezőzáh, Maros megye, 547663, Románia",place/hamlet,1.1
+mzkc,Mezőkecsed,beirva,46.860582,24.311630,"Mezőkecsed, Beszterce-Naszód megye, Románia",boundary/administrative,1.3
+brtn,Brateni,nincs,,,,,
+tiga,Ţigău,nincs,,,,,
+chin,Chintelnic,nincs,,,,,
+vjnf,Vajnafalva,beirva,45.853834,26.195029,"Vajnafalva, Kovászna, Kovászna megye, 525200, Románia",place/suburb,3.7
+terr,Térrét,nincs,,,,,
+hord,Hordó,beirva,47.365443,24.392203,"Hordó, Beszterce-Naszód megye, 427070, Románia",boundary/administrative,3.6
+bich,Bichigiu,nincs,,,,,
+telc,Telcs,beirva,47.430606,24.396925,"Telcs, Beszterce-Naszód megye, Románia",boundary/administrative,4.7
+fiez,Fiezel,beirva,47.456745,24.390857,"Fiezel, DN17C, Bánffytelep, Telcs, Beszterce-Naszód megye, 4",railway/halt,3.7
+fiad,Fiad,nincs,,,,,
+romu,Romuli,nincs,,,,,
+deal,Dealu Ștefăniței,beirva,47.578785,24.420953,"Dealu Ștefăniței, Romoly, Beszterce-Naszód megye, 427251, Ro",place/village,5.5
+sace,Săcel,nincs,,,,,
+izaw,Iza,nincs,,,,,
+krne,Királynémeti,beirva,47.071159,24.401384,"Királynémeti, Sajómagyarós, Beszterce-Naszód megye, 427298, ",place/village,0.9
+jadw,Jád,beirva,47.181035,24.573045,"Jád, Beszterce-Naszód megye, Románia",boundary/administrative,1.4
+fbor,Felsőborgó,beirva,47.221476,24.707645,"Felsőborgó, Borgóprund, Beszterce-Naszód megye, 427231, Romá",place/village,0.9
+brgp,Borgóprund,beirva,47.220154,24.740660,"Borgóprund, Beszterce-Naszód megye, 427231, Románia",boundary/administrative,1.8
+brgb,Bistrița Bârgăului Sat hc.,nincs,,,,,
+brgm,Bistrița Bârgăului h.,nincs,,,,,
+btih,Tiha Bârgaului,nincs,,,,,
+maca,Macaz,nincs,,,,,
+trjc,Turiac (haltă),nincs,,,,,
+murb,Mureșenii Bărg.,nincs,,,,,
+vstr,Valea Străjii,nincs,,,,,
+cice,Cicerea,nincs,,,,,
+cara,Cărare,nincs,,,,,
+tihu,Tihuta,nincs,,,,,
+mgur,Măgura,ellenorizendo,47.373387,24.808615,"Magura, Beszterce-Naszód megye, Románia",boundary/administrative,27.0
+mnfn,Mânăstirea Fântânelelor,nincs,,,,,
+sndv,Șăndroaia,nincs,,,,,
+drnm,Dorna Mică,nincs,,,,,
+batv,Batizvasvári,nincs,,,,,
+batz,Batiz mh.,nincs,,,,,
+eten,Etény,beirva,47.780989,23.058487,"Etény, Szatmárudvari, Szatmár megye, 447213, Románia",place/locality,1.0
+nbaz,Nagybánya Zrinyi Ilona-tér,nincs,,,,,
+wsko,Szatmárnémeti-Kossuthkert,nincs,,,,,
+wssv,Szatmárnémeti-Szentvér,nincs,,,,,
+wbtz,Batiz régi,nincs,,,,,
+gomv,Gombásvadászlak,nincs,,,,,
+sakr,Sárköz régi,nincs,,,,,
+flig,Felsőliget,nincs,,,,,
+muzd,Muzsdai,nincs,,,,,
+avau,Avasújváros,beirva,47.835530,23.291718,"Avasújváros, Szatmár megye, Románia",boundary/administrative,11.5
+vamf,Vámfalu-Máriavölgyfürdő,nincs,,,,,
+luna,Lunaforrás,beirva,47.849236,23.437676,"Lunaforrás, Avasfelsőfalu, Szatmár megye, 445201, Románia",place/village,22.2
+avaf,Avasfelsőfalu,beirva,47.872903,23.427065,"Avasfelsőfalu, Szatmár megye, Románia",boundary/administrative,21.4
+biks,Bikszád,ellenorizendo,47.919714,23.390534,"Bikszád, Szatmár megye, 447055, Románia",place/village,19.8
+leor,Leordina,beirva,47.789486,24.247288,"Leordina, Máramaros megye, 437180, Románia",boundary/administrative,0.7
+kvis,Középvisó,beirva,47.715546,24.405752,"Középvisó, Felsővisó, Máramaros megye, 435701, Románia",place/village,3.0
+fvif,Felsővisói fürdő,nincs,,,,,
+fvis,Felsővisó,beirva,47.709960,24.431155,"Felsővisó, Máramaros megye, Románia",boundary/administrative,5.0
+majs,Majszin,beirva,47.654253,24.548994,"Majszin, Máramaros megye, 437195, Románia",boundary/administrative,15.6
+bosr,Borsa,beirva,47.655408,24.663931,"Borsa, Máramaros megye, Románia",boundary/administrative,23.5
+surj,Surján-Zsibova,nincs,,,,,
+rabe,Rábé,beirva,46.111661,20.253754,"Rábé, Törökkanizsa község, Észak-bánsági körzet, Vajdaság, S",boundary/administrative,1.6
+pdlo,Podlokanj,nincs,,,,,
+goro,Győröd,beirva,45.768186,21.301683,"Győröd, Temes megye, Románia",boundary/administrative,0.6
+tmre,Temesremete,beirva,45.779585,21.375415,"Temesremete, Temes megye, Románia",boundary/administrative,2.1
+oszn,Őszény,beirva,45.799036,21.459348,"Őszény, Temesrékás, Temes megye, 307343, Románia",place/village,3.2
+tmrk,Temesrékas,beirva,45.801730,21.509402,"Temesrékás, Temes megye, Románia",boundary/administrative,4.0
+sust,Sustra,beirva,45.786824,21.581773,"Sustra, Nagytopoly, Temes megye, 307424, Románia",place/village,2.0
+luhe,Lugoshely,beirva,45.665538,21.961125,"Lugoshely, Gavosdia, Temes megye, 307182, Románia",place/village,3.2
+gvdi,Gavosdia,beirva,45.616667,22.016667,"Gavosdia, Temes megye, Románia",boundary/administrative,2.8
+zsen,Zséna,beirva,45.602560,22.075072,"Zséna, Gavosdia, Temes megye, 307181, Románia",place/village,5.4
+saku,Szákul,beirva,45.574319,22.119158,"Szákul, Krassó-Szörény megye, 327325, Románia",place/village,6.1
+kvsk,Kavarán-Szákul,beirva,45.548605,22.138739,"Kavarán-Szákul, Strada Gării, Kavarán, Krassó-Szörény megye,",railway/station,5.4
+zagu,Zaguzsén,beirva,45.482036,22.162864,"Zaguzsén, Kavarán, Krassó-Szörény megye, 327097, Románia",place/village,2.4
+zsup,Zsuppa,beirva,45.457550,22.188646,"Zsuppa, Krassó-Szörény megye, 325401, Románia",place/village,2.2
+cart,Caransebeș Triaj,nincs,,,,,
+ptrn,Petroșnița,nincs,,,,,
+tmvo,Temesvölgye,beirva,45.317704,22.288063,"Temesvölgye, Bokos, Krassó-Szörény megye, 327063, Románia",place/village,2.4
+tmsl,Temesszlatina,beirva,45.260482,22.284244,"Temesszlatina, Krassó-Szörény megye, Románia",boundary/administrative,1.1
+ormn,Örményes,beirva,45.209360,22.310058,"Örményes, Krassó-Szörény megye, 327005, Románia",place/village,2.5
+terg,Teregova,beirva,45.148588,22.285300,"Teregova, Krassó-Szörény megye, 327390, Románia",place/village,1.2
+lunv,Luncavița,nincs,,,,,
+dmso,Domásnya-Somfa,nincs,,,,,
+corn,Cornea,nincs,,,,,
+krtp,Körtvélypatak,beirva,44.996762,22.320610,"Körtvélypatak, Somfa, Krassó-Szörény megye, 327106, Románia",place/village,0.4
+vcer,Valea Cernei,nincs,,,,,
+crmn,Coramnic,nincs,,,,,
+oror,Orsova régi,nincs,,,,,
+sann,Șantier Naval,nincs,,,,,
+ilov,Ilovița,beirva,44.757155,22.473094,"Ilovița, Méhed megye, 227280, Románia",place/village,4.5
+verc,Verciorova,nincs,,,,,
+Saha,Sâlha,beirva,45.733954,21.866012,"Sâlha, Kastély, Temes megye, 307125, Románia",place/neighbourhood,1.1
+tims,Timișoara șc. Silv.,nincs,,,,,
+vpal,Valea Păltinișului,beirva,45.441215,22.169231,"Valea Păltinișului hc, DN58, Ökörpatak, Krassó-Szörény megye",railway/halt,3.9
+corb,Cornuțel Banat,beirva,45.429724,22.093843,"Cornuțel Banat, DC7, Cornuțel, Ökörpatak, Krassó-Szörény meg",railway/station,4.1
+vlde,Valeadeni,nincs,,,,,
+brbu,Brebu,beirva,45.420685,21.995261,"Brebu, Perlő, Krassó-Szörény megye, 327045, Románia",place/village,6.2
+ezer,Ezeriș,nincs,,,,,
+bnlc,Bănila Câlnic,beirva,45.354664,21.889625,"Bănila Câlnic, DP4, Govândari, Kölnök, Resicabánya, Krassó-S",railway/halt,2.8
+rsno,Reșița Noua P.O.,nincs,,,,,
+resi,Resicabánya,beirva,45.289027,21.887861,"Resicabánya, Krassó-Szörény megye, Románia",boundary/administrative,3.9
+resm,Resicabánya megálló,nincs,,,,,
+resg,Resicabánya gyártelep,nincs,,,,,
+reaw,Rea,beirva,45.580192,22.912616,"Rea, Totesd, Hunyad megye, 337494, Románia",place/village,0.4
+laca,Laćarak,nincs,,,,,
+mrtc,Martinci,nincs,,,,,
+kuzm,Kuzmin,nincs,,,,,
+kuke,Kukujevci-Erdővég,nincs,,,,,
+bcnc,Bačinci,nincs,,,,,
+giba,Gibarac,nincs,,,,,
+brvf,Borovo Fabrika,nincs,,,,,
+grbv,Grabovo,beirva,45.276915,19.060384,"Grabovo, Tompojevce, Vukovár-Szerém megye, Horvátország",boundary/administrative,2.7
+bosu,Bosut,nincs,,,,,
+budj,Budjanovci,nincs,,,,,
+niki,Nikinci,nincs,,,,,
+plat,Platičevo,nincs,,,,,
+klen,Klenak,nincs,,,,,
+kles,Klenáki szávapart,nincs,,,,,
+ugom,Újgombos,nincs,,,,,
+tomo,Tomori,nincs,,,,,
+nvmj,Novi Majur,nincs,,,,,
+bkrs,Bikárszállás,nincs,,,,,
+brja,Bárányjárás,nincs,,,,,
+schp,Schneider-puszta,nincs,,,,,
+uvcu,Újverbászi cukorgyár,nincs,,,,,
+over,Óverbász,beirva,45.567408,19.659883,"Óverbász, Verbász, Verbász község, Dél-bácskai körzet, Vajda",place/quarter,0.2
+ovrt,Óverbászi tanyák,nincs,,,,,
+obci,Óbecsei szállások,nincs,,,,,
+nvbo,Nova Boka,nincs,,,,,
+sebs,Sebeš,nincs,,,,,
+diog,Diósgyőr,beirva,48.103575,20.693677,"Diósgyőr, Előhegy utca, Diósgyőri-lakótelep, Előhegy, Miskol",railway/halt,4.5
+mesb,Mészkőbánya,nincs,,,,,
+trkg,Törökugrató,beirva,47.457571,18.929142,"Törökugrató, Hegyvidékek, Budaörs, Budakeszi járás, Pest meg",place/suburb,2.7
+trbk,Törökbálint kitérő,beirva,47.434958,18.913031,"Törökbálint, Érdi járás, Pest megye, 2045, Magyarország",boundary/administrative,0.5
+trbu,Törökbálint Újtelep,nincs,,,,,
+autg,Autógyár főbejárat,nincs,,,,,
+szhf,Szigethalom felső,beirva,47.324507,19.000188,"Szigethalom, Szigetszentmiklósi járás, Pest megye, 2315, Mag",boundary/administrative,1.3
+szhr,Szigethalom őrház,nincs,,,,,
+szhu,Szigethalom Újtelep,nincs,,,,,
+takd,Taksony Dunahíd,nincs,,,,,
+eros,Erőspuszta,nincs,,,,,
+brvv,Bervavölgy,nincs,,,,,
+hjcm,Hejőcsabai Cementművek,beirva,48.071148,20.799314,"Hejőcsabai Cementművek, Cementgyári utca, Cementgyár, Hejőcs",railway/yard,2.3
+bodm,Bódvaszilas-Mészkőbánya,nincs,,,,,
+wnhi,Nagyhideghegy,nincs,,,,,
+wcov,Csóványos,nincs,,,,,
+wtak,Taksalápa,nincs,,,,,
+wtiz,Tizesbérc,nincs,,,,,
+wfar,Farkasgödör-Örvénykő,nincs,,,,,
+wmig,Miskolc Győri kapu,nincs,,,,,
+wsag,Ságvári,nincs,,,,,
+wudi,Újdiósgyőr Vasgyár,nincs,,,,,
+wper,Pereces kitérő,beirva,48.125560,20.690804,"Pereces, Miskolc, Miskolci járás, Borsod-Abaúj-Zemplén megye",place/suburb,2.5
+wkcr,Kecskemét Rávágytér,nincs,,,,,
+wast,Alsószéktó,beirva,46.890202,19.661751,"Alsószéktó, Kecskemét, Kecskeméti járás, Bács-Kiskun megye, ",place/suburb,2.4
+wtff,Törökfái-Felső,beirva,46.833308,19.648368,"Törökfái, 54, Helvécia, Kecskeméti járás, Bács-Kiskun megye,",railway/station,3.5
+wtfi,Törökfái,beirva,46.833308,19.648368,"Törökfái, 54, Helvécia, Kecskeméti járás, Bács-Kiskun megye,",railway/station,1.6
+wtot,Tóth tanya,ellenorizendo,47.151009,19.192053,"Tóth-tanya, Bugyi, Dabasi járás, Pest megye, 2347, Magyarors",place/farm,48.8
+wori,Orgoványi út,beirva,46.755334,19.502382,"Orgoványi út, 5302;5303, Orgovány, Kecskeméti járás, Bács-Ki",railway/site,1.7
+worg,Orgovány,beirva,46.751403,19.476022,"Orgovány, Kecskeméti járás, Bács-Kiskun megye, Alföld és Ész",boundary/administrative,0.6
+wkap,Kápolnadűlő,beirva,46.725703,19.449573,"Kápolnadűlő, 5303, Felsőjárás tanya, Orgovány, Kecskeméti já",railway/site,1.8
+wrkt,Rókatanya,nincs,,,,,
+wder,Dértanya,beirva,46.724586,19.422342,"Dértanya, Páhii határút, Felsőjárás tanya, Páhi, Kiskőrösi j",railway/site,1.7
+wksp,Kispáhi,beirva,46.733680,19.400037,"Kispáhi, Páhi, Kiskőrösi járás, Bács-Kiskun megye, Alföld és",place/hamlet,3.7
+wpah,Páhi,beirva,46.713102,19.386505,"Páhi, Kiskőrösi járás, Bács-Kiskun megye, Alföld és Észak, 6",boundary/administrative,3.2
+wmor,Móricgát,beirva,46.633165,19.669813,"Móricgát, Kiskunmajsai járás, Bács-Kiskun megye, Alföld és É",boundary/administrative,2.7
+wnbu,Nagybugac,beirva,46.658597,19.618042,"Nagybugac tanya, Bugaci Ménes, Bugac, Kiskunfélegyházi járás",place/farm,4.4
+wszt,Szanki tanyák,nincs,,,,,
+wsol,Soltvadkerti út,nincs,,,,,
+wsza,Szank,beirva,46.554486,19.668997,"Szank, Kiskunmajsai járás, Bács-Kiskun megye, Alföld és Észa",boundary/administrative,1.6
+wkku,Kiskunmajsai út,nincs,,,,,
+wsuh,Süttő-Hársfa,nincs,,,,,
+wsik,Sikló GV,nincs,,,,,
+wabi,Alsóbikol,nincs,,,,,
+wfbi,Felsőbikol,beirva,47.715324,18.449714,"Felsőbikol, Bikolpuszta, Süttő, Esztergomi járás, Komárom-Es",place/locality,5.1
+wava,Alsóvadács,beirva,47.704865,18.450268,"Alsóvadács, Süttő, Esztergomi járás, Komárom-Esztergom megye",place/hamlet,6.3
+wdip,Dióspuszta,beirva,47.334332,17.648370,"Dióspuszta, Ugod, Pápai járás, Veszprém megye, Dunántúl, 856",place/farm,1.8
+wmkf,Mákföld,nincs,,,,,
+wbkk,Bakonykoppány,beirva,47.330480,17.686649,"Bakonykoppány, Pápai járás, Veszprém megye, Dunántúl, 8571, ",boundary/administrative,4.2
+whue,Huszárokelőpuszta,beirva,47.313842,17.689471,"Huszárokelőpuszta, Ugod, Pápai járás, Veszprém megye, Dunánt",place/farm,5.5
+wodv,Odvaskő,beirva,47.283180,17.711551,"Odvaskő, Ugod, Pápai járás, Veszprém megye, Dunántúl, 8564, ",place/farm,9.2
+wgen,Gerencepuszta,beirva,47.276029,17.715528,"Gerencepuszta, Ugod, Pápai járás, Veszprém megye, Dunántúl, ",place/farm,10.0
+wmoc,Móricháza,nincs,,,,,
+wceg,Cegléd KCK,nincs,,,,,
+wcev,Cegléd-Vigadó,nincs,,,,,
+wceb,Cegléd-Béke tér,nincs,,,,,
+wcek,Ceglédi közkórház,nincs,,,,,
+wbed,Bede megálló,nincs,,,,,
+wdoz,Dózsalaktanya,nincs,,,,,
+wcei,Ceglédi kiserdők,nincs,,,,,
+wbes,Besnyő,nincs,,,,,
+wjal,Jalsoviczky-tanya,nincs,,,,,
+wtrm,Törtel megálló,nincs,,,,,
+wtrl,Törtel,beirva,47.120848,19.935051,"Törtel, Ceglédi járás, Pest megye, 2747, Magyarország",boundary/administrative,0.5
+wnad,Nádas-dűlő,nincs,,,,,
+wvij,Vízjárás,nincs,,,,,
+wgub,Gubás,nincs,,,,,
+wkrc,Kerekes- és Csete-tanyák,nincs,,,,,
+wkrt,Köröstetétlen,beirva,47.098691,20.021896,"Kőröstetétlen, Ceglédi járás, Pest megye, 2745, Magyarország",boundary/administrative,2.1
+wszk,Székes,nincs,,,,,
+wjjf,Jászkarajenő felső,beirva,47.053781,20.068332,"Jászkarajenő, Ceglédi járás, Pest megye, 2746, Magyarország",boundary/administrative,2.7
+wjjt,Jászkarajenő Templom tér,nincs,,,,,
+waka,Alsókara,nincs,,,,,
+wvas,Várkonyi szőlők,nincs,,,,,
+wjen,Jenői,nincs,,,,,
+wbbo,Bábolna,nincs,,,,,
+wtje,Tiszajenő-Vezseny KCK,nincs,,,,,
+wvor,Vörösegyháza GV,nincs,,,,,
+wser,Szeged Rudolf tér,nincs,,,,,
+what,Hattyas-telep,nincs,,,,,
+wsau,Szabadkai út,nincs,,,,,
+wkuh,Kunhalom,nincs,,,,,
+wbau,Bajai műút,nincs,,,,,
+wksn,Kászonyi megálló,nincs,,,,,
+wkiv,Kisivánszék,nincs,,,,,
+wfod,Fodortanya,nincs,,,,,
+wsog,Szögihegy,nincs,,,,,
+wvag,Vágó,nincs,,,,,
+wjah,Jakushegy,nincs,,,,,
+whon,Honvéderdő,nincs,,,,,
+wfes,Feketeszél,nincs,,,,,
+wasf,Ásotthalom felső,beirva,46.200113,19.784075,"Ásotthalom, Mórahalmi járás, Csongrád-Csanád megye, Alföld é",boundary/administrative,5.4
+wkso,Kissor,beirva,46.178827,19.845933,"Kissor, Ásotthalom, Mórahalmi járás, Csongrád-Csanád megye, ",place/hamlet,3.2
+wdoi,Dobó iskola,nincs,,,,,
+wrob,Rókabögyös,beirva,46.166201,19.804061,"Rókabögyös, Ásotthalom, Mórahalmi járás, Csongrád-Csanád meg",place/locality,4.0
+whai,Halastelki iskola,nincs,,,,,
+wbcv,Békéscsaba villanytelep,nincs,,,,,
+wlor,Lőrinczy-kert,nincs,,,,,
+wvak,Városi kert,nincs,,,,,
+wbor,Borosgyán,beirva,46.759716,21.122801,"Borosgyán, Békés, Békési járás, Békés megye, Alföld és Észak",place/suburb,4.2
+wbkt,Békési tanyák,nincs,,,,,
+wsbk,Sebők kert,nincs,,,,,
+wbks,Békés Széchenyi tér,nincs,,,,,
+wbki,Békés kikötő,nincs,,,,,
+wbko,Békés Köröspart,nincs,,,,,
+wkro,Kárászmajor,nincs,,,,,
+wkrm,Kárászmegyer,nincs,,,,,
+wvdm,Vadasmajor,nincs,,,,,
+wvtt,Vésztői tanyák,nincs,,,,,
+wvtk,Vésztő külső,beirva,46.924198,21.259880,"Vésztő, Szeghalmi járás, Békés megye, Alföld és Észak, 5530,",boundary/administrative,1.7
+wvtv,Vésztő vásártér,nincs,,,,,
+wvtp,Vésztő piactér,nincs,,,,,
+wdll,Déllő,nincs,,,,,
+wtoc,Tordac,nincs,,,,,
+wtah,Tarhos,beirva,46.812138,21.212694,"Tarhos, Békési járás, Békés megye, Alföld és Észak, 5641, Ma",boundary/administrative,3.3
+wszl,Szilas,nincs,,,,,
+wlok,Lókuca,nincs,,,,,
+wnke,Nyékes,nincs,,,,,
+wvif,Vizesfás,nincs,,,,,
+wasv,Ásványbányarakodó,nincs,,,,,
+wfne,Felnémet,beirva,47.938989,20.364278,"Felnémet, Eger, Egri járás, Heves megye, Alföld és Észak, 33",place/suburb,6.9
+wftm,Felsőtárkány Mészégető,nincs,,,,,
+wftd,Felsőtárkány Dohánygyári üdülő,nincs,,,,,
+wftv,Felsőtárkány Vadaskert,nincs,,,,,
+wfts,Felsőtárkány Sziklaforrás,nincs,,,,,
+wbrr,Barátréti romok,nincs,,,,,
+wcaa,Csaba alsó,nincs,,,,,
+wkef,Kenderföldek,beirva,46.648162,21.089090,"Kenderföldek, Békéscsaba, Békéscsabai járás, Békés megye, Al",place/suburb,2.4
+wski,Szabadkígyós GV,beirva,46.601207,21.076027,"Szabadkígyós, Békéscsabai járás, Békés megye, Alföld és Észa",boundary/administrative,4.8
+wska,Szabadkígyós alsó,beirva,46.601207,21.076027,"Szabadkígyós, Békéscsabai járás, Békés megye, Alföld és Észa",boundary/administrative,4.8
+wjom,Józsefmajor,nincs,,,,,
+wuki,Újkígyós,beirva,46.595216,21.024918,"Újkígyós, Békéscsabai járás, Békés megye, Alföld és Észak, 5",boundary/administrative,2.4
+wcat,Csabai tanyák,nincs,,,,,
+wgrd,Görbed,nincs,,,,,
+wkle,Klemimajor,nincs,,,,,
+wgab,Gábortelep,beirva,46.527429,20.923031,"Gábortelep, Medgyesbodzás, Mezőkovácsházai járás, Békés megy",place/suburb,1.4
+wcap,Csanádapáca,beirva,46.540201,20.884615,"Csanádapáca, Orosházi járás, Békés megye, Alföld és Észak, 5",boundary/administrative,2.9
+wmbu,Magyarbánhegyesi út,nincs,,,,,
+wvim,Vilmamajor,nincs,,,,,
+wkpt,Kaszaperi tanyák,nincs,,,,,
+wkpp,Kaszaperpuszta felső,nincs,,,,,
+werd,Érdülő,nincs,,,,,
+wttk,Tótkomlósi tanyák,nincs,,,,,
+tnom,Nyomási földek,nincs,,,,,
+wttt,Tótkomlós Templom tér,nincs,,,,,
+wttv,Tótkomlós vásártér,nincs,,,,,
+wmel,Melindai tanyák,nincs,,,,,
+wcet,Cserepesi tanyák,nincs,,,,,
+wcic,Csiki csárda,nincs,,,,,
+wbeu,Belső Újtelep,ellenorizendo,46.720207,20.120545,"Újtelep, Csongrád, Csongrádi járás, Csongrád-Csanád megye, A",place/suburb,60.1
+wbek,Békéssámson,beirva,46.415958,20.622012,"Békéssámson, Orosházi járás, Békés megye, Alföld és Észak, 5",boundary/administrative,15.7
+woha,Orosháza Aradi megálló,nincs,,,,,
+wohi,Orosházi iskola,nincs,,,,,
+wvhr,Vásárhelyi határ,nincs,,,,,
+wcin,Cinkus,nincs,,,,,
+wviz,Vizi,nincs,,,,,
+wtat,Tatársánci iskola,nincs,,,,,
+wpfe,Pusztaföldvári elágazás,nincs,,,,,
+wslp,Szőllőspuszta,nincs,,,,,
+wslt,Szőllősi tanyák,nincs,,,,,
+wrom,Rózsamajor,nincs,,,,,
+wory,Ortutay major,nincs,,,,,
+wkpi,Kaszaperi iskola,nincs,,,,,
+whom,Homokosi,nincs,,,,,
+wbam,Babómajor,nincs,,,,,
+waru,Árpád utca,nincs,,,,,
+wdok,Dózsa kitérő,ellenorizendo,46.428732,20.387331,"Dózsa-kiskertek, Hódmezővásárhely, Hódmezővásárhelyi járás, ",place/neighbourhood,33.3
+wkam,Károlyi Mihály-telep,nincs,,,,,
+wpfa,Pusztaföldvár alsó,beirva,46.531595,20.806040,"Pusztaföldvár, Orosházi járás, Békés megye, Alföld és Észak,",boundary/administrative,0.3
+wboh,Bodroghalász,beirva,48.301967,21.555764,"Bodroghalász, Sárospatak, Sárospataki járás, Borsod-Abaúj-Ze",place/suburb,0.2
+wknl,Kengyel BV,nincs,,,,,
+wvit,Vilmatanya,nincs,,,,,
+wtoe,Törökér,nincs,,,,,
+wvis,Viss,beirva,48.216253,21.505578,"Viss, Sárospataki járás, Borsod-Abaúj-Zemplén megye, Alföld ",boundary/administrative,3.3
+wken,Kenézlő,beirva,48.200136,21.531127,"Kenézlő, Sárospataki járás, Borsod-Abaúj-Zemplén megye, Alfö",boundary/administrative,1.3
+wsak,Sárospatak Kazinczy u.,nincs,,,,,
+wveg,Végardó,beirva,48.332771,21.587408,"Végardó, Sárospatak, Sárospataki járás, Borsod-Abaúj-Zemplén",place/suburb,1.8
+wkaf,Károlyfalva,beirva,48.368520,21.585734,"Károlyfalva, Sátoraljaújhely, Sátoraljaújhelyi járás, Borsod",place/suburb,5.0
+wkoh,Köveshegy,beirva,48.375516,21.624511,"Köveshegy, Sátoraljaújhely, Sátoraljaújhelyi járás, Borsod-A",place/suburb,7.1
+wbav,Bagolyvár,nincs,,,,,
+wnmh,Némahegy,nincs,,,,,
+wvah,Várhegy,beirva,48.381582,21.638783,"Várhegy, Sátoraljaújhely, Sátoraljaújhelyi járás, Borsod-Aba",place/suburb,8.3
+wsud,Sátoraljaújhely dohánygyár,nincs,,,,,
+wsuk,Sátoraljaújhely Kossuth tér,nincs,,,,,
+wsuz,Sátoraljaújhely köztemető,nincs,,,,,
+wsut,Sátoraljaújhely Torzsás,nincs,,,,,
+wshh,Széphalom-Hosszúláz,nincs,,,,,
+ware,Alsóregmec,beirva,48.465302,21.617161,"Alsóregmec, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemplén meg",boundary/administrative,16.0
+wmih,Mikóháza,beirva,48.463520,21.593327,"Mikóháza, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemplén megye",boundary/administrative,15.4
+wvil,Vily-Vitány,nincs,,,,,
+wvip,Vilyi puszta,nincs,,,,,
+wfur,Füzérradvány,beirva,48.484738,21.524979,"Füzérradvány, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemplén m",boundary/administrative,17.9
+wkbz,Kisbózsva,beirva,48.479199,21.478443,"Kisbózsva, Bózsva, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemp",place/hamlet,18.3
+wnir,Nyíri,beirva,48.500036,21.440807,"Nyíri, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemplén megye, A",boundary/administrative,21.5
+wfuz,Füzérkomlós,beirva,48.513314,21.452865,"Füzérkomlós, Sátoraljaújhelyi járás, Borsod-Abaúj-Zemplén me",boundary/administrative,22.5
+wroz,Rózsás,beirva,48.097520,21.570736,"Rózsás, Gávavencsellő, Ibrányi járás, Szabolcs-Szatmár-Bereg",place/locality,19.6
+wdor,Dorkó,beirva,48.245070,21.635171,"Dorkó, Sárospatak, Sárospataki járás, Borsod-Abaúj-Zemplén m",place/farm,5.1
+wsoh,Szophomok,nincs,,,,,
+wgyt,Györgytarló,beirva,48.206348,21.631164,"Györgytarló, Sárospataki járás, Borsod-Abaúj-Zemplén megye, ",boundary/administrative,9.6
+wtkm,Tiszakarád megálló,nincs,,,,,
+wtka,Tiszakarád,beirva,48.202841,21.720018,"Tiszakarád, Cigándi járás, Borsod-Abaúj-Zemplén megye, Alföl",boundary/administrative,11.7
+wors,Őrszem,nincs,,,,,
+wjoz,Józsefmajor BGV,nincs,,,,,
+wtcs,Tiszacsermely,beirva,48.231539,21.792615,"Tiszacsermely, Cigándi járás, Borsod-Abaúj-Zemplén megye, Al",boundary/administrative,10.9
+wtkh,Tiszakarád határszél,nincs,,,,,
+werz,Erzsébetmajor,nincs,,,,,
+wcig,Cigánd,beirva,48.257231,21.890493,"Cigánd, Cigándi járás, Borsod-Abaúj-Zemplén megye, Alföld és",boundary/administrative,11.5
+wcit,Cigándi tanyák,nincs,,,,,
+wtse,Tiszaszabályozó Társulat,nincs,,,,,
+wbuh,Budahomok,beirva,48.305292,21.947898,"Budahomok, Ricse, Cigándi járás, Borsod-Abaúj-Zemplén megye,",place/hamlet,8.8
+wric,Ricse,beirva,48.325174,21.969332,"Ricse, Cigándi járás, Borsod-Abaúj-Zemplén megye, Alföld és ",boundary/administrative,8.1
+wmon,Monyha,beirva,48.346469,22.016141,"Monyha, Lácacséke, Cigándi járás, Borsod-Abaúj-Zemplén megye",place/hamlet,8.0
+worh,Őrhegy,beirva,48.357243,22.042057,"Őrhegy, Dámóc, Cigándi járás, Borsod-Abaúj-Zemplén megye, Al",place/hamlet,8.5
+wzma,Zemplénagárd,beirva,48.362524,22.068961,"Zemplénagárd, Cigándi járás, Borsod-Abaúj-Zemplén megye, Alf",boundary/administrative,9.2
+wdam,Dámóc,beirva,48.377471,22.034300,"Dámóc, Cigándi járás, Borsod-Abaúj-Zemplén megye, Alföld és ",boundary/administrative,3.6
+wpba,Perbenyik átrakó,nincs,,,,,
+wkhe,Királyhelmec,beirva,48.422362,21.980477,"Királyhelmec, Tőketerebesi járás, Kassai kerület, 077 01, Sz",place/town,2.9
+wsab,Szabadságrendező pu.,nincs,,,,,
+worf,Országúti őrház,nincs,,,,,
+werb,Erenyő-bánya,nincs,,,,,
+were,Erenyő,nincs,,,,,
+wpli,Pálinkás,beirva,48.145776,20.638924,"Pálinkás, Parasznya, Miskolci járás, Borsod-Abaúj-Zemplén me",place/locality,3.0
+wbra,Barosakna,nincs,,,,,
+wkpg,Kapuvár Garta,beirva,47.581952,17.047830,"Kapuvár, Vasút sor, Garta, Kapuvár, Kapuvári járás, Győr-Mos",railway/station,0.0
+wkpb,Kapuvár Belsőmajor,nincs,,,,,
+whet,70-es kitérő,nincs,,,,,
+wkae,Kavicsbánya elágazás,nincs,,,,,
+wose,Osli elágazás,beirva,47.640170,17.074930,"Osli, Kapuvári járás, Győr-Moson-Sopron megye, Dunántúl, 935",boundary/administrative,6.8
+wont,Öntés,nincs,,,,,
+wosl,Osli,beirva,47.640170,17.074930,"Osli, Kapuvári járás, Győr-Moson-Sopron megye, Dunántúl, 935",boundary/administrative,6.8
+wktf,Kistölgyfa,nincs,,,,,
+wmik,Miklósmajor,beirva,47.530459,17.049994,"Miklósmajor, Himod, Kapuvári járás, Győr-Moson-Sopron megye,",place/farm,5.7
+whts,Hatos,nincs,,,,,
+wege,Égéri elágazás,nincs,,,,,
+whek,Hetes kitérő,nincs,,,,,
+wtoz,Tőzeggyár,nincs,,,,,
+wnpl,Nagyszentpál puszta,nincs,,,,,
+wkpl,Kisszentpál puszta,nincs,,,,,
+wzoe,Zöldmajori elágazás,nincs,,,,,
+whra,Haraszt GV,beirva,47.584933,17.536559,"Haraszt, Koroncó, Győri járás, Győr-Moson-Sopron megye, Duná",place/hamlet,4.1
+wkrn,Koroncó,beirva,47.597377,17.529816,"Koroncó, Győri járás, Győr-Moson-Sopron megye, Dunántúl, 911",boundary/administrative,5.3
+welk,Laktanya,nincs,,,,,
+wemx,Ercsi Marx tér,nincs,,,,,
+wcug,Cukorgyár,nincs,,,,,
+wrcm,Ráckeresztúr mérlegház,nincs,,,,,
+wrca,Ráckeresztúr alsó,beirva,47.273944,18.834042,"Ráckeresztúr, Martonvásári járás, Fejér megye, Dunántúl, 246",boundary/administrative,4.3
+wrch,Ráckeresztúr Hősök tere,nincs,,,,,
+wsla,Szentlászló GV,nincs,,,,,
+wtac,Tác,beirva,47.082951,18.405807,"Tác, Székesfehérvári járás, Fejér megye, Dunántúl, 8121, Mag",boundary/administrative,2.8
+wvlp,Világospuszta GV,nincs,,,,,
+wcos,Csősz,beirva,47.036151,18.417902,"Csősz, Székesfehérvári járás, Fejér megye, Dunántúl, 8122, M",boundary/administrative,8.0
+wspo,Soponya,beirva,47.011112,18.455834,"Soponya, Székesfehérvári járás, Fejér megye, Dunántúl, 8123,",boundary/administrative,11.7
+wspf,Soponya felső,beirva,47.011112,18.455834,"Soponya, Székesfehérvári járás, Fejér megye, Dunántúl, 8123,",boundary/administrative,11.7
+wnlg,Nagyláng,beirva,47.001687,18.461744,"Nagyláng, Soponya, Székesfehérvári járás, Fejér megye, Dunán",place/hamlet,12.8
+wklb,Kálózbelmajor,nincs,,,,,
+wklz,Kálóz,beirva,46.955223,18.482356,"Káloz, Székesfehérvári járás, Fejér megye, Dunántúl, 8124, M",boundary/administrative,18.1
+whun,Hunyadi út,nincs,,,,,
+wgok,Görbekanyar,nincs,,,,,
+wmam,Máriamajor GV,nincs,,,,,
+wtnu,Tornyai út,nincs,,,,,
+wluj,Lujzamajor,nincs,,,,,
+wtal,Talián út,nincs,,,,,
+wver,Veres major,nincs,,,,,
+whau,Határ u.,nincs,,,,,
+wist,Istvánmajor,nincs,,,,,
+wdmz,Dombegyház,beirva,46.340566,21.132015,"Dombegyház, Mezőkovácsházai járás, Békés megye, Alföld és És",boundary/administrative,11.6
+wdmh,Dombegyház Hunyadi út,nincs,,,,,
+wdmf,Dombegyház felső,beirva,46.340566,21.132015,"Dombegyház, Mezőkovácsházai járás, Békés megye, Alföld és És",boundary/administrative,11.6
+wheu,Hermina u.,nincs,,,,,
+wbol,Bolhacsárda,nincs,,,,,
+wdob,Dombiratos,beirva,46.419621,21.116873,"Dombiratos, Mezőkovácsházai járás, Békés megye, Alföld és És",boundary/administrative,17.5
+wata,Attala GV,beirva,46.376572,18.066078,"Attala, Dombóvári járás, Tolna megye, Dunántúl, 7252, Magyar",boundary/administrative,1.9
+wsiv,Szentiván,nincs,,,,,
+wgol,Gölle,beirva,46.438807,18.012209,"Gölle, Kaposvári járás, Somogy megye, Dunántúl, 7272, Magyar",boundary/administrative,8.4
+wgof,Gölle felső,beirva,46.438807,18.012209,"Gölle, Kaposvári járás, Somogy megye, Dunántúl, 7272, Magyar",boundary/administrative,8.4
+wina,Inám,nincs,,,,,
+wssa,Somogyszil alsó,beirva,46.520353,17.994195,"Somogyszil, Kaposvári járás, Somogy megye, Dunántúl, 7276, M",boundary/administrative,17.5
+wssi,Somogyszil,beirva,46.520353,17.994195,"Somogyszil, Kaposvári járás, Somogy megye, Dunántúl, 7276, M",boundary/administrative,17.5
+wiaa,Inám alsó,nincs,,,,,
+wcep,Cserepespuszta,beirva,46.442365,18.052148,"Cserepespuszta, Gölle, Kaposvári járás, Somogy megye, Dunánt",place/locality,10.9
+wnkp,Nagykónyi Pári út,nincs,,,,,
+wnkt,Nagykónyi-Tamási köves út,nincs,,,,,
+wnkh,Nagykónyi Halastó,nincs,,,,,
+wmed,Medgyes GV,nincs,,,,,
+wute,Újtelep (Iregszemcse),ellenorizendo,46.387842,18.153866,"Újtelep, Dombóvár, Dombóvári járás, Tolna megye, Dunántúl, 7",place/suburb,22.8
+wuir,Újireg,beirva,46.657379,18.173354,"Újireg, Tamási járás, Tolna megye, Dunántúl, Magyarország",boundary/administrative,8.4
+wire,Iregszemcse,beirva,46.693009,18.183599,"Iregszemcse, Tamási járás, Tolna megye, Dunántúl, 7095, Magy",boundary/administrative,11.9
+wtus,Tüskepuszta,nincs,,,,,
+wknd,Konda,nincs,,,,,
+wmsl,Mászlonyi út,nincs,,,,,
+wsil,Szilfás,beirva,46.457963,18.119176,"Szilfás, Dombóvár, Dombóvári járás, Tolna megye, Dunántúl, 7",place/hamlet,10.0
+wnos,Nosztány,beirva,46.469943,18.088052,"Nosztány puszta, Nak, Dombóvári járás, Tolna megye, Dunántúl",place/hamlet,12.0
+wnaa,Nak alsó,beirva,46.473440,18.052505,"Nak, Dombóvári járás, Tolna megye, Dunántúl, 7215, Magyarors",boundary/administrative,13.6
+wnak,Nak,beirva,46.473440,18.052505,"Nak, Dombóvári járás, Tolna megye, Dunántúl, 7215, Magyarors",boundary/administrative,13.6
+wnny,Nagynyárádi kitérő,nincs,,,,,
+wsth,Sátorhely,beirva,45.941467,18.631776,"Sátorhely, Mohácsi járás, Baranya megye, Dunántúl, 7785, Mag",boundary/administrative,7.9
+wuip,Újistálló puszta,nincs,,,,,
+wvzl,Vizslak,nincs,,,,,
+wfbe,Felsőbéda,nincs,,,,,
+wefu,Erdőfű,beirva,45.907200,18.762783,"Erdőfű, Kölked, Mohácsi járás, Baranya megye, Dunántúl, 7717",place/hamlet,12.1
+wrad,Radaháza,nincs,,,,,
+wksi,Kisiváni tároló,nincs,,,,,
+wzar,Zarany puszta,nincs,,,,,
+wtpu,Toponári út,nincs,,,,,
+wsou,Somogyaszalói út,nincs,,,,,
+wmre,Magyaregres,beirva,46.460177,17.769633,"Magyaregres, Kaposvári járás, Somogy megye, Dunántúl, 7441, ",boundary/administrative,5.1
+wabo,Alsóbogát,beirva,46.510757,17.748494,"Alsóbogát, Kaposvári járás, Somogy megye, Dunántúl, Magyaror",boundary/administrative,10.7
+wjfm,Józsefmajor GV,nincs,,,,,
+wjum,Juliskamajor,beirva,46.095055,19.351665,"Juliskamajor, Bácsalmás, Bácsalmási járás, Bács-Kiskun megye",place/farm,2.5
+wmos,Mosztonga major,nincs,,,,,
+wfbt,Fenyves baromfitelep,nincs,,,,,
+wshm,Sörház major,nincs,,,,,
+wkub,Kunbaja GV,beirva,46.088299,19.424076,"Kunbaja, Bácsalmási járás, Bács-Kiskun megye, Alföld és Észa",boundary/administrative,6.7
+woge,Örményes gépállomás,nincs,,,,,
+woke,Örményes kétárok,nincs,,,,,
+wspk,Szapárfalu középmajor,nincs,,,,,
+wspa,Szapárfalu,beirva,47.235243,20.528572,"Szapárfalu, Fegyvernek, Törökszentmiklósi járás, Jász-Nagyku",place/suburb,5.0
+wfev,Fegyvernek vásártér,nincs,,,,,
+wfeb,Fegyvernek szabadságtelep,nincs,,,,,
+wfec,Fegyvernek piactér,nincs,,,,,
+wfet,Fegyvernek Tópart,nincs,,,,,
+wtbs,Tiszabő szigori,nincs,,,,,
+wtbt,Tiszabő terményraktár,nincs,,,,,
+wran,Ranódfai elágazás,nincs,,,,,
+wblm,Belenfűz,nincs,,,,,
+whhz,Hamuháza,beirva,45.990851,17.819130,"Hamuháza, Szentegát, Szigetvári járás, Baranya megye, Dunánt",place/farm,5.9
+wden,Dencsháza,beirva,45.994752,17.834612,"Dencsháza, Szigetvári járás, Baranya megye, Dunántúl, Magyar",boundary/administrative,5.9
+wsga,Szentegát,beirva,45.977657,17.823742,"Szentegát, Szigetvári járás, Baranya megye, Dunántúl, 7915, ",boundary/administrative,7.4
+wcma,Csermajor,nincs,,,,,
+wptf,Péterfa,beirva,46.019452,17.843475,"Péterfa puszta, Dencsháza, Szigetvári járás, Baranya megye, ",place/hamlet,4.1
+wbof,Bodorfa,beirva,46.009610,17.852323,"Bodorfa, Rózsafa, Szigetvári járás, Baranya megye, Dunántúl,",place/hamlet,5.3
+wktd,Katádfa,beirva,45.998212,17.869578,"Katádfa, Szigetvári járás, Baranya megye, Dunántúl, 7914, Ma",boundary/administrative,7.1
+wbnf,Bánfa,beirva,45.995978,17.881041,"Bánfa, Szigetvári járás, Baranya megye, Dunántúl, Magyarorsz",boundary/administrative,7.9
+wrnd,Ranódfa,nincs,,,,,
+wnte,Nagytanyai elágazás,nincs,,,,,
+wnty,Nagytanya,nincs,,,,,
+wbir,Bíró megálló,nincs,,,,,
+wotv,50. sz. istálló,nincs,,,,,
+wiku,Iskola keresztút,nincs,,,,,
+wdan,Danitanya,nincs,,,,,
+wgep,Gépállomás,ellenorizendo,47.905771,19.705787,"Gépállomás lakótelep, Pásztó, Pásztói járás, Nógrád megye, A",place/neighbourhood,65.2
+wtru,Tarnaszentmiklós Újtelep,nincs,,,,,
+wtrk,Tarnaszentmiklós község,nincs,,,,,
+wtrp,Tarnaszentmiklós Pélyi út,nincs,,,,,
+wpeh,Pély Hatrongyos elágazás,nincs,,,,,
+wpek,Pély kitérő,beirva,47.491656,20.341551,"Pély, Hevesi járás, Heves megye, Alföld és Észak, 3381, Magy",boundary/administrative,7.2
+wpel,Pély,beirva,47.491656,20.341551,"Pély, Hevesi járás, Heves megye, Alföld és Észak, 3381, Magy",boundary/administrative,7.2
+wkiu,Kinizsi u.,nincs,,,,,
+wjou,Jókai u.,nincs,,,,,
+wtem,Templom,nincs,,,,,
+wtuz,Tüzép,nincs,,,,,
+wsat,Szabadságtér,nincs,,,,,
+waju,Arany János u.,nincs,,,,,
+wutk,Újtelep-kitérő,beirva,47.023238,21.284473,"Újtelep, Csökmő, Berettyóújfalui járás, Hajdú-Bihar megye, A",place/suburb,10.3
+wutp,Újtelep (Szeghalom),beirva,47.023238,21.284473,"Újtelep, Csökmő, Berettyóújfalui járás, Hajdú-Bihar megye, A",place/suburb,10.3
+wkad,Károlyderéki elágazás,nincs,,,,,
+wblk,Balkán,nincs,,,,,
+wpfi,Petőfi tsz.,nincs,,,,,
+wtov,Töviskes,ellenorizendo,46.980057,20.681957,"Töviskes-zug, Mezőtúr, Mezőtúri járás, Jász-Nagykun-Szolnok ",place/locality,35.4
+wkrs,Kereksziget,nincs,,,,,
+waks,Akasztó,nincs,,,,,
+wkrz,Kertészsziget,beirva,47.154658,21.062703,"Kertészsziget, Szeghalmi járás, Békés megye, Alföld és Észak",boundary/administrative,16.8
+wdir,Diriczi tanya,nincs,,,,,
+wcse,Cserepes GV,ellenorizendo,47.685007,21.115342,"Cserepes, Tiszacsege, Balmazújvárosi járás, Hajdú-Bihar megy",place/locality,74.4
+wgyg,Gyula GV,beirva,46.643866,21.274757,"Gyula, Gyulai járás, Békés megye, Alföld és Észak, Magyarors",boundary/administrative,1.4
+wtrv,Törvényszék,nincs,,,,,
+wkms,Komló szálló,nincs,,,,,
+wksg,Kossuth tér GV,beirva,46.682137,21.097707,"Kossuth tér, Belváros, Békéscsaba, Békéscsabai járás, Békés ",place/square,13.6
+wkrh,Kórház,nincs,,,,,
+wkri,Krinolin kert,nincs,,,,,
+wglb,Galbács kert,nincs,,,,,
+wprm,Paradicsommajor,nincs,,,,,
+wkhi,Köröshíd,nincs,,,,,
+wgyi,Gyulavári,beirva,46.642040,21.335452,"Gyulavári, Gyula, Gyulai járás, Békés megye, Alföld és Észak",place/suburb,5.0
+wpkt,Pikó tanya,nincs,,,,,
+wsym,Solymos major,nincs,,,,,
+wsnt,Sánta tanya,nincs,,,,,
+wdnm,Dénesmajor,beirva,46.655772,21.414679,"Dénesmajor, Gyula, Gyulai járás, Békés megye, Alföld és Észa",place/suburb,10.7
+wbds,Bedőszeg,nincs,,,,,
+wfkg,Feketegyarmat,beirva,46.637228,21.499127,"Feketegyarmat, Nagyzerénd, Arad megye, 317421, Románia",place/village,17.2
+wnzr,Nagyzerind,nincs,,,,,
+wndm,Nádasmajor,nincs,,,,,
+wmsk,Miske,nincs,,,,,
+wblz,Bélzerind,beirva,46.633444,21.633726,"Bélzerind, Tőzmiske, Arad megye, 317218, Románia",place/village,27.3
+wvds,Vadász,ellenorizendo,46.624559,21.673324,"Vadász, Tőzmiske, Arad megye, 317217, Románia",place/village,30.4
+wslm,Szalai megálló,nincs,,,,,
+wsip,Simonyifalva piactér,nincs,,,,,
+wsim,Simonyifalva,ellenorizendo,46.622681,21.702797,"Simonyifalva, Tőzmiske, Arad megye, 317216, Románia",place/village,32.6
+wtmj,11. majori elágazás,nincs,,,,,
+whmj,6. major,nincs,,,,,
+wm81,81. majori elágazás,beirva,46.370345,20.810055,"81-es majori tehenészet, Mezőhegyes, Mezőkovácsházai járás, ",place/locality,1.7
+wm88,88. majori elágazás,nincs,,,,,
+wk84,84. kitérő,nincs,,,,,
+wlut,Ludányi tanya,nincs,,,,,
+wleh,Lehóczki kitérő,nincs,,,,,
+wm28,28. major,nincs,,,,,
+wkeg,Kendergyár,nincs,,,,,
+wm29,29. majori kiágazás,nincs,,,,,
+wkdk,Kadocsa kitérő,nincs,,,,,
+wm23,23. majori elágazás,nincs,,,,,
+wm73,73. major,beirva,46.351237,20.890426,"73-as major, Mezőhegyes, Mezőkovácsházai járás, Békés megye,",place/locality,6.8
+wm66,66. major,nincs,,,,,
+wd67,67. majori delta,nincs,,,,,
+wm67,67. major,beirva,46.365006,20.942403,"67-es major, Mezőkovácsháza, Mezőkovácsházai járás, Békés me",place/hamlet,10.9
+wvlm,Vilmos major,nincs,,,,,
+wtaf,Taktaharkány felső,beirva,48.088049,21.132405,"Taktaharkány, Szerencsi járás, Borsod-Abaúj-Zemplén megye, A",boundary/administrative,1.2
+wjaj,Jajhalom,beirva,48.088336,21.093394,"Jajhalom, Taktaharkány, Szerencsi járás, Borsod-Abaúj-Zemplé",place/farm,2.3
+wuha,Újharangod,beirva,48.114099,21.062731,"Újharangod, Gesztely, Miskolci járás, Borsod-Abaúj-Zemplén m",place/suburb,2.2
+whar,Harangod,nincs,,,,,
+wrsm,Rosszmalom elágazás,nincs,,,,,
+wkng,Kengyel GV,beirva,47.888205,21.200030,"Kengyel-köz, Polgár, Hajdúnánási járás, Hajdú-Bihar megye, A",place/locality,29.7
+wcgr,Cseger elágazás,nincs,,,,,
+wurr,Urrét elágazás,ellenorizendo,47.944763,21.815309,"Úrrét, Oros, Nyíregyháza, Nyíregyházi járás, Szabolcs-Szatmá",place/locality,51.0
+wpra,Prügy alsó,beirva,48.083304,21.243681,"Prügy, Szerencsi járás, Borsod-Abaúj-Zemplén megye, Alföld é",boundary/administrative,8.3
+wpru,Prügy,beirva,48.083304,21.243681,"Prügy, Szerencsi járás, Borsod-Abaúj-Zemplén megye, Alföld é",boundary/administrative,8.3
+whem,Hendrik major,nincs,,,,,
+wvle,Vilmosmajor elágazás,nincs,,,,,
+wsrt,Sárközi tanyák,nincs,,,,,
+wntg,Nagytanya AGV,nincs,,,,,
+wnag,Nágel major,nincs,,,,,
+wkgr,Kunágota rakodó,beirva,46.423389,21.048981,"Kunágota, Mezőkovácsházai járás, Békés megye, Alföld és Észa",boundary/administrative,2.9
+wkgs,Kunágota Széchenyi út,nincs,,,,,
+wkgp,Kunágota posta,nincs,,,,,
+wkgt,Kunágota tanácsháza,nincs,,,,,
+wkgf,Kunágota felső,beirva,46.423389,21.048981,"Kunágota, Mezőkovácsházai járás, Békés megye, Alföld és Észa",boundary/administrative,1.7
+whal,Halásztanya,nincs,,,,,
+wdif,Dombiratos felső,beirva,46.419621,21.116873,"Dombiratos, Mezőkovácsházai járás, Békés megye, Alföld és És",boundary/administrative,0.6
+wkvt,Kevermesi tanyák,nincs,,,,,
+wkvp,Kevermes puszta,nincs,,,,,
+wkve,Kevermes,beirva,46.417206,21.184308,"Kevermes, Mezőkovácsházai járás, Békés megye, Alföld és Észa",boundary/administrative,1.2
+wkvs,Kevermes Széchenyi út,nincs,,,,,
+wkvk,Kevermes kavicsbánya,nincs,,,,,
+wkvl,Kevermes szőlők,nincs,,,,,
+wele,Eleki út,nincs,,,,,
+wsjk,Sajókápolna,beirva,48.195428,20.684876,"Sajókápolna, Miskolci járás, Borsod-Abaúj-Zemplén megye, Alf",boundary/administrative,3.5
+wsjl,Sajólászlófalva,beirva,48.184976,20.674754,"Sajólászlófalva, Miskolci járás, Borsod-Abaúj-Zemplén megye,",boundary/administrative,4.8
+wrao,Radostyán,beirva,48.178259,20.652804,"Radostyán, Miskolci járás, Borsod-Abaúj-Zemplén megye, Alföl",boundary/administrative,6.4
+wkod,Kondó,beirva,48.187300,20.643106,"Kondó, Miskolci járás, Borsod-Abaúj-Zemplén megye, Alföld és",boundary/administrative,6.3
+wcst,Cseres-táró,nincs,,,,,
+whac,Haricabánya,nincs,,,,,
+wgnc,Gencs,nincs,,,,,
+whrc,Harica,nincs,,,,,
+oszl,Oszlop,beirva,47.831186,16.623091,"Oszlop, Kismartoni járás, Burgenland, 7064, Ausztria",place/village,1.9
+rust,Ruszt-Szentmargitbánya,nincs,,,,,
+wscs,Selska cesta,nincs,,,,,
+wvrp,Vrapče GV,beirva,45.812988,15.906206,"Vrapče, Mjesni odbor Vrapče - centar, Gradska četvrt Podsuse",place/quarter,1.5
+wvrb,Vrapče bolnica,nincs,,,,,
+wstj,Stenjevec,beirva,45.811138,15.886084,"Stenjevec, Mjesni odbor Stenjevec - jug, Gradska četvrt Sten",place/quarter,3.0
+wstg,Stenjevec Gornji,nincs,,,,,
+wglj,Goljak,ellenorizendo,45.707582,15.550040,"Goljak, Grad Jastrebarsko, Zágráb megye, Horvátország",boundary/administrative,30.5
+wsus,Susedgrad,nincs,,,,,
+wbsj,Bestovje,beirva,45.807945,15.814605,"Bestovje, Grad Sveta Nedelja, Zágráb megye, 10437, Horvátors",boundary/administrative,8.4
+worj,Orešje,beirva,45.830407,15.884969,"Orešje, Mjesni odbor Perjavica - Borčec, Gradska četvrt Pods",place/quarter,3.7
+wstc,Strmec,beirva,45.810606,15.786763,"Strmec, Grad Sveta Nedelja, Zágráb megye, 10434, Horvátorszá",boundary/administrative,10.5
+wndj,Nedelja,nincs,,,,,
+wdmc,Domaslavec,nincs,,,,,
+wsmb,Samobor,nincs,,,,,
+wsmk,Samobor kupalište,nincs,,,,,
+wlug,Lug,beirva,45.796915,15.760756,"Lug, Sveta Nedelja, Grad Sveta Nedelja, Zágráb megye, 10431,",place/hamlet,12.5
+wbgs,Bregana stajalište,nincs,,,,,
+wbgv,Bregana tvornica,nincs,,,,,
+wovh,Osijek Vármegyeház utca,nincs,,,,,
+wrtf,Rétfalva,nincs,,,,,
+wpad,Podravski Adolfovac,nincs,,,,,
+wgld,Gložđe,nincs,,,,,
+wbln,Blanje,beirva,45.715655,18.082975,"Blanje, Villyó, Eszék-Baranya megye, Horvátország",boundary/administrative,1.6
+wcdl,Čađavicki Lug,beirva,45.755197,17.911721,"Čađavički Lug, Szagyolca, Verőce-Drávamente megye, Horvátors",boundary/administrative,2.0
+wdmd,Donji Miholjac-drávapart,nincs,,,,,
+ldsl,Ladislav,beirva,45.696184,17.007735,"Ladislav, Općina Hercegovac, Belovár-Bilogora megye, Horváto",boundary/administrative,2.3
+hctr,Herceg-Trnovitica,nincs,,,,,
+plsn,Palešnik,beirva,45.636487,16.977610,"Palešnik, Općina Hercegovac, Belovár-Bilogora megye, Horváto",boundary/administrative,4.4
+zdnc,Zdenčac,beirva,45.619012,16.964339,"Zdenčac, Gerzence, Belovár-Bilogora megye, Horvátország",boundary/administrative,6.7
+grbr,Garešnica-Brestovac,nincs,,,,,
+gres,Garešnica,beirva,45.587697,16.931829,"Garešnica, Gerzence, Belovár-Bilogora megye, 43280, Horvátor",boundary/administrative,11.8
+pvld,Pavlovac Ladislav,nincs,,,,,
+wgtm,Gutmanovci,nincs,,,,,
+wcrj,Čeralije,beirva,45.619115,17.687088,"Ćeralije, Općina Voćin, Verőce-Drávamente megye, Horvátorszá",boundary/administrative,1.3
+wvoc,Vočin,nincs,,,,,
+wbsd,Beliscei Drávapart,nincs,,,,,
+wbcn,Bocanjevci,beirva,45.640786,18.336929,"Bocanjevci, Belistye, Eszék-Baranya megye, Horvátország",boundary/administrative,4.2
+whkn,Harkanovci,nincs,,,,,
+dnvj,Donja Vrijeska 2,nincs,,,,,
+supl,Suplja Lipa,beirva,45.644438,17.221335,"Šuplja Lipa, Konchanicza, Belovár-Bilogora megye, Horvátorsz",boundary/administrative,5.6
+knca,Končanica,beirva,45.647229,17.168060,"Končanica, Konchanicza, Belovár-Bilogora megye, 43505, Horvá",boundary/administrative,9.7
+ujmj,Újmajor,ellenorizendo,47.721114,17.739862,"Újmajor, Kishegy, Győr, Győri járás, Győr-Moson-Sopron megye",place/farm,87.9
+zolk,Zólyomkecskés,beirva,48.512255,18.997593,"Zólyomkecskés, Selmecbányai járás, Besztercebányai kerület, ",boundary/administrative,2.8
+lado,Ladó,nincs,,,,,
+apap,Apátipuszta,nincs,,,,,
+mghm,Dolné Zahorany,nincs,,,,,
+osgy,Osgyán,beirva,48.377598,19.894523,"Osgyán, Rimaszombati járás, Besztercebányai kerület, 980 11,",boundary/administrative,3.6
+susa,Susány,beirva,48.410127,19.889828,"Susány, Poltári járás, Besztercebányai kerület, 980 12, Szlo",boundary/administrative,0.2
+fazz,Fazekaszsaluzsány,beirva,48.407739,19.871725,"Fazekaszsaluzsány, Poltári járás, Besztercebányai kerület, S",boundary/administrative,0.9
+gmce,Gömörcserepes,nincs,,,,,
+mast,Masztinc,nincs,,,,,
+wrzc,Rózsahegyi cellulosegyár,nincs,,,,,
+wfhp,Fehérpatak,nincs,,,,,
+wrzt,Ružomberok-Trienska,nincs,,,,,
+wfpp,Fehérpatak-papírgyár,nincs,,,,,
+wsmf,Somssichforrás,nincs,,,,,
+wosu,Oszadafűrész,nincs,,,,,
+wosf,Oszadafalu,nincs,,,,,
+wptc,Patocsinivölgy,nincs,,,,,
+wkry,Korytnicai-fürdő,nincs,,,,,
+smof,Szomolnokhutai fürész,nincs,,,,,
+smoh,Szomolnokhuta,beirva,48.745640,20.774582,"Szomolnokhuta, Gölnicbányai járás, Kassai kerület, 055 65, S",place/village,7.9
+kgar,Kisgaram,beirva,48.802333,19.575003,"Kisgaram, Breznóbányai járás, Besztercebányai kerület, 976 4",boundary/administrative,1.1
+kron,Kisróna,beirva,46.430961,22.254635,"Kisróna, Menyháza, Arad megye, 317221, Románia",place/village,2.8
+mnyh,Menyháza,beirva,46.461112,22.256739,"Menyháza, Arad megye, 317220, Románia",place/village,6.1
+mnyf,Menyházafürdő,nincs,,,,,
+wpkp,Puskaporos RO,nincs,,,,,
+wgua,Gura Ampoiței,nincs,,,,,
+paul,Păulis Lunca,nincs,,,,,
+stoe,Stoeneasa,nincs,,,,,
+bait,Băița hc.,nincs,,,,,
+ormi,Ormindea,nincs,,,,,
+deaf,Dealu Fetii Hm.,nincs,,,,,
+wbur,Buru Cabana,nincs,,,,,
+wlng,Lungești,nincs,,,,,
+wsci,Sălciua se Sus,nincs,,,,,
+wval,Valea Lupeșii,nincs,,,,,
+whad,Hădărău,nincs,,,,,
+wvdo,Valea Dobrii,nincs,,,,,
+wtoa,Topánfalva-Aranyosszohodol,nincs,,,,,
+wpom,Podu Mijii,nincs,,,,,
+wvep,Verespatak,beirva,46.306253,23.130985,"Verespatak, Fehér megye, 517615, Románia",place/village,8.2
+wabr,Abrudbánya,beirva,46.274675,23.065029,"Abrudbánya, Fehér megye, Románia",boundary/administrative,11.6
+ppfu,Püspökfürdő,beirva,46.996837,21.998662,"Püspökfürdő, Váradszentmárton, Nagyvárad, Bihar megye, 41750",place/village,1.1
+vajf,Vajdahunyad felső,beirva,45.757454,22.907352,"Vajdahunyad, Hunyad megye, Románia",boundary/administrative,7.8
+wpac,Pácafalu,nincs,,,,,
+wsif,Szinfalu,beirva,47.683087,23.120391,"Szinfalu, Szamosborhíd, Szatmár megye, 447438, Románia",place/village,0.6
+wedm,Erdőszáda m.h.,nincs,,,,,
+wgzf,Gőzfürdő,nincs,,,,,
+wsai,Atilla-utca,nincs,,,,,
+wstv,Törvényszék RO,nincs,,,,,
+wssh,Szinház,nincs,,,,,
+wsde,Deák-tér,nincs,,,,,
+wspe,Petőfi-köz,nincs,,,,,
+wseo,Eötvös-utcza,nincs,,,,,
+wsis,Iskola,nincs,,,,,
+wshf,Szatmár-hidfő,nincs,,,,,
+wsvt,Vásártér,nincs,,,,,
+wsme,Méntelep,nincs,,,,,
+wsku,Külső major,nincs,,,,,
+wsgf,Szatmár-Németi gőzfűrész m.h.,nincs,,,,,
+wstp,Szatmárpálfalva,beirva,47.778782,22.917285,"Szatmárpálfalva, Szatmár megye, Románia",boundary/administrative,4.0
+wama,Amac,beirva,47.742297,22.918039,"Amac, Szatmárpálfalva, Szatmár megye, 447231, Románia",place/village,3.1
+wskr,Szatmárkörtvélyes,nincs,,,,,
+wecb,Előcseri bevágás,nincs,,,,,
+welc,Előcser,nincs,,,,,
+wcih,Csillaghegy RO,nincs,,,,,
+werv,Erdődvár,nincs,,,,,
+wefo,Erdődfőtér,nincs,,,,,
+wblh,Balháshegy,nincs,,,,,
+wteu,Templomút,nincs,,,,,
+desa,Désakna,beirva,47.115465,23.859676,"Désakna, Dés, Kolozs megye, 405201, Románia",place/village,3.9
+pavl,Pavlovici,nincs,,,,,
+rakv,Rakovac,nincs,,,,,
+knic,Knićanin,nincs,,,,,
+cans,Csantavéri szállások,nincs,,,,,
+wnmu,Német-utca,nincs,,,,,
+wtmu,Temesvári-utca,nincs,,,,,
+wnbv,Nagybecskerek vámház,nincs,,,,,
+wbgm,Bégafő megállóhely,beirva,45.421359,20.479738,"Bégafő, Nagybecskerek város, Közép-bánsági körzet, Vajdaság,",boundary/administrative,3.3
+wbgf,Bégafő,beirva,45.421359,20.479738,"Bégafő, Nagybecskerek város, Közép-bánsági körzet, Vajdaság,",boundary/administrative,3.3
+wktl,Katalinfalva,beirva,45.460362,20.568790,"Katalinfalva, Bégaszentgyörgy község, Közép-bánsági körzet, ",boundary/administrative,7.1
+wktm,Katalinfalva megállóhely,beirva,45.460362,20.568790,"Katalinfalva, Bégaszentgyörgy község, Közép-bánsági körzet, ",boundary/administrative,7.0
+wbgg,Bégaszentgyörgy,beirva,45.483400,20.551996,"Bégaszentgyörgy, Bégaszentgyörgy község, Közép-bánsági körze",boundary/administrative,4.7
+wtrz,Törzsudvarnok,beirva,45.523785,20.512728,"Törzsudvarnok, Bégaszentgyörgy község, Közép-bánsági körzet,",boundary/administrative,2.4
+wctl,Csősztelek,beirva,45.562604,20.532950,"Csősztelek, Bégaszentgyörgy község, Közép-bánsági körzet, Va",boundary/administrative,3.0
+wplj,Pálmajor (Szerbia),nincs,,,,,
+wjnm,Jánosmajor,nincs,,,,,
+wlvd,Livade,nincs,,,,,
+wmce,Magyarcsernye,beirva,45.667834,20.607053,"Magyarcsernye, Magyarcsernye község, Közép-bánsági körzet, V",boundary/administrative,2.3
+wkrj,Karolinamajor,nincs,,,,,
+wleo,Leonamajor,beirva,45.684769,20.655098,"Leonamajor, Magyarcsernye község, Közép-bánsági körzet, Vajd",boundary/administrative,0.8
+wnmc,Németcsernye,nincs,,,,,
+wjlm,Júliamajor,nincs,,,,,
+wzrp,Zrenjanin Predgrađe,nincs,,,,,
+annv,Annavölgyibánya-Sárisáp,nincs,,,,,
+srtk,Sárkuta 4. sz. őrház,nincs,,,,,
+mndf,Mannersdorf a d Rabnitz,nincs,,,,,
+nicr,Nick-Rábahíd,nincs,,,,,
+frsa,Fertőszentmiklós alsó,beirva,47.589036,16.877178,"Fertőszentmiklós, Soproni járás, Győr-Moson-Sopron megye, Du",boundary/administrative,1.3
+bode,Bódé felső elágazás,beirva,47.091703,17.566188,"Bódé, Ajka, Ajkai járás, Veszprém megye, Dunántúl, 8400, Mag",place/suburb,1.7
+bodl,Bódé felső,beirva,47.091703,17.566188,"Bódé, Ajka, Ajkai járás, Veszprém megye, Dunántúl, 8400, Mag",place/suburb,1.7
+joke,Jókaibánya elágazás,beirva,47.071188,17.583869,"Jókaibánya, Viktortelep, Ajka, Ajkai járás, Veszprém megye, ",place/farm,3.9
+jokb,Jókaibánya,beirva,47.071188,17.583869,"Jókaibánya, Viktortelep, Ajka, Ajkai járás, Veszprém megye, ",place/farm,3.9
+acsi,Alsócsinger,beirva,47.092099,17.585535,"Alsócsinger, Ajka, Ajkai járás, Veszprém megye, Dunántúl, 84",place/suburb,1.8
+boda,Bódé alsó,beirva,47.091703,17.566188,"Bódé, Ajka, Ajkai járás, Veszprém megye, Dunántúl, 8400, Mag",place/suburb,1.7
+ceki,Csékúti,nincs,,,,,
+cekp,Csékút-Padrag,nincs,,,,,
+halb,Halimba,beirva,47.033265,17.535615,"Halimba, Ajkai járás, Veszprém megye, Dunántúl, 8452, Magyar",boundary/administrative,8.5
+obwl,Oberwart Lokalbahn,nincs,,,,,
+alov,Alsólövő,beirva,47.320349,16.202314,"Alsólövő, Felsőlövő, Felsőőri járás, Burgenland, 7400, Auszt",place/village,0.9
+ghpi,Gasthaus Pia,nincs,,,,,
+tarf,Tarcsafürdő,beirva,47.333833,16.229000,"Tarcsafürdő, Felsőőri járás, Burgenland, 7431, Ausztria",boundary/administrative,1.3
+fjan,Felsőjánosfa régi,nincs,,,,,
+mrla,Márialaka,nincs,,,,,
+kinc,Kincsesbánya,beirva,47.264460,18.273911,"Kincsesbánya, Móri járás, Fejér megye, Dunántúl, 8044, Magya",boundary/administrative,1.7
+bera,Beremend határ,nincs,,,,,
+Kamr,Kamaráserdő,nincs,,,,,
+wrin,Rinyaszentkirályi úti kitérő,nincs,,,,,
+wikd,Ikladi kitérő,nincs,,,,,
+wpll,Pollai erdő,nincs,,,,,
+wkic,Kisirtás-Csúcsfordító,nincs,,,,,
+wnbo,Nagybörzsöny,beirva,47.936004,18.824386,"Nagybörzsöny, Szobi járás, Pest megye, 2634, Magyarország",boundary/administrative,0.0
+wsjv,Szalajkavölgy-Lovaspálya,beirva,48.097341,20.389440,"Szalajkavölgy-Lovaspálya, Egri út, Szilvásvárad, Bélapátfalvai járás, ",railway/halt,0.0
+wsjf,Szalajka-Fatelep,beirva,48.095394,20.392720,"Szalajka-Fatelep, Szalajka utca, Szilvásvárad, Bélapátfalvai járás, He",railway/stop,0.0
+wsjh,Szalajka-Halastó,beirva,48.085679,20.406703,"Szalajka-Halastó, Szalajka utca, Szilvásvárad, Bélapátfalvai járás, He",railway/stop,0.0
+wsji,Szalajka-Fátyol-vízesés,beirva,48.075108,20.413279,"Szalajka-Fátyol-vízesés, Szalajka utca, Szilvásvárad, Bélapátfalvai já",railway/halt,0.0
+wiso,Istállóskő-Ősemberbarlang feljáró,nincs,,,,,
+wfva,Felsővadács,nincs,,,,,
+wger,Gerecse,nincs,,,,,
+wpma,Pusztamarót,beirva,47.688060,18.520101,"Pusztamarót, Nyergesújfalu, Esztergomi járás, Komárom-Esztergom megye,",place/hamlet,0.0
+wlep,Lepsény GV,beirva,46.994668,18.244364,"Lepsény, Enyingi járás, Fejér megye, Dunántúl, 8132, Magyarország",boundary/administrative,0.0
+wkkp,Kőkútpuszta GV,beirva,47.899929,20.180444,"Kőkútpuszta, Sirok, Pétervásárai járás, Heves megye, Alföld és Észak, ",place/hamlet,0.0
+watt,Attilapuszta,nincs,,,,,
+wago,Ágostonpuszta,beirva,46.936512,18.313448,"Ágostonpuszta, Mátyásdomb, Enyingi járás, Fejér megye, Dunántúl, 8134,",place/hamlet,0.0
+wmdf,Mátyásdomb felső,ellenorizendo,46.784206,16.163150,"Mátyásdomb, Battyánd, 9202, Szlovénia",place/village,
+wmdo,Mátyásdomb GV,ellenorizendo,46.784206,16.163150,"Mátyásdomb, Battyánd, 9202, Szlovénia",place/village,
+wpin,Pinkóc,ellenorizendo,47.096461,17.268817,"Pinkóc, Veszprémgalsa, Sümegi járás, Veszprém megye, Dunántúl, 8475, M",place/hamlet,
+wozt,Őztelek,nincs,,,,,
+wetk,Etelka,nincs,,,,,
+wdeg,Dég,beirva,46.872799,18.447757,"Dég, Enyingi járás, Fejér megye, Dunántúl, 8135, Magyarország",boundary/administrative,0.0
+boto,Botovo,nincs,,,,,
+drnf,Drnje forgalmi kitérő,nincs,,,,,
+drnj,Drnje,nincs,,,,,
+petc,Peteranec,nincs,,,,,
+kprt,Koprivnica-Tvornica,nincs,,,,,
+mucr,Mučna Reka,nincs,,,,,
+soko,Sokolovac,nincs,,,,,
+lepa,Lepavina,nincs,,,,,
+care,Carevdar,nincs,,,,,
+vjkl,Vojakovački Kloštar,beirva,46.049152,16.621229,"Vojakovački Kloštar, 2238, Mihalići, Kloštar Vojakovački, Kőrös, Kapro",railway/halt,0.0
+maju,Majurec,beirva,46.032929,16.596417,"Majurec, Kőrös, Kapronca-Kőrös megye, Horvátország",boundary/administrative,0.0
+repi,Repinec,beirva,45.945310,16.495072,"Repinec, Geréc, Zágráb megye, 10345, Horvátország",place/village,0.0
+vrbc,Vrbovec,ellenorizendo,45.729652,14.841017,"Vrbovec, Kočevje, Szlovénia",place/village,
+prik,Prikaj,nincs,,,,,
+bozj,Božjakovina,beirva,45.819468,16.287178,"Božjakovina, Brckovljani, Zágráb megye, 10370, Horvátország",place/village,0.0
+sesk,Sesvetski Kraljevec,nincs,,,,,
+sesv,Sesvete,beirva,45.813967,16.126169,"Sesvete, Zágráb város, Horvátország",boundary/administrative,0.0
+culi,Čulinec,beirva,45.820789,16.063340,"Čulinec, Ulica kneza Branimira, Mjesni odbor Novi Retkovec, Retkovec, ",railway/stop,0.0
+trna,Trnava HR,beirva,45.818232,16.048401,"Trnava, Ulica kneza Branimira, Mjesni odbor Donja Dubrava, Gradska čet",railway/stop,0.0
+mksi,Maksimir,nincs,,,,,
+remt,Remetinec,ellenorizendo,45.926471,16.545193,"Remetinec, Geréc, Zágráb megye, 10345, Horvátország",place/village,
+hrle,Hrvatski Leskovac,beirva,45.744258,15.889433,"Hrvatski Leskovac, Zágráb város, 10251, Horvátország",boundary/administrative,0.0
+hrvi,Horvati,ellenorizendo,45.645913,15.901788,"Horvati, Gradska četvrt Brezovica, Gornji Trpuci, Zágráb város, 10253,",place/hamlet,
+mavr,Mavračići,beirva,45.697319,15.798445,"Mavračići, Pružna ulica, Mjesni odbor Horvati, Gradska četvrt Brezovic",railway/halt,0.0
+zden,Zdenčina,beirva,45.683940,15.750973,"Zdenčina, Ulica Kralja Zvonimira, Donja Zdenčina, Općina Klinča Sela, ",railway/stop,0.0
+desi,Desinec,ellenorizendo,45.672823,15.708103,"Desinec, 31140, Berečki, Donji Desinec, Grad Jastrebarsko, Zágráb megy",railway/halt,
+jstb,Jastrebarsko,nincs,,,,,
+domg,Domagović,beirva,45.628718,15.638005,"Domagović, Grad Jastrebarsko, Zágráb megye, Horvátország",boundary/administrative,0.0
+lazn,Lazina,ellenorizendo,45.769733,14.891666,"Lazina, Žužemberk, 8362, Szlovénia",place/village,
+drgn,Draganići,ellenorizendo,45.569447,15.609415,"Draganići, Mrzljaki, Mjesni odbor Mrzljaki - Goljak, Draganić, Općina ",railway/station,
+kolv,Kolozsvár,beirva,46.769379,23.589954,"Kolozsvár, Kolozsvár metropolisztérség, Kolozs megye, Románia",boundary/administrative,0.0
+smff,Szamosfalva-fürdő,nincs,,,,,
+smfa,Szamosfalva,beirva,46.788805,23.650991,"Szamosfalva, Kolozsvár, Kolozsvár metropolisztérség, Kolozs megye, Rom",place/suburb,0.0
+dezm,Dezmér,beirva,46.763847,23.716269,"Dezmér, Apahida, Kolozsvár metropolisztérség, Kolozs megye, 407039, Ro",place/village,0.0
+koko,Kolozs-Kolozskara,beirva,46.767012,23.789922,"Kolozs-Kolozskara, DJ161A, Hurubák, Kolozs, Kolozsvár metropolisztérsé",railway/halt,0.0
+koal,Kolozsi alagut,beirva,46.731963,23.813746,"Kolozsi alagút, Strada Sanatoriului, Kolozs, Kolozsvár metropolisztérs",railway/halt,0.0
+kobs,Kolozsbós,beirva,46.710120,23.781593,"Kolozsbós, Kolozs, Kolozsvár metropolisztérség, Kolozs megye, 407242, ",place/village,0.0
+virv,Virágosvölgy,beirva,46.664636,23.860487,"Virágosvölgy, Palackos, Kolozs megye, 407468, Románia",place/village,0.0
+plos,Ploscoș,nincs,,,,,
+cane,Cânepiști,beirva,46.607903,23.846818,"Cânepiști, Torda, Kolozs megye, 401100, Románia",place/neighbourhood,0.0
+hras,Harasztos,beirva,46.483488,23.855637,"Harasztos, Kolozs megye, 407130, Románia",place/village,0.0
+grnd,Grindeni,nincs,,,,,
+mrve,Marosveresmart,beirva,46.401806,23.836003,"Marosveresmart, Felvinc, Fehér megye, 517785, Románia",place/neighbourhood,0.0
+felv,Felvinc,ellenorizendo,46.403538,23.811496,"Felvinc, Fehér megye, 517785, Románia",place/neighbourhood,
+mrde,Marosdécse,beirva,46.383087,23.763082,"Marosdécse, Miriszló, Fehér megye, 517472, Románia",place/village,0.0
+miri,Miriszló,beirva,46.364362,23.708021,"Miriszló, Fehér megye, 517470, Románia",place/village,0.0
+neny,Nagyenyed,beirva,46.310947,23.718706,"Nagyenyed, Fehér megye, Románia",boundary/administrative,0.0
+aorb,Alsóorbó,beirva,46.257681,23.667453,"Alsóorbó, Nagyenyed, Fehér megye, 515204, Románia",place/village,0.0
+derh,Derestye-Hétfalu,nincs,,,,,
+atom,Alsótömös,nincs,,,,,
+ftom,Felsőtömös,nincs,,,,,
+tunm,Tunel Mare,nincs,,,,,
+prdl,Predeal,beirva,45.529610,25.357541,"Predeál, Törcsvár, Brassó megye, 507026, Románia",place/village,0.0
+fugv,Fugyivásárhely,nincs,,,,,
+mzsk,Mezőszakadát,nincs,,,,,
+mzsf,Mezőszakadát felső,nincs,,,,,
+mztg,Mezőtelegd,nincs,,,,,
+mztl,Mezőtelki,nincs,,,,,
+ceck,Cécke,nincs,,,,,
+eles,Élesd,nincs,,,,,
+elef,Élesd felső,nincs,,,,,
+riko,Rikosd,nincs,,,,,
+revw,Rév,nincs,,,,,
+rvfe,Rév felső,nincs,,,,,
+zcyb,Zichybarlang,nincs,,,,,
+vrsn,Vársonkolyos,nincs,,,,,
+krbl,Kőrösbánlaka,nincs,,,,,
+brat,Barátka,nincs,,,,,
+jada,Jádvölgy alsó,nincs,,,,,
+jadk,Jádvölgy kitérő,nincs,,,,,
+kirh,Királyhágó,nincs,,,,,
+lacu,Lacu,nincs,,,,,
+fktt,Feketetó,nincs,,,,,
+cuca,Csucsa,nincs,,,,,
+vald,Valea Draganului,nincs,,,,,
+ksbs,Kissebes,nincs,,,,,
+sebv,Sebesvár,nincs,,,,,
+mlms,Malomszeg,nincs,,,,,
+zsob,Zsobok,nincs,,,,,
+stna,Sztána,nincs,,,,,
+glse,Gălășeni,nincs,,,,,
+jegk,Jegenye kitérő,beirva,46.847073,23.189192,"Jegenye, Egeres, Kolozs megye, 407012, Románia",place/village,0.0
+egrk,Egeres község,nincs,,,,,
+egrg,Egeresi gipszgyárak,nincs,,,,,
+ndda,Nádasdaróc,beirva,46.856041,23.295167,"Nádasdaróc, Egeres, Kolozs megye, 407009, Románia",place/village,0.0
+mkfa,Mákófalva,beirva,46.830915,23.293780,"Mákófalva, Egeres, Kolozs megye, 407013, Románia",place/village,0.0
+mgbr,Magyargorbó,beirva,46.833035,23.352655,"Magyargorbó, Kolozsvár metropolisztérség, Kolozs megye, Románia",boundary/administrative,0.0
+mgnd,Magyarnádas,beirva,46.827479,23.415497,"Magyarnádas, Magyargorbó, Kolozsvár metropolisztérség, Kolozs megye, 4",place/village,0.0
+mear,Méra RO,beirva,46.815253,23.454047,"Méra, Kisbács, Kolozsvár metropolisztérség, Kolozs megye, 407057, Romá",place/village,0.0
+rdai,Rădaia,nincs,,,,,
+suca,Szucság,beirva,46.784290,23.465004,"Szucság, Kisbács, Kolozsvár metropolisztérség, Kolozs megye, 407062, R",place/village,0.0
+bciu,Baciu,nincs,,,,,
+kbac,Kisbács,beirva,46.789735,23.527688,"Kisbács, Kolozsvár metropolisztérség, Kolozs megye, Románia",boundary/administrative,0.0
+desr,Dés régi,nincs,,,,,
+koza,Kozárvár,beirva,47.167730,23.919916,"Kozárvár, Kolozs megye, 407260, Románia",place/village,0.0
+baca,Baca,beirva,47.188449,23.994462,"Baca, Retteg, Beszterce-Naszód megye, 427216, Románia",place/village,0.0
+rett,Retteg,beirva,47.195744,24.018458,"Retteg, Beszterce-Naszód megye, 427220, Románia",place/village,0.0
+reth,Reteag hc.,beirva,47.194444,24.065648,"Reteag hc, DN17, Csicsókeresztúr, Felőr, Beszterce-Naszód megye, 42736",railway/halt,0.0
+varu,Várkudu,beirva,47.181993,24.133533,"Várkudu, Bethlen, Beszterce-Naszód megye, 425101, Románia",place/village,0.0
+becl,Beclean,nincs,,,,,
+somk,Somkerék,beirva,47.180565,24.288583,"Somkerék, Beszterce-Naszód megye, Románia",boundary/administrative,0.0
+sjud,Sajóudvarhely,beirva,47.152934,24.291286,"Sajóudvarhely, Beszterce-Naszód megye, Románia",boundary/administrative,0.0
+sjan,Sajószentandrás,beirva,47.145346,24.306950,"Sajószentandrás, Somkerék, Beszterce-Naszód megye, 427326, Románia",place/village,0.0
+sjma,Sajómagyarós,beirva,47.092079,24.373169,"Sajómagyarós, Beszterce-Naszód megye, Románia",boundary/administrative,0.0
+bila,Bilak,beirva,47.034751,24.476508,"Bilak, Nagyfalu, Beszterce-Naszód megye, 427152, Románia",place/village,0.0
+sjnf,Sajónagyfalu,nincs,,,,,
+brls,Bârla pe Șieu,nincs,,,,,
+nsaj,Nagysajó,beirva,47.001073,24.608549,"Nagysajó, Beszterce-Naszód megye, Románia",boundary/administrative,0.0
+ksaj,Kissajó,beirva,46.976649,24.648069,"Kissajó, Beszterce-Naszód megye, Románia",boundary/administrative,0.0
+monf,Monorfalva,beirva,46.950076,24.692062,"Monorfalva, Beszterce-Naszód megye, 427175, Románia",place/village,0.0
+arep,Alsórépa,beirva,46.940849,24.766080,"Alsórépa, Felsőrépa, Maros megye, 547632, Románia",place/village,0.0
+mnfa,Monosfalu,beirva,46.924358,24.831386,"Monosfalu, Marosoroszfalu, Maros megye, 547507, Románia",place/village,0.0
+dedf,Déda felső,beirva,46.947477,24.871765,"Déda, Maros megye, Románia",boundary/administrative,0.0
+brza,Borzia,nincs,,,,,
+rats,Ratosnya,beirva,46.972351,24.992944,"Ratosnya, Maros megye, Románia",boundary/administrative,0.0
+andr,Andreneasa,nincs,,,,,
+salt,Szalárdtelep,nincs,,,,,
+plil,Palotailva,beirva,46.956979,25.113736,"Palotailva, Maros megye, Románia",boundary/administrative,0.0
+klha,Kelemenhavas,nincs,,,,,
+bffh,Bánffyháza,nincs,,,,,
+gode,Gödemesterháza,beirva,46.966403,25.156198,"Gödemesterháza, DN15, Nyágra, Palotailva, Maros megye, 547381, Románia",railway/halt,0.0
+ciob,Ciobotani,nincs,,,,,
+mrhv,Maroshévíz,nincs,,,,,
+glcf,Galócási gőzfűrész,nincs,,,,,
+srru,Sărmaș Runc,nincs,,,,,
+ggho,Gyergyóhodos,nincs,,,,,
+ditr,Ditró-Gyergyóremete,nincs,,,,,
+srhe,Szárhegy,nincs,,,,,
+ggmi,Gyergyószentmiklós,nincs,,,,,
+tekp,Tekerőpatak,nincs,,,,,
+suga,Șugău,nincs,,,,,
+vasl,Vasláb,nincs,,,,,
+mrfo,Marosfő,nincs,,,,,
+sdom,Sandominic,nincs,,,,,
+ckdo,Csíkszentdomokos,nincs,,,,,
+ckta,Csíkszenttamás,nincs,,,,,
+krcf,Karcfalva,nincs,,,,,
+dane,Dănești,nincs,,,,,
+ckma,Csíkmadaras,nincs,,,,,
+ckra,Csíkrákos,nincs,,,,,
+ckse,Csíkszereda,nincs,,,,,
+zsog,Zsögödfürdő,nincs,,,,,
+ckki,Csíkszentkirály,nincs,,,,,
+ckim,Csíkszentimre,nincs,,,,,
+cksi,Csíkszentsimon,nincs,,,,,
+ckve,Csíkverebes,nincs,,,,,
+tsko,Tusnád,nincs,,,,,
+tsfr,Tusnádfürdő,nincs,,,,,
+cari,Cariera Carpitus,nincs,,,,,
+spbu,Sepsibükszád,nincs,,,,,
+buxa,Bükszád,nincs,,,,,
+mnfu,Málnásfürdő,nincs,,,,,
+mnas,Málnás,nincs,,,,,
+spbo,Sepsibodok,nincs,,,,,
+spko,Sepsikőröspatak-Gidófalva,nincs,,,,,
+kily,Kilyén,nincs,,,,,
+uzon,Uzon,nincs,,,,,
+koks,Kökös,nincs,,,,,
+praz,Prázsmár,nincs,,,,,
+pram,Prázsmár megálló,nincs,,,,,
+bstr,Pav. CFR Brașov Triaj,nincs,,,,,
+jamw,Jám,beirva,45.010094,21.401245,"Jám, Berlistye, Krassó-Szörény megye, 327021, Románia",place/village,0.0
+milc,Milcoveni,nincs,,,,,
+brli,Berlistye,beirva,44.990243,21.467140,"Berlistye, Krassó-Szörény megye, 327020, Románia",place/village,0.0
+fvar,Felsővarány,beirva,45.001370,21.550625,"Felsővarány, Rakasdia, Krassó-Szörény megye, 327316, Románia",place/village,0.0
+rakd,Rakasd,beirva,44.993993,21.625772,"Rakasd, Rakasdia, Krassó-Szörény megye, 327315, Románia",place/village,0.0
+racd,Răcășdiuța,nincs,,,,,
+bksh,Boksánhuta,nincs,,,,,
+bksf,Boksán-forrás,nincs,,,,,
+kolc,Kolcán,nincs,,,,,
+mony,Monyó,beirva,45.349944,21.834457,"Monyó, Resicabánya, Krassó-Szörény megye, 320004, Románia",place/village,0.0
+koln,Kölnök,beirva,45.338443,21.857537,"Kölnök, Resicabánya, Krassó-Szörény megye, 320001, Románia",place/village,0.0
+wnri,Nagyrinya puszta,nincs,,,,,
+wsoo,Soponyai őrház,nincs,,,,,
+wbvg,Berva gyártelep,nincs,,,,,
+wbvk,Berva kőbánya,nincs,,,,,
+wsah,Szarkahegy,ellenorizendo,46.349780,17.868584,"Szarkahegy, Sántos, Kaposvári járás, Somogy megye, Dunántúl, 7479, Mag",place/hamlet,
+wlya,Lyukóbánya alsó,beirva,48.147000,20.684407,"Lyukóbánya, Miskolc, Miskolci járás, Borsod-Abaúj-Zemplén megye, Alföl",place/hamlet,0.0
+wlyb,Lyukóbánya,beirva,48.147000,20.684407,"Lyukóbánya, Miskolc, Miskolci járás, Borsod-Abaúj-Zemplén megye, Alföl",place/hamlet,0.0
+waug,Augusztamajor,nincs,,,,,
+wagy,Ágya,beirva,46.555107,21.584328,"Ágya, Szinte, Arad megye, 317301, Románia",place/village,0.0
+kklv,Kakaslomnici versenytér,nincs,,,,,
+tatz,Tatranská Lomnica zastávka,beirva,49.148789,20.315303,"Tatranská Lomnica zastávka, 540, Tátrafüred, Poprádi járás, Eperjesi k",railway/halt,0.0
+spbf,Szepesbélai fürdőtelep,nincs,,,,,
+spbb,Szepesbéla-Barlangliget,nincs,,,,,
+paug,Păulis Lunca Gr. T.,nincs,,,,,
