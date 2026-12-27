@@ -1,0 +1,120 @@
+{
+ "megjegyzes": "Csak forrásból ismert pontok. A mutató a legutóbbi ismert értéket mutatja; ahol két ismert pont közt számolunk, azt a felület jelzi.",
+ "menetido_budapest_becs": [
+  {
+   "ev": 1852,
+   "honap": 8,
+   "perc": 527,
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 38. o."
+    }
+   ]
+  },
+  {
+   "ev": 1934,
+   "honap": 12,
+   "perc": 178,
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 178. o."
+    }
+   ],
+   "megj": "Árpád gyorssínautóbusz"
+  },
+  {
+   "ev": 1997,
+   "honap": 7,
+   "perc": 120,
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 291. o."
+    }
+   ]
+  }
+ ],
+ "vontatas": [
+  {
+   "nev": "gőz",
+   "ev": 1846,
+   "vege": 1984,
+   "vege_megj": "személyvonatok; teherforgalomban 1987-ig",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 31. o."
+    },
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 265. o."
+    }
+   ]
+  },
+  {
+   "nev": "villamos",
+   "ev": 1932,
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 176. o."
+    }
+   ]
+  },
+  {
+   "nev": "dízel",
+   "ev": 1955,
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 220. o."
+    }
+   ]
+  }
+ ],
+ "mozdonyallomany": [
+  {
+   "ev": 1880,
+   "honap": 12,
+   "db": 232,
+   "tipus": "mozdony",
+   "kinek": "MÁV",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 77. o."
+    }
+   ]
+  },
+  {
+   "ev": 1920,
+   "honap": 6,
+   "db": 2032,
+   "tipus": "gőzmozdony",
+   "kinek": "Magyarország, Trianon után (előtte 8434 db)",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o."
+    }
+   ]
+  }
+ ],
+ "kocsiallomany": [
+  {
+   "ev": 1880,
+   "honap": 12,
+   "ertek": "618 személykocsi",
+   "megj": "MÁV, mellette 2684 fedett teherkocsi, 152 kalauzkocsi, 53 postakocsi, 1880.",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 77. o."
+    }
+   ]
+  },
+  {
+   "ev": 1920,
+   "honap": 6,
+   "ertek": "17 070 kocsi",
+   "megj": "Magyarország, Trianon után (előtte 34 170 db), 1920.",
+   "forras": [
+    {
+     "nev": "Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o."
+    }
+   ]
+  }
+ ]
+}

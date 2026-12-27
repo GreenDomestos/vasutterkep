@@ -756,6 +756,8 @@
     </div>
 </div>
 
+<div id="vttDateBar" aria-hidden="true"><span id="vttDateText">1840. január</span></div>
+
 <div id="sidebar" class="open">
     <div id="sidebarToggle">></div>
     <div class="sidebar-header">
@@ -783,8 +785,7 @@
         </div>
         <div id="chartsContainer">
             <div class="chart-wrapper"><canvas id="chartBuilt"></canvas></div>
-            <div class="chart-wrapper"><canvas id="chartElectrified"></canvas></div>
-            <div class="chart-wrapper"><canvas id="chartClosed"></canvas></div>
+            <div id="chartVals"></div>
         </div>
     </div>
     <div id="leftPanelFilters" class="left-panel-pane">
@@ -842,6 +843,11 @@
                 <input type="checkbox" id="filterOnlyHungaryShow" checked />
                 <span>Csak Magyarország (mai határok)</span>
             </label>
+            <label class="map-filter-option" style="margin-left:22px;">
+                <input type="checkbox" id="filterHungaryClip" />
+                <span>Vonalak levágása a határnál</span>
+            </label>
+            <p class="map-filter-desc" style="margin:2px 0 0 22px;">A határon átlépő vonalak a határ előtti utolsó állomásig látszanak, a túloldali rész és állomásai nem.</p>
         </div>
         <div class="map-filter-group">
             <div class="map-filter-title">Dátum nélküli vonalak</div>
@@ -1174,7 +1180,7 @@
         uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
         neverExisted: { show: false, highlight: false },   // sosem épült állomások: alapból rejtve, külön szűrővel látszanak
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
-        onlyHungary: { show: true },   // csak a mai Magyarország területe (alapból be)
+        onlyHungary: { show: true, clip: false },   // csak a mai Magyarország területe (alapból be); clip: a vonalak a határnál le is vannak vágva
         stations: { show: true },      // állomások megjelenítése (alapból be)
         narrow: { mode: 'all' }        // kisvasutak: 'all' = mind, 'hide' = elrejtve, 'only' = csak a kisvasutak
     };
@@ -1223,6 +1229,7 @@
     bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
     bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
     bindMapDisplayFilter('filterOnlyHungaryShow', 'onlyHungary', 'show');
+    bindMapDisplayFilter('filterHungaryClip', 'onlyHungary', 'clip');
     bindMapDisplayFilter('filterStationsShow', 'stations', 'show');
     document.querySelectorAll('input[name="filterNarrow"]').forEach(el => el.addEventListener('change', () => {
         if (el.checked) { mapDisplayFilters.narrow.mode = el.value; stationVisibilityDirty(); scheduleUpdateMap(true); }
@@ -1373,14 +1380,20 @@
         let last = performance.now();
         const tick = (now) => {
             if (!isPlaying) return;
-            const msPerMonth = parseInt(speedSelect.value, 10);
+            let msPerMonth = parseInt(speedSelect.value, 10);
+            const tempo = window.VTT_tempo ? window.VTT_tempo.faktor(pos, now) : 1;   // 0 = olvasási szünet, >1 = üres időszak, gyorsítunk
+            if (tempo <= 0) { last = now; playRafId = requestAnimationFrame(tick); return; }
+            msPerMonth /= tempo;
+            const posElobb = pos;
             pos += Math.min(now - last, 250) / msPerMonth;   // egy hosszú kihagyás után sem ugrik nagyot
+            if (window.VTT_tempo) pos = window.VTT_tempo.nemUgrik(posElobb, pos);   // gyors tempónál sem ugrunk át eseményhónapot
             last = now;
             const max = parseInt(slider.max, 10);
             const next = Math.min(max, Math.floor(pos));
             if (next !== parseInt(slider.value, 10)) {
                 slider.value = String(next);
                 scheduleUpdateMap(false);
+                if (window.VTT_tempo) window.VTT_tempo.elertem(next, now);   // új hónap: ha esemény van benne, olvasási szünet
             }
             if (next >= max) { togglePlay(); return; }
             playRafId = requestAnimationFrame(tick);
@@ -1848,23 +1861,13 @@
             interaction: { intersect: false, mode: 'index' }
         };
 
+        const ds = (label, col, bg) => ({ label, data: [], borderColor: col, backgroundColor: bg, fill: false, tension: 0.3, pointRadius: 0, borderWidth: 1.6 });
         chartBuilt = new Chart(document.getElementById('chartBuilt').getContext('2d'), {
             type: 'line',
-            data: { labels: [], datasets: [{ label: 'Új pálya (km)', data: [], borderColor: '#2ED573', backgroundColor: 'rgba(46, 213, 115, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
-            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Átadott Pálya (km)', color: '#fff' } } }
+            data: { labels: [], datasets: [ds('Átadott pálya', '#2ED573'), ds('Villamosított', '#00a8ff'), ds('Bezárt', '#ff4757')] },
+            options: { ...commonChartOptions, plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, boxHeight: 2, font: { size: 10 }, color: '#bbb' } } } }
         });
-
-        chartElectrified = new Chart(document.getElementById('chartElectrified').getContext('2d'), {
-            type: 'line',
-            data: { labels: [], datasets: [{ label: 'Villamosított (km)', data: [], borderColor: '#00a8ff', backgroundColor: 'rgba(0, 168, 255, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
-            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Villamosított Pálya (km)', color: '#fff' } } }
-        });
-
-        chartClosed = new Chart(document.getElementById('chartClosed').getContext('2d'), {
-            type: 'line',
-            data: { labels: [], datasets: [{ label: 'Bezárt (km)', data: [], borderColor: '#ff4757', backgroundColor: 'rgba(255, 71, 87, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
-            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Bezárt Pálya (km)', color: '#fff' } } }
-        });
+        chartElectrified = chartBuilt; chartClosed = chartBuilt;   // egyetlen közös grafikon, három vonallal
     } catch (chartErr) {
         console.error('Grafikon inicializálás sikertelen:', chartErr);
     }
@@ -2440,6 +2443,7 @@
 
     function shouldShowStationOnMap(station, currentTotalMonths) {
         if (mapDisplayFilters.onlyHungary.show && !isStationShownInHungaryFilter(station)) return false;
+        if (mapDisplayFilters.onlyHungary.show && mapDisplayFilters.onlyHungary.clip && !isStationInHungary(station)) return false;
         if (!narrowFilterAllowsStation(station)) return false;
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
@@ -3082,6 +3086,7 @@
     /** Kijelölt vonal: még nem látható időben lévő szakasz szürke előnézetként. */
     function getSegmentRenderStatus(meta, currentTotalMonths) {
         if (mapDisplayFilters.onlyHungary.show && !isSegmentInHungary(meta)) return 'none';
+        if (mapDisplayFilters.onlyHungary.show && mapDisplayFilters.onlyHungary.clip && !(isStationInHungary(meta.s1) && isStationInHungary(meta.s2))) return 'none';
         if (!narrowFilterAllowsLine(meta.line)) return 'none';
         if (isAnyPoliticalFilterActive()) {
             if (!isLineAffectedByPoliticalFilter(meta.line)) return 'none';
@@ -4325,15 +4330,16 @@
         // Levágjuk a tömböket a jelenlegi évig, és átadjuk a Chart.js-nek
         chartBuilt.data.labels = fullChartData.labels.slice(0, sliceIndex);
         chartBuilt.data.datasets[0].data = fullChartData.built.slice(0, sliceIndex);
+        chartBuilt.data.datasets[1].data = fullChartData.electrified.slice(0, sliceIndex);
+        chartBuilt.data.datasets[2].data = fullChartData.closed.slice(0, sliceIndex);
         chartBuilt.update('none');
-
-        chartElectrified.data.labels = fullChartData.labels.slice(0, sliceIndex);
-        chartElectrified.data.datasets[0].data = fullChartData.electrified.slice(0, sliceIndex);
-        chartElectrified.update('none');
-
-        chartClosed.data.labels = fullChartData.labels.slice(0, sliceIndex);
-        chartClosed.data.datasets[0].data = fullChartData.closed.slice(0, sliceIndex);
-        chartClosed.update('none');
+        const vals = document.getElementById('chartVals');
+        if (vals) {
+            const i = Math.max(0, sliceIndex - 1), f = (x) => (parseFloat(x) || 0).toLocaleString('hu-HU', { maximumFractionDigits: 1 });
+            vals.innerHTML = `<div><b style="color:#2ED573">${f(fullChartData.built[i])}</b> km<span>átadva ${fullChartData.labels[i] || ''}-ben</span></div>` +
+                `<div><b style="color:#00a8ff">${f(fullChartData.electrified[i])}</b> km<span>villamosítva</span></div>` +
+                `<div><b style="color:#ff4757">${f(fullChartData.closed[i])}</b> km<span>bezárva</span></div>`;
+        }
     }
 
     function updateMap(fullUpdate) {
@@ -4687,6 +4693,8 @@
 </script>
 <script src="vtt-tablak.js"></script>
 <script src="vtt-ui.js"></script>
+<script src="esemenyek.js"></script>
+<script src="vtt-esemenyek.js"></script>
 
 </body>
 </html>
