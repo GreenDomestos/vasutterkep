@@ -416,3 +416,4 @@ body:has(#sidebarLeft.open) .leaflet-bottom.leaflet-left { left: calc(var(--side
 #leftPanelStats.active { overflow-y: auto; }
 #leftPanelStats #chartsContainer { flex: none; overflow: visible; }
 #vttMutatok { flex: none; overflow: visible; }
+.chart-wrapper { height: 150px; }

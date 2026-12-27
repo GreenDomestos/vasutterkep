@@ -785,8 +785,6 @@
         </div>
         <div id="chartsContainer">
             <div class="chart-wrapper"><canvas id="chartBuilt"></canvas></div>
-            <div class="chart-wrapper"><canvas id="chartElectrified"></canvas></div>
-            <div class="chart-wrapper"><canvas id="chartClosed"></canvas></div>
         </div>
     </div>
     <div id="leftPanelFilters" class="left-panel-pane">
@@ -1854,23 +1852,13 @@
             interaction: { intersect: false, mode: 'index' }
         };
 
+        const ds = (label, col, bg) => ({ label, data: [], borderColor: col, backgroundColor: bg, fill: false, tension: 0.3, pointRadius: 0, borderWidth: 1.6 });
         chartBuilt = new Chart(document.getElementById('chartBuilt').getContext('2d'), {
             type: 'line',
-            data: { labels: [], datasets: [{ label: 'Új pálya (km)', data: [], borderColor: '#2ED573', backgroundColor: 'rgba(46, 213, 115, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
-            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Átadott Pálya (km)', color: '#fff' } } }
+            data: { labels: [], datasets: [ds('Átadott pálya', '#2ED573'), ds('Villamosított', '#00a8ff'), ds('Bezárt', '#ff4757')] },
+            options: { ...commonChartOptions, plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, boxHeight: 2, font: { size: 10 }, color: '#bbb' } } } }
         });
-
-        chartElectrified = new Chart(document.getElementById('chartElectrified').getContext('2d'), {
-            type: 'line',
-            data: { labels: [], datasets: [{ label: 'Villamosított (km)', data: [], borderColor: '#00a8ff', backgroundColor: 'rgba(0, 168, 255, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
-            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Villamosított Pálya (km)', color: '#fff' } } }
-        });
-
-        chartClosed = new Chart(document.getElementById('chartClosed').getContext('2d'), {
-            type: 'line',
-            data: { labels: [], datasets: [{ label: 'Bezárt (km)', data: [], borderColor: '#ff4757', backgroundColor: 'rgba(255, 71, 87, 0.2)', fill: true, tension: 0.3, pointRadius: 1 }] },
-            options: { ...commonChartOptions, plugins: { ...commonChartOptions.plugins, title: { display: true, text: 'Bezárt Pálya (km)', color: '#fff' } } }
-        });
+        chartElectrified = chartBuilt; chartClosed = chartBuilt;   // egyetlen közös grafikon, három vonallal
     } catch (chartErr) {
         console.error('Grafikon inicializálás sikertelen:', chartErr);
     }
@@ -4331,15 +4319,9 @@
         // Levágjuk a tömböket a jelenlegi évig, és átadjuk a Chart.js-nek
         chartBuilt.data.labels = fullChartData.labels.slice(0, sliceIndex);
         chartBuilt.data.datasets[0].data = fullChartData.built.slice(0, sliceIndex);
+        chartBuilt.data.datasets[1].data = fullChartData.electrified.slice(0, sliceIndex);
+        chartBuilt.data.datasets[2].data = fullChartData.closed.slice(0, sliceIndex);
         chartBuilt.update('none');
-
-        chartElectrified.data.labels = fullChartData.labels.slice(0, sliceIndex);
-        chartElectrified.data.datasets[0].data = fullChartData.electrified.slice(0, sliceIndex);
-        chartElectrified.update('none');
-
-        chartClosed.data.labels = fullChartData.labels.slice(0, sliceIndex);
-        chartClosed.data.datasets[0].data = fullChartData.closed.slice(0, sliceIndex);
-        chartClosed.update('none');
     }
 
     function updateMap(fullUpdate) {
