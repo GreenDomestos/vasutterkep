@@ -3,7 +3,8 @@
 
 1) --dont  EREDMENY.json [...]   a nyers találatokból (osm_helykereso.py) elkészíti az adatok/irodalom/helyek_telepulesbol.csv döntési táblát
 2) --beir                       a döntési tábla „beirva” soraiból frissíti az adatok/allomasok.csv helyét (koordinata_becsult = igen marad, a megjegyzésben a forrás)
-3) --szetszor                   az egymásra eső (≈120 m-en belüli) becsült helyű állomásokat a vonaluk irányában szétteríti
+3) --szabaly [LETOLTES_MAPPA]  a névből kapott helyek ellenőrzése a vonal geometriájával; ami irreálisan messze esik, azt elveti (marad a szomszédokból számolt becslés)
+4) --szetszor                   az egymásra eső (≈120 m-en belüli) becsült helyű állomásokat a vonaluk irányában szétteríti
 
 Döntési szabály: csak névegyező találat jó (az OSM-név első tagja egyezik az állomás tisztított nevével).
 Elsőbbség: vasúti megálló/állomás az OSM-ben > település (place) > település közigazgatási területe (boundary).
@@ -78,10 +79,64 @@ def cmd_beir():
         a = B.get(s['allomas_id'])
         if not a or s['dontes'] != 'beirva' or 'a település nevéből becsült' in a['megjegyzes']: continue
         if a['koordinata_becsult'] != 'igen': continue
+        # csak a szomszédokból számolt becslést írjuk felül; a kézzel vagy AI-val keresett becsült helyet nem
+        if 'hely becsült a vonal szomszédos állomásaiból' not in a['megjegyzes']: continue
         a['szelesseg'], a['hosszusag'] = s['szelesseg'], s['hosszusag']
         m = [x for x in a['megjegyzes'].split('; ') if x and not x.startswith('hely becsült a vonal szomszédos')]
         m.append(JEL % s['talalat'].split(',')[0]); a['megjegyzes'] = '; '.join(m); db += 1
     ir('allomasok', fn, A); print('beírt hely:', db)
+
+def cmd_szabaly(letoltes=None):
+    """A névből kapott hely ellenőrzése: középső állomásnál legfeljebb 6 km-re lehet a két szomszédját összekötő szakasztól (és a kerülő ne legyen >1,5-szörös),
+    végállomásnál legfeljebb 1,6 × a km-különbség + 4 km-re a szomszédjától (km hiányában 25 km). Ami megbukik, azt elvetjük: a vonal állomásai közti arányos becslés marad."""
+    fn, A = olvas('allomasok'); B = {a['allomas_id']: a for a in A}
+    _, VA = olvas('vonal_allomasok'); vonalon = collections.defaultdict(list)
+    for r in VA: vonalon[r['vonal_szam']].append(r)
+    for v in vonalon.values(): v.sort(key=lambda r: float(r['sorrend']))
+    km = {}
+    if letoltes:
+        for r in csv.DictReader(open(os.path.join(letoltes, 'vonal_allomasok.csv'), encoding='utf-8-sig')):
+            try: km[(r['vonal'], r['az'])] = float(r['km'])
+            except ValueError: pass
+    hely = lambda a: (float(a['szelesseg']), float(a['hosszusag']))
+    def dseg(p, a, b):
+        k = 0.68; ax, ay, bx, by, px, py = a[0], a[1]*k, b[0], b[1]*k, p[0], p[1]*k
+        dx, dy = bx-ax, by-ay; L = dx*dx+dy*dy
+        t = 0 if L == 0 else max(0, min(1, ((px-ax)*dx+(py-ay)*dy)/L))
+        return math.hypot(px-(ax+t*dx), py-(ay+t*dy))*111
+    def jo(az, ln):
+        azs = [r['allomas_id'] for r in vonalon[ln]]; i = azs.index(az); P = hely(B[az])
+        prv = azs[i-1] if i > 0 else None; nxt = azs[i+1] if i+1 < len(azs) else None
+        if prv and nxt:
+            a, b = hely(B[prv]), hely(B[nxt])
+            return dseg(P, a, b) <= 6 and tav(a, P) + tav(P, b) <= 1.5*tav(a, b) + 6
+        nb = prv or nxt
+        if not nb: return True
+        kd = abs(km.get((ln, az), 0) - km.get((ln, nb), 0)) if km else 0
+        lim = 1.6*kd + 4 if kd > 0 else 25
+        return tav(P, hely(B[nb])) <= lim
+    elvetett = []
+    for az, a in B.items():
+        if 'a település nevéből becsült' not in a['megjegyzes']: continue
+        lines = [ln for ln, v in vonalon.items() if any(r['allomas_id'] == az for r in v)]
+        if lines and not any(jo(az, ln) for ln in lines): elvetett.append(az)
+    # elvetett állomások: arányos becslés a vonal legközelebbi érvényes állomásai között
+    rossz = set(elvetett)
+    for az in elvetett:
+        ln = next(l for l, v in vonalon.items() if any(r['allomas_id'] == az for r in v))
+        azs = [r['allomas_id'] for r in vonalon[ln]]; i = azs.index(az)
+        p = next((j for j in range(i-1, -1, -1) if azs[j] not in rossz), None); n = next((j for j in range(i+1, len(azs)) if azs[j] not in rossz), None)
+        if p is not None and n is not None:
+            t = (i-p)/(n-p); c1, c2 = hely(B[azs[p]]), hely(B[azs[n]]); c = (c1[0]+(c2[0]-c1[0])*t, c1[1]+(c2[1]-c1[1])*t)
+        elif p is not None or n is not None: c = hely(B[azs[p if p is not None else n]])
+        else: continue
+        a = B[az]; a['szelesseg'], a['hosszusag'] = f'{c[0]:.6f}', f'{c[1]:.6f}'
+        m = [x for x in a['megjegyzes'].split('; ') if x and 'a település nevéből becsült' not in x]
+        m.append('hely becsült a vonal szomszédos állomásaiból; a névből kapott OSM-hely irreálisan messze esett, elvetve'); a['megjegyzes'] = '; '.join(m)
+    ir('allomasok', fn, A)
+    ossz = sum(1 for a in A if 'a település nevéből becsült' in a['megjegyzes'])
+    print('elvetett névből kapott hely:', len(elvetett), '| megmaradt:', ossz)
+    for az in elvetett[:60]: print('  ', B[az]['nev'])
 
 def cmd_szetszor(sugar_m=120):
     fn, A = olvas('allomasok'); B = {a['allomas_id']: a for a in A}
@@ -123,5 +178,6 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == '--dont': cmd_dont(a[1:])
     elif a == ['--beir']: cmd_beir()
+    elif a and a[0] == '--szabaly': cmd_szabaly(a[1] if len(a) > 1 else None)
     elif a == ['--szetszor']: cmd_szetszor()
     else: print(__doc__)
