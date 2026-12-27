@@ -47,7 +47,10 @@
 
         // Az üres építés / nyitás a vonal alapértékét követi (adatok/MODSZERTAN.md 3.2)
         szakaszok.forEach(s => ['epites_kezdete', 'nyitas'].forEach(m => {
-            if (ures(s[m]) && vonal.get(s.vonal_szam) && !ures(vonal.get(s.vonal_szam)[m])) s[m] = vonal.get(s.vonal_szam)[m];
+            if (ures(s[m]) && vonal.get(s.vonal_szam) && !ures(vonal.get(s.vonal_szam)[m])) {
+                s[m] = vonal.get(s.vonal_szam)[m];
+                (s.vonalbol = s.vonalbol || {})[m] = true;   // a forrásjelzéshez: nem a szakasz saját adata
+            }
         }));
 
         szakaszByKey.clear();
@@ -58,6 +61,8 @@
             if (!szakaszokVonalon.has(s.vonal_szam)) szakaszokVonalon.set(s.vonal_szam, []);
             szakaszokVonalon.get(s.vonal_szam).push(s);
         });
+        // A forrásjelzéshez (vtt-forras.js)
+        window.VTT_SOROK = { allomas, vonalon: szakaszokVonalon, vonalAllomas: new Map(va.map(r => [r.vonal_szam + '|' + r.allomas_id, r])) };
 
         // Kiváltott állomások (név szerint) és szakaszok (a jelölt vonal minden szakasza)
         window.VTT_kivaltottAllomasok = new Set(kivaltott.filter(k => k.tabla === 'allomas' && allomas.get(k.kulcs)).map(k => allomas.get(k.kulcs).nev));

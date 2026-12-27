@@ -63,13 +63,13 @@
     /* Az állomás dátumai egy adott vonalon: [jel, felirat, dátum] */
     function stationDates(entry) {
         const tl = [];
-        if (entry.lineBuild) tl.push(['c-build', 'Építés kezdete', fmt(entry.lineBuild)]);
+        if (entry.lineBuild) tl.push(['c-build', 'Építés kezdete', fmt(entry.lineBuild), entry.lineBuild]);
         const open = entry.stationOpen || entry.lineOpen;
-        if (open) tl.push(['c-open', 'Megnyitás', fmt(open)]);
+        if (open) tl.push(['c-open', 'Megnyitás', fmt(open), open]);
         if (entry.electrifyDate) tl.push(['c-elec', 'Villamosítás', fmt(entry.electrifyDate)]);
         (entry.closures || []).forEach(c => {
-            tl.push(['c-close', 'Bezárás', fmt(c.start)]);
-            if (c.reopen) tl.push(['c-open', 'Újranyitás', fmt(c.reopen)]);
+            tl.push(['c-close', 'Bezárás', fmt(c.start), c.start]);
+            if (c.reopen) tl.push(['c-open', 'Újranyitás', fmt(c.reopen), c.reopen]);
             else if (c.permanent) tl.push(['c-close', 'Végleg megszűnt', '']);
         });
         return tl;

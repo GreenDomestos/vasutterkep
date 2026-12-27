@@ -71,6 +71,7 @@
             <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>
             <div id="f-hov" role="status" hidden></div>
         </main>
+        <div id="f-fk" role="tooltip" hidden></div>
         <section id="f-side" aria-label="Részletek">
             <div id="f-tabs" role="tablist"><button type="button" role="tab" data-t="h">Történelem</button><button type="button" role="tab" data-t="l">${NAGYITO}Adatbázis</button><button type="button" role="tab" data-t="d">Balesetek</button><button type="button" role="tab" data-t="s">Statisztika</button></div>
             <div id="f-pn" role="tabpanel"></div>
@@ -892,8 +893,8 @@
             all = allapotSor(NYITVA, 'Járható', ota(Math.max(m.maxOpen, ...ujra))) + (t >= m.maxEl ? `<p class="all"><i class="vill"></i><b>Villamosított</b> ${ota(m.maxEl)}</p>` : '');
         }
         const mas = [...(azonos.get(m.segId) || [])].filter(v => v !== l && kesik(v)).map(v => parseLineNumbers(v.key, v.name).join('/') || nev(v.name));
-        const f = (segmentNyitasForras(m).match(/(\d+)\.\s*o\./) || [])[1];
-        return `<h2 class="von">${vonalFej(l)}</h2>${all}<p>${esc(m.s1.name)} és ${esc(m.s2.name)} között</p>${mas.length ? `<p>Ugyanezen a pályán: ${esc(mas.join(', '))}</p>` : ''}${f ? `<p class="hal">A nyitás forrása: Frisnyák Zsuzsa krónikája, ${f}. o.</p>` : ''}`;
+        const f = forras() && m.szakasz && m.maxOpen !== Infinity ? forras().szakasz(m.szakasz, 'nyitas') : null;
+        return `<h2 class="von">${vonalFej(l)}</h2>${all}<p>${esc(m.s1.name)} és ${esc(m.s2.name)} között</p>${mas.length ? `<p>Ugyanezen a pályán: ${esc(mas.join(', '))}</p>` : ''}${f ? `<p class="hal">${f.bizonytalan ? 'A nyitás dátuma becsült vagy bizonytalan.' : `A nyitás forrása: ${esc(f.lista.map(x => x.nev).slice(-1)[0] || 'nincs feljegyezve')}`}</p>` : ''}`;
     }
     const bajKartya = (e) => `<h2>${esc(e.t)}</h2><p>${datum(e)}${aldozat(e).length ? `, ${aldozat(e).map(a => a.join(' ')).join(', ').toLowerCase()}` : ''}</p>${e.x ? '' : '<p class="hal">Még nincs leírás róla.</p>'}`;
     /* A fő szkript hosszú buborékai helyett (telefonon azok maradnak) */
@@ -923,11 +924,17 @@
     /* a letöltött képek a kepek mappából jönnek, a többi közvetlenül a Wikimedia Commonsról */
     const kepCim = (k) => k.helyi || `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(k.fajl)}?width=960`;
     const foto = (e) => (e.kep ? `<figure class="ph" data-e="${e.i}"><img src="${esc(kepCim(e.kep))}" alt="${esc(e.kep.felirat || e.t)}"><figcaption>${e.kep.felirat ? esc(e.kep.felirat) + '. ' : ''}Kép: ${esc(e.kep.szerzo || 'ismeretlen')}, <a href="${esc(e.kep.link)}" target="_blank" rel="noopener">${/public domain/i.test(e.kep.licenc) ? 'közkincs' : esc(e.kep.licenc)}</a></figcaption></figure>` : tomb(e));
+    /* Forrásjel: „i” minden dátumnál és helynél, „?” is, ha az adat becsült vagy ismeretlen eredetű. A buborékot a forrasBuborek rajzolja. */
+    const forrasJel = (f) => (f ? `<button type="button" class="fj${f.bizonytalan ? ' biz' : ''}" data-f="${esc(JSON.stringify(f))}" aria-label="${f.bizonytalan ? 'Becsült vagy bizonytalan adat. ' : ''}Honnan származik?">${f.bizonytalan ? '<i>?</i>' : ''}<i>i</i></button>` : '');
+    const forras = () => (window.VTT_SOROK ? window.VTT_FORRAS : null);   // az adattáblák a felület után töltődnek be
+    const esemenyForras = (e) => ({ szoveg: e.src.length ? '' : 'Csak a balesetek listájában szerepel, külön forrás nincs feljegyezve hozzá.', lista: e.src.map(f => ({ nev: f.nev, url: f.url || '' })), bizonytalan: !e.src.length });
+    const allomasHelye = (st, id) => forras() && forras().hely(id || (([...st.lineNames].map(vonalNevre).filter(Boolean).flatMap(l => l.stations).find(s => s.name === st.name)) || {}).allomasId, st.coordsInterpolated);
+    const helyForras = (e) => { const st = e.allomas && stationsMap.get(e.allomas); return st && hasValidCoords(st.coords) ? allomasHelye(st) : { szoveg: 'Közelítő pont a térképen, a pontos helynek nincs feljegyzett forrása.', lista: [], bizonytalan: true }; };
     const forrasok = (e) => (e.src.length ? `<p class="src">Forrás: ${e.src.map(f => (f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nev)}</a>` : esc(f.nev))).join(' · ')}</p>` : '');
     /* a baleset helyére vivő gomb: az állomás (vagy ha az nincs a térképen, a helyszín) */
     const helyGomb = (e) => (e.allomas && stationsMap.has(e.allomas) ? `<button type="button" class="hely" data-s="${esc(e.allomas)}">${TU}<span>${esc(e.allomas)}<small>Az állomás és a vonala</small></span></button>`
         : e.g && hol(e) ? `<button type="button" class="hely" data-hol="${e.i}">${TU}<span>${esc(e.n || 'Helyszín')}<small>A helyszín a térképen</small></span></button>` : '');
-    const leiras = (e, szammal) => `<p>${esc(e.x) || 'Erről még nincs leírás, csak annyit tudunk, hol és mikor történt.'}</p>${szammal && e.g && aldozat(e).length ? tenyek(aldozat(e)) : ''}${helyGomb(e)}${forrasok(e)}`;
+    const leiras = (e, szammal) => `<p>${esc(e.x) || 'Erről még nincs leírás, csak annyit tudunk, hol és mikor történt.'}</p>${szammal && e.g && aldozat(e).length ? tenyek(aldozat(e)) : ''}${helyGomb(e) ? `<div class="hs2">${helyGomb(e)}${forrasJel(helyForras(e))}</div>` : ''}${forrasok(e)}`;
     /* ha egy kép nem töltődik be, a helyére az esemény kiemelt száma kerül */
     $('pn').addEventListener('error', (o) => { const f = o.target.closest && o.target.closest('.ph'); if (f) f.outerHTML = f.dataset.e ? tomb(E[f.dataset.e]) : ''; }, true);
 
@@ -946,7 +953,7 @@
         const i = T.indexOf(e), k = i >= 0 ? i : T.findIndex(a => a.q >= e.q);
         const elozo = T[(k < 0 ? T.length : k) - 1], kov = k < 0 ? null : T[i >= 0 ? k + 1 : k], evi = latszo(JELOLT).filter(a => a.y === e.y).sort((a, b) => a.q - b.q);   // az egész év, így léptetéskor semmi nem mozdul el
         const leptet = (o, t) => `<button type="button" ${o ? `data-e="${o.i}" title="${o.y}: ${esc(o.t)}"` : 'disabled'}>${t}</button>`;
-        p.innerHTML = `${foto(e)}<div class="yr"><b>${friss(e) ? '' : e.q > Q ? 'Az első esemény: ' : 'Legutóbb: '}${datum(e)}</b><span>${TIPUS[sor(e)][tipus(e)] || 'Veszélyeztetés'}</span></div><h3>${esc(e.t)}</h3>${leiras(e, !!e.kep)}
+        p.innerHTML = `${foto(e)}<div class="yr"><b>${friss(e) ? '' : e.q > Q ? 'Az első esemény: ' : 'Legutóbb: '}${datum(e)}${forrasJel(esemenyForras(e))}</b><span>${TIPUS[sor(e)][tipus(e)] || 'Veszélyeztetés'}</span></div><h3>${esc(e.t)}</h3>${leiras(e, !!e.kep)}
             ${evi.length > 1 ? `<div class="evi"><h4>${e.y} eseményei</h4>${evi.map(a => `<button type="button" class="ev" data-e="${a.i}" title="${esc(a.t)}"${a === e ? ' aria-current="true"' : ''}><i class="${a.g ? 'di' : 'do'}"></i><span>${esc(a.t)}</span></button>`).join('')}</div>` : ''}
             <div class="ft"><div class="tv"><button type="button" class="nagy" data-act="tovabb">${LEJATSZ}Elolvastam, tovább</button><button type="button" class="megallo" role="switch" aria-checked="${megallo}" data-act="megallo"><span>Megáll az eseményeknél</span><i></i></button></div>
             <div class="nv">${leptet(elozo, '‹ Előző esemény')}${leptet(kov, 'Következő esemény ›')}</div></div>`;
@@ -958,7 +965,7 @@
         const l = listazott(), mx = Math.max(...l.map(e => e.halott || 0), 1);
         p.innerHTML = `<div class="chs fl">${CSOPORT.map(([k, t]) => `<button type="button" data-g="${k}" aria-pressed="${csoport === k}">${t}</button>`).join('')}</div>
             <p>${l.length} eset a magyar Wikipédia listája és Frisnyák Zsuzsa krónikája alapján. A sáv a halálos áldozatok számát mutatja, a szürkékről még nincs leírás.</p>`
-            + l.map(e => `<div class="ac${e === ek ? ' on' : ''}${e.x ? '' : ' no'}"><button type="button" data-e="${e.i}" aria-expanded="${e === ek}"><b>${e.y}</b><span>${esc(e.n)}</span><i><u style="width:${(e.halott || 0) / mx * 100}%"></u></i><em>${e.halott != null ? e.halott : ''}</em></button>${e === ek ? `<div class="in">${e.kep ? foto(e) : ''}${e.h ? `<p class="hs">${datum(e)}</p>` : ''}${leiras(e, true)}</div>` : ''}</div>`).join('');
+            + l.map(e => `<div class="ac${e === ek ? ' on' : ''}${e.x ? '' : ' no'}"><button type="button" data-e="${e.i}" aria-expanded="${e === ek}"><b>${e.y}</b><span>${esc(e.n)}</span><i><u style="width:${(e.halott || 0) / mx * 100}%"></u></i><em>${e.halott != null ? e.halott : ''}</em></button>${e === ek ? `<div class="in">${e.kep ? foto(e) : ''}<p class="hs">${datum(e)}${forrasJel(esemenyForras(e))}</p>${leiras(e, true)}</div>` : ''}</div>`).join('');
     }
 
     /* ========== Panel: Adatbázis ========== */
@@ -1077,33 +1084,39 @@
         $('tq').value = ''; $('tr').hidden = true; $('tq').blur(); if (b === document.activeElement) b.blur();
     });
     /* A vonal kártyája; a kijelölt állomás helyben nyílik ki */
+    const adatLista = (sorok) => `<dl>${sorok.map(([k, v, c, j]) => `<dt class="${c || ''}">${esc(k)}</dt><dd>${esc(v)}${j || ''}</dd>`).join('')}</dl>`;
     function allomasReszlet(st, l) {
         const f = window.VTT_UI.stationFields(st), d = window.VTT_UI.stationDates(st.perLine.get(l.key) || [...st.perLine.values()][0] || {});
         const mas = [...st.lineNames].filter(n => n !== l.name).map(vonalNevre).filter(Boolean);
         const wiki = st.wikiCikk ? 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(st.wikiCikk.replace(/ /g, '_')) : '', src = /^https?:\/\//.test(st.forrasLink || '') ? st.forrasLink : '';
         /* sorrend: kép, adatok egy táblában, életút, megjegyzés, mi történt itt, hová lehet továbbmenni, forrás */
-        const adatok = [...d.map(o => [o[1], szepDatum(o[2]) || '–', o[0]]), f.tipus && ['Típusa', f.tipus], f.altNames && ['Régi nevei', f.altNames]].filter(Boolean);
+        const jegyzet = f.notes.map(n => n.split('; ').filter(x => !/^(hely[ :]|az egymásra eső)/.test(x)).join('; ')).filter(Boolean);   // a hely eredetét már a forrásjel mondja el
+        const itt = l.stations.find(s => s.name === st.name) || {}, FAJTA = { 'c-build': 'epites', 'c-open': 'nyitas', 'c-close': 'bezaras' };
+        const jel = (o) => (forras() && o[3] ? forrasJel(forras().allomasDatum(itt, l.key, o[1] === 'Újranyitás' ? 'bezaras' : FAJTA[o[0]], o[3])) : '');
+        const adatok = [...d.map(o => [o[1], szepDatum(o[2]) || '–', o[0], jel(o)]), hasValidCoords(st.coords) && ['Helye', `${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°`, '', forrasJel(allomasHelye(st, itt.allomasId))], f.tipus && ['Típusa', f.tipus], f.altNames && ['Régi nevei', f.altNames]].filter(Boolean);
         return `<div class="in"><figure class="foto"${st.wikiCikk ? ` id="f-foto" data-title="${esc(st.wikiCikk)}"` : ''}>${NINCSKEP}</figure>
-            ${adatok.length ? `<dl>${adatok.map(([k, v, c]) => `<dt class="${c || ''}">${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}<canvas id="f-sf"></canvas>
-            ${f.notes.length ? `<p class="mj">${f.notes.map(esc).join('<br>')}</p>` : ''}
+            ${adatok.length ? adatLista(adatok) : ''}<canvas id="f-sf"></canvas>
+            ${jegyzet.length ? `<p class="mj">${jegyzet.map(esc).join('<br>')}</p>` : ''}
             ${(allomasBaj[st.name] || []).length ? `<h5>Itt történt</h5>${allomasBaj[st.name].map(e => `<button type="button" class="ev" data-e="${e.i}"><i class="di"></i><span>${e.y}: ${esc(e.t)}</span></button>`).join('')}` : ''}
             ${mas.length ? `<h5>Más vonalak ugyanitt</h5>${mas.map(m => `<button type="button" class="vn" data-l="${esc(m.key)}">${vonalFej(m)}</button>`).join('')}` : ''}
-            <p class="src">${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">Képek és adatok: vasutallomasok.hu</a>` : ''}${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipédia</a>` : ''}${hasValidCoords(st.coords) ? `<span>${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°${st.coordsInterpolated ? ' (becsült hely)' : ''}</span>` : ''}</p></div>`;
+            <p class="src">${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">Képek és adatok: vasutallomasok.hu</a>` : ''}${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipédia</a>` : ''}</p></div>`;
     }
     function vonalKartya(p) {
         const l = vonalNevre(selectedLineName), allk = l.stations.filter(s => !vagva() || isStationInHungary(s) || s.name === selectedStationName);
         const t = honapok(), k = { open: 0, elec: 0 }, km = vonalKm(l) || 1;
         vonalLista(l).forEach(a => { const s = getSegmentStatus(a.meta, t); if (s === 'open' || s === 'ghost') { k.open += a.km; if (t >= a.meta.maxEl) k.elec += a.km; } });
-        const datumok = [l.summary.bObj && `az építés kezdete ${szepDatum(formatTooltipDate(l.summary.bObj))}`, l.summary.oObj && `a megnyitásé ${szepDatum(formatTooltipDate(l.summary.oObj))}`].filter(Boolean).join(', ');
+        const elso = l.stations.reduce((a, s) => getEarliestDate(a, s.openDate), null), utolso = l.summary.oObj, tobb = elso && utolso && getAbsoluteMonths(elso) < getAbsoluteMonths(utolso);
+        const datumok = [[l.summary.bObj, 'Építés kezdete', 'c-build', 'epites_kezdete'], tobb && [elso, 'Első szakasz megnyitása', 'c-open', 'nyitas'], [utolso, tobb ? 'Utolsó szakasz megnyitása' : 'Megnyitás', 'c-open', 'nyitas']]
+            .filter(o => o && o[0]).map(([d, k, c, mezo]) => [k, szepDatum(formatTooltipDate(d)), c, forras() ? forrasJel(forras().vonalDatum(l.key, mezo, d)) : '']);
         const wiki = l.wikiName && !fold(nev(l.name)).includes(fold(nev(l.wikiName))) ? `<p>Mai neve: ${esc(l.wikiName)}</p>` : '';
         p.innerHTML = `<div class="lh"><button type="button" class="bk" data-act="vissza">‹ Adatbázis</button><h3>${esc(nev(l.name))}</h3></div>
             ${tenyek([[Math.round(km) + ' km', 'hosszú'], [Math.round(k.open / km * 100) + '%', 'járható'], [Math.round(k.elec / km * 100) + '%', 'villamosított']])}
-            ${datumok ? `<p>${datumok[0].toUpperCase() + datumok.slice(1)}.</p>` : ''}${wiki}<canvas id="f-lf"></canvas>
+            ${datumok.length ? adatLista(datumok) : ''}${wiki}<canvas id="f-lf"></canvas>
             <h4>${allk.length} állomás és megálló${allk.length < l.stations.length ? ` <small>(és ${l.stations.length - allk.length} a határon túl)</small>` : ''}</h4><ol class="mt">${allk.map(s => {
                 const st = stationsMap.get(s.name);
                 if (!st) return `<li class="none"><span>${esc(s.name)}</span></li>`;
-                const c = getStationStatus(st, t).status, ny = s.stationOpen || s.openDate, on = s.name === selectedStationName;
-                return `<li class="${c}${on ? ' on' : ''}"><button type="button" data-s="${esc(s.name)}" aria-expanded="${on}"><span>${esc(s.name)}</span>${allomasBaj[s.name] ? '<i class="di" title="Baleset történt itt"></i>' : ''}<em>${c === 'closed' ? 'bezárva' : ny ? ny.year : ''}</em></button>${on ? allomasReszlet(st, l) : ''}</li>`;
+                const c = getStationStatus(st, t).status, ny = s.stationOpen || s.openDate, bz = ny && forras() && (forras().allomasDatum(s, l.key, 'nyitas', ny) || {}).bizonytalan, on = s.name === selectedStationName;
+                return `<li class="${c}${on ? ' on' : ''}"><button type="button" data-s="${esc(s.name)}" aria-expanded="${on}"><span>${esc(s.name)}</span>${allomasBaj[s.name] ? '<i class="di" title="Baleset történt itt"></i>' : ''}<em>${c === 'closed' ? 'bezárva' : ny ? ny.year + (bz ? '<i class="kj" title="Becsült vagy bizonytalan dátum">?</i>' : '') : ''}</em></button>${on ? allomasReszlet(st, l) : ''}</li>`;
             }).join('')}</ol>`;
         vonalSav(l, $('lf'), 70, true);
         const st = selectedStationName && stationsMap.get(selectedStationName);
@@ -1111,6 +1124,26 @@
         if (st && $('foto')) $('foto').addEventListener('error', () => setTimeout(() => { if ($('foto')) $('foto').innerHTML = NINCSKEP; }), true);      // elromlott képfájl
         if (st && $('foto')) window.VTT_UI.loadPhoto(st.wikiCikk, $('foto'));
     }
+
+    /* ========== Forrásbuborék: rámutatásra, fókuszra vagy kattintásra; a benne lévő linkekre át lehet vinni az egeret ========== */
+    let fkIdo = 0;
+    function forrasBuborek(b) {
+        clearTimeout(fkIdo);
+        const f = JSON.parse(b.dataset.f), k = $('fk');
+        k.innerHTML = `<b>${f.bizonytalan ? 'Bizonytalan adat' : 'Honnan tudjuk?'}</b>${f.szoveg ? `<p>${esc(f.szoveg)}</p>` : ''}${f.lista.length ? `<ul>${f.lista.map(x => `<li>${/^https?:/.test(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nev)}</a>` : esc(x.nev)}</li>`).join('')}</ul>` : ''}`;
+        k.hidden = false;
+        const r = b.getBoundingClientRect(), w = k.offsetWidth, h = k.offsetHeight;
+        k.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w + 10)) + 'px';
+        k.style.top = (r.top - h - 6 < 8 ? r.bottom + 6 : r.top - h - 6) + 'px';
+    }
+    const buborekEl = (ido) => { clearTimeout(fkIdo); fkIdo = setTimeout(() => { $('fk').hidden = true; }, ido); };
+    const jelnel = (fn) => (e) => { const b = e.target.closest && e.target.closest('.fj'); if (b) fn(b); };
+    ['mouseover', 'focusin', 'click'].forEach(n => $('pn').addEventListener(n, jelnel(forrasBuborek)));
+    ['mouseout', 'focusout'].forEach(n => $('pn').addEventListener(n, jelnel(() => buborekEl(220))));
+    $('fk').addEventListener('mouseenter', () => clearTimeout(fkIdo));
+    $('fk').addEventListener('mouseleave', () => buborekEl(120));
+    $('pn').addEventListener('scroll', () => buborekEl(0));
+    new MutationObserver(() => buborekEl(0)).observe($('pn'), { childList: true });
 
     /* ========== Panel: Statisztika ========== */
     const P = (y, w) => (y - A) / (B - A) * w;
@@ -1219,7 +1252,7 @@
     });
     $('pn').addEventListener('click', (e) => {
         const b = e.target.closest('button');
-        if (!b) return;
+        if (!b || b.classList.contains('fj')) return;
         const d = b.dataset;
         if (d.act === 'tura' || d.act === 'tovabb') togglePlay();
         else if (d.act === 'megallo') megalloBe(!megallo);

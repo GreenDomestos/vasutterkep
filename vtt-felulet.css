@@ -146,6 +146,8 @@ html.szintev #f-ft { .legend-swatch-line--open, .legend-swatch-line--narrow { bo
     li.tobb { color: #5d676e; font-weight: 500; }
     small { display: block; margin-top: 9px; padding-top: 7px; border-top: 1px solid #d9dde0; font-size: 12px; color: #5d676e; }
 }
+#f-fk { position: fixed; z-index: 30; width: max-content; max-width: 300px; padding: 11px 14px; box-sizing: border-box; background: #fff; color: #14191c; border-radius: 10px; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere;
+    b { font-weight: 800; } p { margin: 3px 0 0; color: #475058; } ul { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 4px; } li { color: #14191c; } a { color: #14191c; font-weight: 600; text-underline-offset: 2px; } a:hover { text-decoration-thickness: 2px; } }
 html.asztali #f-mp .leaflet-tooltip { background: #fff !important; color: #14191c !important; border: 0; border-radius: 10px; padding: 10px 14px; font: 500 13px/1.4 Montserrat, sans-serif; box-shadow: none; backdrop-filter: none; }
 html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 
@@ -237,6 +239,15 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
     .bk:hover { color: #fff; }
     #f-lf { width: 100%; display: block; }
 
+    dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 14px; font-size: 14px; line-height: 1.4; } dt, dd { margin: 0; padding: 6px 0; border-bottom: 1px solid #39434a; } dt { padding-right: 16px; color: #b4bcc2; } dd { font-weight: 700; text-align: right; }
+    :where(dt[class^=c-])::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: #6b747b; }
+    dt.c-build::before { background: #ffa63d; } dt.c-open::before { background: var(--f-zold); } dt.c-elec::before { background: var(--f-vilagos); } dt.c-close::before { background: var(--f-piros); }
+    /* forrásjel: „i”, bizonytalan adatnál „?” is */
+    .fj { display: inline-flex; gap: 3px; vertical-align: -3px; margin: -6px -5px -6px 3px; padding: 6px 5px; background: none; border: 0; cursor: help; }
+    :is(.fj i, .kj) { display: inline-grid; place-items: center; width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid #98a1a8; border-radius: 50%; color: #c3cacf; font: 700 11px/1 Montserrat, sans-serif; }
+    .fj.biz i:first-child, .kj { background: #c3cacf; border-color: #c3cacf; color: #15191c; } .fj:is(:hover, :focus-visible) i { border-color: #fff; } .fj:is(:hover, :focus-visible) i:last-child { background: #fff; color: #15191c; }
+    em .kj { color: #15191c; width: 14px; height: 14px; margin-left: 5px; font-size: 10px; vertical-align: 1px; }
+    .hs2 { display: flex; align-items: center; gap: 4px; .hely { flex: 1; } }
     .mt { list-style: none; margin: 0; padding: 0;
         li { position: relative; padding-left: 34px; }
         li::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 6px; background: #434d54; }
@@ -251,9 +262,6 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
         .on::after { left: 3px; top: 13px; width: 24px; height: 24px; border-color: #fff; } .on > button { min-height: 44px; font-weight: 800; font-size: 20px; line-height: 1.2; } }
     .in { padding: 4px 0 18px; canvas { width: 100%; display: block; } p { margin-bottom: 8px; } }
     .mt .in { padding: 4px 0 0;
-        dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 14px; font-size: 14px; line-height: 1.4; } dt, dd { margin: 0; padding: 6px 0; border-bottom: 1px solid #39434a; } dt { padding-right: 16px; color: #b4bcc2; } dd { font-weight: 700; text-align: right; }
-        :where(dt[class^=c-])::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: #6b747b; }
-        dt.c-build::before { background: #ffa63d; } dt.c-open::before { background: var(--f-zold); } dt.c-elec::before { background: var(--f-vilagos); } dt.c-close::before { background: var(--f-piros); }
         .mj { margin: 14px 0 0; font-size: 13px; } h5 { margin: 18px 0 2px; font-size: 13px; font-weight: 700; color: #98a1a8; }
         .ev { border-color: #39434a; } .ev:first-of-type { border: 0; } .vn { width: 100%; min-height: 40px; align-items: center; padding: 4px 0; border: 0; background: none; text-align: left; line-height: 1.3; } .vn:hover span { text-decoration: underline; } .vn u { background: #434d54; }
         .src { margin: 16px 0 0; padding-top: 10px; border-top: 1px solid #39434a; font-size: 12px; a { color: inherit; } } .foto figcaption { background: none; font-size: 12px; a { color: #98a1a8; } } .foto { background: none; } .foto img { border-radius: 8px; } }
