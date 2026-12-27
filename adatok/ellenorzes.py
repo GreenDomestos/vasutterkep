@@ -199,6 +199,22 @@ def ellenoriz():
         if nums != list(range(1, len(nums) + 1)):
             r(HIBA, 'vonal_allomasok', vsz, 'sorrend', '', 'a sorrend nem 1-től folyamatos')
 
+    # --- állomásköz-szabály: két szomszédos állomás között ne legyen irreálisan nagy a távolság
+    import math
+    koord = {}
+    for a in allomasok or []:
+        try: koord[a['allomas_id']] = (float(a['szelesseg']), float(a['hosszusag']), 'kisvasút' in a.get('megjegyzes', ''), a['nev'])
+        except (ValueError, KeyError): pass
+    for vsz, lst in sorrend.items():
+        lst = sorted(lst)
+        for (_, x, _n1), (_, y, _n2) in zip(lst, lst[1:]):
+            if x in koord and y in koord:
+                p, q = koord[x], koord[y]
+                km = 6371 * math.hypot(math.radians(q[1] - p[1]) * math.cos(math.radians((p[0] + q[0]) / 2)), math.radians(q[0] - p[0]))
+                kis = p[2] or q[2]
+                if km > (20 if kis else 45):
+                    r(FIGY, 'vonal_allomasok', vsz, 'allomas_id', f'{p[3]} – {q[3]}', f'irreálisan nagy állomásköz ({km:.0f} km): valamelyik hely téves (javítás: eszkozok/vonal_allomasko_javitas.py)')
+
     # --- szakaszok (az üres építés / nyitás a vonal alapértékét követi)
     vonal_ertek = {v['vonal_szam']: v for v in vonalak or []}
     for s in sz or []:
