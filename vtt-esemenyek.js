@@ -33,9 +33,13 @@
     tempoBar.className = 'vtt-tempo';
     tempoBar.innerHTML = '<label title="Az események körül lelassít, az üres időszakokban gyorsít"><input type="checkbox" id="vttSmart" checked> Okos tempó</label>' +
         '<label>Olvasási idő <select id="vttRead"><option value="2500">gyors</option><option value="4500" selected>normál</option><option value="8000">lassú</option></select></label>';
+    const lep = document.createElement('div');
+    lep.className = 'vtt-lep';
+    lep.innerHTML = '<button type="button" id="vttElozo" title="Előző esemény ( [ )">‹ Előző esemény</button><button type="button" id="vttKovetkezo" title="Következő esemény ( ] )">Következő esemény ›</button>';
     const hist = document.createElement('div');
     hist.id = 'historyList';
     sidebar.appendChild(tempoBar);
+    sidebar.appendChild(lep);
     sidebar.appendChild(hist);
     if (window.L && L.DomEvent) { L.DomEvent.disableScrollPropagation(hist); }
 
@@ -47,6 +51,7 @@
         sort.style.display = t === 'lines' ? '' : 'none';
         hist.hidden = t !== 'history';
         tempoBar.hidden = t !== 'history';
+        lep.hidden = t !== 'history';
         if (t === 'history') render(true);
     }
     tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTab(b.dataset.tab); });
@@ -68,12 +73,20 @@
     }
 
     /* ---------- Baleset felvillanása a térképen ---------- */
+    const jelolok = new Set();
+    /* A csúszka kézi húzásakor minden felvillanást törlünk, és a kamera azonnal visszatér */
+    function effektTorles() {
+        jelolok.forEach(m => map.removeLayer(m)); jelolok.clear();
+        clearTimeout(vissza);
+        if (eredeti) { const o = eredeti; eredeti = null; map.flyTo(o.c, o.z, { duration: 0.5 }); }
+    }
     function flash(e) {
         if (!e.hely || typeof map === 'undefined' || !window.L) return;
         const ico = L.divIcon({ className: 'vtt-flash', iconSize: [0, 0],
             html: `<span class="r"></span><span class="r b"></span><span class="t">${esc(e.ev)} · ${esc(e.cim)}</span>` });
         const m = L.marker([e.hely.lat, e.hely.lon], { icon: ico, interactive: false, keyboard: false, zIndexOffset: 5000 }).addTo(map);
-        setTimeout(() => map.removeLayer(m), 7500);
+        jelolok.add(m);
+        setTimeout(() => { jelolok.delete(m); map.removeLayer(m); }, 7500);
         kamera(e);
     }
     /* A kamera a helyszínre repül, ott marad, majd visszarepül a korábbi (nagy) nézetre; ha közben a felhasználó megfogja a térképet, nem rángatjuk vissza. */
@@ -92,7 +105,8 @@
 
     /* ---------- Megjelenítés ---------- */
     let shownCount = -1;
-    function render(force) {
+    let huzasVege = 0;
+    function render(force, fx) {
         const cur = parseInt(slider.value, 10);
         const now = absOfValue(cur);
         let n = 0;
@@ -106,12 +120,38 @@
         const list = events.slice(0, n).reverse();
         hist.innerHTML = list.map(cardHtml).join('');
         const grew = n - prev;
+        const engedett = fx !== false && Date.now() > huzasVege;
         if (prev >= 0 && grew > 0 && grew <= 3) {
             hist.querySelectorAll('.vtt-ev').forEach((el, i) => { if (i < grew) el.classList.add('vtt-ev--new'); });
             hist.scrollTop = 0;
-            events.slice(prev, n).forEach(flash);
+            if (engedett) events.slice(prev, n).forEach(flash);
         }
     }
+
+    /* ---------- Léptetés eseményről eseményre ---------- */
+    function esemenyreUgras(irany) {
+        const cur = parseInt(slider.value, 10);
+        const cel = irany > 0 ? evValuesSorted().find(v => v > cur) : [...evValuesSorted()].reverse().find(v => v < cur);
+        if (cel == null) return;
+        if (typeof isPlaying !== 'undefined' && isPlaying && typeof togglePlay === 'function') togglePlay();
+        huzasVege = 0;
+        slider.value = String(Math.max(0, Math.min(parseInt(slider.max, 10), cel)));
+        last = slider.value;
+        if (typeof formatSliderDateDisplay === 'function' && dateEl) dateEl.innerText = formatSliderDateDisplay(getMonthYearFromSliderValue(parseInt(slider.value, 10)));
+        if (typeof scheduleUpdateMap === 'function') scheduleUpdateMap(false);
+        effektTorles();
+        render(false, true);
+        hist.scrollTop = 0;
+    }
+    const evValuesSorted = () => [...new Set(events.map(e => valueOfAbs(e._abs)))].sort((a, b) => a - b);
+    document.getElementById('vttElozo').addEventListener('click', () => esemenyreUgras(-1));
+    document.getElementById('vttKovetkezo').addEventListener('click', () => esemenyreUgras(1));
+    document.addEventListener('keydown', (ev) => {
+        const t = ev.target && ev.target.tagName;
+        if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (ev.key === ']') { esemenyreUgras(1); ev.preventDefault(); }
+        else if (ev.key === '[') { esemenyreUgras(-1); ev.preventDefault(); }
+    });
 
     /* ---------- Okos tempó ---------- */
     const smooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
@@ -194,7 +234,10 @@
     /* Az idővonal bármilyen módon mozdul (húzás, lejátszás, gombok), ezt észrevesszük */
     let last = null;
     function tick() { if (slider.value !== last) { last = slider.value; render(false); } }
-    slider.addEventListener('input', tick);
+    slider.addEventListener('input', (ev) => {
+        if (ev.isTrusted) { huzasVege = Date.now() + 700; effektTorles(); }   // kézi húzás: nincs kamera és felvillanás
+        tick();
+    });
     setInterval(tick, 250);
     setInterval(() => indicators(absOfValue(parseInt(slider.value, 10))), 700);
     setTab('history');
