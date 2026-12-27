@@ -49,7 +49,7 @@
     }
 
     /* ========== Váz ========== */
-    const TU = '<svg class="tu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5C8 16.5 5 13 5 9.5a7 7 0 0 1 14 0c0 3.500-3 7-7 12z"/><circle cx="12" cy="9.500" r="2.400"/></svg>';
+    const TU = '<svg class="tu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5C8 16.5 5 13 5 9.5a7 7 0 0 1 14 0c0 3.5-3 7-7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
     const LEJATSZ = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>';
     const NAGYITO = '<svg class="nagyito" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
     const gyoker = document.createElement('div');
@@ -63,7 +63,7 @@
                 <div id="f-km" hidden>Politikai korszak nézete<button type="button">Vissza az időhöz</button></div></div>
             <div id="f-tk" role="search">${NAGYITO}<input id="f-tq" type="search" placeholder="Állomás vagy vonal keresése" aria-label="Állomás vagy vonal keresése" autocomplete="off"><div id="f-tr" hidden></div></div>
             <section id="f-leg" aria-label="Jelmagyarázat"><button type="button" id="f-lh" aria-expanded="true" aria-controls="f-lt">Mit látsz most?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="f-lt"><div id="f-sorok"></div>
-                <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch">Színtévesztő mód<em class="kap"></em></label>
+                <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Színtévesztő mód<em class="kap"></em></label>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></div></section>
             <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-zr" hidden>Egész ország</button><button type="button" id="f-su" aria-label="Bemutató" title="Hogyan működik?">?</button></div>
             <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>
@@ -111,7 +111,7 @@
     const repul = (c, z) => (NYUGODT ? map.setView(c, z, { animate: false }) : map.flyTo(c, z, { duration: 0.7 }));
     const kozelben = () => map.getZoom() > alapZoom() + 0.3;
 
-    /* Egy vonaldarab több rétegben: sötét szegély, rózsaszín udvar (kijelölt), alapszín, világos mag (villamosított) */
+    /* Egy vonaldarab több rétegben: sötét szegély, fehér udvar (kijelölt), alapszín, világos mag (villamosított) */
     const alapRajz = L.Canvas.prototype._fillStroke;
     L.Canvas.include({
         _fillStroke(ctx, layer) {
@@ -125,7 +125,7 @@
             if (o.mag) huz(VILAGOS, o.mag, o.opacity);
             /* a szegély és az udvar minden eddigi vonal alá kerül, így a szakaszok találkozásánál nem vág bele a szomszédba */
             ctx.globalCompositeOperation = 'destination-over';
-            if (o.udvar) huz(ROZSA, o.weight + o.udvar, 1);
+            if (o.udvar) huz('#fff', o.weight + o.udvar, 1);
             else if (o.szegely) huz(SOTET, o.weight + o.szegely, o.opacity * 0.6);
             ctx.globalCompositeOperation = 'source-over';
         }
@@ -161,7 +161,7 @@
         layer.halvany = (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1) * (kiemeltReteg && kiemeltReteg !== reteg(status, villamos) ? 0.15 : 1);
         return {
             color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null, opacity: (st[3] || 1) * layer.halvany,
-            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0, udvar: kijelolt ? 6 : 0
+            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0, udvar: kijelolt ? 5 : 0
         };
     };
     /* A villamosított vonal fekete szaggatása a fő szkripté; itt csak a réteg-kapcsolót, a vastagságot és a halványítást követi */
@@ -1068,11 +1068,13 @@
         const f = window.VTT_UI.stationFields(st), d = window.VTT_UI.stationDates(st.perLine.get(l.key) || [...st.perLine.values()][0] || {});
         const mas = [...st.lineNames].filter(n => n !== l.name).map(vonalNevre).filter(Boolean);
         const wiki = st.wikiCikk ? 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(st.wikiCikk.replace(/ /g, '_')) : '', src = /^https?:\/\//.test(st.forrasLink || '') ? st.forrasLink : '';
-        return `<div class="in">${st.wikiCikk ? `<figure class="foto" id="f-foto" data-title="${esc(st.wikiCikk)}"></figure>` : ''}<canvas id="f-sf"></canvas>
-            ${d.length ? `<dl>${d.map(o => `<dt class="${o[0]}">${esc(o[1])}</dt><dd>${esc(szepDatum(o[2]))}</dd>`).join('')}</dl>` : ''}
-            ${f.altNames ? `<p><b>Régi nevei:</b> ${esc(f.altNames)}</p>` : ''}${f.tipus ? `<p><b>Típusa:</b> ${esc(f.tipus)}</p>` : ''}${f.notes.length ? `<p>${f.notes.map(esc).join('<br>')}</p>` : ''}
-            ${(allomasBaj[st.name] || []).map(e => `<button type="button" class="ev" data-e="${e.i}"><i class="di"></i><span>${e.y}: ${esc(e.t)}</span></button>`).join('')}
-            ${mas.length ? `<p class="koz">Más vonalak ugyanitt</p><div class="chs">${mas.map(m => `<button type="button" data-l="${esc(m.key)}">${esc(nev(m.name))}</button>`).join('')}</div>` : ''}
+        /* sorrend: kép, adatok egy táblában, életút, megjegyzés, mi történt itt, hová lehet továbbmenni, forrás */
+        const adatok = [...d.map(o => [o[1], szepDatum(o[2]) || '–', o[0]]), f.tipus && ['Típusa', f.tipus], f.altNames && ['Régi nevei', f.altNames]].filter(Boolean);
+        return `<div class="in">${st.wikiCikk ? `<figure class="foto" id="f-foto" data-title="${esc(st.wikiCikk)}"></figure>` : ''}
+            ${adatok.length ? `<dl>${adatok.map(([k, v, c]) => `<dt class="${c || ''}">${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}<canvas id="f-sf"></canvas>
+            ${f.notes.length ? `<p class="mj">${f.notes.map(esc).join('<br>')}</p>` : ''}
+            ${(allomasBaj[st.name] || []).length ? `<h5>Itt történt</h5>${allomasBaj[st.name].map(e => `<button type="button" class="ev" data-e="${e.i}"><i class="di"></i><span>${e.y}: ${esc(e.t)}</span></button>`).join('')}` : ''}
+            ${mas.length ? `<h5>Más vonalak ugyanitt</h5>${mas.map(m => `<button type="button" class="vn" data-l="${esc(m.key)}">${vonalFej(m)}</button>`).join('')}` : ''}
             <p class="src">${src ? `<a href="${esc(src)}" target="_blank" rel="noopener">Képek és adatok: vasutallomasok.hu</a>` : ''}${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">Wikipédia</a>` : ''}${hasValidCoords(st.coords) ? `<span>${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°${st.coordsInterpolated ? ' (becsült hely)' : ''}</span>` : ''}</p></div>`;
     }
     function vonalKartya(p) {
