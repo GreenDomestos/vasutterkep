@@ -7,7 +7,7 @@
     const slider = document.getElementById('timeSlider') || document.querySelector('input[type=range]');
     if (!sidebar || !slider || !events.length) return;
 
-    const TIPUSOK = { mozdony: 'Mozdony', vonal: 'Vonal', gyartas: 'Gyártás', villamositas: 'Villamosítás', jarmu: 'Járművek', sebesseg: 'Sebesség' };
+    const TIPUSOK = { mozdony: 'Mozdony', vonal: 'Vonal', gyartas: 'Gyártás', villamositas: 'Villamosítás', jarmu: 'Járművek', sebesseg: 'Sebesség', jegyar: 'Jegyár', statisztika: 'Statisztika', baleset: 'Baleset', erdekesseg: 'Érdekesség' };
     const HONAPOK = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

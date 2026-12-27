@@ -352,6 +352,11 @@ body:has(#sidebarLeft.open) .leaflet-bottom.leaflet-left { left: calc(var(--side
 .vtt-ev--villamositas { border-left-color: #5DADE2; }
 .vtt-ev--jarmu { border-left-color: #e84393; }
 .vtt-ev--sebesseg { border-left-color: #ff4757; }
+.vtt-ev--jegyar { border-left-color: #f1c40f; }
+.vtt-ev--statisztika { border-left-color: #9b59b6; }
+.vtt-ev--baleset { border-left-color: #7f8c8d; }
+.vtt-ev--erdekesseg { border-left-color: #1abc9c; }
+.vtt-ev--vonal { border-left-color: #2ED573; }
 .vtt-ev-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
 .vtt-ev-when { font-weight: 700; font-size: 12px; color: #fff; }
 .vtt-ev-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #999; }
