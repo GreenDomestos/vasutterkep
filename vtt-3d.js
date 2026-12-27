@@ -127,7 +127,7 @@
         });
         jelek.forEach((j, l) => { if (!kell.has(l)) { j.m.remove(); jelek.delete(l); } });
     }
-    const frissit = () => { if (be && kesz && !kerRaf) kerRaf = requestAnimationFrame(() => { kerRaf = 0; if (!be) return; vonalAllapot(); evszak(); jelekSzinkron(); gl.setLayoutProperty('kulfold', 'visibility', mapDisplayFilters.onlyHungary.show ? 'visible' : 'none'); }); };
+    const frissit = () => { if (be && kesz && !kerRaf) kerRaf = requestAnimationFrame(() => { kerRaf = 0; if (!be) return; vonalAllapot(); evszak(); jelekSzinkron(); gl.setLayoutProperty('kulfold', 'visibility', window.VTT_hatarVan() ? 'visible' : 'none'); gl.setLayoutProperty('hatar', 'visibility', window.VTT_hatarVan() ? 'visible' : 'none'); }); };
 
     /* A két térkép nézete együtt mozog (a MapLibre nagyítása eggyel kisebb szám ugyanannál a méretnél) */
     const lapos = () => { const c = map.getCenter(); return { center: [c.lng, c.lat], zoom: map.getZoom() - 1 }; };

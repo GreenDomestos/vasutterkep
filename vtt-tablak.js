@@ -84,6 +84,14 @@
         });
         kivaltott.filter(k => k.tabla === 'vonal').forEach(k => (szakaszokVonalon.get(k.kulcs) || []).forEach(sz => { sz.kivaltva = 'igen'; }));
 
+        /* Gumivasút (kivaltott.csv, `gumivasut`): meg nem épült vonal, amelyen vasúti díjszabással busz járt. Kulcs → a vonal története.
+           `epites_leallt` kulcsa: vonalszám|szakasz sorrendje|az építkezés leállításának dátuma. */
+        window.VTT_gumivasut = new Map(kivaltott.filter(k => k.tabla === 'gumivasut').map(k => [k.kulcs, k.megjegyzes]));
+        kivaltott.filter(k => k.tabla === 'epites_leallt').forEach(k => {
+            const [v, so, mikor] = String(k.kulcs).split('|');
+            (szakaszokVonalon.get(v) || []).filter(sz => String(sz.sorrend) === so).forEach(sz => { sz.epites_leallt = mikor; });
+        });
+
         // Dátum nélküli vonal: egyetlen szakaszának sincs nyitási dátuma (alapból rejtett, a „Dátum nélküli vonalak” pipával lila)
         window.VTT_datumNelkuliVonalak = new Set([...vonal.keys()].filter(k =>
             !(szakaszokVonalon.get(k) || []).some(s => !ures(s.nyitas))));
@@ -321,6 +329,14 @@
         return r;
     };
 
+    // Gumivasút: csak a buszjárat idején látszik; kijelölve bármikor, szürke előnézetként
+    const gumi = (meta) => !!(window.VTT_gumivasut && window.VTT_gumivasut.has(meta.line.key));
+    const eredetiRajz = getSegmentRenderStatus;
+    window.getSegmentRenderStatus = function (meta, t) {
+        const s = eredetiRajz(meta, t);
+        return s === 'none' && gumi(meta) && !isAnyPoliticalFilterActive() && isLineHighlighted(meta.line.name) ? 'future' : s;
+    };
+
     const eredetiStatus = getSegmentStatus;
     window.getSegmentStatus = function (meta, t) {
         // A szakasztábla a mérvadó (MODSZERTAN 5.3): a pálya állapota csak a szakasz saját dátumaiból jön,
@@ -332,6 +348,10 @@
             const kv = window.VTT_kivaltottAllomasok;
             if (kv && kv.has(meta.s1.name) && kv.has(meta.s2.name) && t >= meta.maxOpen) return 'replaced';
             return 'none';
+        }
+        if (gumi(meta)) {
+            if (t >= meta.maxOpen) return meta.szakaszBezarasok.some(c => isClosedInClosureInterval(c, t)) ? 'none' : 'busz';
+            return meta.maxBuild !== Infinity && t >= meta.maxBuild && t < getAbsoluteMonths(parseCustomDateExt(meta.szakasz.epites_leallt)) ? 'building' : 'none';
         }
         // Nyitási dátum nélküli szakasz: alapból nem látszik; a pipával lila, az időtől függetlenül
         if (meta.maxOpen === Infinity) return (window.mapDisplayFilters || mapDisplayFilters).unknownDate.show ? 'unknown' : 'none';

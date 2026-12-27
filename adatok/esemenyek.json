@@ -794,6 +794,30 @@
   "kiemelt": "Hargita"
  },
  {
+  "id": "e62",
+  "ev": 1956,
+  "honap": 9,
+  "tipus": "vonal",
+  "cim": "Elindul a „gumivasút” Dunapataj és Baja között",
+  "szoveg": "A megígért vasútvonal töltésének építése 1953-ban pénzhiány miatt leállt, sínt sosem fektettek le. Kárpótlásul autóbuszok indultak a „vonalon”, vonatjeggyel, kalauzzal és magánházakban berendezett állomásokkal. 1960-ig járt így.",
+  "forras": [
+   {
+    "nev": "Omnibusz blog: A „gumivonat” története",
+    "url": "http://omnibusz.blog.hu/2013/12/03/a_gumivonat_tortenete"
+   },
+   {
+    "nev": "Wikipédia: Dunapataj–Kalocsa–Baja-vasútvonal",
+    "url": "https://hu.wikipedia.org/wiki/Dunapataj–Kalocsa–Baja-vasútvonal"
+   }
+  ],
+  "hely": {
+   "lat": 46.534851,
+   "lon": 18.994757,
+   "nev": "Kalocsa"
+  },
+  "kiemelt": "Gumivasút"
+ },
+ {
   "id": "e45",
   "ev": 1959,
   "honap": 3,
