@@ -763,6 +763,14 @@
             </label>
         </div>
         <div class="map-filter-group">
+            <div class="map-filter-title">Bizonytalan forrású adatok</div>
+            <p class="map-filter-desc">Kijelöli azokat a vonalakat és állomásokat, amelyeknek az adata gyenge forrásból van: AI-keresés (Gemini, helykeresés), „kb.” dátum vagy alacsony megbízhatóság. Ezek ellenőrizendők, de jobbak a semminél.</p>
+            <label class="map-filter-option map-filter-option--highlight">
+                <input type="checkbox" id="filterUncertainHighlight" />
+                <span>Kijelölés (rózsaszín)</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
             <div class="map-filter-title">Sosem létezett</div>
             <p class="map-filter-desc">Tervezett, de meg nem épült megálló/állomás – pl. „sosem létezett megállóhely”.</p>
             <label class="map-filter-option">
@@ -1089,6 +1097,7 @@
 
     const mapDisplayFilters = {
         discontinuedStations: { show: true, highlight: false },
+        uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
         neverExisted: { show: true, highlight: false },
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
         onlyHungary: { show: true }    // csak a mai Magyarország területe (alapból be)
@@ -1131,6 +1140,7 @@
             scheduleUpdateMap(false);
         });
     }
+    bindMapDisplayFilter('filterUncertainHighlight', 'uncertain', 'highlight');
     bindMapDisplayFilter('filterDiscontinuedShow', 'discontinuedStations', 'show');
     bindMapDisplayFilter('filterDiscontinuedHighlight', 'discontinuedStations', 'highlight');
     bindMapDisplayFilter('filterNeverExistedShow', 'neverExisted', 'show');
@@ -2320,6 +2330,8 @@
     }
 
     function isClosedSegmentFilterHighlight(meta, currentTotalMonths) {
+        if (mapDisplayFilters.uncertain.highlight && meta.szakasz
+            && /bizonytalan forrású|Gemini/.test((meta.szakasz.megjegyzes || '') + (meta.szakasz.forras || ''))) return true;
         return mapDisplayFilters.discontinuedStations.highlight
             && mapDisplayFilters.discontinuedStations.show
             && isClosedSegmentAtTime(meta, currentTotalMonths);
@@ -2328,6 +2340,7 @@
     function isStationFilterHighlight(station, currentTotalMonths) {
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
+        if (mapDisplayFilters.uncertain.highlight && window.VTT_bizonytalanAllomasok && window.VTT_bizonytalanAllomasok.has(station.name)) return true;
 
         if (stationHasNeverExistedType(station)) {
             return mapDisplayFilters.neverExisted.highlight
