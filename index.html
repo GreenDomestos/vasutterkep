@@ -393,7 +393,10 @@
 
         /* ÁLLOMÁS MARKEREK */
         .custom-station-wrapper { }
-        .custom-station-marker { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .custom-station-marker { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+        .marker-q { position: absolute; top: -10px; right: -7px; font: 700 11px/1 'Montserrat', sans-serif; color: #fff; pointer-events: none;
+            text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 3px #000; }
+        .station-small .marker-q { top: -9px; right: -8px; font-size: 10px; }
         .marker-inner {
             width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
         }
@@ -786,7 +789,7 @@
             <div class="map-filter-title">Sosem létezett</div>
             <p class="map-filter-desc">Tervezett, de meg nem épült megálló/állomás – pl. „sosem létezett megállóhely”.</p>
             <label class="map-filter-option">
-                <input type="checkbox" id="filterNeverExistedShow" checked />
+                <input type="checkbox" id="filterNeverExistedShow" />
                 <span>Megjelenítés</span>
             </label>
             <label class="map-filter-option map-filter-option--highlight">
@@ -1125,7 +1128,7 @@
     const mapDisplayFilters = {
         discontinuedStations: { show: true, highlight: false },
         uncertain: { highlight: false },  // bizonytalan forrású adatok kijelölése
-        neverExisted: { show: true, highlight: false },
+        neverExisted: { show: false, highlight: false },   // sosem épült állomások: alapból rejtve, külön szűrővel látszanak
         unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
         onlyHungary: { show: true },   // csak a mai Magyarország területe (alapból be)
         stations: { show: true },      // állomások megjelenítése (alapból be)
@@ -2527,7 +2530,7 @@
         const shape = isSquare ? 'marker-shape-square' : '';
         return L.divIcon({
             className: 'custom-station-wrapper' + (isSmall ? ' station-small' : ''),
-            html: `<div class="custom-station-marker"><div class="marker-inner ${innerClass} ${shape}"></div></div>`,
+            html: `<div class="custom-station-marker"><div class="marker-inner ${innerClass} ${shape}"></div>${isSquare ? '<span class="marker-q" title="A hely becsült vagy ismeretlen">?</span>' : ''}</div>`,
             iconSize: [14, 14], iconAnchor: [7, 7]
         });
     }
