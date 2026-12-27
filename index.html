@@ -3442,6 +3442,8 @@
                     innerClass = 'marker-unknown-date';
                 } else if (neverExisted) {
                     innerClass = 'marker-never-existed';
+                } else if (stationHasRegiLabel(sl.station)) {
+                    innerClass = 'marker-gray';
                 } else if (status === 'closed') {
                     innerClass = 'marker-red';
                 } else if (megszuntTyped) {
@@ -3455,7 +3457,7 @@
                 }
 
                 const vAll0 = window.VTT_vonalAllapot;
-                if (!politicalView && !isSelected && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
+                if (!politicalView && !isSelected && !stationHasRegiLabel(sl.station) && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
                     && sl.station.perLine && sl.station.perLine.size
                     && [...sl.station.perLine.keys()].every(k => vAll0.get(k) && vAll0.get(k).allapot === 'szellem')) innerClass = 'marker-red';
 
