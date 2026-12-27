@@ -165,6 +165,14 @@
         } else {
             h += row('Budapest–Bécs menetidő', '–', 'Az első ismert adat 1852-ből van.');
         }
+        // 4b) a korszak legújabb mozdonytípusa képpel (a gyűjtött események közül; nem azt jelenti, hogy ez volt a leggyakoribb)
+        const lm = events.filter(e => e.kep && (e.tipus === 'mozdony' || e.tipus === 'villamositas') && e._abs <= now).pop();
+        if (lm) {
+            const url = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(lm.kep.fajl) + '?width=360';
+            h += `<div class="vtt-mut vtt-mut--kep"><span class="vtt-mut-nev">Legújabb mozdonytípus (${lm.ev})</span><span class="vtt-mut-ertek">${esc(lm.kep.felirat || lm.cim)}</span>` +
+                `<img loading="lazy" alt="${esc(lm.kep.felirat || lm.cim)}" src="${url}">` +
+                `<span class="vtt-mut-megj">Kép: ${esc(lm.kep.szerzo)}, <a href="${esc(lm.kep.link)}" target="_blank" rel="noopener">${esc(lm.kep.licenc)}</a>. A gyűjtött események legújabb típusa; nem biztos, hogy ez volt a leggyakoribb.</span></div>`;
+        }
         // 5) mozdonyállomány (csak ismert pontok, nem becsülünk)
         const mz = (mut.mozdonyallomany || []).filter(p => absOf(p) <= now).pop();
         h += row('Mozdonyállomány', mz ? mz.db.toLocaleString('hu-HU') + ' db' : '–',
