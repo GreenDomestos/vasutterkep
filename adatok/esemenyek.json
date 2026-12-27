@@ -239,7 +239,8 @@
    "szerzo": "ismeretlen szerző",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_Ie_734.jpg",
-   "felirat": "I. e. osztályú mozdony"
+   "felirat": "I. e. osztályú mozdony",
+   "mozdony": true
   }
  },
  {
@@ -347,7 +348,8 @@
    "szerzo": "ismeretlen szerző",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:MAV_328.jpg",
-   "felirat": "328-as sorozatú gőzmozdony"
+   "felirat": "328-as sorozatú gőzmozdony",
+   "mozdony": true
   },
   "kmh": 122
  },
@@ -408,7 +410,8 @@
    "szerzo": "Rozgonyi Péter",
    "licenc": "CC BY 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_424-009.jpg",
-   "felirat": "424-es gőzmozdony"
+   "felirat": "424-es gőzmozdony",
+   "mozdony": true
   },
   "kmh": 100
  },
@@ -505,7 +508,8 @@
    "szerzo": "Riesz József",
    "licenc": "CC BY-SA 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:Kando_mozdony.jpg",
-   "felirat": "V40-es (Kandó-) mozdony"
+   "felirat": "V40-es (Kandó-) mozdony",
+   "mozdony": true
   },
   "kmh": 100
  },
@@ -539,7 +543,8 @@
    "szerzo": "Juhos Sándor",
    "licenc": "CC BY-SA 4.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_242.jpg",
-   "felirat": "242-es sorozatú mozdony"
+   "felirat": "242-es sorozatú mozdony",
+   "mozdony": true
   },
   "kmh": 145
  },
@@ -629,7 +634,8 @@
    "szerzo": "Balogh Zsolt",
    "licenc": "CC BY-SA 4.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_411_a_Magyar_Vas%C3%BAtt%C3%B6rt%C3%A9neti_parkban.jpg",
-   "felirat": "411-es sorozatú gőzmozdony"
+   "felirat": "411-es sorozatú gőzmozdony",
+   "mozdony": true
   }
  },
  {
@@ -649,7 +655,8 @@
    "szerzo": "Balogh Zsolt",
    "licenc": "CC BY-SA 4.0",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_303_a_Magyar_Vas%C3%BAtt%C3%B6rt%C3%A9neti_parkban.jpg",
-   "felirat": "303-as sorozatú mozdony"
+   "felirat": "303-as sorozatú mozdony",
+   "mozdony": true
   }
  },
  {
@@ -669,7 +676,8 @@
    "szerzo": "Popescu",
    "licenc": "CC BY 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:V55.jpg",
-   "felirat": "V55-ös sorozatú mozdony"
+   "felirat": "V55-ös sorozatú mozdony",
+   "mozdony": true
   }
  },
  {
@@ -782,7 +790,8 @@
    "szerzo": "Rainerhaufe",
    "licenc": "CC BY-SA 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:V42_527_2010.jpg",
-   "felirat": "V42-es sorozatú mozdony"
+   "felirat": "V42-es sorozatú mozdony",
+   "mozdony": true
   }
  },
  {
@@ -803,7 +812,8 @@
    "szerzo": "Szever Dániel",
    "licenc": "Public domain",
    "link": "https://commons.wikimedia.org/wiki/File:M%C3%81V_V43_1001_original_color.jpg",
-   "felirat": "V43-as sorozatú mozdony"
+   "felirat": "V43-as sorozatú mozdony",
+   "mozdony": true
   }
  },
  {
@@ -827,7 +837,8 @@
    "szerzo": "B.Zsolt",
    "licenc": "CC BY-SA 3.0",
    "link": "https://commons.wikimedia.org/wiki/File:Budapest_Magyar_Vas%C3%BAtt%C3%B6rt%C3%A9neti_park_2013_9.jpg",
-   "felirat": "M61-es sorozatú mozdony"
+   "felirat": "M61-es sorozatú mozdony",
+   "mozdony": true
   }
  },
  {
@@ -847,7 +858,8 @@
    "szerzo": "David930322",
    "licenc": "CC BY-SA 4.0",
    "link": "https://commons.wikimedia.org/wiki/File:M62_-_628_305.jpeg",
-   "felirat": "M62-es sorozatú mozdony (szovjet gyártású)"
+   "felirat": "M62-es sorozatú mozdony (szovjet gyártású)",
+   "mozdony": true
   }
  },
  {

@@ -166,7 +166,7 @@
             h += row('Budapest–Bécs menetidő', '–', 'Az első ismert adat 1852-ből van.');
         }
         // 4b) a korszak legújabb mozdonytípusa képpel (a gyűjtött események közül; nem azt jelenti, hogy ez volt a leggyakoribb)
-        const lm = events.filter(e => e.kep && (e.tipus === 'mozdony' || e.tipus === 'villamositas') && e._abs <= now).pop();
+        const lm = events.filter(e => e.kep && e.kep.mozdony && e._abs <= now).pop();
         if (lm) {
             const url = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(lm.kep.fajl) + '?width=360';
             h += `<div class="vtt-mut vtt-mut--kep"><span class="vtt-mut-nev">Legújabb mozdonytípus (${lm.ev})</span><span class="vtt-mut-ertek">${esc(lm.kep.felirat || lm.cim)}</span>` +
