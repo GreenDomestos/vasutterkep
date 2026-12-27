@@ -504,3 +504,13 @@ Ennél nagyobb köz azt jelzi, hogy valamelyik állomás helye téves (leggyakra
 Az `adatok/ellenorzes.py` ilyenkor figyelmeztet; a `eszkozok/vonal_allomasko_javitas.py --beir` megjavítja: horgonynak a nem becsült helyű és a településnévből (OSM) kapott állomásokat veszi,
 a köztük lévő túl nagy ugrásnál a névből kapott hibás helyet elveti, a többi állomást pedig a horgonyok között, a sorrend szerint egyenletesen helyezi el.
 Első alkalmazás: a 455-ös vonal (Lepsény–Dég), ahol Attilapuszta és Ágostonpuszta között 70 km volt.
+
+### Kiváltott (régi) nyomvonal – `adatok/kivaltott.csv`
+
+Ha egy állomást vagy vonalrészt új nyomvonal váltott ki (nem szűnt meg, csak már nem ott megy a vonat), a `kivaltott.csv` jelöli. Oszlopok: `tabla` (`allomas` vagy `vonal`), `kulcs` (állomásazonosító vagy vonalszám), `megjegyzes`, `forras`.
+A térkép a jelölt, bezárt állomást és a jelölt vonal bezárt szakaszait **barnával** rajzolja (piros helyett). A nyitott időszakban a szokásos színt kapják. A bezárási dátumot továbbra is az `allomasok` és `szakaszok` táblák adják.
+Külön sortípus: `epules_nelkul` (kulcs: `vonalszám|szakasz sorrendje`): az ilyen szakasz a nyitás előtt nem jelenik meg „épülőként”, csak a nyitás évétől látszik.
+Állomásra: `epules_nelkul_allomas` (kulcs: állomásazonosító).
+
+**Átugrás** (`kivaltott.csv`, oszlopok: `atugras` = igen, `helyettesito` = az új állomás azonosítója, vagy üres): a vonal a váltás előtt az újat, utána a régit kihagyja az összekötésből, és a két szomszéd között megy tovább (áthidalt szakasz, a szakaszok tábla köztes sorainak adataival). Váltás ideje: a régi állomás első bezárása, ennek hiányában az új állomás nyitása; dátum nélküli pár nem hat. Helyettesítő nélkül (pl. Oszkó) a régi állomás a bezárásától marad ki. A párokat az `eszkozok/kivaltott_parositas.py` gyártja (mai magyar területű, azonos nevű régi–új párok, ugyanazon a vonalon); sima bezárt állomás, amelyen a vonal átmegy, nem kerül be.
+Elv a párokra: az új állomás akkor nyílik, amikor a régi bezár (`eszkozok/kivaltott_datumok.py`); az új a váltás előtt nem látszik semmilyen jelzéssel. Két szomszédos régi állomás között a régi pálya a bezárás után barnán megmarad.

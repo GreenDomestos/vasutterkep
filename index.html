@@ -233,6 +233,7 @@
         .legend-swatch-line--narrow { border-top-color: #2ED573; border-top-width: 1px; }
         .legend-swatch-line--ghost { border-top-color: #2ED573; opacity: 0.5; }
         .legend-swatch-line--freight { border-top-color: #FFD60A; }
+        .legend-swatch-line--replaced { border-top-color: #A0622D; }
         .legend-swatch-line--tourist { border-top-color: #2f8cff; }
         .legend-swatch-line--removed { border-top-color: #ff4757; border-top-style: dashed; }
         .legend-swatch-line--future { border-top-color: #7a7a7a; border-top-style: dashed; opacity: 0.85; }
@@ -259,6 +260,7 @@
         .legend-marker--never-existed { background: #fff; border-color: #1E904B; }
         .legend-marker--building { background: #FFA502; border-color: #CC8400; }
         .legend-marker--closed { background: #ff4757; border-color: #c0392b; }
+        .legend-marker--replaced { background: #A0622D; border-color: #6b3f1a; }
         .legend-marker--megszunt { background: #111; border-color: #1E904B; }
         .legend-marker--gray { background: #6b6b6b; border-color: #4a4a4a; }
         .legend-marker--selected { background: #e84393; border-color: #9c27b0; }
@@ -422,6 +424,7 @@
         .marker-inner.marker-shape-square.marker-megszunt-open-dot::after,
         .marker-inner.marker-shape-square.marker-red-dot::after,
         .marker-inner.marker-shape-square.marker-gray-dot::after,
+        .marker-inner.marker-shape-square.marker-brown-dot::after,
         .marker-inner.marker-shape-square.marker-electric-dot::after,
         .marker-inner.marker-shape-square.marker-station-open-dot::after,
         .marker-inner.marker-shape-square.marker-selected-dot::after { border-radius: 1px; }
@@ -448,6 +451,9 @@
         .marker-red-dot { background-color: #ff4757; border: 2px solid #c0392b; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-red-dot::after { content: ''; width: 40%; height: 40%; background-color: #ffffff; border-radius: 50%; }
 
+        .marker-brown { background-color: #A0622D; border: 2px solid #6b3f1a; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-brown-dot { background-color: #A0622D; border: 2px solid #6b3f1a; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .marker-brown-dot::after { content: ''; width: 40%; height: 40%; background-color: #e8cfae; border-radius: 50%; }
         .marker-gray { background-color: #6b6b6b; border: 2px solid #4a4a4a; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-gray-dot { background-color: #6b6b6b; border: 2px solid #4a4a4a; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .marker-gray-dot::after { content: ''; width: 40%; height: 40%; background-color: #c8c8c8; border-radius: 50%; }
@@ -908,6 +914,10 @@
             <span>Bezárt szakasz (nincs forgalom)</span>
         </div>
         <div class="legend-item">
+            <span class="legend-swatch-line legend-swatch-line--replaced"></span>
+            <span>Régi nyomvonal (új nyomvonal váltotta ki)</span>
+        </div>
+        <div class="legend-item">
             <span class="legend-swatch-line legend-swatch-line--freight"></span>
             <span>Csak teherforgalom</span>
         </div>
@@ -949,6 +959,10 @@
         <div class="legend-item">
             <span class="legend-marker legend-marker--closed"></span>
             <span>Bezárt állomás</span>
+        </div>
+        <div class="legend-item">
+            <span class="legend-marker legend-marker--replaced"></span>
+            <span>Régi nyomvonal állomása (kiváltva)</span>
         </div>
         <div class="legend-item">
             <span class="legend-marker legend-marker--megszunt"></span>
@@ -2328,7 +2342,7 @@
 
     /** Bezárt jellegű szakaszállapotok: nincs személyforgalom (teher, turisztikai vagy felszedett pálya is ide tartozik). */
     function isClosedLikeStatus(st) {
-        return st === 'closed' || st === 'freight' || st === 'tourist' || st === 'removed';
+        return st === 'closed' || st === 'freight' || st === 'tourist' || st === 'removed' || st === 'replaced';
     }
 
     function isClosedSegmentAtTime(meta, currentTotalMonths) {
@@ -2590,7 +2604,7 @@
             }
             const st = layer.rawStatus;
             if (st === 'none') continue;
-            if (st === 'closed' || st === 'removed') anyClosed = true;
+            if (st === 'closed' || st === 'removed' || st === 'replaced') anyClosed = true;
             else return false;
         }
         return anyClosed;
@@ -3078,7 +3092,7 @@
             return 'political-dim';
         }
         const status = getSegmentStatus(meta, currentTotalMonths);
-        if ((status === 'closed' || status === 'removed') && !mapDisplayFilters.discontinuedStations.show) return 'none';
+        if ((status === 'closed' || status === 'removed' || status === 'replaced') && !mapDisplayFilters.discontinuedStations.show) return 'none';
         if (status !== 'none') return status;
         if (!isLineHighlighted(meta.line.name)) return 'none';
         if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
@@ -3371,6 +3385,8 @@
             opacity = 0.9;
         } else if (segStatus === 'closed') {
             baseColor = rose ? '#e84393' : '#ff4757';
+        } else if (segStatus === 'replaced') {
+            baseColor = rose ? '#e84393' : '#A0622D';
         } else if (segStatus === 'freight') {
             baseColor = rose ? '#e84393' : '#FFD60A';
         } else if (segStatus === 'tourist') {
@@ -3509,8 +3525,8 @@
                 `Bezárt szakasz (${meta.s1.name} → ${meta.s2.name}): ${line.name}<br>${closedSt.name}: ${closeSpan}`,
                 { sticky: true, className: 'line-closed-tooltip' }
             );
-        } else if (segStatus === 'freight' || segStatus === 'tourist' || segStatus === 'removed') {
-            const cim = segStatus === 'freight' ? 'Csak teherforgalom' : segStatus === 'tourist' ? 'Turisztikai / múzeumi forgalom' : 'Felszedett pálya';
+        } else if (segStatus === 'freight' || segStatus === 'tourist' || segStatus === 'removed' || segStatus === 'replaced') {
+            const cim = segStatus === 'replaced' ? 'Régi nyomvonal (új nyomvonal váltotta ki)' : segStatus === 'freight' ? 'Csak teherforgalom' : segStatus === 'tourist' ? 'Turisztikai / múzeumi forgalom' : 'Felszedett pálya';
             layer.baseLine.bindTooltip(
                 `${cim} (${meta.s1.name} → ${meta.s2.name}): ${line.name}`,
                 { sticky: true, className: 'line-closed-tooltip' }
@@ -3772,7 +3788,7 @@
                     innerClass = 'marker-unknown-date';
                 } else if (neverExisted) {
                     innerClass = 'marker-never-existed';
-                } else if (stationHasRegiLabel(sl.station)) {
+                } else if (stationHasRegiLabel(sl.station) && status !== 'open' && status !== 'closed') {
                     innerClass = 'marker-gray';
                 } else if (status === 'closed') {
                     innerClass = 'marker-red';
@@ -3780,7 +3796,7 @@
                     innerClass = 'marker-megszunt-open';
                 } else if (status === 'building') {
                     innerClass = 'marker-orange';
-                } else if (stationHasRegiLabel(sl.station)) {
+                } else if (stationHasRegiLabel(sl.station) && status !== 'open' && status !== 'closed') {
                     innerClass = 'marker-gray';
                 } else if (status === 'open') {
                     innerClass = 'marker-green';
@@ -3789,8 +3805,11 @@
                 /* A bezárt vonal állomásai is zártak (piros), kivéve a kijelölt és a még épülő állomást. */
                 if (followsClosedLine && !isSelected && status !== 'building' && innerClass !== 'marker-gray' && innerClass !== 'marker-unknown-date' && innerClass !== 'marker-never-existed') innerClass = 'marker-red';
 
+                /* Régi nyomvonal állomása (adatok/kivaltott.csv): bezárva barna, nem piros. */
+                if (!politicalView && !isSelected && (status === 'closed' || followsClosedLine) && window.VTT_kivaltottAllomasok && window.VTT_kivaltottAllomasok.has(sl.station.name)) innerClass = 'marker-brown';
+
                 const vAll0 = window.VTT_vonalAllapot;
-                if (!politicalView && !isSelected && !stationHasRegiLabel(sl.station) && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
+                if (!politicalView && !isSelected && innerClass !== 'marker-brown' && !stationHasRegiLabel(sl.station) && vAll0 && window.VTT_jelenHonap && currentTotalMonths >= window.VTT_jelenHonap
                     && sl.station.perLine && sl.station.perLine.size
                     && [...sl.station.perLine.keys()].every(k => vAll0.get(k) && vAll0.get(k).allapot === 'szellem')) innerClass = 'marker-red';
 
