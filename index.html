@@ -773,6 +773,14 @@
             </label>
         </div>
         <div class="map-filter-group">
+            <div class="map-filter-title">Terület</div>
+            <p class="map-filter-desc">Bekapcsolva csak a mai Magyarország területén lévő vonalak és állomások látszanak; kikapcsolva a határon túliak is.</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterOnlyHungaryShow" checked />
+                <span>Csak Magyarország (mai határok)</span>
+            </label>
+        </div>
+        <div class="map-filter-group">
             <div class="map-filter-title">Dátum nélküli vonalak</div>
             <p class="map-filter-desc">Olyan vonalak és állomások, amelyeknek még nincs nyitási dátuma. Alapból rejtettek; bekapcsolva lilával látszanak, az időcsúszkától függetlenül.</p>
             <label class="map-filter-option">
@@ -1072,7 +1080,8 @@
     const mapDisplayFilters = {
         discontinuedStations: { show: true, highlight: false },
         neverExisted: { show: true, highlight: false },
-        unknownDate: { show: false }   // dátum nélküli vonalak (alapból rejtve)
+        unknownDate: { show: false },  // dátum nélküli vonalak (alapból rejtve)
+        onlyHungary: { show: true }    // csak a mai Magyarország területe (alapból be)
     };
 
     function switchLeftPanel(panelId) {
@@ -1117,6 +1126,17 @@
     bindMapDisplayFilter('filterNeverExistedShow', 'neverExisted', 'show');
     bindMapDisplayFilter('filterNeverExistedHighlight', 'neverExisted', 'highlight');
     bindMapDisplayFilter('filterUnknownDateShow', 'unknownDate', 'show');
+    bindMapDisplayFilter('filterOnlyHungaryShow', 'onlyHungary', 'show');
+    /* Mai Magyarország: az állomás (vagy a szakasz mindkét vége) a mai határon belül van-e */
+    function isCoordsInHungary(c) { return !c || !window.VTT_huBenne || window.VTT_huBenne(c[0], c[1]); }
+    function isStationInHungary(st) {
+        if (st._huCache === undefined) st._huCache = isCoordsInHungary(st.coords);
+        return st._huCache;
+    }
+    function isSegmentInHungary(meta) {
+        if (meta._huCache === undefined) meta._huCache = isStationInHungary(meta.s1) && isStationInHungary(meta.s2);
+        return meta._huCache;
+    }
 
     document.getElementById('sortTime').addEventListener('click', (e) => {
         e.stopPropagation(); sortMode = 'time';
@@ -2264,6 +2284,7 @@
     }
 
     function shouldShowStationOnMap(station, currentTotalMonths) {
+        if (mapDisplayFilters.onlyHungary.show && !isStationInHungary(station)) return false;
         const { status } = getStationStatus(station, currentTotalMonths);
         if (status === 'none') return false;
 
@@ -2856,6 +2877,7 @@
 
     /** Kijelölt vonal: még nem látható időben lévő szakasz szürke előnézetként. */
     function getSegmentRenderStatus(meta, currentTotalMonths) {
+        if (mapDisplayFilters.onlyHungary.show && !isSegmentInHungary(meta)) return 'none';
         if (isAnyPoliticalFilterActive()) {
             if (!isLineAffectedByPoliticalFilter(meta.line)) return 'none';
             if (isSegmentOmitted(meta, currentTotalMonths)) return 'none';
@@ -4027,6 +4049,7 @@
 
     function updateSidebar(currentTotalMonths) {
         let visibleLines = linesData.filter(l => currentTotalMonths >= l.summary.minB);
+        if (mapDisplayFilters.onlyHungary.show) visibleLines = visibleLines.filter(l => l.stations.some(isStationInHungary));
 
         if (isAnyPoliticalFilterActive()) {
             visibleLines = visibleLines.filter(l => lineHasPoliticalActivity(l));

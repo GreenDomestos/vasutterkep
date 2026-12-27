@@ -27,3 +27,9 @@ Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: e
 Ha egy vonal egyik szakaszának sincs nyitási dátuma, az adatban benne van (a vasutallomasok.hu-ról), de a térképen alapból rejtett.
 A **Szűrők → „Dátum nélküli vonalak”** pipával lilán jelenik meg, az időcsúszkától függetlenül. Az ellenőrző szkript ezekre
 nem hibát, hanem figyelmeztetést ad. Amint egy szakasz nyitási dátumot kap, a vonal a szokásos módon az időben jelenik meg.
+
+## „Csak Magyarország” szűrő
+
+A Szűrők → „Csak Magyarország (mai határok)” pipa alapból be van kapcsolva: ekkor csak a mai Magyarország területén lévő állomások és azok a szakaszok látszanak,
+amelyeknek mindkét vége a határon belül van (a határt az `adatok/magyarorszag_hatar.json` adja, a böngésző számolja ki az állomások koordinátájából).
+Kikapcsolva a határon túli vonalak is megjelennek. A „Dátum nélküli vonalak” pipától független.

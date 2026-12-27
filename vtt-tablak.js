@@ -12,7 +12,23 @@
         return Papa.parse(text.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true }).data;
     }
 
+    /* Magyarország mai határa (adatok/magyarorszag_hatar.json): a „Csak Magyarország” szűrőhöz */
+    let huGyuru = null;
+    window.VTT_huBenne = function (lat, lng) {
+        if (!huGyuru) return true;   // amíg a határ nem töltődött be, semmit nem szűrünk ki
+        let be = false;
+        for (let i = 0, j = huGyuru.length - 1; i < huGyuru.length; j = i++) {
+            const xi = huGyuru[i][0], yi = huGyuru[i][1], xj = huGyuru[j][0], yj = huGyuru[j][1];
+            if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) be = !be;
+        }
+        return be;
+    };
+
     async function betolt() {
+        try {
+            const hj = await fetch('adatok/magyarorszag_hatar.json', { cache: 'no-cache' }).then(r => r.json());
+            huGyuru = hj.gyuru;
+        } catch (e) { console.warn('Magyarország határa nem töltődött be:', e); }
         const szovegek = await Promise.all(TABLAK.map(t =>
             fetch('adatok/' + t + '.csv', { cache: 'no-cache' }).then(r => {
                 if (!r.ok) throw new Error(t + '.csv: ' + r.status);
