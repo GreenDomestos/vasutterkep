@@ -195,7 +195,7 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
     .ph a { color: #c3cacf; }
     .n { margin: -18px -24px 0; height: 150px; display: grid; place-content: center; text-align: center; background: var(--f-zold); color: #08150e; font-weight: 800; font-size: 46px; line-height: 1.05; padding: 0 20px; text-wrap: balance; }
     .n.baleset { background: #5b1f27; color: #fff; font-size: 14px; font-weight: 600; grid-auto-flow: column; gap: 44px; b { display: block; font-size: 60px; font-weight: 800; line-height: 1; } }
-    .n.villamositas { background: var(--f-vilagos); } .n.jegyar { background: #ffd60a; } .n:is(.sebesseg, .jarmu) { background: #ffb74a; }
+    .n.villamositas { background: var(--f-vilagos); } .n.bezaras { background: var(--f-piros); } .n.jegyar { background: #ffd60a; } .n:is(.sebesseg, .jarmu) { background: #ffb74a; }
     /* sorrend: mikor és miféle, mi történt, részletek, hová lehet menni; a forrás a leghalkabb */
     .yr { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #98a1a8; margin-top: 18px; b { color: #fff; } }
     .tn { display: flex; gap: 8px; margin: 2px 0 14px; > div { flex: 1; padding: 10px 12px; border-radius: 10px; background: #20272c; font-size: 13px; line-height: 1.35; color: #b4bcc2; } b { display: block; font-size: 22px; font-weight: 800; line-height: 1.2; color: #fff; } }

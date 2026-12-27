@@ -114,7 +114,7 @@
     const repul = (c, z) => (NYUGODT ? map.setView(c, z, { animate: false }) : map.flyTo(c, z, { duration: 0.7 }));
     const kozelben = () => map.getZoom() > alapZoom() + 0.3;
 
-    /* Egy vonaldarab több rétegben: sötét szegély, fehér udvar (kijelölt), alapszín, világos mag (villamosított) */
+    /* Egy vonaldarab több rétegben: sötét szegély, alapszín, világos mag (villamosított) */
     const alapRajz = L.Canvas.prototype._fillStroke;
     L.Canvas.include({
         _fillStroke(ctx, layer) {
@@ -126,10 +126,9 @@
             ctx.lineJoin = 'round'; ctx.lineCap = o._dashArray ? 'butt' : 'round';
             huz(o.color, o.weight, o.opacity, o._dashArray);
             if (o.mag) huz(VILAGOS, o.mag, o.opacity);
-            /* a szegély és az udvar minden eddigi vonal alá kerül, így a szakaszok találkozásánál nem vág bele a szomszédba */
+            /* a szegély minden eddigi vonal alá kerül, így a szakaszok találkozásánál nem vág bele a szomszédba */
             ctx.globalCompositeOperation = 'destination-over';
-            if (o.udvar) huz('#fff', o.weight + o.udvar, 1);
-            else if (o.szegely) huz(SOTET, o.weight + o.szegely, o.opacity * 0.6);
+            if (o.szegely) huz(SOTET, o.weight + o.szegely, o.opacity * 0.6);
             ctx.globalCompositeOperation = 'source-over';
         }
     });
@@ -164,7 +163,7 @@
         layer.halvany = (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1) * (kiemeltReteg && kiemeltReteg !== reteg(status, villamos) ? 0.15 : 1);
         return {
             color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null, opacity: (st[3] || 1) * layer.halvany,
-            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0, udvar: kijelolt ? 5 : 0
+            szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0
         };
     };
     /* A villamosított vonal fekete szaggatása a fő szkripté; itt csak a réteg-kapcsolót, a vastagságot és a halványítást követi */
@@ -371,7 +370,7 @@
     const JELOLT = E.filter(e => e.g !== 'veszelyeztetes');
     /* Az idővonal melletti menüben kikapcsolt típus az idővonalról, a panelről és a megállók közül is kimarad */
     const TIPUS = {
-        e: { vonal: 'Vonalak és vonatok', jarmu: 'Mozdonyok és járművek', villamositas: 'Villamosítás', sebesseg: 'Sebesség és menetidő', jegyar: 'Jegyek és árak', szam: 'Számok és érdekességek' },
+        e: { vonal: 'Vonalak és vonatok', bezaras: 'Nagy vonalbezárások', jarmu: 'Mozdonyok és járművek', villamositas: 'Villamosítás', sebesseg: 'Sebesség és menetidő', jegyar: 'Jegyek és árak', szam: 'Számok és érdekességek' },
         b: { vonat: 'Vonatbaleset', busz: 'Busz vasúti átjáróban', merenylet: 'Merénylet', egyeb: 'Bánya, villamos' }
     };
     const TIPUSA = { mozdony: 'jarmu', gyartas: 'jarmu', statisztika: 'szam', erdekesseg: 'szam' };

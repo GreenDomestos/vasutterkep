@@ -1011,5 +1011,81 @@
    }
   ],
   "kiemelt": "120 perc"
+ },
+ {
+  "id": "e58",
+  "ev": 2007,
+  "honap": 3,
+  "tipus": "bezaras",
+  "cim": "A Gyurcsány-kormány bezár 14 mellékvonalat",
+  "szoveg": "Március 4-én 14 mellékvonalon állt le a személyszállítás, összesen 474 kilométeren. Az indoklás a MÁV veszteségének csökkentése volt: ezeken a vonalakon az utasok nagyjából 2 százaléka utazott.",
+  "forras": [
+   {
+    "nev": "Telex: A rendszerváltás óta bezártak csaknem kétezer kilométernyi vasútvonalat",
+    "url": "https://telex.hu/valasztasi-foldrajz/2024/01/02/valasztasi-foldrajz-bezart-vasutvonalak"
+   },
+   {
+    "nev": "Economx: Ötszáz kilométeren megszűnt a vasúti közlekedés",
+    "url": "https://www.economx.hu/archivum/belfold-vallalatok/2007/03/04/otszaz_kilometeren_megszunt_a_vasuti_kozlekedes-324679/"
+   }
+  ],
+  "kiemelt": "14 vonal"
+ },
+ {
+  "id": "e59",
+  "ev": 2009,
+  "honap": 12,
+  "tipus": "bezaras",
+  "cim": "A Bajnai-kormány bezár 24 vonalat és vonalszakaszt",
+  "szoveg": "A december 13-i menetrendváltással mintegy 800 kilométeren szűnt meg a személyszállítás. Ez volt a rendszerváltás utáni legnagyobb bezárási hullám. Évi 7 milliárd forint megtakarítást vártak tőle.",
+  "forras": [
+   {
+    "nev": "Telex: A rendszerváltás óta bezártak csaknem kétezer kilométernyi vasútvonalat",
+    "url": "https://telex.hu/valasztasi-foldrajz/2024/01/02/valasztasi-foldrajz-bezart-vasutvonalak"
+   },
+   {
+    "nev": "Wikipédia: 2009-es magyarországi vasútbezárások",
+    "url": "https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok"
+   }
+  ],
+  "kiemelt": "24 vonal"
+ },
+ {
+  "id": "e60",
+  "ev": 2010,
+  "honap": 7,
+  "tipus": "vonal",
+  "cim": "Az Orbán-kormány 11 bezárt vonalat újraindít",
+  "szoveg": "Július 4-én öt vonalon indultak újra a vonatok, a decemberi menetrendváltáskor még hat következett. A 2009-ben bezárt hossz nagyjából felén tért vissza a személyforgalom.",
+  "forras": [
+   {
+    "nev": "Telex: A rendszerváltás óta bezártak csaknem kétezer kilométernyi vasútvonalat",
+    "url": "https://telex.hu/valasztasi-foldrajz/2024/01/02/valasztasi-foldrajz-bezart-vasutvonalak"
+   },
+   {
+    "nev": "Wikipédia: 2009-es magyarországi vasútbezárások",
+    "url": "https://hu.wikipedia.org/wiki/2009-es_magyarorsz%C3%A1gi_vas%C3%BAtbez%C3%A1r%C3%A1sok"
+   }
+  ],
+  "kiemelt": "11 vonal"
+ },
+ {
+  "id": "e61",
+  "ev": 2023,
+  "honap": 8,
+  "tipus": "bezaras",
+  "cim": "Az Orbán-kormány idején 10 mellékvonal zár be",
+  "szoveg": "Augusztus 1-jétől tíz vonalon, mintegy 300 kilométeren járnak vonat helyett buszok. A MÁV jármű- és létszámhiánnyal indokolta. Négy közülük olyan vonal, amelyet 2010-ben indítottak újra.",
+  "forras": [
+   {
+    "nev": "Telex: A rendszerváltás óta bezártak csaknem kétezer kilométernyi vasútvonalat",
+    "url": "https://telex.hu/valasztasi-foldrajz/2024/01/02/valasztasi-foldrajz-bezart-vasutvonalak"
+   },
+   {
+    "nev": "444: Megerősítette a MÁV, hogy bezár tíz vasútvonalat",
+    "url": "https://444.hu/2023/07/21/mikozben-megerositette-a-mav-hogy-bezar-tiz-vasutvonalat-balassagyarmat-fideszes-polgarmestere-lazarnal-lobbizik-hogy-gondoljak-ezt-meg"
+   }
+  ],
+  "kiemelt": "10 vonal"
  }
 ]
