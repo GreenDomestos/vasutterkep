@@ -1,7 +1,7 @@
 /* VTT – kapcsoló a légvonalas és a valódi nyomvonalú rajz között (PRÓBA: 25-ös és 922-es vonal).
    Az adattáblákhoz és a légvonalas rajzhoz nem nyúl: bekapcsolva a szakasz pontjait cseréli a nyomvonalak.js
    pontjaira, kikapcsolva az eredeti pontokat teszi vissza. A km-ek és az ábrák mindkét állásban a légvonalból számolnak.
-   Csak a PR-előnézetben vagy az oldal címéhez írt #nyomvonal végződéssel látszik, az élő oldalon nem. */
+   Csak a PR-előnézetben vagy az oldal címéhez írt #nyomvonal végződéssel látszik, az élő oldalon nem; telefonon még nincs (ott más a felület). */
 (function () {
     'use strict';
     if (!/\/elonezet\//.test(location.pathname) && !/nyomvonal/.test(location.hash)) return;
@@ -84,6 +84,5 @@
         #f-nyk[hidden] { display: none; } #f-nyk p { margin: 6px 0; } #f-nyk small { display: block; margin-top: 8px; color: #98a1a8; } #f-nyk a { color: inherit; }
         #f-nyk p i { display: inline-block; width: 26px; margin-right: 6px; border-top: 2px dotted #fff; vertical-align: middle; }
         #f-nyk button { margin-top: 4px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #fff; color: #0b0d0f; font-weight: 600; }`;
-    st.textContent += '@media (max-width: 900px) { #f-nyk { right: 8px; width: min(270px, calc(100vw - 16px)); } }';
     document.head.appendChild(st);
 })();
