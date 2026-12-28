@@ -134,6 +134,11 @@ p > .vj, .kis > .vj { display: inline-flex; }
 .leaflet-felirat-pane .fn.gond { color: #00636d; }
 .leaflet-felirat-pane .fn.veg { background: var(--ink); color: #fff; text-shadow: none; border-radius: 6px; }
 .leaflet-felirat-pane .fd { background: #fff; border: 1.5px solid var(--sz); border-radius: 6px; color: var(--sot); }
+.leaflet-felirat-pane .fd:has(small) { flex-direction: column; gap: 1px; }
+.leaflet-felirat-pane .fd span { display: flex; align-items: center; gap: 5px; }
+.leaflet-felirat-pane .fd small { font: 600 11px/14px Montserrat, sans-serif; color: inherit; }
+.leaflet-felirat-pane .fd:not(.most) { color: var(--ink); }
+.leaflet-felirat-pane .fn.ez { box-shadow: 0 0 0 3px #ffdd33; }
 .leaflet-felirat-pane .fd .ai { width: 13px; height: 13px; }
 .leaflet-felirat-pane .fd.gond { border-style: dashed; }
 .leaflet-felirat-pane .fd.most { background: var(--sz); color: #fff; border-style: solid; box-shadow: 0 0 0 3px #ffdd33; }
@@ -292,7 +297,26 @@ mark { background: #ffe45c; color: inherit; padding: 0 3px; margin: 0 -3px; bord
 dl { margin: 18px 0; border-top: 1px solid var(--vonal); }
 dl > div { display: grid; grid-template: "t g" "d g" / minmax(0, 1fr) auto; gap: 0 14px; align-items: center; border-bottom: 1px solid var(--vonal); padding: 12px 0; }
 dl > .gond { background: #fff6f6; margin: 0 -12px; padding-inline: 12px; }
-dt { display: flex; align-items: center; gap: 7px; grid-area: t; color: var(--halk); font-size: 14px; }
+dt { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; grid-area: t; color: var(--halk); font-size: 14px; }
+.er { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px; border-radius: 6px; border: 1.5px solid var(--e); background: color-mix(in srgb, var(--e) 16%, #fff); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+.er svg { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vad { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--keret); border-radius: 10px; overflow: hidden; }
+.vad li + li { border-top: 1px solid var(--vonal); }
+.vad button { position: relative; display: block; width: 100%; padding: 9px 30px 10px 26px; text-align: left; border: 0; border-radius: 0; background: #fff; box-shadow: none; translate: none; font-weight: 500; }
+.vad button:hover { background: var(--felszin); }
+.vad button::after { content: ""; position: absolute; right: 14px; top: calc(50% - 5px); width: 8px; height: 8px; border: solid var(--halk); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.vad i { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; }
+.vad button > span { display: block; }
+.vad b { display: block; font-size: 16px; }
+.vad button > span > span:not(.er, .gsz) { display: block; font-size: 14px; }
+.vad .er { margin-top: 4px; }
+.vonalra { width: 100%; text-align: left; }
+.valasz { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; }
+.valasz label { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 8px 14px; border: 1px solid #8b949b; border-bottom-width: 3px; border-radius: 9px; cursor: pointer; }
+.valasz label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fffbe0; }
+.valasz input { flex: none; width: 20px; height: 20px; accent-color: var(--ink); }
+.valasz label > span { margin: 0; }
+.valasz small { display: block; font-weight: 500; font-size: 14px; color: var(--halk); }
 dd { grid-area: d; margin: 0; font-weight: 700; font-size: 17px; }
 dd.nincs { font-weight: 500; color: var(--halk); font-size: 16px; }
 dd small { display: block; font-weight: 500; font-size: 13px; color: var(--halk); line-height: 1.35; }
@@ -446,3 +470,5 @@ ul.jav p, ul.jav h3 { margin: 0; }
 .jova .val.gond { border-color: var(--baj); }
 .jova .lab { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--vonal); padding: 14px 20px; display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .jova dialog .sor { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.erl { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 7px; font-size: 14.5px; }

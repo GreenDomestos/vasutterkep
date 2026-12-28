@@ -57,6 +57,15 @@
         }
         return s.vonalbol && s.vonalbol[mezo] ? 'gyujtes/vonal' : 'gyujtes/eredeti';
     }
+    /* Az állomás nevének, fajtájának, saját megnyitásának vagy bezárásának eredete ('': nincs saját adat) */
+    function allomas(a, mezo) {
+        const f = resze(a.forras, mezo), ertek = String(a[mezo] || '').trim();
+        if (EMBER.test(f)) return 'ember';
+        if (!ertek) return '';
+        const v = (valt.get('allomasok|' + a.allomas_id + '|' + mezo) || []).filter(x => azonos(x.ertek, ertek));
+        if (v.length && v.every(x => x.eredet === 'ai_kereses')) return aiFajta(v[0].forras || f);
+        return f ? 'gyujtes/megerositve' : 'gyujtes/eredeti';
+    }
     /* Az állomás helyének eredete */
     function hely(a) {
         if (!+a.szelesseg || !+a.hosszusag) return 'nincs';
@@ -66,5 +75,5 @@
         if (/hely: AI által keresett/.test(a.megjegyzes || '')) return aiFajta(f);
         return 'gyujtes/eredeti';
     }
-    window.VTT_EREDET = { FAJTAK, valtozatok, szakasz, hely, nev: k => { const [a, b] = k.split('/'); return b ? FAJTAK[a].nev + ': ' + FAJTAK[a].al[b] : FAJTAK[a].nev; } };
+    window.VTT_EREDET = { FAJTAK, valtozatok, szakasz, hely, allomas, nev: k => { const [a, b] = k.split('/'); return b ? FAJTAK[a].nev + ': ' + FAJTAK[a].al[b] : FAJTAK[a].nev; } };
 })();
