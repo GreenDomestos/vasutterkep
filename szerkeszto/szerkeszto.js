@@ -95,9 +95,10 @@ function mezoHiba(tabla, mezo, ertek, sor) {
         return 'Formátum: KEZDET - VÉGE, több időszak | jellel, pl. 1976.05.23. - 1980 | 2009.12.13. -';
     }
   }
-  if (mezo === 'tipus' && !TIPUSOK.includes(ertek)) return 'Nem szerepel a típuslistában. A GySEV az üzemeltetőhöz kerül.';
+  if (mezo === 'tipus' && !TIPUSOK.includes(ertek.replace(/^megszűnt /, ''))) return 'Nem szerepel a típuslistában. A GySEV az üzemeltetőhöz kerül.';
   if (mezo === 'szelesseg' && !(+ertek >= 44 && +ertek <= 50)) return '44 és 50 közötti szám kell (pl. 47.4979).';
-  if (mezo === 'hosszusag' && !(+ertek >= 15 && +ertek <= 24)) return '15 és 24 közötti szám kell (pl. 19.0402).';
+  // a történelmi Magyarország teljes területe: Fiumétól Erdély keleti széléig
+  if (mezo === 'hosszusag' && !(+ertek >= 14 && +ertek <= 27)) return '14 és 27 közötti szám kell (pl. 19.0402).';
   if (sor && tabla === 'szakaszok') {
     const e = datumSzam(efektiv(sor, 'epites_kezdete')), n = datumSzam(efektiv(sor, 'nyitas')), v = datumSzam(sor.villamositas), b = datumSzam(sor.elbontas);
     if (mezo === 'nyitas' && e && n && e > n) return 'A nyitás nem lehet az építés kezdete előtt.';
@@ -1895,4 +1896,5 @@ async function indit() {
   window.addEventListener('hashchange', utvonal);
   window.addEventListener('beforeunload', () => Tarolo.ment({ tablak: T, naplo: NAPLO, ido: Date.now() }));
 }
-indit();
+// Az egyszerű szerkesztő és a jóváhagyó oldal csak a fenti adatkezelést használja, a saját felületével.
+if (!document.body.dataset.sajatFelulet) indit();

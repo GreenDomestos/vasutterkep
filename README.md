@@ -12,7 +12,13 @@ Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: e
 
 ## Adatszerkesztő szakembereknek
 
-A `szerkeszto/` oldal (élesben: https://greendomestos.github.io/vasutterkep/szerkeszto/) egy térkép nélküli felület
+**Egyszerű szerkesztő** (`szerkeszto/`): térképpel, egyszerre egy kérdéssel. A szakember fiók nélkül, a nevével és a forrással küldi be a javításait.
+A beküldések egy Google-táblázatba érkeznek (beállítás: `eszkozok/postalada/README.md`), és a `szerkeszto/jovahagyas.html` oldalon elfogadva kerülnek a térképre.
+Előnézetben, amíg nincs beállított postaláda, egy próba-postaláda működik, amely csak az adott böngészőben él.
+
+**Részletes nézet** (`szerkeszto/reszletes.html`), haladóknak:
+
+Ez egy térkép nélküli felület
 az `adatok/` mappa négy táblájának szerkesztéséhez:
 
 - **Ellenőrizendő:** a hiányos vagy ellentmondásos szakaszok és állomások (eltérő végpont-dátumok, hiányzó nyitás, koordináta, típus).

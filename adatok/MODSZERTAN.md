@@ -334,6 +334,8 @@ Bármilyen módosítás után a sor `ellenorzendo` lesz, akkor is, ha előtte `e
 5. **Ellenőrzés.** Egy második ember átnézi, és `ellenorzott`-ra állítja, vagy megjegyzéssel visszaküldi.
 6. **Kiadás.** A gazda időnként az ellenőrzött állapotot kiadja a nyilvános térképre (lásd [8](#8-verziókezelés-és-mentés)).
 
+**Az egyszerű szerkesztőből** (`szerkeszto/`) érkező javítást a gazda a `szerkeszto/jovahagyas.html` oldalon fogadja el. Ilyenkor a dátum mellé a `forras` mezőbe a beküldő forrása kerül, `(beküldte: Név)` jelöléssel, a sor pedig `ellenorzendo` marad. Az így megjelölt dátumot az egyszerű szerkesztő nem kérdezi meg újra.
+
 ### 7.4 Gyakori feladatok
 
 - **Új megállóhely egy meglévő vonalon:** új sor az `allomasok`-ban (új azonosító, `allomas_nyitas` = a megálló megnyitása), beszúrás a `vonal_allomasok`-ba a helyére, és a régi A–B szakasz helyett két új: A–új és új–B, **mindkettő a régi szakasz dátumaival**, hiszen a pálya ugyanaz.
