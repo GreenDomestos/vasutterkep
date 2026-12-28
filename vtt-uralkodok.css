@@ -1,22 +1,31 @@
 /* Papírkivágás-portrék: a fehér szegély a képbe van sütve, a kis árnyék innen jön */
 #vtt-ur { position: absolute; left: 310px; top: 12px; z-index: 1; display: flex; flex-direction: column; gap: 2px; pointer-events: none; font-family: Montserrat, sans-serif; max-width: calc(100% - 700px); }
 #f-mp:has(#f-fiok:not([hidden])) #vtt-ur { left: 680px; }
-#vtt-ur[hidden] { display: none; }
-#vtt-ur .ur-cim { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8c969c; padding-left: 4px; }
-#vtt-ur .ur-sor { display: flex; align-items: flex-end; gap: 14px; }
-#vtt-ur figure { margin: 0; display: flex; flex-direction: column; align-items: center; animation: ur-be .45s cubic-bezier(.2, .8, .2, 1); }
+#vtt-ur-lap[hidden] { display: none; }
+#vtt-ur-kapcs { pointer-events: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; margin-top: 8px; border: 1px solid #ffffff2e; border-radius: 999px; background: #14191cd9; color: #c3cacf; font: 600 12px Montserrat, sans-serif; cursor: pointer; }
+#vtt-ur-kapcs:hover { color: #fff; border-color: #fff8; }
+#vtt-ur-kapcs i { width: 26px; height: 15px; border-radius: 8px; background: #3a444a; position: relative; transition: background .15s; }
+#vtt-ur-kapcs i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; transition: transform .15s; }
+#vtt-ur-kapcs[aria-checked=true] { color: #fff; } #vtt-ur-kapcs[aria-checked=true] i { background: #2ED573; } #vtt-ur-kapcs[aria-checked=true] i::after { transform: translateX(11px); }
+#vtt-ur-lap .ur-cim { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8c969c; padding-left: 4px; }
+#vtt-ur-lap .ur-sor { display: flex; align-items: flex-end; gap: 14px; }
+#vtt-ur-lap figure { margin: 0; display: flex; flex-direction: column; align-items: center; animation: ur-be .45s cubic-bezier(.2, .8, .2, 1); }
 @keyframes ur-be { from { opacity: 0; transform: translateY(-8px) rotate(-2deg); } to { opacity: 1; transform: none; } }
-#vtt-ur img { display: block; width: auto; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .55)); transform: rotate(-1.5deg); }
-#vtt-ur .fo img { height: 150px; } #vtt-ur .kicsi img { height: 92px; }
-#vtt-ur figure:nth-child(2n) img { transform: rotate(1.8deg); }
-#vtt-ur .ur-nincs { width: 70px; height: 70px; border-radius: 50%; background: #2a3035; box-shadow: 0 0 0 4px #faf8f2; opacity: .8; }
-#vtt-ur figcaption { margin-top: -10px; position: relative; background: #faf8f2; color: #14191c; padding: 3px 9px 4px; border-radius: 2px; box-shadow: 0 3px 6px rgba(0, 0, 0, .5); transform: rotate(-1deg); text-align: center; line-height: 1.15; max-width: 190px; }
-#vtt-ur figcaption b { display: block; font-size: 13px; font-weight: 800; }
-#vtt-ur figcaption small { display: block; font-size: 10px; font-weight: 600; color: #5a646a; }
-#vtt-ur .kicsi figcaption b { font-size: 11px; } #vtt-ur .kicsi figcaption small { font-size: 9px; }
-#vtt-ur .ur-megj { align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 600; color: #c3cacf; background: #14191cdd; padding: 3px 9px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { #vtt-ur figure { animation: none; } }
+#vtt-ur-lap img { display: block; width: auto; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .55)); transform: rotate(-1.5deg); }
+#vtt-ur-lap .fo img { height: 150px; } #vtt-ur-lap .kicsi img { height: 92px; }
+#vtt-ur-lap figure:nth-child(2n) img { transform: rotate(1.8deg); }
+#vtt-ur-lap .ur-nincs { width: 70px; height: 70px; border-radius: 50%; background: #2a3035; box-shadow: 0 0 0 4px #faf8f2; opacity: .8; }
+#vtt-ur-lap figcaption { margin-top: -10px; position: relative; background: #faf8f2; color: #14191c; padding: 3px 9px 4px; border-radius: 2px; box-shadow: 0 3px 6px rgba(0, 0, 0, .5); transform: rotate(-1deg); text-align: center; line-height: 1.15; max-width: 190px; }
+#vtt-ur-lap figcaption b { display: block; font-size: 13px; font-weight: 800; }
+#vtt-ur-lap figcaption small { display: block; font-size: 10px; font-weight: 600; color: #5a646a; }
+#vtt-ur-lap .kicsi figcaption b { font-size: 11px; } #vtt-ur-lap .kicsi figcaption small { font-size: 9px; }
+#vtt-ur-lap .ur-megj { align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 600; color: #c3cacf; background: #14191cdd; padding: 3px 9px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { #vtt-ur-lap figure { animation: none; } }
 /* keskeny ablak (régi, telefonos felület): a vezérlősáv alatt, kisebben */
 html:not(.asztali) #vtt-ur { position: fixed; left: 8px; top: var(--sidebar-top, 150px); max-width: calc(100% - 16px); }
-html:not(.asztali) #vtt-ur .fo img { height: 96px; } html:not(.asztali) #vtt-ur .kicsi img { height: 60px; }
-html:not(.asztali) #vtt-ur .ur-cim { display: none; }
+html:not(.asztali) #vtt-ur-lap .fo img { height: 96px; } html:not(.asztali) #vtt-ur-lap .kicsi img { height: 60px; }
+html:not(.asztali) #vtt-ur-lap .ur-cim { display: none; }
+
+/* a közlekedésért felelős miniszter: kis zöld jelzés a név mellett */
+#vtt-ur-lap .min { margin-left: 8px; padding-left: 14px; border-left: 2px dashed #2ED57388; }
+#vtt-ur-lap .min figcaption small { color: #1f7a45; }
