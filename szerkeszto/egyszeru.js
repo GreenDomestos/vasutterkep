@@ -65,7 +65,7 @@ function elokeszit() {
   for (const m of MEZOK) {
     let u = null;
     SZ.forEach((s, i) => {
-      if (elkuldott.has(m + '|' + KULCS.szakaszok(s)) || szakembertol(s, m) || s.ellenorzes_allapot === 'ellenorzott' || !aiMastTalalt('szakaszok', s, m)) { u = null; return; }
+      if (szakembertol(s, m) || s.ellenorzes_allapot === 'ellenorzott' || !aiMastTalalt('szakaszok', s, m)) { u = null; return; }
       const o = valtozatok('szakaszok', s, m), most = efektiv(s, m);
       const jel = s.vonal_szam + most + JSON.stringify(o.map(x => [x.ertek, x.eredet, x.indoklas, x.forrasok]));
       if (u && u.jel === jel && u.b === i - 1) u.b = i; else KERD.push(u = { id: m + '|' + KULCS.szakaszok(s), jel, m, a: i, b: i, o, most });
@@ -90,7 +90,7 @@ const JEL = {
 const jelkep = f => `<svg class="jk ${f}" viewBox="0 0 40 24" aria-hidden="true">${JEL[f][1]}</svg>`;
 const fajta = (f, plusz) => `<p class="fajta">${jelkep(f)}${JEL[f][0]}${plusz ? ' <span>' + plusz + '</span>' : ''}</p>`;
 const zarva = s => !!s.elbontas || !!s.bezarasok && !idoszakok(s.bezarasok).at(-1)?.b;
-const nyitottKerdesek = () => KERD.filter(q => !J.some(j => j.m === q.m && j.k?.includes(KULCS.szakaszok(SZ[q.a]))));
+const nyitottKerdesek = () => KERD.filter(q => !elkuldott.has(q.id) && !J.some(j => j.m === q.m && j.k?.includes(KULCS.szakaszok(SZ[q.a]))));
 // Egy vonal részei: az egymás melletti, egyforma adatú szakaszok egyben
 function reszek(vsz) {
   const ki = [], [a, b] = TAR_V.get(vsz) || [0, -1];
@@ -100,27 +100,55 @@ function reszek(vsz) {
   }
   return ki;
 }
-const hianyzok = () => VON.flatMap(v => reszek(v.vonal_szam)).filter(g => !S[g.a].nyitas);
+const hianyzok = () => VON.flatMap(v => reszek(v.vonal_szam)).filter(g => !S[g.a].nyitas && !elkuldott.has('nyitas|' + KULCS.szakaszok(SZ[g.a])));
 function masVonalak(a, b) { return [...new Set(SZ.slice(a, b + 1).flatMap(s => kozosTarsai(s).map(x => x.vonal_szam)))].filter(v => v !== SZ[a].vonal_szam).sort(vonalSzamRendez); }
 
+/* Visszavonás: minden szerkesztő lépés ide kerül, és a lépések újratöltés után is megmaradnak.
+ * be: javítás született, ki: javítást elvetettél, szav: véleményt mondtál, kuld: beküldted a javításokat */
+let LEPES = olvas('vtt-egyszeru-lepesek-v1'), UJRA = [], fordul = false;
+function lepes(l) { LEPES.push(l); LEPES = LEPES.slice(-60); UJRA = []; ir('vtt-egyszeru-lepesek-v1', LEPES); }
+const javCim = j => targya(j) + (j.t === 'uzenet' ? '' : ', ' + ADAT[adatE(j)].nev.toLowerCase());
 function javit(j, uzenet = 'Megjegyeztük a javítást.') {
-  const id = crypto.randomUUID();
-  J.push({ id, ...j }); mentes();
-  szol(uzenet, () => { J = J.filter(x => x.id !== id); mentes(); mutat(nez, true); });
+  j = { id: crypto.randomUUID(), ...j };
+  J.push(j); lepes({ t: 'be', id: j.id, cim: javCim(j) }); mentes(); uzen(uzenet);
 }
-/* Rövid visszajelzés alul, visszavonással */
-function szol(szoveg, vissza) {
-  uzen(szoveg); if (!vissza) return;
-  const b = document.createElement('button'); b.textContent = 'Visszavonás';
-  b.onclick = () => { $('#toast').classList.remove('lat'); vissza(); };
-  $('#toast').append(b); clearTimeout(uzen.t); uzen.t = setTimeout(() => $('#toast').classList.remove('lat'), 7000);
+/* Megfordít egy lépést, és visszaadja az ellentettjét (ezzel lehet mégis megcsinálni) */
+async function megfordit(l) {
+  if (l.t === 'be') { const i = J.findIndex(x => x.id === l.id); if (i < 0) throw new Error('A javítás már nincs a listádon.'); const [j] = J.splice(i, 1); return { t: 'ki', j, i, cim: l.cim }; }
+  if (l.t === 'ki') { J.splice(l.i, 0, l.j); return { t: 'be', id: l.j.id, cim: l.cim }; }
+  if (l.t === 'szav') {
+    const e = velemenyem(POSTA?.find(b => b.id === l.id) || { szavazatok: [] });
+    POSTA = (await Postalada.kuld({ muvelet: 'szavaz', id: l.id, igen: l.elozo ? l.elozo.igen : null, miert: l.elozo?.miert })).lista.filter(ismert);
+    return { ...l, elozo: e ? { igen: e.igen, miert: e.miert } : l.mostani || null, mostani: l.elozo };
+  }
+  await Postalada.kuld({ muvelet: 'visszavon', idk: l.jav.map(j => j.id) });
+  for (const j of l.jav) if (j.t !== 'uzenet') for (const k of j.k) elkuldott.delete(j.m + '|' + k);
+  ir(KULDOTT, [...elkuldott]); J = [...l.jav, ...J]; postaTolt();
+  return null;
+}
+async function visszavon(megis) {
+  const honnan = megis ? UJRA : LEPES, l = honnan.at(-1); if (!l || fordul) return;
+  fordul = true;
+  try {
+    const f = await megfordit(l); honnan.pop();
+    if (f) (megis ? LEPES : UJRA).push(f); else if (!megis) UJRA = [];
+    ir('vtt-egyszeru-lepesek-v1', LEPES); mentes(); uzen((megis ? 'Mégis megcsináltuk: ' : 'Visszavontuk: ') + l.cim);
+    if (nez.v === 'kerdes') { const j = f?.j, id = j?.t === 'szakaszok' && j.m + '|' + j.k[0]; if (KERD.some(q => q.id === id)) nez.kid = id; }
+    if (!['szerk', 'uzenet'].includes(nez.v)) mutat(nez.v === 'kesz' ? { v: 'javitasaim' } : nez, true);
+  } catch (h) { console.error(h); honnan.pop();
+    if (l.t === 'kuld') LEPES = LEPES.filter(x => !l.jav.some(j => j.id === (x.id || x.j?.id)));      // ami már másnál van, annak a korábbi lépései sem fordíthatók vissza
+    ir('vtt-egyszeru-lepesek-v1', LEPES); uzen('Ezt már nem lehet visszavonni. ' + h.message); }
+  fordul = false; fejlec();
 }
 function mentes() { ir(TAR, J); szamol(); allapotok(); szinez(); fejlec(); }
 /* A fülek számai, a beküldés sávja és a nagy szám a térképen */
 function fejlec() {
   const v = varoRam() || 0, vsz = nyitottVonal(), o = vsz ? VALL.get(vsz) : OSSZ, n = o.baj + o.var + o.jo || 1, p = 100 * o.jo / n;
   $('#edb').hidden = !v; $('#edb').textContent = v; $('#jdb').hidden = !J.length; $('#jdb').textContent = J.length;
-  $('#kuldsav').hidden = !J.length || ['javitasaim', 'szerk', 'uzenet'].includes(nez.v); $('#kuldsav span').textContent = J.length + ' javítás vár beküldésre';
+  const l = LEPES.at(-1);      // a visszavonás mindig itt van, a beküldés csak ha van mit
+  $('#vissza').disabled = !l; $('#vissza small').textContent = l ? l.cim : 'még nincs mit'; $('#vissza').title = l ? 'Visszavonás: ' + l.cim + ' (Ctrl+Z)' : 'Még nincs mit visszavonni';
+  $('#megis').hidden = !UJRA.length; $('#megis').title = UJRA.length ? 'Mégis: ' + UJRA.at(-1).cim : '';
+  $('#kuldgomb').hidden = !J.length || ['javitasaim', 'szerk', 'uzenet'].includes(nez.v); $('#kuldgomb span').textContent = J.length;
   for (const b of document.querySelectorAll('#fulek button')) { if (b.dataset.ful === (nez.ful || 'lista')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   const sz = o.jo === n ? '100' : p && p < 10 ? Math.max(.1, Math.floor(p * 10) / 10).toString().replace('.', ',') : String(Math.floor(p));
   $('#szam').innerHTML = `<span class="nagy">${sz}<small>%</small></span>${sav(o, false, `<span class="mi">${vsz ? esc(vsz) + '. vonal ellenőrizve' : 'ellenőrizve'}</span>`)}`;
@@ -128,29 +156,44 @@ function fejlec() {
 const nyitottVonal = () => nez.v === 'vonal' ? nez.id : nez.a !== undefined ? SZ[nez.a].vonal_szam : null;
 
 // ---------- Mi ismeretlen, mit kell ellenőrizni, mit ellenőrzött már ember? ----------
-const IKON = {
-  ido: '<svg class="ik" viewBox="0 0 24 24" role="img" aria-label="időpont"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/></svg>',
-  hely: '<svg class="ik" viewBox="0 0 24 24" role="img" aria-label="hely"><path d="M12 22s7.5-7.2 7.5-12.5a7.5 7.5 0 0 0-15 0C4.5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-  jo: '<svg class="ik jo" viewBox="0 0 24 24" role="img" aria-label="rendben"><path d="M4 12.5l5.5 5.5L20 7"/></svg>',
+/* Minden adatfajtának egy színe és egy jele van; mindenhol ugyanaz: listában, szűrőn, kártyán, térképen (a szín a CSS-ben .a-… is) */
+const ADAT = {
+  nyitas: { nev: 'Megnyitás', szin: '#1f66d1', jel: '<path d="M6 21V4h12l-3 4 3 4H6"/>' },
+  villamositas: { nev: 'Villamosítás', szin: '#b87a00', jel: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>' },
+  bezarasok: { nev: 'Bezárás', szin: '#8a45cf', jel: '<circle cx="12" cy="12" r="9"/><path d="M7 12h10"/>' },
+  elbontas: { nev: 'Elbontás', szin: '#9a5234', jel: '<path d="M3 12h5M16 12h5M10 8l4 8M14 8l-4 8"/>' },
+  hely: { nev: 'Hely', szin: '#008491', jel: '<path d="M12 21.5s7-6.8 7-12a7 7 0 0 0-14 0c0 5.2 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.3"/>' },
+  nev: { nev: 'Név', szin: '#b83280', jel: '<path d="M4 5h16M12 5v15"/>' },
+  tipus: { nev: 'Állomás fajtája', szin: '#b83280', jel: '<path d="M4 20V9l8-5 8 5v11zM10 20v-6h4v6"/>' },
+  uzenet: { nev: 'Üzenet', szin: '#56616a', jel: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>' },
 };
+const adatE = j => j.t === 'uzenet' ? 'uzenet' : j.m === 'allomas_nyitas' ? 'nyitas' : j.m;
+const adatIkon = m => `<svg class="ai a-${m}" viewBox="0 0 24 24" aria-hidden="true">${ADAT[m].jel}</svg>`;
+const adatJel = (m, plusz = '') => `<span class="aj a-${m}">${adatIkon(m)}${ADAT[m].nev}${plusz && ` <b>${plusz}</b>`}</span>`;
+const JO = '<svg class="ik jo" viewBox="0 0 24 24" role="img" aria-label="rendben"><path d="M4 12.5l5.5 5.5L20 7"/></svg>';
+const FIGY = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20.5H2zM12 10v4.5M12 17.5v.1"/></svg>';
 let IDOGOND = [], VALL = new Map(), OSSZ = null;      // szakaszonként az időpontgond; vonalanként az összesítés; az egész térképé
 const sajatKulcs = new Set();
 const eredete = (i, m) => VTT_EREDET.szakasz(m === 'nyitas' && !SZ[i].nyitas ? { ...SZ[i], vonalbol: { nyitas: true } } : SZ[i], m, efektiv(SZ[i], m));
 const helyEredet = id => VTT_EREDET.hely(IDX.allomas.get(id));
 const helyGond = id => { const a = A.get(id); return !sajatKulcs.has('hely|' + id) && !elkuldott.has('hely|' + id) && (!helye(id) || a.koordinata_becsult === 'igen' && helyEredet(id) !== 'ember'); };
-const kerdese = (a, b) => nyitottKerdesek().find(q => q.a <= b && q.b >= a);
+const GONDOK = ['nyitas', 'villamositas', 'bezarasok', 'elbontas', 'hely'];
+/* Egy vonal időpontgondjai egyenként: hiányzó megnyitás (nincs id), vagy kérdés, ahol a források mást mondanak */
+let KERDV = new Map();
+const vonalGond = vsz => [...reszek(vsz).filter(g => !S[g.a].nyitas && !elkuldott.has('nyitas|' + KULCS.szakaszok(SZ[g.a]))).map(g => ({ m: 'nyitas', a: g.a, b: g.b })), ...KERDV.get(vsz) || []];
 function allapotok() {
   sajatKulcs.clear();
   for (const j of J) for (const k of j.k || []) sajatKulcs.add(j.m + '|' + k);
-  IDOGOND = S.map((s, i) => s.nyitas || elkuldott.has('nyitas|' + KULCS.szakaszok(SZ[i])) ? '' : 'hianyzik');
-  for (const q of nyitottKerdesek()) for (let i = q.a; i <= q.b; i++) IDOGOND[i] ||= 'kerdeses';
-  const uj = () => ({ baj: 0, var: 0, jo: 0, ido: 0, hely: 0, er: new Set() }), kesz = new Map();
+  IDOGOND = S.map((s, i) => s.nyitas || elkuldott.has('nyitas|' + KULCS.szakaszok(SZ[i])) ? '' : 'nyitas');      // melyik adattal van gond
+  KERDV = new Map();
+  for (const q of nyitottKerdesek()) { const v = SZ[q.a].vonal_szam; KERDV.set(v, [...KERDV.get(v) || [], q]); for (let i = q.a; i <= q.b; i++) IDOGOND[i] += ' ' + q.m; }
+  const uj = () => ({ baj: 0, var: 0, jo: 0, ido: 0, hely: 0, nyitas: 0, villamositas: 0, bezarasok: 0, elbontas: 0, er: new Set() }), kesz = new Map();
   const allomasE = id => { if (!kesz.has(id)) kesz.set(id, helyGond(id) ? 'baj' : helyEredet(id) === 'ember' ? 'jo' : 'var'); return kesz.get(id); };
   OSSZ = uj();
   for (const v of VON) {
     const o = uj(), [a, b] = TAR_V.get(v.vonal_szam) || [0, -1];
-    for (let i = a; i <= b; i++) for (const m of ['nyitas', 'villamositas', 'bezarasok']) if (m === 'nyitas' || S[i][m]) { const e = eredete(i, m); o[m === 'nyitas' && IDOGOND[i] ? 'baj' : e === 'ember' ? 'jo' : 'var']++; o.er.add(e.split('/')[0]); }
-    o.ido = reszek(v.vonal_szam).filter(g => IDOGOND.slice(g.a, g.b + 1).some(Boolean)).length;
+    for (let i = a; i <= b; i++) for (const m of ['nyitas', 'villamositas', 'bezarasok']) if (m === 'nyitas' || S[i][m] || IDOGOND[i].includes(m)) { const e = eredete(i, m); o[IDOGOND[i].includes(m) ? 'baj' : e === 'ember' ? 'jo' : 'var']++; o.er.add(e.split('/')[0]); }
+    for (const g of vonalGond(v.vonal_szam)) { o[g.m]++; o.ido++; OSSZ[g.m]++; }
     for (const k of ['baj', 'var', 'jo']) OSSZ[k] += o[k];
     for (const x of IDX.vonalAllomasai.get(v.vonal_szam) || []) if (A.has(x.allomas_id)) { const e = allomasE(x.allomas_id); o[e]++; o.er.add(helyEredet(x.allomas_id).split('/')[0]); if (e === 'baj') o.hely++; }
     o.jarhato = false; for (let i = a; i <= b; i++) if (!zarva(S[i])) o.jarhato = true;
@@ -164,13 +207,13 @@ function sav(o, rovid, koze = '') {
   p.var = 100 - p.baj - p.jo;
   return `<span class="sav" aria-hidden="true">${Object.keys(ALLNEV).map(k => o[k] ? `<i class="${k}" style="flex:${o[k]}"></i>` : '').join('')}</span>${koze}<span class="savsz">${Object.entries(ALLNEV).filter(([k]) => !rovid || o[k]).map(([k, t]) => `<span class="${k}"><b>${p[k]}%</b> ${rovid && k === 'baj' ? 'ismeretlen' : t}</span>`).join('')}</span>`;
 }
-const gondJel = o => (o.ido ? `<span class="gj" title="${o.ido} szakasz időpontja hiányzik vagy kérdéses">${IKON.ido}${o.ido}</span>` : '') + (o.hely ? `<span class="gj" title="${o.hely} állomás helye csak becsült">${IKON.hely}${o.hely}</span>` : '') || IKON.jo;
-const szurok = (t, l, most) => `<div class="szurok" role="group" aria-label="Szűrés">${l.map(([k, cim, db]) => `<button data-t="${t}" data-k="${k}" aria-pressed="${k === most}">${k === 'jo' ? '' : IKON[k] || ''}${cim}${db === undefined ? '' : ` <span>${db}</span>`}</button>`).join('')}</div>`;
+const gondJel = o => GONDOK.filter(m => o[m]).map(m => adatJel(m, o[m])).join('');
+const szurok = (t, l, most) => `<div class="szurok" role="group" aria-label="Szűrés">${l.map(([k, cim, db]) => `<button data-t="${t}" data-k="${k}" aria-pressed="${k === most}">${ADAT[k] ? adatIkon(k) : ''}${cim}${db === undefined ? '' : ` <span>${db}</span>`}</button>`).join('')}</div>`;
 
 // ---------- Szűrők ----------
 /* A két lista szűrői; a térkép ugyanazt mutatja, amit a lista */
 const ALAPSZ = { q: '', all: 'mind', hol: '', fajta: '', uzem: '', er: '', lat: false }, SZU = { ...ALAPSZ, rend: 'szam', nyitva: false };
-const ALAPT = { q: '', m: '', hu: false, lat: false }, TSZ = { ...ALAPT, mit: 'ket', db: 60 };
+const ALAPT = { q: '', baj: '', hu: false, lat: false }, TSZ = { ...ALAPT, mit: 'nyitas', db: 60 };
 const NAGYITO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
 const CSUSZKA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>';
 const keresoMezo = (id, v, cim) => `<div class="kmezo">${NAGYITO}<input id="${id}" type="search" autocomplete="off" value="${esc(v)}" aria-label="${cim}" placeholder="${cim}"></div>`;
@@ -209,7 +252,7 @@ function listaRend(l) {
 function teendok(mit = TSZ.mit) {
   const q = norm(TSZ.q.trim()), jo = nevek => !q || nevek.some(x => norm(x).includes(q));
   if (mit === 'hely') return [...A.keys()].filter(id => helyGond(id) && IDX.allomasVonalai.has(id) && jo([nevE(id), ...vonalai(id).map(v => v.vonal_nev)]) && (!TSZ.hu || !helye(id) || hu(...helye(id))) && (!TSZ.lat || latszik(id)));
-  return (mit === 'ket' ? nyitottKerdesek() : hianyzok()).filter(g => (mit !== 'ket' || !TSZ.m || g.m === TSZ.m) && (jo([vonal(g.a).vonal_nev, resz(g.a, g.b)]) || SZ.slice(g.a, g.b + 1).some(s => jo([nevE(s.hova_id)])))
+  return [...nyitottKerdesek().filter(q => q.m === mit && TSZ.baj !== 'hiany'), ...mit === 'nyitas' && TSZ.baj !== 'ket' ? hianyzok() : []].filter(g => (jo([vonal(g.a).vonal_nev, resz(g.a, g.b)]) || SZ.slice(g.a, g.b + 1).some(s => jo([nevE(s.hova_id)])))
     && (!TSZ.hu || SZ.slice(g.a, g.b + 1).some(s => [s.honnan_id, s.hova_id].some(x => helye(x) && hu(...helye(x))))) && (!TSZ.lat || latszikSz(g.a, g.b)));
 }
 const vonalai = id => [...new Set((IDX.allomasVonalai.get(id) || []).map(x => x.vonal_szam))].map(x => IDX.vonal.get(x)).filter(Boolean);
@@ -225,7 +268,7 @@ function jelRajz() {
   const sor = l => l.map(([sz, t]) => `<span><i ${sz === 'vi' || sz === 'po' ? `class="${sz}"` : sz === 'sz' ? 'style="border-top-style:dashed;border-color:#e0313c"' : `style="border-color:${sz}"`}></i>${t}</span>`).join('');
   $('.jel').innerHTML = `<div class="valto" role="group" aria-label="A térkép színei">${Object.entries(NEZET).map(([k, t]) => `<button data-nez="${k}" aria-pressed="${nezetMod === k}">${t}</button>`).join('')}</div>`
     + (nezetMod === 'sima' ? sor([['#1fa45c', 'Járható'], ['vi', 'Villamosított'], ['#e0313c', 'Bezárt'], ['sz', 'Felszedett'], ['#d9a300', 'Csak teher'], ['#8a949b', 'Határon túl'], ['#9b51e0', 'Nem tudjuk, mikor nyílt meg']])
-      : nezetMod === 'gond' ? sor([['#d3303d', 'Az időpont hiányzik vagy kérdéses'], ['po', 'Az állomás helye csak becsült'], ['#9aa5ac', 'Ellenőrizendő'], ['#22a863', 'Ember ellenőrizte']])
+      : nezetMod === 'gond' ? '<p>Kérdéses vagy hiányzik:</p>' + sor([...GONDOK.filter(m => m !== 'hely' && OSSZ[m]).map(m => [ADAT[m].szin, ADAT[m].nev]), ['po', 'Állomás helye'], ['#b4bdc3', 'Nincs ismert gond'], ['#22a863', 'Ember ellenőrizte']])
         : `<select aria-label="Melyik adat eredetét mutassa?">${Object.entries(NEZMEZO).map(([k, t]) => `<option value="${k}" ${k === nezetMezo ? 'selected' : ''}>${k === 'hely' ? t : t + ' dátuma'}</option>`).join('')}</select>` + Object.entries(VTT_EREDET.FAJTAK).filter(([k]) => k !== 'nincs' || nezetMezo === 'nyitas').map(([k, f]) => `<button class="fj" data-f="${k}" aria-pressed="${!nezetKi.has(k)}" title="Mutat vagy elhalványít"><i style="border-color:${SZIN[k]}"></i>${f.nev}</button>`).join(''));
 }
 $('.jel').addEventListener('click', ev => {
@@ -285,7 +328,7 @@ function szinez() {
     const szin = !s.nyitas ? '#9b51e0' : !o.itthon ? '#8a949b' : s.elbontas ? '#e0313c' : z ? nyitva(s.turisztikai) ? '#2f7de1' : nyitva(s.teher) ? '#d9a300' : '#e0313c' : '#1fa45c';
     if (nezetMod !== 'sima') {
       let c, vastag = 3;
-      if (nezetMod === 'gond') { c = IDOGOND[i] ? '#d3303d' : eredete(i, 'nyitas') === 'ember' ? '#22a863' : '#9aa5ac'; vastag = IDOGOND[i] ? 4 : c === '#9aa5ac' ? 1.8 : 3; }
+      if (nezetMod === 'gond') { const m = GONDOK.find(m => IDOGOND[i].includes(m)); c = m ? ADAT[m].szin : eredete(i, 'nyitas') === 'ember' ? '#22a863' : '#b4bdc3'; vastag = m ? 4 : c === '#b4bdc3' ? 1.8 : 3; }
       else { const f = nezetMezo === 'hely' ? '' : eredete(i, nezetMezo).split('/')[0]; c = f && !nezetKi.has(f) ? SZIN[f] : ''; }
       pl.setStyle({ color: c || '#aeb7bd', weight: c ? vastag : 1.3, dashArray: null, opacity: el });
       if (o.csik) { o.csik.remove(); o.csik = null; }
@@ -297,14 +340,14 @@ function szinez() {
   }
   for (const [id, p] of pontRajz) {
     const h = helye(id), f = nezetMod === 'eredet' && nezetMezo === 'hely' ? helyEredet(id).split('/')[0] : ''; if (h) p.setLatLng(h);
-    p.setStyle({ fillColor: f ? nezetKi.has(f) ? '#c3cace' : SZIN[f] : nezetMod === 'gond' && helyGond(id) ? '#d3303d' : '#fff' });
+    p.setStyle({ fillColor: f ? nezetKi.has(f) ? '#c3cace' : SZIN[f] : nezetMod === 'gond' && helyGond(id) ? ADAT.hely.szin : '#fff' });
   }
   pontMeret?.();
 }
 const resze = i => reszek(SZ[i].vonal_szam).find(g => i >= g.a && i <= g.b);
 function buborek(i) {
   const g = resze(i), s = S[i];
-  return `<i>${jelkep('szakasz')}Szakasz</i><b>${esc(resz(g.a, g.b))}</b><span>${esc(vonalTeljes(vonal(i)))}</span>${MEZOK.filter(m => S[i][m] || m === 'nyitas').map(m => `<span>${MEZONEV[m]}: <strong>${esc(szep(m, s[m]) || 'hiányzik')}</strong>${s[m] ? `<small>${esc(VTT_EREDET.nev(eredete(i, m) || 'nincs'))}</small>` : ''}</span>`).join('')}<u>Kattints rá, ha javítanál rajta</u>`;
+  return `<i>${jelkep('szakasz')}Szakasz</i><b>${esc(resz(g.a, g.b))}</b><span>${esc(vonalTeljes(vonal(i)))}</span>${MEZOK.filter(m => S[i][m] || m === 'nyitas' || IDOGOND[i].includes(m)).map(m => `<span class="asor">${adatIkon(m)}<span>${MEZONEV[m]}: <strong>${esc(szep(m, s[m]) || 'hiányzik')}</strong>${s[m] && IDOGOND[i].includes(m) ? '<em>a források mást mondanak</em>' : ''}${s[m] ? `<small>${esc(VTT_EREDET.nev(eredete(i, m) || 'nincs'))}</small>` : ''}</span></span>`).join('')}<u>Kattints rá, ha javítanál rajta</u>`;
 }
 /* Szövegkiemelő: sárga csík a vonal alatt, hogy a vonal saját színe is látsszon */
 const FENY = { pane: 'feny', color: '#ffdd33', weight: 17, opacity: .85, interactive: false };
@@ -355,14 +398,14 @@ function cime(n) {
   if (n.v === 'allomas') return '#allomas=' + encodeURIComponent(n.id);
   if (n.v === 'resz' || n.v === 'szerk' && n.a !== undefined) return '#szakasz=' + encodeURIComponent(KULCS.szakaszok(SZ[n.a]));
   if (n.v === 'szerk') return '#allomas=' + encodeURIComponent(n.id);
-  return { teendok: '#teendok=' + TSZ.mit, kerdes: '#teendok=ket', ellenor: '#ellenorzes', javitasaim: '#javitasaim' }[n.v] || location.pathname + location.search;
+  return { teendok: '#teendok=' + TSZ.mit, kerdes: '#teendok=' + TSZ.mit, ellenor: '#ellenorzes', javitasaim: '#javitasaim' }[n.v] || location.pathname + location.search;
 }
 function cimbol() {
   const [k, e = ''] = location.hash.slice(1).split('='); let id; try { id = decodeURIComponent(e); } catch (h) { id = ''; }
   if (k === 'vonal' && IDX.vonal.has(id)) return { v: 'vonal', id, ful: 'lista' };
   if (k === 'allomas' && A.has(id)) return { v: 'allomas', id, ful: 'lista' };
   if (k === 'szakasz' && IDX.szakasz.has(id)) { const g = resze(sorszam.get(IDX.szakasz.get(id))); return { v: 'resz', a: g.a, b: g.b, ful: 'lista' }; }
-  if (k === 'teendok') { if (TEENDO[id]) TSZ.mit = id; return { v: 'teendok' }; }
+  if (k === 'teendok') { if (GONDOK.includes(id)) TSZ.mit = id; return { v: 'teendok' }; }
   return { v: { ellenorzes: 'ellenor', javitasaim: 'javitasaim' }[k] || 'lista' };
 }
 /* helyben: ugyanazt rajzoljuk újra (nem kerül be a böngésző előzményeibe); ujraoda: a térkép ilyenkor is álljon rá */
@@ -405,14 +448,19 @@ const forrasSor = () => `<div><label><span>Honnan tudod?</span><input id="forr" 
 const lezaro = '<p class="ert rossz" id="baj" role="alert"></p><div class="sorb"><button class="fo">Kész</button><button type="button" data-t="vissza">Mégsem</button></div>';
 const datumMezo = (cim, v) => `<div><label><span>${cim}</span><input id="d1" autocomplete="off" value="${esc(v)}" placeholder="például 1884. július 15."></label><p class="ert" id="e1" aria-live="polite"></p><p class="halk szoros">Elég az év is, ha csak azt tudod.</p></div>`;
 const uzenetGomb = '<button class="lk" data-t="uzenet">Mást szeretnék jelezni</button>';
-const TEENDO = { ket: 'Két dátum', hiany: 'Hiányzó megnyitás', hely: 'Becsült hely' };
-const adatSor = (cim, ertek, nincs, gomb, forras) => `<div><dt>${cim}</dt><dd class="${ertek ? '' : 'nincs'}">${esc(ertek || nincs)}${forras ? `<small>${esc(forras)}</small>` : ''}</dd><span class="gk">${gomb}</span></div>`;
+const adatSor = (cim, ertek, nincs, gomb, forras, m, baj) => `<div class="${baj ? 'gond' : ''}"><dt>${adatIkon(m)}${cim}</dt><dd class="${ertek ? '' : 'nincs'}">${esc(ertek || nincs)}${forras ? `<small>${esc(forras)}</small>` : ''}${baj ? `<span class="gsz">${FIGY}${baj}</span>` : ''}</dd><span class="gk">${gomb}</span></div>`;
 /* „Ez jó”: a szakember egy kattintással megerősíti a mostani adatot, javítás nélkül */
 const joGomb = (m, kulcs, van, d, fajta) => sajatKulcs.has(m + '|' + kulcs) ? '<em class="kesz">✓ megjelölted</em>' : elkuldott.has(m + '|' + kulcs) ? '<em class="kesz">beküldve</em>' : fajta === 'ember' ? '<em class="kesz">✓ ellenőrizve</em>' : van ? `<button data-t="jo" data-m="${m}" ${d}>Ez jó</button>` : '';
 
 /* „Mikor nyílt meg a Szabadbattyán – Tapolca szakasz?” és „1909. július 1. vagy 1909. július 9.” */
 const mireKerdez = q => KERDES[q.m].replace('?', '') + (/^[aeiouáéíóöőúüű]/i.test(resz(q.a, q.b)) ? ' az ' : ' a ') + resz(q.a, q.b) + ' szakasz?';
-const valaszok = q => [...new Set(q.o.map(o => szep(q.m, o.ertek).replace(' (nem biztos)', '') || (q.m === 'bezarasok' ? 'nem volt zárva' : 'nincs dátum')))].join(' vagy ');
+const valaszok = q => [...new Set(q.o.map(o => szep(q.m, o.ertek).replace(' (nem biztos)', '') || (q.m === 'bezarasok' ? 'nem volt zárva' : 'nincs dátum')))];
+/* A két adatból a másodikat írja ki, kiemelve benne, ami eltér az elsőtől: 1909. július [9.] */
+function elteres(regi, uj) {
+  const r = String(regi || '').split(/\s+/), u = String(uj || '').split(/\s+/);
+  return !regi || !r.some((x, i) => x === u[i]) ? `<mark>${esc(uj)}</mark>` : u.map((x, i) => x === r[i] ? esc(x) : `<mark>${esc(x)}</mark>`).join(' ');
+}
+const vagy = q => valaszok(q).map((x, i, l) => `<b class="ert2">${i ? elteres(l[0], x) : elteres(l[1], x)}</b>`).join(' vagy ');
 
 // ---------- Egymás ellenőrzése ----------
 const velemenyem = b => b.szavazatok.find(x => x.en);
@@ -420,17 +468,33 @@ const ramVar = b => !b.sajat && !velemenyem(b) && (b.allapot === 'uj' || b.allap
 const varoRam = () => postaHiba ? 0 : POSTA && POSTA.filter(ramVar).length;
 const helyeJ = j => j.t === 'szakaszok' ? [sorszam.get(IDX.szakasz.get(j.k[0])), sorszam.get(IDX.szakasz.get(j.k.at(-1)))] : null;
 const ismert = b => b.javitas.t === 'uzenet' || (b.javitas.k || []).length > 0 && b.javitas.k.every(k => (b.javitas.t === 'szakaszok' ? IDX.szakasz : IDX.allomas).has(k));
+/* Régi és új adat egymás mellett; ami eltér, ki van emelve */
+const tavolsag = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r, m = 6371000 * Math.hypot(x, y); return m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km'; };
+const pontja = x => { const p = String(x || '').split(', ').map(Number); return p.length === 2 && p[0] && p[1] ? p : null; };
+function osszevet(j) {
+  if (j.t === 'uzenet') return `<p class="uzszov">${esc(j.e)}</p>`;
+  const ertek = v => j.m === 'hely' ? pontja(v) ? 'a mostani helyén' : 'nincs a térképen' : szep(j.m, v) || (j.m === 'allomas_nyitas' ? 'a vonallal együtt' : 'nincs adat');
+  if (j.e === j.r) return `<div class="osszev egy"><div class="uj"><small>A mostani adat jó</small><b>${JO} ${esc(ertek(j.e))}</b></div></div>`;
+  const a = pontja(j.r), b = pontja(j.e), uj = j.m === 'hely' ? `<mark>${a && b ? tavolsag(a, b) + '-rel arrébb' : 'megjelölve a térképen'}</mark>` : elteres(j.r ? ertek(j.r) : '', ertek(j.e));
+  return `<div class="osszev"><div><small>Most a térképen</small><b>${esc(ertek(j.r))}</b></div><i aria-hidden="true"></i><div class="uj"><small>A javaslat</small><b>${uj}</b></div></div>`;
+}
+function forrasa(f) {
+  const l = String(f || '').split(/;\s*/).filter(Boolean).map(x => { const m = /^(.*?)\s*(https?:\/\/\S+)$/.exec(x); return m ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || m[2])}</a>` : esc(x); });
+  return !l.length ? '' : l.length < 2 ? `<p class="forr">Forrás: ${l[0]}</p>` : `<details class="forr"><summary>${l.length} forrás</summary><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></details>`;
+}
+const helyJel = j => j.t === 'uzenet' ? '' : `<p class="holv">${jelkep(j.t === 'szakaszok' ? 'szakasz' : 'allomas')}${j.t === 'szakaszok' ? 'Szakasz, ' + esc(vonala(j)) : 'Állomás, ' + esc(vonalai(j.k[0]).map(v => v.vonal_nev).slice(0, 2).join('; '))}</p>`;
 function kartya(b) {
-  const j = b.javitas, en = velemenyem(b), jo = [...(b.szakerto ? [b.nev] : []), ...b.szavazatok.filter(x => x.igen).map(x => x.nev)], nem = b.szavazatok.filter(x => !x.igen), nyitott = b.allapot === 'uj' || b.allapot === 'vitas';
-  const f = j.t === 'szakaszok' ? 'szakasz' : j.t === 'allomasok' ? 'allomas' : '', sz = helyeJ(j);
-  const sors = b.allapot === 'elfogadva' ? '<p class="sors jo">Elfogadva. Szakember által ellenőrzött adatként kerül a térképre.</p>' : b.allapot === 'elutasitva' ? '<p class="sors rossz">Elvetve. A térképen marad a régi adat.</p>' : '';
-  return `<div class="val ell" data-id="${esc(b.id)}" ${sz ? `data-a="${sz[0]}" data-b="${sz[1]}"` : f ? `data-all="${esc(j.k[0])}"` : ''}>${f ? fajta(f, b.pelda ? 'példa' : '') : ''}<div class="mi">${leirasHtml(j)}</div>
-    <p class="kik"><span>Beküldte: ${esc(b.nev)}${b.szakerto ? '' : ' (nincs meghívója)'}</span>${jo.length ? `<span class="jo">✓ Jónak látja: ${esc(jo.join(', '))}</span>` : ''}${nem.map(x => `<span class="rossz">✕ ${esc(x.nev)}: ${esc(x.miert)}</span>`).join('')}</p>${sors}
+  const j = b.javitas, m = adatE(j), en = velemenyem(b), jo = [...(b.szakerto ? [b.nev] : []), ...b.szavazatok.filter(x => x.igen).map(x => x.nev)], nem = b.szavazatok.filter(x => !x.igen), nyitott = b.allapot === 'uj' || b.allapot === 'vitas', sz = helyeJ(j);
+  const sors = b.allapot === 'elfogadva' ? '<p class="sors jo">Elfogadva. Ellenőrzött adatként kerül a térképre.</p>' : b.allapot === 'elutasitva' ? '<p class="sors rossz">Elvetve. A térképen marad a régi adat.</p>' : '';
+  return `<article class="val ell a-${m}" data-id="${esc(b.id)}" ${sz ? `data-a="${sz[0]}" data-b="${sz[1]}"` : j.t === 'allomasok' ? `data-all="${esc(j.k[0])}"` : ''}>
+    <div class="efej">${adatJel(m)}${b.pelda ? '<span class="halk">példa</span>' : ''}${sz || j.t === 'allomasok' && (helye(j.k[0]) || j.m === 'hely') ? '<button class="lk" data-t="odavisz">Térképen</button>' : ''}</div>
+    <h3>${esc(targya(j))}</h3>${helyJel(j)}${osszevet(j)}${forrasa(j.f)}
+    <p class="kik"><span>Beküldte: ${esc(b.nev)}${b.szakerto ? '' : ' (nincs meghívója)'}</span>${jo.length ? `<span class="jo">✓ Jónak látja: ${esc(jo.join(', '))}</span>` : ''}${nem.map(x => `<span class="rossz">✕ ${esc(x.nev)} szerint nem jó: ${esc(x.miert)}</span>`).join('')}</p>${sors}
     ${!nyitott ? '' : b.sajat ? '<p class="halk">Ezt te küldted be, másnak kell megnéznie.</p>' : en ? '<p><button class="lk" data-t="szavaz" data-v="vissza">Meggondoltam magam</button></p>'
       : j.t === 'uzenet' ? '<p>Ha tudod, javítsd ki a szerkesztőben, aztán jelöld késznek.</p><div class="sorb"><button class="fo" data-t="szavaz" data-v="igen">Elintéztem</button></div>'
-      : `<div class="sorb"><button class="fo" data-t="szavaz" data-v="igen">Igen, ez jó</button><button data-t="nemjo">Szerintem nem jó</button></div><form hidden><label><span>Miért? Mi a jó adat, és honnan tudod?</span><textarea rows="3" maxlength="600"></textarea></label><p class="ert rossz" role="alert"></p><div class="sorb"><button class="fo">Elküldöm</button></div></form>`}
-    ${j.m === 'hely' ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(j.e.split(', ')[0])}&mlon=${encodeURIComponent(j.e.split(', ')[1])}#map=16/${esc(j.e.replace(', ', '/'))}" target="_blank" rel="noopener">Az új hely megnyitása térképen</a>` : ''}${sz || f && helye(j.k[0]) ? '<button class="lk" data-t="odavisz">Megmutatom a térképen</button>' : ''}</div>`;
+      : `<div class="sorb"><button class="fo" data-t="szavaz" data-v="igen">${j.e === j.r ? 'Igen, ez jó' : 'A javaslat jó'}</button><button data-t="nemjo">Nem jó</button></div><form hidden><label><span>Miért? Mi a jó adat, és honnan tudod?</span><textarea rows="3" maxlength="600"></textarea></label><p class="ert rossz" role="alert"></p><div class="sorb"><button class="fo">Elküldöm</button></div></form>`}</article>`;
 }
+const javSor = (j, jobb) => { const sz = helyeJ(j); return `<li class="a-${adatE(j)}" ${sz ? `data-a="${sz[0]}" data-b="${sz[1]}"` : j.t === 'allomasok' ? `data-all="${esc(j.k[0])}"` : ''}><div class="efej">${adatJel(adatE(j))}${jobb}</div><h3>${esc(targya(j))}</h3>${helyJel(j)}${osszevet(j)}${forrasa(j.f)}</li>`; };
 function postaRajz() { if (nez.v === 'ellenor') mutat(nez, true); else if (nez.v === 'javitasaim' && !J.length) mutat(nez, true); else fejlec(); }
 async function postaTolt() {
   if (!Postalada.el) postaHiba = 'Az egymás ellenőrzése még nincs bekapcsolva.';
@@ -444,8 +508,13 @@ async function postaTolt() {
 }
 const ir_nev = n => localStorage.setItem('vtt-szerkeszto-nev', n);
 async function szavaz(id, igen, miert) {
-  try { POSTA = (await Postalada.kuld({ muvelet: 'szavaz', id, igen, miert })).lista.filter(ismert); postaRajz(); const all = POSTA.find(b => b.id === id)?.allapot; uzen(igen === null ? 'Visszavontuk a véleményedet.' : all === 'elfogadva' ? 'Köszönjük, ezzel elfogadtátok!' : 'Köszönjük, rögzítettük.'); }
-  catch (h) { console.error(h); uzen('Nem sikerült elküldeni: ' + h.message); }
+  try {
+    const b = POSTA.find(b => b.id === id), e = velemenyem(b);
+    POSTA = (await Postalada.kuld({ muvelet: 'szavaz', id, igen, miert })).lista.filter(ismert);
+    lepes({ t: 'szav', id, elozo: e ? { igen: e.igen, miert: e.miert } : null, cim: 'véleményed, ' + javCim(b.javitas) });
+    postaRajz(); const all = POSTA.find(b => b.id === id)?.allapot;
+    uzen(igen === null ? 'Visszavontuk a véleményedet.' : all === 'elfogadva' ? 'Köszönjük, ezzel elfogadtátok!' : 'Köszönjük, rögzítettük.');
+  } catch (h) { console.error(h); uzen('Nem sikerült elküldeni: ' + h.message); }
 }
 /* Előnézet: négy példa a valódi nyitott kérdésekből, kitalált nevekkel */
 function peldakat() {
@@ -474,11 +543,12 @@ const LAPOK = {
     <div class="talalat"><span id="tdb" aria-live="polite"></span><button class="lk" data-t="torolsz" id="torolsz">Szűrők törlése</button></div><div id="vl" class="vlista"></div>
     <p style="margin-top:20px">${uzenetGomb}</p>`,
   teendok: () => {
-    const mi = { ket: 'Ezeknél a szakaszoknál a források két különböző dátumot mondanak. Válaszd ki a jót.', hiany: 'Ezeknél a szakaszoknál nem tudjuk, mikor nyíltak meg. Ha tudod, írd be.', hely: 'Ezeknek az állomásoknak a helyét csak becsültük. Ha tudod, hol voltak, mutasd meg a térképen.' };
-    return `<h2>Itt kell segítség</h2><div class="szurok" role="group" aria-label="Milyen teendő">${Object.entries(TEENDO).map(([k, t]) => `<button data-t="mit" data-k="${k}" aria-pressed="${k === TSZ.mit}">${IKON[k === 'hely' ? 'hely' : 'ido']}${t} <span>${k === 'ket' ? nyitottKerdesek().length : k === 'hiany' ? hianyzok().length : OSSZ.hely}</span></button>`).join('')}</div>
+    const db = m => m === 'hely' ? OSSZ.hely : OSSZ[m], ket = nyitottKerdesek().filter(q => q.m === 'nyitas').length;
+    const mi = { nyitas: 'Nem tudjuk biztosan, mikor nyíltak meg ezek a szakaszok.', villamositas: 'A források mást mondanak arról, mikor villamosították ezeket a szakaszokat.', bezarasok: 'A források mást mondanak arról, mikor zárták be ezeket a szakaszokat.', elbontas: 'A források mást mondanak arról, mikor bontották el itt a pályát.', hely: 'Ezeknek az állomásoknak a helyét csak becsültük. Ha tudod, hol voltak, mutasd meg a térképen.' };
+    return `<h2>Melyik adathoz értesz?</h2><div class="adatv" role="group" aria-label="Milyen adat">${GONDOK.filter(m => db(m) || m === TSZ.mit).map(m => `<button class="a-${m}" data-t="mit" data-k="${m}" aria-pressed="${m === TSZ.mit}">${adatIkon(m)}<b>${db(m)}</b>${ADAT[m].nev}</button>`).join('')}</div>
       <p style="margin-top:14px">${mi[TSZ.mit]}</p>
+      ${TSZ.mit === 'nyitas' ? valto('tbaj', 'baj', [['', 'Mind'], ['ket', `Két dátum (${ket})`], ['hiany', `Hiányzik (${hianyzok().length})`]], TSZ.baj, 'Mi a baj vele') : ''}
       <div class="szf">${keresoMezo('tq', TSZ.q, 'Szűkítés vonalra vagy állomásra')}<div class="szurok">
-        ${TSZ.mit === 'ket' ? [['nyitas', 'Megnyitás'], ['villamositas', 'Villamosítás'], ['bezarasok', 'Bezárás']].filter(([k]) => KERD.some(q => q.m === k)).map(([k, t]) => `<button data-t="tmezo" data-k="${k}" aria-pressed="${TSZ.m === k}">${t}</button>`).join('') : ''}
         <button data-t="tkapcs" data-k="hu" aria-pressed="${TSZ.hu}">Magyarország</button><button data-t="tkapcs" data-k="lat" aria-pressed="${TSZ.lat}">Ami a térképen látszik</button></div></div>
       <div class="talalat"><span id="tdb" aria-live="polite"></span><button class="lk" data-t="ttorol" id="torolsz">Szűrők törlése</button></div><ul id="tl" class="tlista"></ul>`;
   },
@@ -486,15 +556,15 @@ const LAPOK = {
     const fej = `<h2>Szerinted is jó?</h2><p>Ezeket a javításokat más szakemberek küldték be. Ha ketten jónak látjátok, bekerül a térképbe.</p>`;
     if (postaHiba) return fej + `<p class="info">${esc(postaHiba)}</p>`;
     if (!POSTA) return fej + '<p>Betöltés…</p>';
-    const cs = { ram: ['Rád vár', POSTA.filter(ramVar)], vita: ['Vita van róla', POSTA.filter(b => b.allapot === 'vitas')], mas: ['Másra vár', POSTA.filter(b => b.allapot === 'uj' && !ramVar(b))], kesz: ['Eldőlt', POSTA.filter(b => /elfogadva|elutasitva/.test(b.allapot))] };
+    const cs = { ram: ['Rád vár', POSTA.filter(ramVar)], vita: ['Vita', POSTA.filter(b => b.allapot === 'vitas')], mas: ['Másra vár', POSTA.filter(b => b.allapot === 'uj' && !ramVar(b))], kesz: ['Eldőlt', POSTA.filter(b => /elfogadva|elutasitva/.test(b.allapot))] };
     if (!cs[ellSz]) ellSz = 'ram';
     return fej + (Postalada.proba ? '<p class="info"><b>Ez próba.</b> A nevek és a vélemények kitaláltak. Nyugodtan nyomkodd, a térkép nem változik tőle.</p>' : '')
-      + szurok('ellsz', Object.entries(cs).map(([k, [t, l]]) => [k, t, l.length]), ellSz) + (cs[ellSz][1].map(kartya).join('') || `<p class="ures">${ellSz === 'ram' ? 'Most semmi sem vár rád.' : 'Ilyen most nincs.'}</p>`);
+      + ellenorSzurok(cs) + (ellLista(cs).map(kartya).join('') || `<p class="ures">${ellSz === 'ram' ? 'Most semmi sem vár rád.' : 'Ilyen most nincs.'}</p>`);
   },
   vonal: n => {
     const v = IDX.vonal.get(n.id), o = VALL.get(n.id), l = reszek(n.id), gondos = o.ido + o.hely;
     if (!gondos) n.sz = 'mind'; else if (o[n.sz] === 0) n.sz = 'gond';      // elfogyott, amire szűrt
-    const sz = n.sz ||= 'gond', kellI = sz !== 'hely', kellH = sz !== 'ido', mind = sz === 'mind';
+    const sz = n.sz ||= 'gond', mind = sz === 'mind', kellH = mind || sz === 'gond' || sz === 'hely', gondja = vonalGond(n.id).filter(g => mind || sz === 'gond' || g.m === sz);
     const sajat = g => J.some(j => j.t === 'szakaszok' && j.k.some(k => { const i = sorszam.get(IDX.szakasz.get(k)); return i >= g.a && i <= g.b; }));
     let ki = '', kihagyott = 0;
     const rendben = () => { if (kihagyott) ki += `<li class="koz">közben ${kihagyott} állomás, itt nincs teendő</li>`; kihagyott = 0; };
@@ -502,33 +572,34 @@ const LAPOK = {
       const g = kellH && helyGond(id);
       if (!mind && !g) return void kihagyott++;
       rendben();
-      ki += `<li class="al${g ? ' gond' : ''}"><button class="lk" data-t="allomas" data-id="${esc(id)}">${esc(nevE(id))}</button>${g ? `<span class="gsz">${IKON.hely}${helye(id) ? 'csak becsült a helye' : 'nincs a térképen'}</span><button class="kicsi" data-t="hely" data-id="${esc(id)}">Megmutatom, hol van</button>` : ''}</li>`;
+      ki += `<li class="al${g ? ' gond' : ''}"><button class="lk" data-t="allomas" data-id="${esc(id)}">${esc(nevE(id))}</button>${g ? `<div class="gondk a-hely">${adatJel('hely')}<span class="gsz">${FIGY}${helye(id) ? 'Csak becsült' : 'Nincs a térképen'}</span><button class="kicsi" data-t="hely" data-id="${esc(id)}">Megmutatom, hol van</button></div>` : ''}</li>`;
     };
     l.forEach((g, k) => {
-      const s = S[g.a], gi = kellI && IDOGOND.slice(g.a, g.b + 1).find(Boolean), q = gi === 'kerdeses' && kerdese(g.a, g.b), z = zarva(s);
+      const s = S[g.a], z = zarva(s), gi = gondja.filter(x => x.a >= g.a && x.a <= g.b);      // a több részen átnyúló kérdés az elsőnél látszik
       if (!k || S[l[k - 1].b].hova_id !== s.honnan_id) pont(s.honnan_id);
-      if (mind || gi) {
+      if (mind || gi.length) {
         rendben();
-        ki += `<li class="${!s.nyitas ? 'hi' : s.elbontas ? 'el' : z ? 'za' : s.villamositas && s.villamositas !== 'nem' ? 'vi' : ''}"><button class="${gi ? 'gond' : ''}" ${q ? `data-t="kerdes" data-kid="${esc(q.id)}" data-a="${q.a}" data-b="${q.b}"` : `data-t="resz" data-a="${g.a}" data-b="${g.b}"`}>${mind ? '' : `<b>${esc(q ? resz(q.a, q.b) : resz(g.a, g.b))}</b>`}
-          ${gi ? `<span class="gsz">${IKON.ido}${q ? 'Két dátum közül kell választani' : 'Hiányzik, mikor nyílt meg'}</span>` : ''}${s.nyitas ? `<strong>Megnyílt: ${esc(szepDatum(s.nyitas))}</strong>` : ''}${s.villamositas && s.villamositas !== 'nem' ? `<span>Villamosítva: ${esc(szepDatum(s.villamositas))}</span>` : ''}${s.bezarasok ? `<span>${zarva({ bezarasok: s.bezarasok }) ? 'Bezárás' : 'Szünetelt'}: ${esc(szepIdo(s.bezarasok))}</span>` : ''}${s.elbontas ? `<span>Elbontva: ${esc(szepDatum(s.elbontas))}</span>` : ''}${sajat(g) ? '<em>✓ javítottad vagy megerősítetted</em>' : ''}</button></li>`;
+        const sor = (m, cim, x) => x ? `<span class="asor">${adatIkon(m)}${cim}: <strong>${esc(x)}</strong></span>` : '';
+        ki += `<li class="${!s.nyitas ? 'hi' : s.elbontas ? 'el' : z ? 'za' : s.villamositas && s.villamositas !== 'nem' ? 'vi' : ''}">${gi.map(x => `<button class="gondk a-${x.m}" ${x.id ? `data-t="kerdes" data-kid="${esc(x.id)}"` : 'data-t="szerk" data-m="nyitas"'} data-a="${x.a}" data-b="${x.b}">${adatJel(x.m)}<strong>${esc(resz(x.a, x.b))}</strong><span class="gsz">${FIGY}${x.id ? 'A források mást mondanak' : 'Hiányzik, mikor nyílt meg'}</span>${x.id ? `<span>${vagy(x)}?</span>` : ''}<em>${x.id ? 'Eldöntöm' : 'Beírom'} ›</em></button>`).join('')}
+          ${mind ? `<button data-t="resz" data-a="${g.a}" data-b="${g.b}">${sor('nyitas', 'Megnyílt', gi.some(x => x.m === 'nyitas') ? '' : szepDatum(s.nyitas))}${sor('villamositas', 'Villamosítva', s.villamositas === 'nem' ? '' : szepDatum(s.villamositas))}${sor('bezarasok', zarva({ bezarasok: s.bezarasok }) ? 'Bezárás' : 'Szünetelt', szepIdo(s.bezarasok))}${sor('elbontas', 'Elbontva', szepDatum(s.elbontas))}${sajat(g) ? `<em>${JO} javítottad vagy megerősítetted</em>` : gi.some(x => x.m === 'nyitas') ? '<span class="halk">A szakasz minden adata</span>' : ''}</button>` : ''}</li>`;
       }
       for (let i = g.a; i <= g.b; i++) pont(S[i].hova_id);
     });
     rendben();
     const db = (IDX.vonalAllomasai.get(n.id) || []).length;
     return `${fajta('vonal', esc(v.vonal_szam) + '. számú')}<h2>${esc(vonalNev(v))}</h2>${sav(o)}
-      ${gondos ? szurok('vonalsz', [...(gondos ? [['gond', 'Ahol gond van', gondos]] : []), ...(o.ido ? [['ido', 'Időpont', o.ido]] : []), ...(o.hely ? [['hely', 'Hely', o.hely]] : []), ['mind', 'Minden állomás', db]], sz) : ''}
-      ${gondos ? '' : `<p class="info" style="margin-top:18px">${IKON.jo} Ezen a vonalon nem tudunk hibáról. Ha látod, hogy egy dátum jó, kattints a szakaszra, és erősítsd meg.</p>`}<ol class="sin${mind ? '' : ' szurt'}">${ki}</ol>`;
+      ${gondos ? szurok('vonalsz', [...(gondos ? [['gond', 'Ahol gond van', gondos]] : []), ...GONDOK.filter(m => o[m]).map(m => [m, ADAT[m].nev, o[m]]), ['mind', 'Minden állomás', db]], sz) : ''}
+      ${gondos ? '' : `<p class="info" style="margin-top:18px">${JO} Ezen a vonalon nem tudunk hibáról. Ha látod, hogy egy dátum jó, kattints a szakaszra, és erősítsd meg.</p>`}<ol class="sin${mind ? '' : ' szurt'}">${ki}</ol>`;
   },
   resz: n => { const v = vonal(n.a); return `${fajta('szakasz')}<h2>${esc(resz(n.a, n.b))}</h2><button class="lk" data-t="vonal" data-id="${esc(v.vonal_szam)}">${esc(vonalTeljes(v))}</button>
-    <dl>${MEZOK.map(m => { const x = szep(m, S[n.a][m]); const e = x && eredete(n.a, m), k = KULCS.szakaszok(SZ[n.a]), sj = sajatKulcs.has(m + '|' + k); return adatSor(MEZONEV[m], x, m === 'nyitas' ? 'hiányzik' : 'nincs adat', joGomb(m, k, x, `data-a="${n.a}" data-b="${n.b}"`, e) + `<button data-t="szerk" data-a="${n.a}" data-b="${n.b}" data-m="${m}" aria-label="${MEZONEV[m]} javítása">${x ? 'Javítom' : 'Beírom'}</button>`, e && !sj ? VTT_EREDET.nev(e) : ''); }).join('')}</dl><p>${uzenetGomb}</p>`; },
+    <dl>${MEZOK.map(m => { const x = szep(m, S[n.a][m]); const e = x && eredete(n.a, m), k = KULCS.szakaszok(SZ[n.a]), sj = sajatKulcs.has(m + '|' + k); const q = nyitottKerdesek().find(q => q.m === m && q.a <= n.b && q.b >= n.a); return adatSor(MEZONEV[m], x, m === 'nyitas' ? 'hiányzik' : 'nincs adat', q ? `<button class="fo" data-t="kerdes" data-kid="${esc(q.id)}">Eldöntöm</button>` : joGomb(m, k, x, `data-a="${n.a}" data-b="${n.b}"`, e) + `<button data-t="szerk" data-a="${n.a}" data-b="${n.b}" data-m="${m}" aria-label="${MEZONEV[m]} javítása">${x ? 'Javítom' : 'Beírom'}</button>`, e && !sj ? VTT_EREDET.nev(e) : '', m, q ? 'A források mást mondanak' : m === 'nyitas' && !x ? 'Ezt nem tudjuk' : ''); }).join('')}</dl><p>${uzenetGomb}</p>`; },
   szerk: n => {
     const allomas = n.id != null, r = allomas ? A.get(n.id)[n.m] || '' : S[n.a][n.m] || '';
     const cim = allomas ? esc(nevE(n.id)) : esc(vonal(n.a).vonal_nev), u = n.m === 'bezarasok' && r ? idoszakok(r).at(-1) : { a: r === 'nem' ? '' : r, b: '' };
     const kerdo = x => x.replace('?', ''), ossz = [];
     if (!allomas) { const [x, y] = TAR_V.get(SZ[n.a].vonal_szam); for (let i = x; i <= y; i++) ossz.push(i); }
     const szoveges = n.m === 'nev', tipus = n.m === 'tipus';
-    return `${fajta(allomas ? 'allomas' : 'szakasz')}<h2>${KERDES[n.m]}</h2><p>${allomas ? cim : `<b>${esc(resz(n.a, n.b))}</b><br>${cim}`}<br>Most ez szerepel: <b>${esc(szep(n.m, r) || (n.m === 'allomas_nyitas' ? 'a vonallal együtt nyílt' : 'nincs adat'))}</b></p><form id="urlap" novalidate>
+    return `${adatJel(adatE({ m: n.m }))}<h2>${KERDES[n.m]}</h2><p>${allomas ? cim : `<b>${esc(resz(n.a, n.b))}</b><br>${cim}`}<br>Most ez szerepel: <b>${esc(szep(n.m, r) || (n.m === 'allomas_nyitas' ? 'a vonallal együtt nyílt' : 'nincs adat'))}</b></p><form id="urlap" novalidate>
       ${tipus ? `<label><span>Fajtája</span><select id="d1">${[...new Set([r, ...VALASZTHATO])].filter(Boolean).map(t => `<option>${esc(t)}</option>`).join('')}</select></label>`
         : szoveges ? `<label><span>A helyes név</span><input id="d1" autocomplete="off" maxlength="120" value="${esc(r)}"></label>`
         : `<div id="datumok" class="racs">${datumMezo(n.m === 'bezarasok' ? 'Mikortól volt zárva?' : 'A helyes dátum', kerdo(u.a))}
@@ -545,33 +616,28 @@ const LAPOK = {
     const TOLTELEK = /A szakasz másik végállomásának dátuma\.|Másik lehetséges dátum, jobban alátámasztott\./g;
     const jegyzet = [...new Set(q.o.map(o => o.indoklas.replace(TOLTELEK, '').trim()).filter(Boolean))].join(' ').replace(/\.\.$/, '.');
     return `<p class="halk szoros">${kesz} eldöntve, összesen ${KERD.length} kérdés</p><div class="mer"><i style="width:${100 * kesz / KERD.length}%"></i></div>
-      ${fajta('szakasz')}<h2>${KERDES[q.m]}</h2><p><b>${esc(resz(q.a, q.b))}</b><br>${esc(vonal(q.a).vonal_nev)}</p>${jegyzet ? `<p class="info">${esc(jegyzet)}</p>` : ''}
-      ${q.o.map((o, k) => `<div class="val"><span class="halk">${azonosDatum(o.ertek, q.most) ? 'Most ez van a térképen' : o.eredet === 'ai_kereses' ? 'Az interneten talált adat' : o.eredet === 'irodalom' ? 'Könyvben talált adat' : 'Másik korábbi adatunk'}</span><b>${esc(szep(q.m, o.ertek) || (q.m === 'bezarasok' ? 'nem volt zárva' : 'nincs dátum'))}</b>${/jobban alátámasztott\.$/.test(o.indoklas) && !o.indoklas.replace(TOLTELEK, '').trim() ? '<p class="jobb">Ezt több forrás támasztja alá</p>' : ''}<p>${o.forrasok.length ? 'Forrás: ' + o.forrasok.map(f => /^https?:/.test(f.link) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.nev)}</a>` : esc(f.nev)).join(', ') : 'Nincs hozzá forrásunk.'}</p><button class="fo" data-t="valaszt" data-k="${k}">Ez a helyes</button></div>`).join('')}
+      ${adatJel(q.m)}<h2>${KERDES[q.m]}</h2><p><b>${esc(resz(q.a, q.b))}</b><br>${esc(vonal(q.a).vonal_nev)}</p>${jegyzet ? `<p class="info">${esc(jegyzet)}</p>` : ''}
+      ${q.o.map((o, k) => `<div class="val"><span class="halk">${azonosDatum(o.ertek, q.most) ? 'Most ez van a térképen' : o.eredet === 'ai_kereses' ? 'Az interneten talált adat' : o.eredet === 'irodalom' ? 'Könyvben talált adat' : 'Másik korábbi adatunk'}</span><b>${elteres(szep(q.m, q.o.find(x => x !== o && x.ertek !== o.ertek)?.ertek), szep(q.m, o.ertek) || (q.m === 'bezarasok' ? 'nem volt zárva' : 'nincs dátum'))}</b>${/jobban alátámasztott\.$/.test(o.indoklas) && !o.indoklas.replace(TOLTELEK, '').trim() ? '<p class="jobb">Ezt több forrás támasztja alá</p>' : ''}<p>${o.forrasok.length ? 'Forrás: ' + o.forrasok.map(f => /^https?:/.test(f.link) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.nev)}</a>` : esc(f.nev)).join(', ') : 'Nincs hozzá forrásunk.'}</p><button class="fo" data-t="valaszt" data-k="${k}">Ez a helyes</button></div>`).join('')}
       <div class="sorb"><button data-t="szerk" data-a="${q.a}" data-b="${q.b}" data-m="${q.m}" data-q="1">Egyik sem, beírom</button><button data-t="kihagy">Nem tudom, következő</button></div>`;
   },
   allomas: n => {
     const a = A.get(n.id), v = [...new Set((IDX.allomasVonalai.get(n.id) || []).map(x => x.vonal_szam))].map(x => IDX.vonal.get(x)).filter(Boolean);
     const g = (m, sz = 'Javítom') => `<button data-t="${m === 'hely' ? 'hely' : 'szerk'}" data-m="${m}" data-id="${esc(n.id)}" aria-label="${MEZONEV[m]} javítása">${sz}</button>`;
     return `${fajta('allomas')}<h2>${esc(a.nev)}</h2><p>${v.map(x => `<button class="lk" data-t="vonal" data-id="${esc(x.vonal_szam)}">${esc(vonalTeljes(x))}</button>`).join('<br>')}</p><dl>
-      ${adatSor('Neve', a.nev, '', g('nev'))}${adatSor('Fajtája', a.tipus === '&nbsp' ? '' : a.tipus, 'nincs adat', g('tipus'))}${adatSor('Megnyitás', szep('nyitas', a.allomas_nyitas), 'a vonallal együtt nyílt', g('allomas_nyitas'))}
-      ${adatSor('Bezárás', szep('bezarasok', a.bezarasok), 'nincs adat', g('bezarasok', a.bezarasok ? 'Javítom' : 'Beírom'))}${adatSor('Helye', !helye(n.id) ? '' : helyGond(n.id) ? 'csak becsült' : 'megvan a térképen', 'nincs a térképen', map ? joGomb('hely', n.id, helye(n.id), `data-id="${esc(n.id)}"`, helyEredet(n.id)) + g('hely', helye(n.id) ? 'Máshol van' : 'Megmutatom') : '', sajatKulcs.has('hely|' + n.id) ? '' : VTT_EREDET.nev(helyEredet(n.id)))}</dl><p>${uzenetGomb}</p>`;
+      ${adatSor('Neve', a.nev, '', g('nev'), '', 'nev')}${adatSor('Fajtája', a.tipus === '&nbsp' ? '' : a.tipus, 'nincs adat', g('tipus'), '', 'tipus')}${adatSor('Megnyitás', szep('nyitas', a.allomas_nyitas), 'a vonallal együtt nyílt', g('allomas_nyitas'), '', 'nyitas')}
+      ${adatSor('Bezárás', szep('bezarasok', a.bezarasok), 'nincs adat', g('bezarasok', a.bezarasok ? 'Javítom' : 'Beírom'), '', 'bezarasok')}${adatSor('Helye', !helye(n.id) ? '' : helyGond(n.id) ? 'becsült hely' : 'megvan a térképen', 'nincs a térképen', map ? joGomb('hely', n.id, helye(n.id), `data-id="${esc(n.id)}"`, helyEredet(n.id)) + g('hely', helye(n.id) ? 'Máshol van' : 'Megmutatom') : '', sajatKulcs.has('hely|' + n.id) ? '' : VTT_EREDET.nev(helyEredet(n.id)), 'hely', helyGond(n.id) ? 'Nem tudjuk biztosan, hol van' : '')}</dl><p>${uzenetGomb}</p>`;
   },
   uzenet: n => `<h2>Mit szeretnél jelezni?</h2><p>${n.targy ? 'Erről: <b>' + esc(n.targy) + '</b>. ' : ''}Írd le a saját szavaiddal, például ha hiányzik egy állomás vagy egy egész vonal.</p><form id="urlap" novalidate><label><span>Üzenet</span><textarea id="d1" rows="6" maxlength="3000"></textarea></label>${forrasSor()}${lezaro}</form>`,
   javitasaim: () => {
     const be = (POSTA || []).filter(b => b.sajat);
-    return (!J.length ? `<h2>Nincs beküldendő javítás</h2><p>Amit javítasz vagy jónak jelölsz, itt gyűlik össze, és egyszerre küldheted be.</p>` : `<h2>Ezeket javítottad</h2><p>Nézd át, aztán küldd be. Egy másik szakember is megnézi, és ha ő is jónak látja, kikerül a térképre.</p><ul class="jav">${J.map((j, k) => { const sz = helyeJ(j); return `<li ${sz ? `data-t="odavisz" data-a="${sz[0]}" data-b="${sz[1]}"` : j.t === 'allomasok' ? `data-t="odavisz" data-all="${esc(j.k[0])}"` : ''}><div>${leirasHtml(j)}</div><button class="lk" data-t="torol" data-k="${k}">Elvetem</button></li>`; }).join('')}</ul>
+    return (!J.length ? `<h2>Nincs beküldendő javítás</h2><p>Amit javítasz vagy jónak jelölsz, itt gyűlik össze, és egyszerre küldheted be.</p>` : `<h2>Ezeket javítottad</h2><p>Nézd át, aztán küldd be. Egy másik szakember is megnézi, és ha ő is jónak látja, kikerül a térképre.</p><ul class="jav">${J.map((j, k) => javSor(j, `<button class="lk" data-t="torol" data-k="${k}">Elvetem</button>`)).join('')}</ul>
     <form id="urlap" novalidate><label><span>A neved</span><input id="nev" autocomplete="name" maxlength="80" value="${esc(localStorage.getItem('vtt-szerkeszto-nev') || '')}"></label><p class="halk szoros">Ha a javítás bekerül, a neved a forrás mellé kerül, és nyilvánosan is olvasható lesz.</p><p class="ert rossz" id="baj" role="alert"></p><button class="fo" id="kuldes">Beküldöm (${J.length} javítás)</button></form>`)
-      + (be.length ? `<h3>Amit már beküldtél</h3><ul class="jav">${be.map(b => `<li><div>${leirasHtml(b.javitas)}</div>${{ elfogadva: '<span class="allp jo">Elfogadva</span>', elutasitva: '<span class="allp rossz">Elvetve</span>', vitas: '<span class="allp rossz">Vita van róla</span>' }[b.allapot] || '<span class="allp">Másra vár</span>'}</li>`).join('')}</ul>` : '');
+      + (be.length ? `<h3>Amit már beküldtél</h3><ul class="jav">${be.map(b => javSor(b.javitas, { elfogadva: '<span class="allp jo">Elfogadva</span>', elutasitva: '<span class="allp rossz">Elvetve</span>', vitas: '<span class="allp rossz">Vita van róla</span>' }[b.allapot] || '<span class="allp">Másra vár</span>')).join('')}</ul>` : '');
   },
   kesz: n => `<h2>Köszönjük, ${esc(n.nev)}!</h2><p>${n.db} javításod megérkezett. Ha egy másik szakember is jónak látja, megjelenik a térképen.</p>${Postalada.proba ? '<p class="info">Ez az előnézet: a javítás csak ebben a böngészőben látszik.</p>' : ''}<div class="sorb"><button class="fo" data-t="ellenor">Megnézem mások javításait</button><button data-t="lista">Tovább a vonalakhoz</button></div>`,
 };
 const targya = j => j.t === 'uzenet' ? j.targy || 'Üzenet' : j.t === 'allomasok' ? allomasNev(j.k[0]) : (([, a], [, , b]) => allomasNev(a) + ' – ' + allomasNev(b))(j.k[0].split('|'), j.k.at(-1).split('|'));
 const vonala = j => j.t === 'szakaszok' ? IDX.vonal.get(j.k[0].split('|')[0])?.vonal_nev || '' : '';
-function leirasHtml(j) {
-  if (j.t === 'uzenet') return `<b>${esc(targya(j))}</b><br>${esc(j.e)}${j.f ? `<br><span class="halk">Forrás: ${esc(j.f)}</span>` : ''}`;
-  const uj = esc(szep(j.m, j.e) || 'nincs'), regi = esc(szep(j.m, j.r) || 'nincs adat');
-  return `<b>${esc(targya(j))}</b>${vonala(j) ? `<br><span class="halk">${esc(vonala(j))}</span>` : ''}<br>${MEZONEV[j.m]}: ${j.m === 'hely' ? j.e === j.r ? '<b>a mostani helye jó</b>' : 'áthelyezve a térképen' : j.e === j.r ? `<b>${uj}</b>, megerősítve` : `<s>${regi}</s> helyett <b>${uj}</b>`}<br><span class="halk">Forrás: ${esc(j.f.replace(/(\S) https?:\/\/[^\s;]+/g, '$1'))}</span>`;
-}
 const leiras = j => [targya(j), vonala(j), j.t === 'uzenet' ? j.e : MEZONEV[j.m] + ': ' + (szep(j.m, j.r) || 'nincs adat') + ' helyett ' + (szep(j.m, j.e) || 'nincs')].filter(Boolean).join(' · ');
 
 function datumFigyel(be, ki) {
@@ -579,10 +645,18 @@ function datumFigyel(be, ki) {
   $(be).addEventListener('input', f); f();
 }
 /* A megnyitott kérdés; ha már eldőlt, a szűrésben utána következő */
-let ellSz = 'ram';
+let ellSz = 'ram', ellM = '';
+const ellLista = cs => cs[ellSz][1].filter(b => !ellM || adatE(b.javitas) === ellM);
+/* Fent: kire vár; alatta: melyik adatról szól */
+function ellenorSzurok(cs) {
+  const l = cs[ellSz][1], fajtak = Object.keys(ADAT).filter(m => l.some(b => adatE(b.javitas) === m));
+  if (!fajtak.includes(ellM)) ellM = '';
+  return `<div class="valto" role="group" aria-label="Mire vár">${Object.entries(cs).map(([k, [t, l]]) => `<button data-t="ellsz" data-k="${k}" aria-pressed="${k === ellSz}">${t} <span>${l.length}</span></button>`).join('')}</div>`
+    + (fajtak.length > 1 ? szurok('ellm', [['', 'Minden adat', l.length], ...fajtak.map(m => [m, ADAT[m].nev, l.filter(b => adatE(b.javitas) === m).length])], ellM) : '');
+}
 function kerdesE(n, kovetkezo) {
   const l = nyitottKerdesek(), q = !kovetkezo && l.find(q => q.id === n.kid); if (q) return q;
-  const i = KERD.findIndex(q => q.id === n.kid), t = teendok('ket'), uj = t.find(q => KERD.indexOf(q) > i) || t.find(q => q.id !== n.kid);
+  const i = KERD.findIndex(q => q.id === n.kid), t = teendok(l.find(q => q.id === n.kid)?.m || KERD[i]?.m).filter(q => q.o), uj = t.find(q => KERD.indexOf(q) > i) || t.find(q => q.id !== n.kid);
   if (uj) n.kid = uj.id; return uj;
 }
 const baj = t => { $('#baj').textContent = t; $('#baj').scrollIntoView({ block: 'nearest' }); };
@@ -591,11 +665,11 @@ const UTANA = {
     kiemelt?.clearLayers();
     const rajz = () => {
       const alap = listaAlap(), l = listaRend(alap.filter(v => gondAll(v, SZU.all))), q = norm(SZU.q.trim()), al = SZU.all === 'mind' && !szuroDb() ? allomasKeres(q, 5) : [];
-      $('#allsz').innerHTML = szurok('listasz', [['mind', 'Mind'], ['ido', 'Időpont'], ['hely', 'Hely'], ['jo', 'Nincs gond']].map(([k, t]) => [k, t, alap.filter(v => gondAll(v, k)).length]), SZU.all);
+      $('#allsz').innerHTML = szurok('listasz', [['mind', 'Mind'], ...GONDOK.map(k => [k, ADAT[k].nev]), ['jo', 'Nincs gond']].map(([k, t]) => [k, t, alap.filter(v => gondAll(v, k)).length]).filter(([k, , db]) => db || k === SZU.all || k === 'mind'), SZU.all);
       const db = szuroDb(); $('#szdb').hidden = !db; $('#szdb').textContent = db; $('#torolsz').hidden = !szurve();
       $('#tdb').textContent = szurve() ? l.length + ' vonal (összesen ' + VON.length + ')' : VON.length + ' vonal';
       $('#vl').innerHTML = al.map(a => `<button class="all" data-t="allomas" data-id="${esc(a.allomas_id)}">${jelkep('allomas')}<strong>${esc(a.nev)}</strong><span class="halk">állomás</span></button>`).join('')
-        + l.map(v => { const o = VALL.get(v.vonal_szam); return `<button data-t="vonal" data-id="${esc(v.vonal_szam)}" ${SZU.all === 'ido' || SZU.all === 'hely' ? `data-sz="${SZU.all}"` : ''}><u>${esc(v.vonal_szam)}</u><span><strong>${esc(vonalNev(v))}</strong>${sav(o, true)}</span><span class="gjk">${gondJel(o)}</span></button>`; }).join('')
+        + l.map(v => { const o = VALL.get(v.vonal_szam); return `<button data-t="vonal" data-id="${esc(v.vonal_szam)}" ${GONDOK.includes(SZU.all) ? `data-sz="${SZU.all}"` : ''}><u>${esc(v.vonal_szam)}</u><span><strong>${esc(vonalNev(v))}</strong>${sav(o, true)}${gondJel(o) ? `<span class="gjk">${gondJel(o)}</span>` : ''}</span>${gondJel(o) ? '' : JO}</button>`; }).join('')
         || '<p class="ures">Nincs ilyen vonal. Próbáld rövidebben, vagy törölj egy szűrőt.</p>';
     };
     n.frissit = () => { rajz(); const regi = fokusz; fokusz = fokuszE(n); if (fokusz || regi) szinez(); };
@@ -608,24 +682,32 @@ const UTANA = {
   },
   teendok(n) {
     const rajz = () => {
-      const l = teendok(), hiv = TSZ.mit === 'hely', van = TSZ.q.trim() || TSZ.hu || TSZ.lat || TSZ.mit === 'ket' && TSZ.m;
+      const l = teendok(), hiv = TSZ.mit === 'hely', van = TSZ.q.trim() || TSZ.hu || TSZ.lat || TSZ.mit === 'nyitas' && TSZ.baj;
       $('#tdb').textContent = l.length + (hiv ? ' állomás' : ' szakasz'); $('#torolsz').hidden = !van;
       $('#tl').innerHTML = l.slice(0, TSZ.db).map(g => hiv ? `<li data-all="${esc(g)}"><div><strong><button class="lk" data-t="allomas" data-id="${esc(g)}">${esc(nevE(g))}</button></strong><span>${esc(vonalai(g).map(vonalTeljes).slice(0, 2).join('; '))}</span></div><button data-t="hely" data-id="${esc(g)}">Megmutatom</button></li>`
-        : `<li data-a="${g.a}" data-b="${g.b}"><div><strong>${esc(resz(g.a, g.b))}</strong><span>${g.o ? `${esc(KERDES[g.m])} <em>${esc(valaszok(g))}?</em>` : 'Mikor nyílt meg?'}</span><span>${esc(vonal(g.a).vonal_nev)}</span></div>${g.o ? `<button data-t="kerdes" data-kid="${esc(g.id)}">Eldöntöm</button>` : `<button data-t="szerk" data-a="${g.a}" data-b="${g.b}" data-m="nyitas">Beírom</button>`}</li>`).join('')
+        : `<li data-a="${g.a}" data-b="${g.b}"><div><strong>${esc(resz(g.a, g.b))}</strong><span>${esc(vonal(g.a).vonal_nev)}</span><p class="mibaj">${FIGY}<span>${g.o ? vagy(g) + '?' : 'Hiányzik, mikor nyílt meg'}</span></p></div>${g.o ? `<button data-t="kerdes" data-kid="${esc(g.id)}">Eldöntöm</button>` : `<button data-t="szerk" data-a="${g.a}" data-b="${g.b}" data-m="nyitas">Beírom</button>`}</li>`).join('')
         + (l.length > TSZ.db ? `<li><button class="meg" data-t="meg">Még ${Math.min(60, l.length - TSZ.db)} mutatása</button></li>` : '') || `<li>${van ? 'Ezekkel a szűrőkkel nincs találat.' : 'Itt már nincs teendő, köszönjük!'}</li>`;
       if (!map) return;
       kiemelt.clearLayers();
-      if (hiv) for (const id of l) { const h = helye(id); if (h) L.circleMarker(h, { radius: 4, color: '#fff', weight: 1, fillColor: '#d3303d', fillOpacity: 1, interactive: false }).addTo(kiemelt); }
-      else { const p = l.map(g => S.slice(g.a, g.b + 1).map(s => [helye(s.honnan_id), helye(s.hova_id)]).filter(x => x[0] && x[1])).filter(x => x.length); if (p.length) L.polyline(p.flat(), { ...FENY, weight: 12, renderer: fenyVaszon }).addTo(kiemelt); }
+      if (hiv) for (const id of l) { const h = helye(id); if (h) L.circleMarker(h, { radius: 4, color: '#fff', weight: 1, fillColor: ADAT.hely.szin, fillOpacity: 1, interactive: false }).addTo(kiemelt); }
+      else { const p = l.map(g => S.slice(g.a, g.b + 1).map(s => [helye(s.honnan_id), helye(s.hova_id)]).filter(x => x[0] && x[1])).filter(x => x.length); if (p.length) L.polyline(p.flat(), { ...FENY, color: ADAT[TSZ.mit].szin, opacity: .45, weight: 12, renderer: fenyVaszon }).addTo(kiemelt); }
     };
     let ora; $('#tq').oninput = () => { TSZ.q = $('#tq').value; TSZ.db = 60; clearTimeout(ora); ora = setTimeout(() => nez === n && rajz(), 120); };
     rajz();
   },
-  ellenor: () => kiemelt?.clearLayers(),
+  ellenor() {       // a kártyák a térképen is ott vannak, az adatfajta színével
+    if (!map) return; kiemelt.clearLayers();
+    const l = !POSTA || postaHiba ? [] : { ram: POSTA.filter(ramVar), vita: POSTA.filter(b => b.allapot === 'vitas'), mas: POSTA.filter(b => b.allapot === 'uj' && !ramVar(b)), kesz: POSTA.filter(b => /elfogadva|elutasitva/.test(b.allapot)) }[ellSz].filter(b => !ellM || adatE(b.javitas) === ellM);
+    for (const { javitas: j } of l) {
+      const sz = helyeJ(j), szin = ADAT[adatE(j)].szin;
+      if (sz) { const p = S.slice(sz[0], sz[1] + 1).map(s => [helye(s.honnan_id), helye(s.hova_id)]).filter(x => x[0] && x[1]); if (p.length) L.polyline(p, { pane: 'feny', renderer: fenyVaszon, color: szin, weight: 15, opacity: .5, interactive: false }).addTo(kiemelt); }
+      else if (j.t === 'allomasok' && helye(j.k[0])) L.circleMarker(helye(j.k[0]), { radius: 8, color: '#fff', weight: 2, fillColor: szin, fillOpacity: 1, interactive: false }).addTo(kiemelt);
+    }
+  },
   vonal(n, helyben) {
     const t = TAR_V.get(n.id); if (!t) return;
     kiemel(...t, helyben);
-    if (map && n.sz !== 'ido') for (const x of IDX.vonalAllomasai.get(n.id) || []) if (A.has(x.allomas_id) && helyGond(x.allomas_id)) { const h = helye(x.allomas_id); if (h) L.circleMarker(h, { radius: 5, color: '#fff', weight: 1.5, fillColor: '#d3303d', fillOpacity: 1, interactive: false }).addTo(kiemelt); }
+    if (map && ['hely', 'gond', 'mind'].includes(n.sz)) for (const x of IDX.vonalAllomasai.get(n.id) || []) if (A.has(x.allomas_id) && helyGond(x.allomas_id)) { const h = helye(x.allomas_id); if (h) L.circleMarker(h, { radius: 5, color: '#fff', weight: 1.5, fillColor: ADAT.hely.szin, fillOpacity: 1, interactive: false }).addTo(kiemelt); }
   },
   resz: (n, helyben) => kiemel(n.a, n.b, helyben),
   kerdes: n => { const q = kerdesE(n); if (q) kiemel(q.a, q.b); else kiemelt?.clearLayers(); },
@@ -664,7 +746,7 @@ const UTANA = {
       utolsoForras = f;
       javit({ t: allomas ? 'allomasok' : 'szakaszok', k: allomas ? [n.id] : kulcsai(...t), m: n.m, e, r: regi, f });
       const e1 = ut[hol - 1], e2 = ut[hol - 2];      // ugyanaz a szűrés, ugyanott a listában
-      if (!allomas && !n.q && e1?.v === 'resz' && e2?.v === 'vonal') vissza(2); else vissza(1, e1 ? null : allomas ? { v: 'allomas', id: n.id } : { v: 'vonal', id: SZ[n.a].vonal_szam });
+      if (!allomas && !n.q && e1?.v === 'resz' && e2?.v === 'vonal') vissza(2); else if (n.q && ['vonal', 'resz'].includes(e2?.v)) vissza(2); else vissza(1, e1 ? null : allomas ? { v: 'allomas', id: n.id } : { v: 'vonal', id: SZ[n.a].vonal_szam });
     };
   },
   uzenet(n) {
@@ -686,8 +768,8 @@ const UTANA = {
       } catch (h) { console.error(h); g.disabled = false; g.textContent = felirat; return baj('Most nem sikerült elküldeni, de a javításaid megmaradtak. Próbáld újra kicsit később. (' + h.message + ')'); }
       for (const j of csomag) if (j.t !== 'uzenet') for (const k of j.k) elkuldott.add(j.m + '|' + k);
       ir(KULDOTT, [...elkuldott]);
-      KERD = KERD.filter(q => !elkuldott.has(q.m + '|' + KULCS.szakaszok(SZ[q.a])));
-      J = J.filter(j => !csomag.some(c => c.id === j.id)); mentes();
+      J = J.filter(j => !csomag.some(c => c.id === j.id));
+      lepes({ t: 'kuld', jav: csomag.map(({ leiras, ...j }) => j), cim: 'beküldés, ' + csomag.length + ' javítás' }); mentes();
       mutat({ v: 'kesz', nev, db: csomag.length }, true); postaTolt();
     };
   },
@@ -700,9 +782,9 @@ const TETT = {
   szu: (d, b) => { SZU[d.m] = d.k; for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); nez.frissit(); },
   torolsz: () => { Object.assign(SZU, ALAPSZ); mutat(nez, true); },
   mit: d => { Object.assign(TSZ, { mit: d.k, db: 60 }); mutat(nez, true); $(`[data-t=mit][data-k=${d.k}]`).focus(); },
-  tmezo: d => { TSZ.m = TSZ.m === d.k ? '' : d.k; TSZ.db = 60; mutat(nez, true); }, tkapcs: d => { TSZ[d.k] = !TSZ[d.k]; TSZ.db = 60; mutat(nez, true); },
+  tbaj: d => { TSZ.baj = d.k; TSZ.db = 60; mutat(nez, true); }, tkapcs: d => { TSZ[d.k] = !TSZ[d.k]; TSZ.db = 60; mutat(nez, true); },
   ttorol: () => { Object.assign(TSZ, ALAPT); mutat(nez, true); }, meg: () => { TSZ.db += 60; mutat(nez, true); },
-  ellsz: d => { ellSz = d.k; mutat(nez, true); },
+  ellsz: d => { ellSz = d.k; ellM = ''; mutat(nez, true); }, ellm: d => { ellM = d.k; mutat(nez, true); },
   vonalsz: d => { nez.sz = d.k; mutat(nez, true); },
   jo(d) {
     const f = 'saját ismeret alapján megerősítve';
@@ -714,17 +796,23 @@ const TETT = {
   kerdes: d => mutat({ v: 'kerdes', kid: d.kid }),
   szavaz: (d, b) => szavaz(b.closest('.ell').dataset.id, d.v === 'vissza' ? null : true),
   nemjo: (d, b) => { const f = b.closest('.ell').querySelector('form'); b.parentNode.hidden = true; f.hidden = false; f.querySelector('textarea').focus(); },
-  odavisz: (d, b) => { const x = b.closest('.ell, li').dataset; if (x.a) kiemel(+x.a, +x.b); else UTANA.allomas({ id: x.all }); },
+  odavisz: (d, b) => { const x = b.closest('.ell, li').dataset; const j = POSTA?.find(p => p.id === x.id)?.javitas;
+    if (x.a) return kiemel(+x.a, +x.b);
+    UTANA.allomas({ id: x.all }); if (j?.m !== 'hely' || !map) return;
+    const r = pontja(j.r), u = pontja(j.e), p = (h, szin, nev) => L.circleMarker(h, { radius: 9, color: '#fff', weight: 2.5, fillColor: szin, fillOpacity: 1, interactive: false }).bindTooltip(nev, { permanent: true, className: 'nev', direction: 'top', offset: [0, -8] }).addTo(kiemelt);
+    kiemelt.clearLayers(); if (r && u) L.polyline([r, u], { color: '#14181b', weight: 2, dashArray: '4 6', interactive: false }).addTo(kiemelt);
+    if (r) p(r, '#8a949b', 'most itt van'); if (u) p(u, ADAT.hely.szin, 'a javaslat'); map.fitBounds(L.latLngBounds([r || u, u || r]).pad(.6), { maxZoom: 15, animate: false });
+  },
   vonal: d => mutat({ v: 'vonal', id: d.id, sz: d.sz }), allomas: d => mutat({ v: 'allomas', id: d.id }), resz: d => mutat({ v: 'resz', a: +d.a, b: +d.b }),
   szerk: d => mutat(d.id != null ? { v: 'szerk', id: d.id, m: d.m } : { v: 'szerk', a: +d.a, b: +d.b, m: d.m, q: d.q }),
   uzenet: () => mutat({ v: 'uzenet', targy: nez.v === 'resz' ? resz(nez.a, nez.b) : nez.v === 'allomas' ? nevE(nez.id) : '' }),
   forras: () => { $('#forr').value = utolsoForras; }, hely: d => helyKezd(d.id),
   kihagy: () => { const q = kerdesE(nez, true); mutat({ v: 'kerdes', kid: q ? q.id : nez.kid }, true); },
-  torol: d => { const [j] = J.splice(+d.k, 1); mentes(); mutat(nez, true); szol('Elvetettük a javítást.', () => { J.push(j); mentes(); mutat(nez, true); }); },
+  torol: d => { const [j] = J.splice(+d.k, 1); lepes({ t: 'ki', j, i: +d.k, cim: 'elvetés: ' + javCim(j) }); mentes(); mutat(nez, true); uzen('Elvetettük a javítást.'); },
   valaszt(d) {
     const q = kerdesE(nez), o = q.o[d.k];
     javit({ t: 'szakaszok', k: kulcsai(q.a, q.b), m: q.m, e: o.ertek, r: q.most, f: o.forrasok.map(f => (f.nev + ' ' + f.link).trim()).join('; ') || 'a korábbi adatot helyesnek találta' }, 'Megjegyeztük a döntésed.');
-    if (ut[hol - 1]?.v === 'vonal') vissza(); else mutat({ v: 'kerdes', kid: q.id }, true);
+    if (['vonal', 'resz'].includes(ut[hol - 1]?.v)) vissza(); else mutat({ v: 'kerdes', kid: q.id }, true);
   },
 };
 lap.addEventListener('click', ev => { const b = ev.target.closest('[data-t]'); if (b) TETT[b.dataset.t](b.dataset, b); });
@@ -751,8 +839,10 @@ $('#nagy').onclick = () => map?.zoomIn(); $('#kicsi').onclick = () => map?.zoomO
 $('#sugo').onclick = () => $('#sugoablak').showModal();
 $('#sugoablak').onclick = ev => { if (ev.target === ev.currentTarget) ev.target.close(); };
 $('#helymegse').onclick = helyVege;
+$('#vissza').onclick = () => visszavon(); $('#megis').onclick = () => visszavon(true);
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && hely) helyVege();
+  if ((ev.ctrlKey || ev.metaKey) && /^[zy]$/i.test(ev.key) && !ev.target.closest('input:not([type=checkbox], [type=radio]), textarea')) { ev.preventDefault(); visszavon(ev.key.toLowerCase() === 'y' || ev.shiftKey); }
   if (ev.key === '/' && !ev.target.closest('input, textarea, select, dialog') && SZ.length) { ev.preventDefault(); if (nez.v !== 'lista') mutat({ v: 'lista' }); $('#ker').focus(); $('#ker').select(); }
 });
 $('#sugoablak .mik').innerHTML = `<li>${jelkep('szakasz')}<span><b>Szakasz</b>A vonal egy darabja két állomás között. Ennek van megnyitása, villamosítása, bezárása.</span></li><li>${jelkep('allomas')}<span><b>Állomás</b>Ennek neve, fajtája és helye van.</span></li><li>${jelkep('vonal')}<span><b>Vonal</b>Egy egész vasútvonal, sok szakaszból és állomásból.</span></li>`;

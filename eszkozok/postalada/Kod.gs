@@ -38,6 +38,7 @@ function doPost(e) {
     if (k.muvelet === 'bekuld') return valasz(bekuld(k));
     if (k.muvelet === 'ellenorzes') return valasz(ellenorzes(szakerto(k.kod, true)));
     if (k.muvelet === 'szavaz') return valasz(szavaz(k, szakerto(k.kod, true)));
+    if (k.muvelet === 'visszavon') return valasz(visszavon(k, szakerto(k.kod, true)));
     if (!k.kulcs || k.kulcs !== PropertiesService.getScriptProperties().getProperty('KULCS')) throw new Error('Hibás kulcs.');
     if (k.muvelet === 'lista') return valasz({ ok: true, lista: lista() });
     if (k.muvelet === 'jelol') return valasz(jelol(k));
@@ -92,13 +93,23 @@ function ellenorzes(en) {
 }
 function szavaz(k, en) {
   var i = sorok().map(function (s) { return s[0]; }).indexOf(k.id), s = sorok()[i];
-  if (!s || ['kesz', 'elutasitva'].indexOf(s[3]) >= 0) throw new Error('Ez a javítás már lezárult. Töltsd újra az oldalt.');
+  if (!s || s[3] === 'visszavonva' || s[3] === 'kesz' && JSON.parse(s[5]).t !== 'uzenet') throw new Error('Ez a javítás már lezárult. Töltsd újra az oldalt.');
   if (s[6] === en.kod) throw new Error('A saját javításodat másnak kell ellenőriznie.');
   var sz = JSON.parse(s[7] || '[]').filter(function (x) { return x.kod !== en.kod; }), uzenet = JSON.parse(s[5]).t === 'uzenet';
   if (k.igen !== null) sz.push({ nev: en.nev, kod: en.kod, igen: k.igen === true, miert: String(k.miert || '').slice(0, 600), ido: new Date().toISOString() });
   lapja().getRange(i + 2, 8).setValue(JSON.stringify(sz));
   lapja().getRange(i + 2, 4).setValue(uzenet && k.igen === true ? 'kesz' : allapota(!!s[6], sz));
   return ellenorzes(en);
+}
+
+/** A beküldő visszaveheti a saját javításait, amíg más nem mondott róluk véleményt. */
+function visszavon(k, en) {
+  if (!Array.isArray(k.idk)) throw new Error('Hiányos kérés.');
+  var l = lapja(), sajat = sorok().map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return k.idk.indexOf(x.s[0]) >= 0 && x.s[6] === en.kod; });
+  if (sajat.length !== k.idk.length) throw new Error('Csak a saját javításodat vonhatod vissza.');
+  if (sajat.some(function (x) { return x.s[3] !== 'uj'; })) throw new Error('Már más is véleményt mondott róla.');
+  sajat.forEach(function (x) { l.getRange(x.i + 2, 1).setValue('visszavonva-' + x.s[0]); l.getRange(x.i + 2, 4).setValue('visszavonva'); });   // így ugyanaz újra beküldhető
+  return { ok: true };
 }
 
 function jelol(k) {

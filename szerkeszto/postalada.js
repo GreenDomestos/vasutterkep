@@ -33,13 +33,17 @@ const Postalada = {
   /* Előnézet: néhány kitalált nevű példa, hogy legyen mit kipróbálni */
   peldak(l) { if (this.proba && !localStorage.getItem(this.HELY)) localStorage.setItem(this.HELY, JSON.stringify(l)); },
   probaValasz(k) {
-    const l = JSON.parse(localStorage.getItem(this.HELY) || '[]');
+    let l = JSON.parse(localStorage.getItem(this.HELY) || '[]');
     if (k.muvelet === 'bekuld') for (const j of k.javitasok) if (!l.some(x => x.id === j.id)) l.push({ id: j.id, ido: new Date().toISOString(), nev: k.nev, szakerto: true, sajat: true, allapot: 'uj', szavazatok: [], javitas: j });
     if (k.muvelet === 'szavaz') {
       const x = l.find(x => x.id === k.id);
       x.szavazatok = x.szavazatok.filter(s => !s.en);
       if (k.igen !== null) x.szavazatok.push({ nev: 'Te', en: true, igen: k.igen, miert: k.miert || '' });
       x.allapot = x.javitas.t === 'uzenet' && k.igen ? 'kesz' : javitasAllapota(x.szakerto, x.szavazatok);
+    }
+    if (k.muvelet === 'visszavon') {
+      if (l.some(x => k.idk.includes(x.id) && x.allapot !== 'uj')) throw new Error('Már más is véleményt mondott róla.');
+      l = l.filter(x => !(k.idk.includes(x.id) && x.sajat));
     }
     if (k.muvelet === 'jelol') for (const x of l) if (k.idk.includes(x.id)) x.allapot = k.allapot;
     localStorage.setItem(this.HELY, JSON.stringify(l));
