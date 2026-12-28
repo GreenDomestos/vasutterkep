@@ -527,3 +527,10 @@ ul.jav p, ul.jav h3 { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .leaflet-felirat-pane .fn.ez, .ezpont { animation: none; box-shadow: 0 0 0 4px #ffdd33; } }
 .vcim.kicsi { font-size: 18px; }
 .vcim.kicsi .vsz { font-size: 18px; line-height: 28px; }
+button.torol { color: var(--baj); border-color: #d9a0a5; display: inline-flex; align-items: center; gap: 7px; }
+button.torol:hover { background: #fff0f1; border-color: var(--baj); }
+.gk .torol { padding: 6px 9px; }
+.szujra { font-weight: 600; font-size: 14.5px; white-space: nowrap; }
+.szures { margin-top: 12px; }
+#szvalt .aj { display: inline-flex; margin-bottom: 4px; }
+#szkartya .sorb { flex-wrap: wrap; }
