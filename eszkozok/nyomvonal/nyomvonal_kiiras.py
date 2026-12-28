@@ -4,7 +4,7 @@
 Csak az kerül bele valódi nyomvonalként, ami átment az ellenőrzésen; a gyanús szakasz légvonal marad.
 Használat:  python3 nyomvonal_kiiras.py KERESO.json KIMENET.js [vonalszám,vonalszám…]
 """
-import csv, json, math, os, sys
+import csv, json, math, os, re, sys
 from shapely.geometry import LineString
 
 TURES = 4 / 111200      # ennyivel (kb. 4 m) térhet el az egyszerűsített vonal az eredetitől
@@ -40,7 +40,7 @@ def igazitott(sorok):
             if not a or a['koordinata_becsult'] != 'igen': continue
             d = tav(q[n], (float(a['szelesseg']), float(a['hosszusag'])))
             if not v and d < 5: continue      # a hiány magához az állomáshoz vezet: nem mozdult
-            if d <= 6000 and (k not in ki or d < ki[k][2]): ki[k] = [round(q[n][0], 5), round(q[n][1], 5), round(d), int(k in HELYEK)]
+            if d <= (6000 if re.search('km szerint|egyenlő távolságra', a['megjegyzes']) else 2500) and (k not in ki or d < ki[k][2]): ki[k] = [round(q[n][0], 5), round(q[n][1], 5), round(d), int(k in HELYEK)]
     return ki
 
 def ivel(P, Q, be, ki_):
