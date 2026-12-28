@@ -1,17 +1,27 @@
 <!DOCTYPE html>
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Térképszerkesztő</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Montserrat:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="egyszeru.css"></head>
-<body class="kezdo" data-sajat-felulet="1">
-<header><h1>Térképszerkesztő</h1>
-  <div class="ker"><input id="ker" type="search" autocomplete="off" aria-label="Állomás vagy vonal keresése" placeholder="Állomás vagy vonal neve, száma"><div id="tal"></div></div>
-  <button id="vissza" disabled>Visszavonás</button><button id="kuld" class="fo" disabled>Beküldés</button>
-</header>
-<div class="fogo"><div id="terkep"></div><button id="legi">Légi fotó</button>
-  <div id="helyuz" hidden>Kattints oda, ahol az állomás valójában van vagy volt.<button id="helymegse">Mégsem</button></div>
-  <div class="jel"></div></div>
-<main id="lap" tabindex="-1"><p>Az adatok betöltése…</p></main>
-<div class="toast" id="toast"></div>
+<body class="szerk" data-sajat-felulet="1">
+<div class="fogo"><div id="terkep"></div>
+  <header id="fej"><h1>Térképszerkesztő</h1><div id="szam"></div></header>
+  <div id="helyuz" role="status" hidden><span>Kattints oda, ahol <b id="helynev"></b> valójában van vagy volt.</span><button id="helymegse">Mégsem</button></div>
+  <div class="jel"></div>
+  <div class="zm"><button id="nagy" aria-label="Nagyítás">+</button><button id="kicsi" aria-label="Kicsinyítés">−</button><button id="legi">Légi fotó</button><button id="sugo" aria-label="Súgó, így működik">?</button></div>
+</div>
+<div class="oldal">
+  <nav id="fulek" aria-label="A szerkesztő részei"><button data-ful="lista">Vonalak</button><button data-ful="teendok">Teendők</button><button data-ful="ellenor">Ellenőrzés<b id="edb" hidden></b></button><button data-ful="javitasaim">Javításaim<b id="jdb" hidden></b></button></nav>
+  <main id="lap" tabindex="-1"><p>Az adatok betöltése…</p></main>
+  <div id="kuldsav" hidden><span></span><button class="fo" data-ful="javitasaim">Átnézem és beküldöm</button></div>
+</div>
+<dialog id="sugoablak" aria-labelledby="sugocim">
+  <h2 id="sugocim">Így működik</h2>
+  <ol class="lepes"><li><b>Keresd meg a vonalat,</b> amelyikhez értesz: név, szám vagy állomás szerint, esetleg a térképen.</li><li><b>Javítsd, ami hibás,</b> és nyomd meg az „Ez jó” gombot annál, ami rendben van.</li><li><b>Küldd be.</b> Ha egy másik szakember is jónak látja, kikerül a térképre.</li></ol>
+  <h3>Mit lehet javítani?</h3><ul class="mik"></ul>
+  <p class="halk">A javításaid ezen a gépen maradnak, amíg be nem küldöd őket. <a href="reszletes.html">Részletes, táblázatos nézet</a></p>
+  <form method="dialog"><button class="fo">Értem</button></form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
 <script src="szerkeszto.js"></script><script src="../vtt-eredet.js"></script><script src="postalada.js"></script><script src="egyszeru.js"></script>
 </body></html>
