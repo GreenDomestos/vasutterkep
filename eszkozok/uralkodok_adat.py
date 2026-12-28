@@ -108,6 +108,92 @@ KORMANYFO = [
  ('2010-05-29','2026-05-09','orban_viktor','miniszterelnök'),
  ('2026-05-09','2100-01-01','magyar_p','miniszterelnök'),
 ]
+
+# Közlekedésért (a vasutakért) felelős miniszter. A hivatal neve időnként változott. Forrás: hu.wikipedia miniszterlisták, Wikidata, a Németh- és a 2. Orbán-kormány lapja.
+M_KOZM, M_KER, M_KK, M_KOZL, M_KP = 'közmunka- és közlekedésügyi miniszter', 'kereskedelemügyi miniszter', 'kereskedelem- és közlekedésügyi miniszter', 'közlekedési miniszter', 'közlekedés- és postaügyi miniszter'
+MINISZTER = [
+ ('1848-04-16','1848-09-04','m_szechenyi_istvan',M_KOZM),
+ ('1848-10-03','1849-04-14',None,'Országos Honvédelmi Bizottmány'),
+ ('1849-04-14','1849-08-11','m_csany_laszlo',M_KOZM),
+ ('1867-02-20','1870-04-21','m_miko_imre',M_KOZM),
+ ('1870-04-21','1871-06-21','m_gorove_istvan',M_KOZM),
+ ('1871-06-21','1873-12-19','m_tisza_lajos',M_KOZM),
+ ('1873-12-19','1875-03-02','m_zichy_jozsef',M_KOZM),
+ ('1875-03-02','1880-04-14','m_pechy_tamas',M_KOZM),
+ ('1880-04-24','1882-08-09','m_ordody_pal',M_KOZM),
+ ('1882-08-09','1886-09-19','m_kemeny_gabor',M_KOZM),
+ ('1886-09-19','1886-12-29','m_orczy_bela',M_KOZM),
+ ('1886-12-29','1889-06-15','m_baross_gabor',M_KOZM),
+ ('1889-06-16','1892-05-08','m_baross_gabor',M_KER),
+ ('1892-06-16','1895-01-15','m_lukacs_bela',M_KER),
+ ('1895-01-15','1899-02-26','m_daniel_erno',M_KER),
+ ('1899-02-26','1902-03-04','m_hegedus_sandor',M_KER),
+ ('1902-03-04','1902-04-19','m_horanszky_nandor',M_KER),
+ ('1902-04-19','1903-11-03','m_lang_lajos',M_KER),
+ ('1903-11-03','1905-06-18','m_hieronymi_karoly',M_KER),
+ ('1905-06-18','1906-04-08','m_voros_laszlo',M_KER),
+ ('1906-04-08','1910-01-17','m_kossuth_ferenc',M_KER),
+ ('1910-01-17','1911-05-04','m_hieronymi_karoly',M_KER),
+ ('1911-05-04','1911-10-18','m_lukacs_laszlo',M_KER),
+ ('1911-10-18','1913-07-13','m_beothy_laszlo',M_KER),
+ ('1913-07-13','1917-06-15','m_harkanyi_janos',M_KER),
+ ('1917-06-15','1918-01-25','m_serenyi_bela',M_KER),
+ ('1918-01-25','1918-10-31','m_szterenyi_jozsef',M_KER),
+ ('1918-10-31','1919-03-21','m_garami_erno',M_KER),
+ ('1919-03-21','1919-08-01','m_landler_jeno','kereskedelmi népbiztos'),
+ ('1919-08-17','1919-09-17','m_heinrich_ferenc',M_KER),
+ ('1919-09-17','1919-11-25','m_hegyeshalmi_lajos',M_KER),
+ ('1919-11-25','1920-03-15','m_heinrich_ferenc',M_KER),
+ ('1920-03-28','1920-07-19','m_emich_gusztav',M_KER),
+ ('1920-07-19','1920-12-16','m_rubinek_gyula',M_KER),
+ ('1920-12-16','1922-06-16','m_hegyeshalmi_lajos',M_KER),
+ ('1922-06-16','1926-10-15','m_walko_lajos',M_KER),
+ ('1926-10-15','1929-08-31','m_herrmann_miksa',M_KER),
+ ('1929-08-31','1931-08-24','m_bud_janos',M_KER),
+ ('1931-08-24','1932-10-01','m_kenez_bela',M_KER),
+ ('1932-10-01','1935-03-04','m_fabinyi_tihamer',M_KER),
+ ('1935-03-04','1935-09-02','m_bornemisza_geza',M_KK),
+ ('1935-09-02','1936-10-12','m_winchkler_istvan',M_KK),
+ ('1936-10-12','1938-05-14','m_bornemisza_geza',M_KK),
+ ('1938-05-14','1938-09-22','imredy_bela',M_KK),
+ ('1938-09-22','1939-10-27','m_kunder_antal',M_KK),
+ ('1939-10-27','1943-03-29','m_varga_jozsef',M_KK),
+ ('1943-03-29','1944-03-22','m_zsindely_ferenc',M_KK),
+ ('1944-03-22','1944-08-07','m_kunder_antal',M_KK),
+ ('1944-08-07','1944-08-29','m_szasz_lajos',M_KK),
+ ('1944-08-29','1944-10-16','m_markos_oliver',M_KK),
+ ('1944-10-16','1944-12-22','m_szasz_lajos',M_KK),
+ ('1944-12-22','1945-05-09','m_gabor_jozsef',M_KK),
+ ('1945-05-11','1945-11-15','m_gero_erno',M_KK),
+ ('1945-11-15','1949-02-18','m_gero_erno',M_KOZL),
+ ('1949-02-18','1956-10-29','m_bebrits_lajos',M_KP),
+ ('1956-10-29','1957-05-09','m_csanadi_gyorgy',M_KP),
+ ('1957-05-09','1963-12-07','m_kossa_istvan',M_KP),
+ ('1963-12-07','1974-04-27','m_csanadi_gyorgy',M_KP),
+ ('1974-04-27','1976-10-29','m_rodonyi_karoly',M_KP),
+ ('1976-10-29','1983-06-30','m_pullai_arpad',M_KP),
+ ('1983-07-01','1984-06-27','m_pullai_arpad',M_KOZL),
+ ('1984-06-27','1989-01-01','m_urban_lajos',M_KOZL),
+ ('1989-01-01','1990-05-23','m_derzsi_andras','közlekedési, hírközlési és építésügyi miniszter'),
+ ('1990-05-23','1993-02-23','m_siklos_csaba','közlekedési, hírközlési és vízügyi miniszter'),
+ ('1993-02-23','1994-07-15','m_schamschula_gyorgy','közlekedési, hírközlési és vízügyi miniszter'),
+ ('1994-07-15','1998-07-08','m_lotz_karoly','közlekedési, hírközlési és vízügyi miniszter'),
+ ('1998-07-08','2000-06-01','m_katona_kalman','közlekedési és vízügyi miniszter'),
+ ('2000-06-01','2000-10-01','m_nogradi_laszlo','közlekedési és vízügyi miniszter'),
+ ('2000-10-01','2002-05-27','m_fonagy_janos','közlekedési és vízügyi miniszter'),
+ ('2002-05-27','2006-06-09','m_csillag_istvan','gazdasági és közlekedési miniszter',1),
+ ('2006-06-09','2007-12-03','m_koka_janos','gazdasági és közlekedési miniszter'),
+ ('2007-12-03','2008-04-30','m_kakosy_csaba','gazdasági és közlekedési miniszter'),
+ ('2008-04-30','2008-12-01','m_szabo_pal','közlekedési, hírközlési és energiaügyi miniszter'),
+ ('2008-12-01','2009-04-14','m_molnar_csaba','közlekedési, hírközlési és energiaügyi miniszter'),
+ ('2009-04-16','2010-05-29','m_honig_peter','közlekedési, hírközlési és energiaügyi miniszter'),
+ ('2010-05-29','2011-12-14','m_fellegi_tamas','nemzeti fejlesztési miniszter'),
+ ('2011-12-23','2014-06-05','m_nemeth_laszlone','nemzeti fejlesztési miniszter'),
+ ('2014-06-06','2018-05-18','m_sesztak_miklos','nemzeti fejlesztési miniszter'),
+ ('2018-05-18','2022-05-24','m_palkovics_laszlo','innovációs és technológiai miniszter'),
+ ('2022-05-24','2026-05-12','m_lazar_janos','építési és közlekedési miniszter'),
+ ('2026-05-12','2100-01-01','m_vitezy_david','közlekedési és beruházási miniszter'),
+]
 # A tényleges vezető ott, ahol nem az államfő vagy a miniszterelnök volt (pártvezetők)
 VEZETO = [
  ('1919-03-21','1919-08-01','kun','külügyi népbiztos, a tényleges vezető',1),
@@ -117,10 +203,11 @@ VEZETO = [
  ('1988-05-22','1989-06-23','grosz','a párt főtitkára'),
  ('1989-06-23','1989-10-07','nyers','a párt elnöke'),
 ]
-def main(meta, people):
+def main(meta, people, people2=None):
     P = json.load(open(people)); M = json.load(open(meta))
+    if people2: P.update(json.load(open(people2)))
     sz = {}
-    for sav in (ALLAMFO, KORMANYFO, VEZETO):
+    for sav in (ALLAMFO, KORMANYFO, VEZETO, MINISZTER):
         for r in sav:
             if r[2]: sz[r[2]] = None
     hiany = [k for k in sz if k not in P]
@@ -129,7 +216,7 @@ def main(meta, people):
         nev, fajl = P[k]; m = M.get(fajl, {})
         kep = k + '.webp' if os.path.exists(f'../kepek/uralkodok/{k}.webp') else None
         sz[k] = {'n': nev, 'k': kep, 'f': fajl, 'sz': m.get('Artist', '')[:120], 'l': m.get('LicenseShortName', '')}
-    d = {'szemelyek': sz, 'allamfo': [list(r) for r in ALLAMFO], 'kormanyfo': [list(r) for r in KORMANYFO], 'vezeto': [list(r) for r in VEZETO]}
+    d = {'szemelyek': sz, 'allamfo': [list(r) for r in ALLAMFO], 'kormanyfo': [list(r) for r in KORMANYFO], 'vezeto': [list(r) for r in VEZETO], 'miniszter': [list(r) for r in MINISZTER]}
     open('../uralkodok.js', 'w', encoding='utf-8').write('/* Ezt az eszkozok/uralkodok_adat.py írja, ne kézzel szerkeszd. */\nwindow.VTT_URALKODOK = ' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
     print(len(sz), 'személy,', sum(1 for v in sz.values() if v['k']), 'képpel')
-if __name__ == '__main__': main(*sys.argv[1:3])
+if __name__ == '__main__': main(*sys.argv[1:4])
