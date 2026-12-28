@@ -1,8 +1,11 @@
 {
-  "_leiras": "Kézi szabályok a nyomvonalkeresőhöz (Dömötör, 2026.12.28.). at: a két állomás között csak a megadott állomás érintésével megy vonat. nincs: nincs közvetlen pálya, a valódi nézetben nem rajzoljuk. kihagy: ezeken a vonalakon nem keresünk sínt. helyek: becsült helyű állomás pontosabb helye forrásból, csak a nyomvonalhoz (az adattábla nem változik).",
+  "_leiras": "Kézi szabályok a nyomvonalkeresőhöz (Dömötör, 2026.12.28.). at: a két állomás között csak a megadott állomás érintésével megy vonat. nincs: nincs közvetlen pálya, a valódi nézetben nem rajzoljuk. kihagy: ezeken a vonalakon nem keresünk sínt. papiron: a vonal|állomás csak papíron volt így, a valódi rajz az állomást kihagyva a két szomszédja közti pályát mutatja. vegek: az állomás környékén a pályát felszedték, a sín csak eddig a pontig tart, onnan egyenes. villamos: ezeknél a villamospálya is számít. helyek: becsült helyű állomás pontosabb helye forrásból, csak a nyomvonalhoz (az adattábla nem változik).",
   "at": { "bukl|bude": "bukf" },
   "nincs": ["bukl|bujo"],
   "kihagy": ["961b"],
+  "papiron": ["120|szal"],
+  "vegek": { "bujo": [47.4888, 19.1028] },
+  "villamos": ["254", "254a", "256", "331b"],
   "helyek": {
     "muke": { "hely": [46.89453, 19.72955], "miert": "Vasútállomások.hu, hozzászólás (2018.09.08.): a megálló a vasút és a Mártírok útja kereszteződésénél volt" }
   }

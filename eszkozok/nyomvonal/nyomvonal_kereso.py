@@ -20,6 +20,8 @@ KX, KY = 111.32 * math.cos(math.radians(47.2)) * 1000, 111200.0     # fok → m�
 SUGAR, SUGAR_BECSULT = 400, 1500      # ilyen messze keresünk sínt az állomástól (m)
 HEZAG = 2500                          # legfeljebb ekkora hiányt hidalunk át két felhagyott pályadarab között (m)
 
+VILLAMOS_TERULET = [(18.85, 47.3, 19.4, 47.7), (20.6, 48.0, 20.9, 48.2)]     # Budapest és Miskolc
+
 def xy(lon, lat): return (lon * KX, lat * KY)
 def tav(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])
 def szog(a, b, c):
@@ -28,15 +30,17 @@ def szog(a, b, c):
     return abs((math.degrees(d) + 180) % 360 - 180)
 
 class Halo:
-    def __init__(s, mappa):
+    def __init__(s, mappa, villamos=False):
         s.el = []; s.csp = {}; s.ki = defaultdict(list)     # el: (u, v, vonal, hossz, állapot, fajta)
         ny = []
         for x in pq.read_table(os.path.join(mappa, 'sinek.parquet')).to_pylist():
-            if x['class'] in ('tram', 'subway', 'funicular', 'monorail'): continue
+            if x['class'] in ('subway', 'funicular', 'monorail') or (x['class'] == 'tram' and not villamos): continue
             f = {v for j in (x['rail_flags'] or []) for v in (j['values'] or [])}
             all_ = 'felhagyott' if 'is_abandoned' in f else 'hasznalaton_kivul' if 'is_disused' in f else 'epul' if 'is_under_construction' in f else 'el'
             if all_ == 'epul': continue
-            g = LineString([xy(*p[:2]) for p in shapely.from_wkb(x['geometry']).coords])
+            g = shapely.from_wkb(x['geometry'])
+            if villamos and not any(a < g.bounds[0] < c and b < g.bounds[1] < d for a, b, c, d in VILLAMOS_TERULET): continue
+            g = LineString([xy(*p[:2]) for p in g.coords])
             ny.append([g, all_, x['class'], [(c['at'], c['connector_id']) for c in x['connectors']]])
         # szabad pályavégek: ha egy másik sín 150 m-en belül elhalad mellettük, odakötjük
         fok = defaultdict(int)
@@ -85,8 +89,10 @@ class Halo:
 
 JEL = {'el': 'E', 'hasznalaton_kivul': 'F', 'felhagyott': 'F', 'kotes': ''}
 
+REGI_SULY = 9      # kiváltott nyomvonalnál ennyire kerüljük a mai pályát (lásd regi_lanc)
+
 def suly(a, faj, nyitott, keskeny):
-    if nyitott is None: return {'el': 9, 'kotes': 3, 'hasznalaton_kivul': 1, 'felhagyott': 1}[a]      # kiváltott, régi pálya: ne a mai sínre
+    if nyitott is None: return {'el': REGI_SULY, 'kotes': 3, 'hasznalaton_kivul': 1, 'felhagyott': 1}[a]      # kiváltott, régi pálya: ne a mai sínre
     w = {'el': 1, 'kotes': 3, 'hasznalaton_kivul': 2.5, 'felhagyott': 5}[a] if nyitott else {'el': 2.5, 'kotes': 3, 'hasznalaton_kivul': 1, 'felhagyott': 1}[a]
     if faj in ('standard_gauge', 'narrow_gauge') and (faj == 'narrow_gauge') != keskeny: w *= 2
     return w
@@ -174,11 +180,13 @@ def zart_allomas(a):
     return any(x.strip().endswith('-') for x in a['bezarasok'].replace('|', ',').split(','))
 
 def egy_vonal(arg):
-    vonal, sorok, keskeny = arg; ki = []; lancok = []
+    global HALO
+    vonal, sorok, keskeny = arg; ki = []; lancok = []; HALO = HALO_V if vonal in KIVETEL['villamos'] else HALO_F
     if vonal in KIVETEL['kihagy']: return [kihagyott(vonal, s, 'kihagy') for s in sorok]
     for s in sorok:      # összefüggő láncok; a kézi kivételeknél megszakad
         k = s['honnan_id'] + '|' + s['hova_id']; k2 = s['hova_id'] + '|' + s['honnan_id']
         if k in KIVETEL['nincs'] or k2 in KIVETEL['nincs']: ki.append(kihagyott(vonal, s, 'nincs')); lancok.append([]); continue
+        if s['honnan_id'] in KIVETEL['vegek'] or s['hova_id'] in KIVETEL['vegek']: ki.append(csonka(vonal, s, keskeny)); lancok.append([]); continue
         via = KIVETEL['at'].get(k) or KIVETEL['at'].get(k2)
         if via:
             d = lanc_megold(vonal, [dict(s, hova_id=via), dict(s, honnan_id=via)], keskeny); lancok.append([])
@@ -188,7 +196,7 @@ def egy_vonal(arg):
         if lancok and lancok[-1] and lancok[-1][-1]['hova_id'] == s['honnan_id']: lancok[-1].append(s)
         else: lancok.append([s])
     for L in lancok:
-        if L: ki += puha_lanc(vonal, L, keskeny)
+        if L: ki += regi_lanc(vonal, L, keskeny)
     # oda-vissza járás: csak akkor gyanús, ha a vonat elmegy a következő állomásig, majd visszajön, vagy nagyon hosszú a közös rész
     ki.sort(key=lambda x: x['sorrend'])
     for x, y in zip(ki, ki[1:]):
@@ -201,12 +209,43 @@ def egy_vonal(arg):
             x['jelzes'].append('visszafordul'); y['jelzes'].append('visszafordul')
     return ki
 
+def csonka(vonal, s, keskeny):
+    """Az egyik állomásnál már felszedték a pályát: a sín végéig megyünk valódi pályán, onnan az állomásig egyenes (a térképen becsült darab)."""
+    A, B = (xy(float(ALL[x]['hosszusag']), float(ALL[x]['szelesseg'])) for x in (s['honnan_id'], s['hova_id'])); eredeti = {}
+    for k in ('honnan_id', 'hova_id'):
+        if s[k] in KIVETEL['vegek']: eredeti[s[k]] = ALL[s[k]]; ALL[s[k]] = dict(ALL[s[k]], szelesseg=str(KIVETEL['vegek'][s[k]][0]), hosszusag=str(KIVETEL['vegek'][s[k]][1]))
+    try: r = lanc_megold(vonal, [s], keskeny)[0]
+    finally: ALL.update(eredeti)
+    if jo(r):
+        d = r['darabok']
+        if s['honnan_id'] in eredeti: d = [['', [A, tuple(d[0][1][0])]]] + d
+        if s['hova_id'] in eredeti: d = d + [['', [tuple(d[-1][1][-1]), B]]]
+        r['darabok'] = d
+    else: r['darabok'] = [['', [A, B]]]
+    r = minosit(dict(r, legvonal=tav(A, B)), A, B); r['jelzes'] = []; r['kezi'] = True
+    return r
+
 def kihagyott(vonal, s, ok):
     A, B = (xy(float(ALL[x]['hosszusag']), float(ALL[x]['szelesseg'])) for x in (s['honnan_id'], s['hova_id']))
     return dict(vonal=vonal, sorrend=int(s['sorrend']), a=s['honnan_id'], b=s['hova_id'], nev=s['honnan'] + ' – ' + s['hova'], nyitott=nyitott_ma(s), becsult=False, legvonal=tav(A, B),
                 hossz=0, kiteres=0, valodi_arany=0, tav_a=None, tav_b=None, darabok=[['', [A, B]]], jelzes=[], elteres='', jegy=ok)
 
 def jo(r): return r['jegy'] == 'valodi' and not r['jelzes']
+
+def regi_lanc(vonal, L, keskeny):
+    """Kiváltott, régi nyomvonal: a két végén gyakran a mai pályán indul (pl. Vasvár–Oszkó), de végig azon csak akkor mehet,
+       ha a régi állomás tényleg mellette volt. Ha a megengedő keresés a mai vonalra csúszik, a szigorúbb eredmény marad."""
+    global REGI_SULY
+    szigoru = puha_lanc(vonal, L, keskeny)
+    if not any(allapot(s, vonal) is None for s in L): return szigoru
+    REGI_SULY = 2.5
+    try: laza = puha_lanc(vonal, L, keskeny)
+    finally: REGI_SULY = 9
+    def elfogad(r):
+        if r['jelzes'] or r['jegy'] == 'legvonal': return False
+        h = {v: sum(LineString(q).length for w, q in r['darabok'] if w == v) for v in 'EF'}
+        return h['F'] > .1 * r['hossz'] or (r['jegy'] == 'valodi' and r['hossz'] < 1.15 * r['legvonal'] and max(r['tav_a'] or 0, r['tav_b'] or 0) <= 60)
+    return [y if allapot(s, vonal) is None and elfogad(y) and y['valodi_arany'] > (0 if x['jelzes'] else x['valodi_arany']) else x for s, x, y in zip(L, szigoru, laza)]
 
 def puha_lanc(vonal, L, keskeny):
     """A pontatlan helyű vagy megszűnt közbülső állomás nem kényszeríti magához a vonalat: a biztos állomások közt keresünk
@@ -300,6 +339,14 @@ def bezaras_utan(R):
         x = lanc_megold(f[0]['vonal'], [s], False)[0]
         if jo(x): f[0]['utana'] = dict(datum=max(a['bezarasok'].split(',')[-1].split(' -')[0].strip() for a in kozte), db=len(f), nev=x['nev'], darabok=x['darabok'])
 
+def papiron(R):
+    """Kézi szabály: a közbülső állomás csak papíron volt ezen a vonalon, ezért végig a két szomszédja közti pálya látszik."""
+    for x, y in zip(R, R[1:]):
+        if x['vonal'] != y['vonal'] or x['b'] != y['a'] or f"{x['vonal']}|{x['b']}" not in KIVETEL['papiron']: continue
+        s = dict(sorrend=x['sorrend'], honnan_id=x['a'], hova_id=y['b'], honnan=x['nev'].split(' – ')[0], hova=y['nev'].split(' – ')[-1], bezarasok='', elbontas='', ma=True)
+        r = lanc_megold(x['vonal'], [s], False)[0]
+        if jo(r): x['utana'] = dict(datum='', db=2, nev=r['nev'], darabok=r['darabok'])
+
 def mas_allomason_at(r, A, B, kiv):
     """Átmegy-e az út egy harmadik, ma is élő állomásunkon? (Akkor kerülő, nem csak kanyargós pálya.)"""
     g = LineString([p for _, q in r['darabok'] for p in q])
@@ -322,7 +369,7 @@ def minosit(r, A, B, kiv=()):
     return r
 
 def main():
-    global HALO, ALL, KIVETEL, REGI_VONAL, ALLOMASOK, ALLFA
+    global HALO, HALO_F, HALO_V, ALL, KIVETEL, REGI_VONAL, ALLOMASOK, ALLFA
     mappa, szakaszok, kimenet = sys.argv[1:4]; csak = set(sys.argv[4].split(',')) if len(sys.argv) > 4 else None
     o = lambda n: list(csv.DictReader(open(os.path.join(ADAT, n), encoding='utf-8-sig')))
     ALL = {a['allomas_id']: a for a in o('allomasok.csv')}
@@ -336,13 +383,13 @@ def main():
     for t in json.load(open(szakaszok, encoding='utf-8')):
         s = dict(sorrend=t['sorrend'], honnan_id=t['a'], hova_id=t['b'], honnan=t['na'], hova=t['nb'], bezarasok=t['bezarasok'], elbontas=t['elbontas'], ma=t['ma'])
         if (csak is None or t['vonal'] in csak) and all(ALL.get(t[k], {}).get('szelesseg') for k in 'ab'): V[t['vonal']].append(s)
-    HALO = Halo(mappa); print('háló kész:', len(HALO.el), 'él', file=sys.stderr, flush=True)
+    HALO = HALO_F = Halo(mappa); HALO_V = Halo(mappa, True) if any(v in V for v in KIVETEL['villamos']) else None; print('háló kész:', len(HALO.el), 'él', file=sys.stderr, flush=True)
     fel = [(v, sorted(l, key=lambda s: (not s['ma'], int(s['sorrend']))), ny.get(v, '') not in ('', '1435', '1435 mm')) for v, l in V.items()]
     fel.sort(key=lambda t: -len(t[1])); ki = []
     with mp.get_context('fork').Pool(os.cpu_count()) as pool:
         for r in pool.imap_unordered(egy_vonal, fel): ki += r
     ki.sort(key=lambda r: (r['vonal'], r['sorrend']))
-    bezaras_utan(ki)
+    HALO = HALO_F; bezaras_utan(ki); papiron(ki)
     for r in [r['utana'] for r in ki if 'utana' in r] + ki:
         r['darabok'] = [[v, [[round(p[1] / KY, 6), round(p[0] / KX, 6)] for p in q]] for v, q in r['darabok']]
         for k in ('legvonal', 'hossz', 'kiteres', 'tav_a', 'tav_b'):

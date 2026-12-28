@@ -29,9 +29,9 @@
         const oda = adat[`${m.line.key}|${m.s1.allomasId}|${m.s2.allomasId}`], vissza = oda ? null : adat[`${m.line.key}|${m.s2.allomasId}|${m.s1.allomasId}`], d = oda || vissza;
         if (!d && !vonalak.has(m.line.key)) return null;
         if (!d || !Array.isArray(d[0])) {
-            const ok = d ? d[0] : '', q = (m.legvonal || m.coords).slice(), a = allomasok[m.s1.allomasId], b = allomasok[m.s2.allomasId];
-            if (a) q[0] = [a[0], a[1]];
-            if (b) q[q.length - 1] = [b[0], b[1]];
+            const ok = d ? d[0] : '', iv = d && d[1] ? kibont(d[1]) : null, q = iv ? (oda ? iv : iv.reverse()) : (m.legvonal || m.coords).slice(), a = allomasok[m.s1.allomasId], b = allomasok[m.s2.allomasId];
+            if (a && !iv) q[0] = [a[0], a[1]];
+            if (b && !iv) q[q.length - 1] = [b[0], b[1]];
             return [{ fajta: '', ok, regi: ok === 'regi', gyanus: !!OK[ok], pontok: q }];
         }
         const l = d.map(([fajta, k]) => ({ fajta: fajta === 'r' ? '' : fajta, regi: fajta === 'r', pontok: kibont(k) }));
@@ -40,7 +40,7 @@
     /* Időfüggő nyomvonal: amíg a közbülső, azóta bezárt állomás működött, a régi út (egyenes) látszik, utána a mai pálya.
        A mai pályát a futam első szakasza viszi, a többi ilyenkor nem látszik. */
     let utana = [], utanaKulcs = new Map(), most = 0;
-    const ho = (s) => { const [e, h] = s.split('.'); return e * 12 + (+h || 1); };
+    const ho = (s) => { if (!s) return 0; const [e, h] = s.split('.'); return e * 12 + (+h || 1); };
     const utanaJa = (m) => utanaKulcs.get(`${m.line.key}|${m.s1.allomasId}|${m.s2.allomasId}`);
     const mai = (u) => u.palya = u.palya || u.darabok.map(([fajta, k]) => ({ fajta, pontok: kibont(k) }));
     const rejtett = (p) => [{ fajta: 'n', pontok: [p, p] }];
@@ -121,6 +121,7 @@
             const a = `${m.line.key}|${m.s1.allomasId}|`, kulcs = a + m.s2.allomasId, vissza = `${m.line.key}|${m.s2.allomasId}|${m.s1.allomasId}`, nyers = adat[kulcs] || adat[vissza];
             const hiany = d.some(x => !x.fajta), jo = d.some(x => x.fajta);
             const u = utanaJa(m);
+            if (u && !u.datum) return;               // csak papíron létező út
             if (u) d.forEach(x => { if (!x.fajta) { x.regi = true; x.gyanus = false; } });
             const regi = hiany && d.every(x => x.fajta || x.regi);
             szam[regi ? 2 : hiany ? 1 : 0]++;
@@ -134,7 +135,7 @@
             });
         });
         utana.forEach(u => mai(u).forEach(x => ellReteg.addLayer(L.polyline(x.pontok, { renderer: rajz, color: '#fff', weight: 2.2, opacity: .95 })
-            .bindTooltip(`<b>${escapeHtml(u.nev)}</b><br>Megtalált nyomvonal, ${u.datum.slice(0, 4)} óta ez látszik`, { sticky: true, className: 'ny-sugo' }))));
+            .bindTooltip(`<b>${escapeHtml(u.nev)}</b><br>Megtalált nyomvonal${u.datum ? `, ${u.datum.slice(0, 4)} óta ez látszik` : '. A közbülső állomás ezen a vonalon csak papíron szerepel.'}`, { sticky: true, className: 'ny-sugo' }))));
         hianyok.forEach(v => ellReteg.addLayer(v));      // a piros a fehér fölé kerül
         stationsMap.forEach(s => {
             if (!hasValidCoords(s.coords)) return;
