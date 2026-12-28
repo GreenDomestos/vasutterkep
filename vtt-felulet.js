@@ -1485,10 +1485,30 @@
             .filter(o => o && o[0]).map(([d, k, c, mezo]) => [k, szepDatum(formatTooltipDate(d)), c, forras() ? forrasJel(forras().vonalDatum(l.key, mezo, d)) : '']);
         const zar = gumi && (segmentLayers.find(o => o.meta.line === l) || { meta: {} }).meta, vege = zar && (zar.szakaszBezarasok || [])[0];
         if (vege) datumok.push(['A MÁV-járat vége', szepDatum(formatTooltipDate(vege.start)), 'c-close', forras() ? forrasJel(forras().szakasz(zar.szakasz, 'bezarasok')) : '']);
+        /* Minden további státuszváltás, ami az adatbázisban van: villamosítás, zárás és újranyitás, csak teher, turista, felszedés.
+           A szakaszok adataiból gyűjtjük; ami nincs az adatban, azt nem írjuk ki. */
+        const valtasok = [];
+        if (!gumi) {
+            const szak = vonalLista(l).filter(a => !a.meta.isBridge), ossz = szak.reduce((n, a) => n + a.km, 0) || 1;
+            const dObj = (m) => (m === Infinity || m == null ? null : { year: Math.floor((m - 1) / 12), month: (m - 1) % 12 + 1 });
+            const km = (x) => (x / ossz > .97 ? '' : ` (a vonal ${Math.round(x)} km-én)`);
+            const ido = (d) => szepDatum(formatTooltipDate(d));
+            const csopor = (kulcs, mind) => { const g = new Map(); szak.forEach(a => mind(a.meta).forEach(c => { const k = kulcs(c); const o = g.get(k) || { c, km: 0 }; o.km += a.km; g.set(k, o); })); return [...g.values()]; };
+            const abs = (d) => getAbsoluteMonths(d);
+            const el = szak.map(a => a.meta.maxEl).filter(m => m !== Infinity && m != null);
+            if (el.length) { const a = dObj(Math.min(...el)), b = dObj(Math.max(...el)), x = szak.filter(q => q.meta.maxEl !== Infinity && q.meta.maxEl != null).reduce((n, q) => n + q.km, 0); valtasok.push([abs(a), 'Villamosítás', (abs(a) === abs(b) ? ido(a) : `${ido(a)} és ${ido(b)} között, szakaszonként`) + km(x), 'c-elec']); }
+            csopor(c => `${abs(c.start)}|${c.reopen ? abs(c.reopen) : ''}|${c.permanent}`, m => m.szakaszBezarasok || []).forEach(({ c, km: x }) => valtasok.push(c.reopen
+                ? [abs(c.start), 'Átmenetileg bezárt', `${ido(c.start)} – ${ido(c.reopen)}${km(x)}`, 'c-close']
+                : [abs(c.start), 'Bezárták', ido(c.start) + km(x), 'c-close']));
+            csopor(c => `${abs(c.start)}|${c.reopen ? abs(c.reopen) : ''}`, m => m.szakaszTeher || []).forEach(({ c, km: x }) => valtasok.push([abs(c.start), 'Csak teherforgalom', (c.reopen ? `${ido(c.start)} – ${ido(c.reopen)}` : `${ido(c.start)} óta`) + km(x), 'c-open']));
+            csopor(c => `${abs(c.start)}|${c.reopen ? abs(c.reopen) : ''}`, m => m.szakaszTurisztikai || []).forEach(({ c, km: x }) => valtasok.push([abs(c.start), 'Turisztikai forgalom', (c.reopen ? `${ido(c.start)} – ${ido(c.reopen)}` : `${ido(c.start)} óta`) + km(x), 'c-open']));
+            csopor(m => m, m => (m.szakaszElbontas !== Infinity && m.szakaszElbontas != null ? [dObj(m.szakaszElbontas)] : []).map(d => ({ start: d, k: abs(d) }))).forEach(({ c, km: x }) => valtasok.push([abs(c.start), 'Felszedték a pályát', ido(c.start) + km(x), 'c-close']));
+            valtasok.sort((a, b) => a[0] - b[0]);
+        }
         const wiki = !gumi && l.wikiName && !fold(nev(l.name)).includes(fold(nev(l.wikiName))) ? `<p>Mai neve: ${esc(l.wikiName)}</p>` : '';
         p.innerHTML = `<div class="lh"><button type="button" class="bk" data-act="vissza">‹ Adatbázis</button><h3>${esc(nev(l.name))}</h3></div>
             ${gumi ? tenyek([[Math.round(km) + ' km', 'légvonalban'], ['0 km', 'lefektetett sín']]) : tenyek([[Math.round(km) + ' km', 'hosszú'], [Math.round(k.open / km * 100) + '%', 'járható'], [Math.round(k.elec / km * 100) + '%', 'villamosított']])}${gumi ? `<p>${esc(gumi)}</p>` : ''}
-            ${datumok.length ? adatLista(datumok) : ''}${wiki}${gumi ? '' : '<canvas id="f-lf"></canvas>'}
+            ${datumok.length ? adatLista(datumok) : ''}${valtasok.length ? `<h5>További változások időrendben</h5>${adatLista(valtasok.slice(0, 12).map(([, k, v, c]) => [k, v, c]))}${valtasok.length > 12 ? `<p class="s">és még ${valtasok.length - 12} eltérő szakasz-dátum</p>` : ''}` : ''}${wiki}${gumi ? '' : '<canvas id="f-lf"></canvas>'}
             <h4>${allk.length} állomás és megálló${allk.length < l.stations.length ? ` <small>(és ${l.stations.length - allk.length} a határon túl)</small>` : ''}</h4><ol class="mt">${allk.map(s => {
                 const st = stationsMap.get(s.name);
                 if (!st) return `<li class="none"><span>${esc(s.name)}</span></li>`;
