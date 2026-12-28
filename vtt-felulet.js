@@ -983,7 +983,7 @@
     function trianon(tagul) {
         if (NYUGODT || !tulLatszik() || D3.be()) return false;
         const szakaszok = segmentLayers.filter(l => l.visible && kulsoSzakasz(l.meta) && getSegmentRenderStatus(l.meta, Q + 1) === 'kulfold').map(({ meta: m, vastag }) => ({
-            coords: [m.coords[0], m.coords[m.coords.length - 1]], szin: (STILUS[getSegmentStatus(m, TRIANON - 1)] || STILUS.open)[0], vastag: Math.round(vastag * 2), atlepi: isStationInHungary(m.s1) !== isStationInHungary(m.s2)
+            coords: m.coords, szin: (STILUS[getSegmentStatus(m, TRIANON - 1)] || STILUS.open)[0], vastag: Math.round(vastag * 2), atlepi: isStationInHungary(m.s1) !== isStationInHungary(m.s2)
         }));
         if (!szakaszok.length) return false;
         /* az egész országot mutató nézet a nagy Magyarországról indul, a végén a mai országra szűkül; közelítve a kamera marad */
