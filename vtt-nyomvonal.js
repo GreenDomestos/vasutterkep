@@ -126,7 +126,7 @@
             const regi = hiany && d.every(x => x.fajta || x.regi);
             szam[regi ? 2 : hiany ? 1 : 0]++;
             const ok = !hiany ? (ellent.has(kulcs) || ellent.has(vissza) ? 'Megvan, de nálunk bezárt, az OpenStreetMap szerint viszont ma is élő pálya. Lehet, hogy a mai vonalat látod a régi helyett.' : 'Megtalált nyomvonal')
-                : regi ? (u ? `Régi útvonal ${u.datum.slice(0, 4)}-ig, pályának nincs nyoma. Azóta a fehér, mai pálya látszik.` : jo ? 'Megszűnt vonal: egy részének megvan a helye, a szürke részén már nincs nyoma a pályának' : 'Megszűnt vonal, a pályának már nincs nyoma. Itt egyenes marad.') : d[0].gyanus ? `Gyanús, nem fogadtam el: ${OK[nyers[0]] || 'ellenőrizendő'}` : jo ? 'Csak részben találtam meg, a pöttyös rész hiányzik' : 'Itt nem találtam pályát, pedig nálunk ma is nyitott. Lehet, hogy hiányzik a bezárás dátuma.';
+                : regi ? (u ? `Régi útvonal ${u.datum.slice(0, 4)}-ig, pályának nincs nyoma. Azóta a fehér, mai pálya látszik.` : jo ? 'Megszűnt vonal: egy részének megvan a helye, a szürke részén már nincs nyoma a pályának' : 'Megszűnt vonal, a pályának már nincs nyoma. Itt becsült ív látszik.') : d[0].gyanus ? `Gyanús, nem fogadtam el: ${OK[nyers[0]] || 'ellenőrizendő'}` : jo ? 'Csak részben találtam meg, a pöttyös rész hiányzik' : 'Itt nem találtam pályát, pedig nálunk ma is nyitott. Lehet, hogy hiányzik a bezárás dátuma.';
             const szoveg = `<b>${escapeHtml(m.line.name)}</b><br>${escapeHtml(m.s1.name)} – ${escapeHtml(m.s2.name)}<br>${ok}`;
             d.forEach(x => {
                 const v = L.polyline(x.pontok, x.fajta ? { renderer: rajz, color: '#fff', weight: 2.2, opacity: .95 } : x.regi ? { renderer: rajz, color: '#7d878e', weight: 2, opacity: .9, dashArray: '1 6', lineCap: 'round' } : { renderer: rajz, color: '#ff4757', weight: 3.5, opacity: 1, dashArray: '1 7', lineCap: 'round' });
@@ -169,7 +169,7 @@
         ellGomb.setAttribute('aria-checked', ell);
         kartya.firstElementChild.innerHTML = ell
             ? `<p class="jo"><i></i>Megtalált nyomvonal (${szam[0].toLocaleString('hu-HU')} szakasz)</p><p class="rossz"><i></i>Nem találtam jót (${szam[1].toLocaleString('hu-HU')} szakasz)</p><p class="regi"><i></i>Megszűnt vonal, nincs már nyoma (${szam[2].toLocaleString('hu-HU')} szakasz)</p><p class="igaz"><i></i>Becsült helyről sínre igazított állomás (${szam[3].toLocaleString('hu-HU')}), közelről látszik</p><p>Minden vonal látszik, évtől függetlenül.</p>`
-            : '<p><i></i>Nincs pályaadat, egyenes</p><p class="gy"><i></i>Gyanús, átnézésig egyenes</p>';
+            : '<p><i></i>Nincs pályaadat, becsült ív</p><p class="gy"><i></i>Gyanús, átnézésig becsült ív</p>';
     };
     ellGomb.addEventListener('click', () => { ellenorzo(!ell); jelek(); });
     const felirat = () => { gomb.textContent = be ? 'Nyomvonal: valódi' : 'Nyomvonal: légvonal'; gomb.title = be ? 'Vissza a mostani, légvonalas rajzra' : 'Átváltás a valódi nyomvonalra (próba)'; gomb.setAttribute('aria-pressed', be); kartya.hidden = !be; jelek(); };

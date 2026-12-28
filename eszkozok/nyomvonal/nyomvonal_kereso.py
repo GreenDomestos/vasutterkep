@@ -214,8 +214,9 @@ def csonka(vonal, s, keskeny):
     A, B = (xy(float(ALL[x]['hosszusag']), float(ALL[x]['szelesseg'])) for x in (s['honnan_id'], s['hova_id'])); eredeti = {}
     for k in ('honnan_id', 'hova_id'):
         if s[k] in KIVETEL['vegek']: eredeti[s[k]] = ALL[s[k]]; ALL[s[k]] = dict(ALL[s[k]], szelesseg=str(KIVETEL['vegek'][s[k]][0]), hosszusag=str(KIVETEL['vegek'][s[k]][1]))
-    try: r = lanc_megold(vonal, [s], keskeny)[0]
+    try: r = lanc_megold(vonal, [dict(s, elbontas='igen')], keskeny)[0]      # a használaton kívüli vágányok is jók (pl. a kőbányai delta)
     finally: ALL.update(eredeti)
+    r['nyitott'] = nyitott_ma(s)
     if jo(r):
         d = r['darabok']
         if s['honnan_id'] in eredeti: d = [['', [A, tuple(d[0][1][0])]]] + d

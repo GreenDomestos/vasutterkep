@@ -74,20 +74,22 @@ def ivek(sorok, uj):
         if r['jegy'] in ('nincs', 'kihagy'): continue
         ki[n] = [['', [pont(r['a'], r['darabok'][0][1][0]), pont(r['b'], r['darabok'][-1][1][-1])]]] if r['jegy'] == 'legvonal' or r['jelzes'] else [list(d) for d in r['darabok']]
     lanc = [(n, i) for n in ki for i in range(len(ki[n]))]; regi = {k: ki[k[0]][k[1]] for k in lanc}; regi = {k: (v, q) for k, (v, q) in regi.items()}
-    for j, (n, i) in enumerate(lanc):
+    kezd, veg = {}, {}
+    for n in ki: kezd.setdefault((sorok[n]['vonal'], sorok[n]['a']), []).append(n); veg.setdefault((sorok[n]['vonal'], sorok[n]['b']), []).append(n)
+    for n, i in lanc:
         v, q = regi[(n, i)]
         if v or len(q) != 2: continue
         def szomszed(d):
-            if not 0 <= j + d < len(lanc): return None
-            m, l = lanc[j + d]; x, y = (sorok[n], sorok[m]) if d > 0 else (sorok[m], sorok[n])
-            return regi[(m, l)] if m == n or (x['vonal'] == y['vonal'] and x['b'] == y['a']) else None
+            if 0 <= i + d < len(ki[n]): return regi[(n, i + d)]
+            r = sorok[n]; m = min((kezd if d > 0 else veg).get((r['vonal'], r['b'] if d > 0 else r['a']), []), key=lambda m: abs(m - n), default=None)
+            return None if m is None or m == n else regi[(m, 0 if d > 0 else len(ki[m]) - 1)]
         ir = []; u = egyseg(*q); h = tav(*q)
         for d in (-1, 1):
             s = szomszed(d)
             if s is None or u is None: ir.append(None); continue
             sv, sq = s; vagas = tav(sq[-1], q[0]) if d < 0 else tav(sq[0], q[-1])
             if vagas > 300: ir.append(None)
-            elif sv: ir.append(palyairany(sq, d < 0))
+            elif sv or len(sq) > 2: ir.append(palyairany(sq, d < 0))
             else:      # két becsült darab találkozása: közös érintő, a rövidebb darab iránya számít jobban
                 w = egyseg(*sq); g = tav(*sq)
                 ir.append((u[0] * g + w[0] * h, u[1] * g + w[1] * h) if w and u[0] * w[0] + u[1] * w[1] > -.5 else None)
