@@ -52,8 +52,9 @@
     }
 
     const st = (n, alap) => ['coalesce', ['feature-state', n], alap];
+    const vonalAdat = () => ({ type: 'FeatureCollection', features: segmentLayers.map((l, i) => ({ type: 'Feature', id: i, properties: {}, geometry: { type: 'LineString', coordinates: l.meta.coords.map(c => [c[1], c[0]]) } })) });
     function stilus(vizek, hatar) {
-        const vonalak = { type: 'FeatureCollection', features: segmentLayers.map((l, i) => ({ type: 'Feature', id: i, properties: {}, geometry: { type: 'LineString', coordinates: l.meta.coords.map(c => [c[1], c[0]]) } })) };
+        const vonalak = vonalAdat();
         const gyuru = hatar.gyuru.concat([hatar.gyuru[0]]);
         const vonal = (id, szin, vastag, atl, paint) => ({ id, type: 'line', source: 'vonalak', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': szin, 'line-width': vastag, 'line-opacity': atl, ...paint } });
         const dem = { type: 'raster-dem', tiles: [DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 12, bounds: [9, 42, 30, 52] };
@@ -211,6 +212,7 @@
         indit(o) { doboz = o.doboz; evszakAdo = o.evszak; valtozott = o.valtozott; orszagAdo = o.orszag; },
         valt: () => (be ? Promise.resolve(zar()) : nyit()),
         be: () => be, frissit,
+        ujVonalak: () => { if (gl && kesz) gl.getSource('vonalak').setData(vonalAdat()); },
         orszagos: () => orszagos,
         nagyit: (d) => { orszagos = false; gl.easeTo({ zoom: gl.getZoom() + d, duration: NYUGODT ? 0 : 300, essential: true }); }
     };

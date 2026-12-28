@@ -3193,7 +3193,7 @@
         want.forEach((run, key) => {
             if (elecRunLayers.has(key)) return;
             const pts = [run[0].meta.coords[0]];
-            run.forEach(l => pts.push(l.meta.coords[1]));
+            run.forEach(l => pts.push(...l.meta.coords.slice(1)));
             const poly = L.polyline(pts, {
                 color: '#111', weight: LINE_WEIGHT_ELECTRIFIED_DASH, dashArray: '4, 5',
                 lineCap: LINE_CAP_STYLE, lineJoin: LINE_JOIN_STYLE, opacity: 0.95, interactive: false
@@ -4761,6 +4761,7 @@
 <script src="vtt-3d.js"></script>
 <script src="vtt-trianon.js"></script>
 <script src="vtt-felulet.js"></script>
+<script src="vtt-nyomvonal.js"></script>
 <script>document.querySelectorAll('[data-nyelv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nyelv === window.VTT_NYELV)); if (window.VTT_ANGOL) VTT_ANGOL.indul(); document.documentElement.classList.remove('fordul');</script>
 
 </body>
