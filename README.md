@@ -41,3 +41,7 @@ A PR minden új módosításakor az előnézet pár perc alatt magától frissü
 
 A közzétételt a `.github/workflows/oldal.yml` végzi (a main ágat is ez teszi ki a főoldalra).
 Feltétele: **Settings → Pages → Build and deployment → Source: „GitHub Actions”**.
+
+## Angol felület
+
+A nyilvános térkép alapból magyar, a cím melletti HU / EN gombbal (vagy a `?lang=en` linkkel) angolra vált. A fordítás egy szótár a `vtt-angol.js` fájlban: ha új magyar szöveg vagy új esemény kerül a térképre, ott kell angol párt adni neki, különben magyarul marad. Az állomás- és vonalnevek, forráscímek magyarul maradnak.

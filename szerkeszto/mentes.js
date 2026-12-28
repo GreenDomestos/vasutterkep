@@ -32,7 +32,7 @@ function alkalmaz(b) {
   const j = b.javitas, tiszta = x => String(x || '').replace(/[|\r\n]+/g, ' ').trim(), nev = x => tiszta(x).replace(/[;()]/g, ' ');
   const forras = tiszta(j.f) + ' (beküldte: ' + nev(b.nev) + ', ellenőrizte: ' + b.szavazatok.filter(x => x.igen).map(x => nev(x.nev)).join(', ') + ')';
   for (const s of sorai(j)) {
-    if (j.m === 'hely') { const [a, c] = j.e.split(', '); beallit(j.t, s, 'szelesseg', a); beallit(j.t, s, 'hosszusag', c); }
+    if (j.m === 'hely') { const [a, c] = j.e.split(', '); beallit(j.t, s, 'szelesseg', a); beallit(j.t, s, 'hosszusag', c); if (s.koordinata_becsult === 'igen') beallit(j.t, s, 'koordinata_becsult', ''); }
     else {
       if (j.m === 'nev' && j.e !== s.nev) {
         const regi = s.nev;

@@ -58,15 +58,15 @@
     gyoker.id = 'f-m';
     gyoker.innerHTML = `
         <main id="f-mp"><div id="f-3d" hidden></div>
-            <div id="f-dt"><h1>Magyar Vasúttörténeti Térkép</h1>
+            <div id="f-dt"><div class="f-cim"><h1>Magyar Vasúttörténeti Térkép</h1><span class="nyelv" role="group" aria-label="Nyelv / Language"><button type="button" data-nyelv="hu">HU</button><button type="button" data-nyelv="en">EN</button></span></div>
                 <input id="f-y" type="number" min="${A}" max="${B}" aria-label="Év, átírható" title="Kattints rá, és írd át az évet">
                 <div id="f-ms" role="group" aria-label="Hónapok">${HONAP.map((h, i) => `<button type="button" tabindex="-1" data-m="${i}" aria-label="${h}" title="${h}"><i></i></button>`).join('')}</div>
                 <select id="f-mo" aria-label="Hónap" title="Kattints rá, és válassz hónapot">${HONAP.map((h, i) => `<option value="${i}">${h}</option>`).join('')}</select>
                 <div id="f-km" hidden>Politikai korszak nézete<button type="button">Vissza az időhöz</button></div></div>
             <div id="f-tk" role="search">${NAGYITO}<input id="f-tq" type="search" placeholder="Állomás vagy vonal keresése" aria-label="Állomás vagy vonal keresése" autocomplete="off"><div id="f-tr" hidden></div></div>
+            <button type="button" id="f-eb" aria-pressed="false"><span>Honnan vannak az adatok?</span><small>&nbsp;</small><i class="esav"></i></button>
             <section id="f-leg" aria-label="Jelmagyarázat"><button type="button" id="f-lh" aria-expanded="true" aria-controls="f-lt">Mit látsz most?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="f-lt"><div id="f-sorok"></div>
                 <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Színtévesztő mód<em class="kap"></em></label>
-                <button type="button" id="f-eb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Honnan vannak az adatok?</button>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></div></section>
             <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-3g" aria-pressed="false" title="Domborzat 3D-ben">3D</button><button type="button" id="f-zr" hidden>Egész ország</button><button type="button" id="f-su" aria-label="Bemutató" title="Hogyan működik?">?</button></div>
             <section id="f-ko" aria-label="Vonalbezárások kormányonként" hidden></section>
@@ -308,7 +308,7 @@
     window.getSegmentRenderStatus = function (meta, t) {
         if (eredetBe) {
             if (!meta.szakasz || !narrowFilterAllowsLine(meta.line)) return 'none';
-            const e = eredetMezo === 'hely' ? '' : szakaszEredete(meta.szakasz, eredetMezo);
+            const e = eredetMezo === 'hely' || !eredetSzam ? '' : szakaszEredete(meta.szakasz, eredetMezo);      // a változatok betöltése előtt még nem tudjuk
             return e && !eredetKi.has(e) ? 'er-' + e.split('/')[0] : 'korm-h';
         }
         if (!osszevet) {
@@ -362,7 +362,7 @@
                 if (!m && k !== 'ember') return '';
                 return `<div class="efo">${sor(k, f.nev, m)}${al.length > 1 || k === 'ai' && al.length ? `<button type="button" data-ny="${k}" aria-expanded="${eredetNyitva.has(k)}" aria-label="${f.nev}: részletek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}</div>${eredetNyitva.has(k) && (al.length > 1 || k === 'ai') ? al.map(([a, t]) => sor(k + '/' + a, t, o[k + '/' + a], true)).join('') : ''}`;
             }).join('')}</div>
-            <p class="elab">Vedd ki a pipát, és az a fajta elhalványul a térképen. <a href="szerkeszto/">Segítek ellenőrizni</a></p>`;
+            <p class="elab">Vedd ki a pipát, és az a fajta elhalványul a térképen.</p>`;
         $('er').querySelector('.elist').scrollTop = gorget;
     }
     const alai = (k) => { const a = Object.keys(VTT_EREDET.FAJTAK[k].al); return a.length ? a.map(x => k + '/' + x) : [k]; };
@@ -513,7 +513,12 @@
     $('tobb').addEventListener('click', () => fiok(true));
     $('fx').addEventListener('click', () => fiok(false));
     $('kb').addEventListener('click', () => osszevetes(!osszevet));
-    $('eb').addEventListener('click', () => eredetNezet(true));
+    $('eb').addEventListener('click', () => eredetNezet(!eredetBe));
+    /* A gombon mindig látszik az arány; az adatok a térkép felépülése után, a háttérben jönnek */
+    (function gombSav() {
+        if (!window.VTT_SOROK) return void setTimeout(gombSav, 1500);
+        eredetAdat().then(() => { const { mind, n, jo } = eredetOssz(); $('eb').lastElementChild.outerHTML = erSav(mind); $('eb').children[1].textContent = `${szazalek(jo, n)} ellenőrizve`; }).catch(() => { /* a gomb arány nélkül is működik */ });
+    })();
     $('er').addEventListener('click', (e) => {
         const b = e.target.closest('button');
         if (!b) return;
@@ -1203,7 +1208,7 @@
         const ota = (a) => (a !== Infinity && a > 0 ? `${honapEv(a)} óta` : '');
         let all;
         const ks = /^korm-[mf]/.test(s) && kormanyok().szak.get(m.segId);
-        if (eredetBe && eredetMezo !== 'hely') {
+        if (eredetBe && eredetSzam && eredetMezo !== 'hely') {
             const er = m.szakasz && szakaszEredete(m.szakasz, eredetMezo), ert = m.szakasz && m.szakasz[eredetMezo];
             return `<h2 class="von">${vonalFej(l)}</h2><p>${esc(m.s1.name)} és ${esc(m.s2.name)} között</p>${allapotSor(er ? erSzin(er.split('/')[0]) : '#8b949a', `${EREDET_MEZO[eredetMezo]}: ${esc(ert || 'nincs adat')}`, '')}${er && er !== 'nincs' ? `<p class="hal">${esc(VTT_EREDET.nev(er))}</p>` : ''}`;
         }
