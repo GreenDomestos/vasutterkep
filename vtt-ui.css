@@ -219,6 +219,9 @@ html, body { overflow: clip; }
         background: rgba(255,255,255,.08); box-shadow: none; border: 0;
     }
     #sidebarLeft.open #sidebarLeftToggle::before, #sidebar.open #sidebarToggle::before { content: "Bezár ✕"; font-size: 12px; }
+    html[lang=en] #sidebarLeft:not(.open) #sidebarLeftToggle::before { content: "📊 Statistics"; }
+    html[lang=en] #sidebar:not(.open) #sidebarToggle::before { content: "🚆 Lines"; }
+    html[lang=en] :is(#sidebarLeft.open #sidebarLeftToggle, #sidebar.open #sidebarToggle)::before { content: "Close ✕"; }
     #sidebarLeft, #sidebar { width: min(100%, calc(100vw - 16px - var(--safe-left) - var(--safe-right))); height: min(62dvh, 520px); }
     #sidebarLeft { --sidebar-left-w: calc(100vw - 16px); }
     #sidebar { --sidebar-right-w: calc(100vw - 16px); }

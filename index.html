@@ -715,12 +715,28 @@
     </style>
     <link rel="stylesheet" href="vtt-ui.css">
     <link rel="stylesheet" href="vtt-felulet.css">
+    <link rel="stylesheet" href="vtt-uralkodok.css">
     <script>
         /* Asztali gépen az új felület épül fel (vtt-felulet.js), telefonon és keskeny ablakban a korábbi elrendezés marad. */
         window.VTT_ASZTALI = window.matchMedia('(min-width: 1000px)').matches;
         if (window.VTT_ASZTALI) document.documentElement.classList.add('asztali');
         window.matchMedia('(min-width: 1000px)').addEventListener('change', () => location.reload());
+        /* Nyelv: alapból magyar; a választást a böngésző megjegyzi, a ?lang=en link angolul nyit (vtt-angol.js) */
+        window.VTT_NYELV = (() => {
+            const k = new URLSearchParams(location.search).get('lang');
+            try { if (k === 'en' || k === 'hu') localStorage.setItem('vtt-nyelv', k); return k || localStorage.getItem('vtt-nyelv') || 'hu'; } catch (e) { return k || 'hu'; }
+        })() === 'en' ? 'en' : 'hu';
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest && e.target.closest('[data-nyelv]');
+            if (!b || b.dataset.nyelv === window.VTT_NYELV) return;
+            const u = new URL(location.href);
+            try { localStorage.setItem('vtt-nyelv', b.dataset.nyelv); u.searchParams.delete('lang'); } catch (h) { u.searchParams.set('lang', b.dataset.nyelv); }
+            history.replaceState(null, '', u); location.reload();
+        });
+        if (window.VTT_NYELV === 'en') { document.documentElement.lang = 'en'; document.documentElement.classList.add('fordul'); document.write('<script src="vtt-angol.js"><\/script>'); }
     </script>
+    <style>html.fordul body { visibility: hidden; }
+        .nyelv { display: inline-flex; gap: 2px; } .nyelv button { border: 0; border-radius: 6px; background: none; color: #b4bcc2; font: 700 12px Montserrat, sans-serif; padding: 4px 8px; min-height: 28px; cursor: pointer; } .nyelv button:hover { color: #fff; } .nyelv [aria-pressed=true] { background: #262d32; color: #fff; }</style>
 </head>
 <body>
 
@@ -755,6 +771,7 @@
         </div>
         <div class="date-display-row">
             <span class="date-display" id="dateDisplay">1840. január</span>
+            <span class="nyelv" id="nyelvValto" role="group" aria-label="Nyelv / Language"><button type="button" data-nyelv="hu">HU</button><button type="button" data-nyelv="en">EN</button></span>
         </div>
     </div>
     <div id="statsDisplay">
@@ -4737,12 +4754,17 @@
 </script>
 <script src="vtt-tablak.js"></script>
 <script src="vtt-forras.js"></script>
+<script src="vtt-eredet.js"></script>
 <script src="vtt-ui.js"></script>
 <script src="esemenyek.js"></script>
+<script>if (window.VTT_ANGOL) VTT_ANGOL.esemenyek();</script>
 <script src="vtt-esemenyek.js"></script>
 <script src="vtt-3d.js"></script>
 <script src="vtt-trianon.js"></script>
 <script src="vtt-felulet.js"></script>
+<script src="uralkodok.js"></script>
+<script src="vtt-uralkodok.js"></script>
+<script>document.querySelectorAll('[data-nyelv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nyelv === window.VTT_NYELV)); if (window.VTT_ANGOL) VTT_ANGOL.indul(); document.documentElement.classList.remove('fordul');</script>
 
 </body>
 </html>

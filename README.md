@@ -12,7 +12,13 @@ Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: e
 
 ## Adatszerkesztő szakembereknek
 
-A `szerkeszto/` oldal (élesben: https://greendomestos.github.io/vasutterkep/szerkeszto/) egy térkép nélküli felület
+**Egyszerű szerkesztő** (`szerkeszto/`): a nyilvános térkép fehér párja, négy füllel (Vonalak, Teendők, Ellenőrzés, Javításaim), szűrőkkel; a térkép mindig azt emeli ki, amit a lista mutat. A szakember fiók nélkül, a nevével és a forrással küldi be a javításait.
+A beküldések egy Google-táblázatba érkeznek (beállítás: `eszkozok/postalada/README.md`), a szakemberek a szerkesztő Ellenőrzés fülén ellenőrzik egymást, és amit elfogadtak, azt a térkép gazdája a `szerkeszto/mentes.html` oldalon egy gombbal teszi ki.
+Előnézetben, amíg nincs beállított postaláda, egy próba-postaláda működik, amely csak az adott böngészőben él.
+
+**Részletes nézet** (`szerkeszto/reszletes.html`), haladóknak:
+
+Ez egy térkép nélküli felület
 az `adatok/` mappa négy táblájának szerkesztéséhez:
 
 - **Ellenőrizendő:** a hiányos vagy ellentmondásos szakaszok és állomások (eltérő végpont-dátumok, hiányzó nyitás, koordináta, típus).
@@ -35,3 +41,7 @@ A PR minden új módosításakor az előnézet pár perc alatt magától frissü
 
 A közzétételt a `.github/workflows/oldal.yml` végzi (a main ágat is ez teszi ki a főoldalra).
 Feltétele: **Settings → Pages → Build and deployment → Source: „GitHub Actions”**.
+
+## Angol felület
+
+A nyilvános térkép alapból magyar, a cím melletti HU / EN gombbal (vagy a `?lang=en` linkkel) angolra vált. A fordítás egy szótár a `vtt-angol.js` fájlban: ha új magyar szöveg vagy új esemény kerül a térképre, ott kell angol párt adni neki, különben magyarul marad. Az állomás- és vonalnevek, forráscímek magyarul maradnak.

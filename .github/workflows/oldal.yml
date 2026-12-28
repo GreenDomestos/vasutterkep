@@ -113,7 +113,7 @@ jobs:
             git -C repo fetch --quiet origin "pull/$n/head"
             git -C repo archive FETCH_HEAD | tar -x -C "$cel"
             # Feltűnő sáv az előnézet oldalain, hogy ne lehessen összekeverni az élő oldallal.
-            for f in "$cel/index.html" "$cel/szerkeszto/index.html"; do
+            for f in "$cel/index.html" "$cel/szerkeszto/index.html" "$cel/szerkeszto/reszletes.html"; do
               [ -f "$f" ] && python3 repo/.github/elonezet_sav.py "$f" "$n" || true
             done
           done < prk.txt

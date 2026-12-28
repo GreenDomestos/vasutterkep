@@ -334,6 +334,8 @@ Bármilyen módosítás után a sor `ellenorzendo` lesz, akkor is, ha előtte `e
 5. **Ellenőrzés.** Egy második ember átnézi, és `ellenorzott`-ra állítja, vagy megjegyzéssel visszaküldi.
 6. **Kiadás.** A gazda időnként az ellenőrzött állapotot kiadja a nyilvános térképre (lásd [8](#8-verziókezelés-és-mentés)).
 
+**Az egyszerű szerkesztőből** (`szerkeszto/`) érkező javítást a szakemberek egymás között ellenőrzik (Ellenőrzés fül): két szakember egyetértése kell, vitánál kettővel több „jó”, mint „nem jó”. A gazda nem bírál el semmit, csak kiteszi az elfogadottakat (`szerkeszto/mentes.html`). A dátum mellé a `forras` mezőbe a beküldő forrása kerül, `(beküldte: Név, ellenőrizte: Név)` jelöléssel. A főoldal „Honnan vannak az adatok?” nézete és százaléka ez alapján számolja szakember által ellenőrzöttnek az adatot (`vtt-eredet.js`). A sor állapota `ellenorzendo` marad, mert a többi dátumát még nem nézte meg senki.
+
 ### 7.4 Gyakori feladatok
 
 - **Új megállóhely egy meglévő vonalon:** új sor az `allomasok`-ban (új azonosító, `allomas_nyitas` = a megálló megnyitása), beszúrás a `vonal_allomasok`-ba a helyére, és a régi A–B szakasz helyett két új: A–új és új–B, **mindkettő a régi szakasz dátumaival**, hiszen a pálya ugyanaz.
