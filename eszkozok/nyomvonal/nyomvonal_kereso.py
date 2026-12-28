@@ -6,7 +6,8 @@ amelyik végig a legkevesebb kitérővel járható (nem egyszerűen „a legköz
 Megszűnt szakasznál a felhagyott pályák darabjai közti hiányt egyenessel hidalja át, és ezt külön megjelöli.
 
 Kell hozzá:  pip install pyarrow shapely numpy
-Használat:   python3 nyomvonal_kereso.py LETOLTOTT_MAPPA KIMENET.json [vonalszám,vonalszám…]
+A szakaszok listáját a terkep_szakaszai.js adja: pontosan azt oldja meg, amit a térkép rajzol.
+Használat:   python3 nyomvonal_kereso.py LETOLTOTT_MAPPA SZAKASZOK.json KIMENET.json [vonalszám,vonalszám…]
 """
 import csv, heapq, json, math, os, sys, multiprocessing as mp
 from collections import defaultdict
@@ -157,6 +158,7 @@ def osszefuz(darabok):
     return [k for k in ki if LineString(k[1]).length > .5]
 
 def nyitott_ma(s):
+    if not s['ma']: return False       # korábbi korszak: új nyomvonal váltotta ki
     if s['elbontas'].strip(): return False
     for r in s['bezarasok'].replace(';', ',').split(','):
         r = r.strip()
@@ -225,15 +227,16 @@ def minosit(r, A, B):
 
 def main():
     global HALO, ALL
-    mappa, kimenet = sys.argv[1:3]; csak = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
+    mappa, szakaszok, kimenet = sys.argv[1:4]; csak = set(sys.argv[4].split(',')) if len(sys.argv) > 4 else None
     o = lambda n: list(csv.DictReader(open(os.path.join(ADAT, n), encoding='utf-8-sig')))
     ALL = {a['allomas_id']: a for a in o('allomasok.csv')}
     ny = {v['vonal_szam']: v['nyomtav'].strip() for v in o('vonalak.csv')}
     V = defaultdict(list)
-    for s in o('szakaszok.csv'):
-        if (csak is None or s['vonal_szam'] in csak) and all(ALL.get(s[k], {}).get('szelesseg') for k in ('honnan_id', 'hova_id')): V[s['vonal_szam']].append(s)
+    for t in json.load(open(szakaszok, encoding='utf-8')):
+        s = dict(sorrend=t['sorrend'], honnan_id=t['a'], hova_id=t['b'], honnan=t['na'], hova=t['nb'], bezarasok=t['bezarasok'], elbontas=t['elbontas'], ma=t['ma'])
+        if (csak is None or t['vonal'] in csak) and all(ALL.get(t[k], {}).get('szelesseg') for k in 'ab'): V[t['vonal']].append(s)
     HALO = Halo(mappa); print('háló kész:', len(HALO.el), 'él', file=sys.stderr, flush=True)
-    fel = [(v, sorted(l, key=lambda s: int(s['sorrend'])), ny.get(v, '') not in ('', '1435', '1435 mm')) for v, l in V.items()]
+    fel = [(v, sorted(l, key=lambda s: (not s['ma'], int(s['sorrend']))), ny.get(v, '') not in ('', '1435', '1435 mm')) for v, l in V.items()]
     fel.sort(key=lambda t: -len(t[1])); ki = []
     with mp.get_context('fork').Pool(os.cpu_count()) as pool:
         for r in pool.imap_unordered(egy_vonal, fel): ki += r
