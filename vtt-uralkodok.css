@@ -1,0 +1,22 @@
+/* Papírkivágás-portrék: a fehér szegély a képbe van sütve, a kis árnyék innen jön */
+#vtt-ur { position: absolute; left: 310px; top: 12px; z-index: 1; display: flex; flex-direction: column; gap: 2px; pointer-events: none; font-family: Montserrat, sans-serif; max-width: calc(100% - 700px); }
+#f-mp:has(#f-fiok:not([hidden])) #vtt-ur { left: 680px; }
+#vtt-ur[hidden] { display: none; }
+#vtt-ur .ur-cim { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8c969c; padding-left: 4px; }
+#vtt-ur .ur-sor { display: flex; align-items: flex-end; gap: 14px; }
+#vtt-ur figure { margin: 0; display: flex; flex-direction: column; align-items: center; animation: ur-be .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ur-be { from { opacity: 0; transform: translateY(-8px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+#vtt-ur img { display: block; width: auto; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .55)); transform: rotate(-1.5deg); }
+#vtt-ur .fo img { height: 150px; } #vtt-ur .kicsi img { height: 92px; }
+#vtt-ur figure:nth-child(2n) img { transform: rotate(1.8deg); }
+#vtt-ur .ur-nincs { width: 70px; height: 70px; border-radius: 50%; background: #2a3035; box-shadow: 0 0 0 4px #faf8f2; opacity: .8; }
+#vtt-ur figcaption { margin-top: -10px; position: relative; background: #faf8f2; color: #14191c; padding: 3px 9px 4px; border-radius: 2px; box-shadow: 0 3px 6px rgba(0, 0, 0, .5); transform: rotate(-1deg); text-align: center; line-height: 1.15; max-width: 190px; }
+#vtt-ur figcaption b { display: block; font-size: 13px; font-weight: 800; }
+#vtt-ur figcaption small { display: block; font-size: 10px; font-weight: 600; color: #5a646a; }
+#vtt-ur .kicsi figcaption b { font-size: 11px; } #vtt-ur .kicsi figcaption small { font-size: 9px; }
+#vtt-ur .ur-megj { align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 600; color: #c3cacf; background: #14191cdd; padding: 3px 9px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { #vtt-ur figure { animation: none; } }
+/* keskeny ablak (régi, telefonos felület): a vezérlősáv alatt, kisebben */
+html:not(.asztali) #vtt-ur { position: fixed; left: 8px; top: var(--sidebar-top, 150px); max-width: calc(100% - 16px); }
+html:not(.asztali) #vtt-ur .fo img { height: 96px; } html:not(.asztali) #vtt-ur .kicsi img { height: 60px; }
+html:not(.asztali) #vtt-ur .ur-cim { display: none; }
