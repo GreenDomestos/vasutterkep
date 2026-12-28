@@ -9,7 +9,7 @@ Kell hozzá:  pip install pyarrow shapely numpy
 A szakaszok listáját a terkep_szakaszai.js adja: pontosan azt oldja meg, amit a térkép rajzol.
 Használat:   python3 nyomvonal_kereso.py LETOLTOTT_MAPPA SZAKASZOK.json KIMENET.json [vonalszám,vonalszám…]
 """
-import csv, heapq, json, math, os, sys, multiprocessing as mp
+import csv, glob, heapq, json, math, os, re, sys, multiprocessing as mp
 from collections import defaultdict
 import pyarrow.parquet as pq, shapely, shapely.ops
 from shapely.strtree import STRtree
@@ -42,6 +42,7 @@ class Halo:
             if villamos and not any(a < g.bounds[0] < c and b < g.bounds[1] < d for a, b, c, d in VILLAMOS_TERULET): continue
             g = LineString([xy(*p[:2]) for p in g.coords])
             ny.append([g, all_, x['class'], [(c['at'], c['connector_id']) for c in x['connectors']]])
+        ny += s.felszedett(mappa, ny, VILLAMOS_TERULET if villamos else None)
         # szabad pályavégek: ha egy másik sín 150 m-en belül elhalad mellettük, odakötjük
         fok = defaultdict(int)
         for g, _, _, cs in ny:
@@ -73,6 +74,39 @@ class Halo:
         # szabad végek (megszűnt szakaszok áthidalásához)
         s.veg = [c for c in s.csp if fok.get(c) == 1]
         s.vegfa = STRtree([Point(s.csp[c]) for c in s.veg]); s.vegszam = set(s.veg)
+    @staticmethod
+    def felszedett(mappa, ny, terulet):
+        """A felszedett pályák (osm_felszedett_letoltese.py). A csomópontjaikat a koordináta köti össze egymással és a többi sínnel."""
+        JO = {'rail', 'narrow_gauge', 'light_rail', 'yes', 'razed', 'abandoned', 'dismantled', 'demolished', 'disused', 'removed'} | ({'tram'} if terulet else set())
+        kulcs = lambda p: (round(p[0], 6), round(p[1], 6)); utak = {}
+        for f in glob.glob(os.path.join(mappa, 'felszedett', '*.json')):
+            for e in json.load(open(f)):
+                t = e.get('tags', {}); g = [(p['lon'], p['lat']) for p in e.get('geometry', []) if p]
+                ert = [t[k + ':railway'] for k in ('razed', 'dismantled', 'demolished', 'removed', 'historic', 'abandoned', 'disused') if t.get(k + ':railway')]
+                fo = t.get('railway')
+                if len(g) < 2 or (fo and fo not in ('razed', 'dismantled', 'demolished', 'removed', 'historic')): continue      # a többi az Overture-ben is benne van
+                if ert and ert[0] not in JO or 'building' in t: continue
+                if terulet and not any(a < g[0][0] < c and b < g[0][1] < d for a, b, c, d in terulet): continue
+                mm = t.get('gauge', '').split(';')[0]
+                utak[e['id']] = (g, 'narrow_gauge' if (ert and ert[0] == 'narrow_gauge') or (mm.isdigit() and int(mm) < 1435) else 'standard_gauge' if mm == '1435' else 'unknown')
+        ov = {}
+        for g, _, _, cs in ny:
+            for at, c in cs: p = g.interpolate(at, normalized=True); ov.setdefault(kulcs((p.x / KX, p.y / KY)), c)
+        db = defaultdict(int)
+        for g, _ in utak.values():
+            for k in {kulcs(p) for p in g}: db[k] += 1
+        ki = []
+        for g, faj in utak.values():
+            L = LineString([xy(*p) for p in g]); o = [0.0]
+            for a, b in zip(L.coords, L.coords[1:]): o.append(o[-1] + tav(a, b))
+            if not o[-1]: continue
+            cs = []
+            for n, p in enumerate(g):
+                k = kulcs(p)
+                if n in (0, len(g) - 1) or db[k] > 1 or k in ov: cs.append((0.0 if n == 0 else 1.0 if n == len(g) - 1 else o[n] / o[-1], ov.get(k, 'f%.6f,%.6f' % k)))
+            ki.append([L, 'felhagyott', faj, cs])
+        print('felszedett pálya:', len(ki), file=sys.stderr, flush=True)
+        return ki
     def _el(s, u, v, pts, a, faj):
         i = len(s.el); h = sum(tav(p, q) for p, q in zip(pts, pts[1:]))
         s.el.append((u, v, pts, h, a, faj)); s.ki[u].append((i, 1)); s.ki[v].append((i, -1))
@@ -93,8 +127,8 @@ REGI_SULY = 9      # kiváltott nyomvonalnál ennyire kerüljük a mai pályát 
 
 def suly(a, faj, nyitott, keskeny):
     if nyitott is None: return {'el': REGI_SULY, 'kotes': 3, 'hasznalaton_kivul': 1, 'felhagyott': 1}[a]      # kiváltott, régi pálya: ne a mai sínre
-    w = {'el': 1, 'kotes': 3, 'hasznalaton_kivul': 2.5, 'felhagyott': 5}[a] if nyitott else {'el': 2.5, 'kotes': 3, 'hasznalaton_kivul': 1, 'felhagyott': 1}[a]
-    if faj in ('standard_gauge', 'narrow_gauge') and (faj == 'narrow_gauge') != keskeny: w *= 2
+    w = {'el': 1, 'kotes': 3, 'hasznalaton_kivul': 2.5, 'felhagyott': 5}[a] if nyitott else {'el': 2, 'kotes': 3, 'hasznalaton_kivul': 1, 'felhagyott': 1}[a]
+    if faj in ('standard_gauge', 'narrow_gauge') and (faj == 'narrow_gauge') != keskeny: w *= 2 if keskeny else 1.3      # régi nagyvasút helyén ma kisvasút is járhat (Felcsút)
     return w
 
 def levag(pts, a, b):
@@ -210,20 +244,9 @@ def egy_vonal(arg):
     return ki
 
 def csonka(vonal, s, keskeny):
-    """Az egyik állomásnál már felszedték a pályát: a sín végéig megyünk valódi pályán, onnan az állomásig egyenes (a térképen becsült darab)."""
-    A, B = (xy(float(ALL[x]['hosszusag']), float(ALL[x]['szelesseg'])) for x in (s['honnan_id'], s['hova_id'])); eredeti = {}
-    for k in ('honnan_id', 'hova_id'):
-        if s[k] in KIVETEL['vegek']: eredeti[s[k]] = ALL[s[k]]; ALL[s[k]] = dict(ALL[s[k]], szelesseg=str(KIVETEL['vegek'][s[k]][0]), hosszusag=str(KIVETEL['vegek'][s[k]][1]))
-    try: r = lanc_megold(vonal, [dict(s, elbontas='igen')], keskeny)[0]      # a használaton kívüli vágányok is jók (pl. a kőbányai delta)
-    finally: ALL.update(eredeti)
-    r['nyitott'] = nyitott_ma(s)
-    if jo(r):
-        d = r['darabok']
-        if s['honnan_id'] in eredeti: d = [['', [A, tuple(d[0][1][0])]]] + d
-        if s['hova_id'] in eredeti: d = d + [['', [tuple(d[-1][1][-1]), B]]]
-        r['darabok'] = d
-    else: r['darabok'] = [['', [A, B]]]
-    r = minosit(dict(r, legvonal=tav(A, B)), A, B); r['jelzes'] = []; r['kezi'] = True
+    """Az egyik állomás már megszűnt, ezért a használaton kívüli és a felszedett vágányok is ugyanolyan jók, mint az élők (Józsefváros, kőbányai delta)."""
+    r = lanc_megold(vonal, [dict(s, elbontas='igen')], keskeny)[0]
+    r['nyitott'] = nyitott_ma(s); r['kezi'] = True
     return r
 
 def kihagyott(vonal, s, ok):
@@ -256,17 +279,19 @@ def puha_lanc(vonal, L, keskeny):
         a = ALL[t['honnan_id']]; ny = allapot(t, vonal); p = Point(xy(float(a['hosszusag']), float(a['szelesseg'])))
         puha = a['koordinata_becsult'] == 'igen'
         if ny and not puha: puha = not len(HALO.elofa.query(p, predicate='dwithin', distance=60 if zart_allomas(a) else 150))
+        if not ny and not puha: puha = not len(HALO.fa.query(p, predicate='dwithin', distance=SUGAR))      # megszűnt vonal: a közelében semmilyen nyom
         if puha and allapot(s, vonal) == ny: csop[-1].append(t)
         else: csop.append([t])
     if len(csop) == len(L): return lanc_megold(vonal, L, keskeny)
     R = [dict(c[0], hova_id=c[-1]['hova_id'], hova=c[-1]['hova']) for c in csop]
     uj = lanc_megold(vonal, R, keskeny, [{s['hova_id'] for s in c[:-1]} for c in csop]); regi = None; ki = []; n = 0
     for c, r in zip(csop, uj):
-        d = [r] if len(c) == 1 else szetoszt(vonal, c, r) if jo(r) else None
+        # megszűnt vonalnál a hiányos (de nem gyanús) út is használható: a hiány becsült ív lesz
+        d = [r] if len(c) == 1 else szetoszt(vonal, c, r) if jo(r) or (r['jegy'] == 'reszben' and not r['jelzes'] and not r['nyitott'] and r['valodi_arany'] > .5) else None
         if d is None or not all(jo(x) for x in d):
             if regi is None: regi = lanc_megold(vonal, L, keskeny)
-            e = regi[n:n + len(c)]
-            if d is None or sum(jo(x) for x in e) > sum(jo(x) for x in d): d = e
+            e = regi[n:n + len(c)]; ertek = lambda l: sum(0 if x['jelzes'] or x['jegy'] == 'legvonal' else x['valodi_arany'] * x['legvonal'] for x in l)
+            if d is None or ertek(e) > ertek(d): d = e
         ki += d; n += len(c)
     return ki
 
@@ -274,11 +299,19 @@ def szetoszt(vonal, c, r):
     """A biztos állomások közti utat felosztja a bizonytalan állomásoknál. None, ha valamelyik túl messze esik tőle."""
     pts = [p for _, q in r['darabok'] for p in q]; g = LineString(pts); H = g.length; t = [0.0]; tavok = [r['tav_a']]
     hely = [xy(float(ALL[s['hova_id']]['hosszusag']), float(ALL[s['hova_id']]['szelesseg'])) for s in c]
+    messze = [s for s, P in zip(c[:-1], hely) if g.distance(Point(P)) > (2500 if ALL[s['hova_id']]['koordinata_becsult'] == 'igen' else 1000)]
+    if messze:      # a pálya megvan, csak az állomás esik messze tőle: a vonal akkor is a sínen megy, ha ez biztosan ugyanaz a vonal
+        if r['nyitott'] and all(zart_allomas(ALL[s['hova_id']]) for s in c[:-1]): return None      # régi út volt: lásd bezaras_utan
+        if not r['nyitott'] and sum(LineString(q).length for v, q in r['darabok'] if v == 'F') < .3 * H: return None
     for s, P in zip(c[:-1], hely):
         d = g.distance(Point(P))
-        if d > (2500 if ALL[s['hova_id']]['koordinata_becsult'] == 'igen' else 1000): return None
         t.append(g.project(Point(P))); tavok.append(d)
     t.append(H); tavok.append(r['tav_b'])
+    if len(c) > 1 and all(ALL[s['hova_id']]['koordinata_becsult'] == 'igen' and re.search('km szerint|egyenlő távolságra', ALL[s['hova_id']]['megjegyzes']) for s in c[:-1]):
+        # a helyet eleve a km-ből becsültük egy egyenesen: a pályán is ugyanolyan arányban osztjuk el
+        A = xy(float(ALL[c[0]['honnan_id']]['hosszusag']), float(ALL[c[0]['honnan_id']]['szelesseg'])); l = [0.0]
+        for p, q in zip([A] + hely, hely): l.append(l[-1] + max(tav(p, q), 1))
+        t = [x / l[-1] * H for x in l]
     if any(b - a < 30 for a, b in zip(t, t[1:])):      # rossz sorrendben vagy egymásra vetülnek: a legközelebbi pont körül, sorrendben, kis közökkel
         kz = min(200, H / len(t) / 2); cs = []
         for n, x in enumerate(t[1:-1], 1):
@@ -363,7 +396,7 @@ def minosit(r, A, B, kiv=()):
     if val:
         if mind > lv * 1.5 + 700 or r['kiteres'] > lv * .4 + 500:
             if mind > lv * 3.5 + 3000 or mas_allomason_at(r, A, B, kiv): j.append('hosszu_kerulo')
-        if max(r['tav_a'] or 0, r['tav_b'] or 0) > 200 and not r['becsult']: j.append('messze_a_sin')
+        if max(r['tav_a'] or 0, r['tav_b'] or 0) > 300 and not r['becsult']: j.append('messze_a_sin')
     # az adat ellentmondása, nem a rajzé: nálunk bezárt, az OSM-ben élő pálya, vagy fordítva
     r['elteres'] = 'nalunk_bezart_osm_elo' if val and not r['nyitott'] and elo > .3 * mind else 'nalunk_nyitott_osm_felhagyott' if val and r['nyitott'] and val - elo > .1 * mind else ''
     r['jegy'] = 'legvonal' if r['valodi_arany'] < .15 else 'valodi' if r['valodi_arany'] > .97 else 'reszben'

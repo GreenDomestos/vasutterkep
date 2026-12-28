@@ -3,7 +3,7 @@
    pontjaira, kikapcsolva az eredeti pontokat teszi vissza. A km-ek és az ábrák mindkét állásban a légvonalból számolnak.
    Csak a PR-előnézetben vagy az oldal címéhez írt #nyomvonal végződéssel látszik, az élő oldalon nem.
    A becsült helyű állomásokat a megtalált sínre tolja; kikapcsoláskor ezek is visszakerülnek.
-   Ellenőrző nézet: a megtalált (fehér), a meg nem talált (piros pöttyös) és a megszűnt, pálya nélküli (szürke pöttyös) szakaszok, évtől függetlenül. */
+   Ellenőrző nézet: a megtalált (fehér), a meg nem talált (piros pöttyös) és a megszűnt, pálya nélküli (sárga pöttyös) szakaszok, évtől függetlenül. */
 (function () {
     'use strict';
     if (!/\/elonezet\//.test(location.pathname) && !/nyomvonal/.test(location.hash)) return;
@@ -126,10 +126,10 @@
             const regi = hiany && d.every(x => x.fajta || x.regi);
             szam[regi ? 2 : hiany ? 1 : 0]++;
             const ok = !hiany ? (ellent.has(kulcs) || ellent.has(vissza) ? 'Megvan, de nálunk bezárt, az OpenStreetMap szerint viszont ma is élő pálya. Lehet, hogy a mai vonalat látod a régi helyett.' : 'Megtalált nyomvonal')
-                : regi ? (u ? `Régi útvonal ${u.datum.slice(0, 4)}-ig, pályának nincs nyoma. Azóta a fehér, mai pálya látszik.` : jo ? 'Megszűnt vonal: egy részének megvan a helye, a szürke részén már nincs nyoma a pályának' : 'Megszűnt vonal, a pályának már nincs nyoma. Itt becsült ív látszik.') : d[0].gyanus ? `Gyanús, nem fogadtam el: ${OK[nyers[0]] || 'ellenőrizendő'}` : jo ? 'Csak részben találtam meg, a pöttyös rész hiányzik' : 'Itt nem találtam pályát, pedig nálunk ma is nyitott. Lehet, hogy hiányzik a bezárás dátuma.';
+                : regi ? (u ? `Régi útvonal ${u.datum.slice(0, 4)}-ig, pályának nincs nyoma. Azóta a fehér, mai pálya látszik.` : jo ? 'Megszűnt vonal: egy részének megvan a helye, a sárga részén már nincs nyoma a pályának' : 'Megszűnt vonal, a pályának már nincs nyoma. Itt becsült ív látszik.') : d[0].gyanus ? `Gyanús, nem fogadtam el: ${OK[nyers[0]] || 'ellenőrizendő'}` : jo ? 'Csak részben találtam meg, a pöttyös rész hiányzik' : 'Itt nem találtam pályát, pedig nálunk ma is nyitott. Lehet, hogy hiányzik a bezárás dátuma.';
             const szoveg = `<b>${escapeHtml(m.line.name)}</b><br>${escapeHtml(m.s1.name)} – ${escapeHtml(m.s2.name)}<br>${ok}`;
             d.forEach(x => {
-                const v = L.polyline(x.pontok, x.fajta ? { renderer: rajz, color: '#fff', weight: 2.2, opacity: .95 } : x.regi ? { renderer: rajz, color: '#7d878e', weight: 2, opacity: .9, dashArray: '1 6', lineCap: 'round' } : { renderer: rajz, color: '#ff4757', weight: 3.5, opacity: 1, dashArray: '1 7', lineCap: 'round' });
+                const v = L.polyline(x.pontok, x.fajta ? { renderer: rajz, color: '#fff', weight: 2.2, opacity: .95 } : x.regi ? { renderer: rajz, color: '#ffd23f', weight: 3, opacity: 1, dashArray: '1 7', lineCap: 'round' } : { renderer: rajz, color: '#ff4757', weight: 3.5, opacity: 1, dashArray: '1 7', lineCap: 'round' });
                 v.bindTooltip(szoveg, { sticky: true, className: 'ny-sugo' });
                 if (x.fajta || x.regi) ellReteg.addLayer(v); else hianyok.push(v);
             });
@@ -186,7 +186,7 @@
         #f-nyk { position: absolute; right: 16px; bottom: 78px; padding: 10px 14px; border-radius: 12px; background: #1d2226; color: #e8ecee; font-size: 13px; line-height: 1.4; }
         #f-nyk[hidden] { display: none; } #f-nyk p { margin: 3px 0; } #f-nyk small { display: block; margin-top: 6px; color: #98a1a8; } #f-nyk a { color: inherit; }
         #f-nyk p i { display: inline-block; width: 26px; margin-right: 6px; border-top: 2px dotted #fff; vertical-align: middle; }
-        #f-nyk .gy i { border-top: 4px dotted #ff9a1f; } #f-nyk .jo i { border-top: 3px solid #fff; } #f-nyk .rossz i { border-top: 4px dotted #ff4757; } #f-nyk .regi i { border-top: 2px dotted #7d878e; } #f-nyk .igaz i { width: 10px; height: 10px; margin: 0 14px 0 8px; border: 0; border-radius: 50%; background: #3ddc97; }
+        #f-nyk .gy i { border-top: 4px dotted #ff9a1f; } #f-nyk .jo i { border-top: 3px solid #fff; } #f-nyk .rossz i { border-top: 4px dotted #ff4757; } #f-nyk .regi i { border-top: 4px dotted #ffd23f; } #f-nyk .igaz i { width: 10px; height: 10px; margin: 0 14px 0 8px; border: 0; border-radius: 50%; background: #3ddc97; }
         #f-nyv, #f-nye { touch-action: manipulation; } #f-nyk { z-index: 3; } #f-nye { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 40px; margin-top: 6px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
         #f-nye i { position: relative; width: 34px; height: 18px; border-radius: 9px; background: #5a646b; } #f-nye i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
         #f-nye[aria-checked=true] i { background: #ff4757; } #f-nye[aria-checked=true] i::after { left: 19px; }

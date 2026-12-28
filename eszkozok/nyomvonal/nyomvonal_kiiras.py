@@ -37,9 +37,10 @@ def igazitott(sorok):
         if r['jegy'] == 'legvonal' or r['jelzes']: continue
         for k, (v, q), n in ((r['a'], r['darabok'][0], 0), (r['b'], r['darabok'][-1], -1)):
             a = ALL.get(k)
-            if not v or not a or a['koordinata_becsult'] != 'igen': continue
+            if not a or a['koordinata_becsult'] != 'igen': continue
             d = tav(q[n], (float(a['szelesseg']), float(a['hosszusag'])))
-            if d <= 2500 and (k not in ki or d < ki[k][2]): ki[k] = [round(q[n][0], 5), round(q[n][1], 5), round(d), int(k in HELYEK)]
+            if not v and d < 5: continue      # a hiány magához az állomáshoz vezet: nem mozdult
+            if d <= 6000 and (k not in ki or d < ki[k][2]): ki[k] = [round(q[n][0], 5), round(q[n][1], 5), round(d), int(k in HELYEK)]
     return ki
 
 def ivel(P, Q, be, ki_):
