@@ -138,7 +138,10 @@ p > .vj, .kis > .vj { display: inline-flex; }
 .leaflet-felirat-pane .fd span { display: flex; align-items: center; gap: 5px; }
 .leaflet-felirat-pane .fd small { font: 600 11px/14px Montserrat, sans-serif; color: inherit; }
 .leaflet-felirat-pane .fd:not(.most) { color: var(--ink); }
-.leaflet-felirat-pane .fn.ez { box-shadow: 0 0 0 3px #ffdd33; }
+.leaflet-felirat-pane .fn.ez { background: #fff; color: #14181b; border: 2px solid #14181b; border-radius: 7px; text-shadow: none; animation: villog 1.1s ease-in-out infinite; }
+.ezpont { border: 5px solid #14181b; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #fff; animation: villog 1.1s ease-in-out infinite; }
+@keyframes villog { 50% { background: #ffdd33; box-shadow: 0 0 0 5px #ffdd33; } }
+.leaflet-felirat-pane .fd.kij { box-shadow: 0 0 0 2.5px #14181b; }
 .leaflet-felirat-pane .fd .ai { width: 13px; height: 13px; }
 .leaflet-felirat-pane .fd.gond { border-style: dashed; }
 .leaflet-felirat-pane .fd.most { background: var(--sz); color: #fff; border-style: solid; box-shadow: 0 0 0 3px #ffdd33; }
@@ -472,3 +475,55 @@ ul.jav p, ul.jav h3 { margin: 0; }
 .jova dialog .sor { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .erl { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 7px; font-size: 14.5px; }
+
+/* ---------- Átadások átrajzolása ---------- */
+.vi-gomb small { font-size: 13px; font-weight: 500; color: var(--halk); }
+.vi-gomb > span { display: flex; align-items: center; gap: 6px; }
+.ollo { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.atrajz { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 9px 14px; text-align: left; }
+.atrajz .ollo { width: 26px; height: 26px; }
+.atrajz small { display: block; font-size: 13px; font-weight: 500; color: var(--halk); }
+.szsugo { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; padding: 0; font-size: 13px; line-height: 1.3; text-align: center; }
+.szsugo li { display: grid; justify-items: center; gap: 5px; }
+.szsugo .ollo, .szsugo .ai { width: 26px; height: 26px; }
+.szsugo .s1 { position: relative; width: 60px; height: 26px; border-radius: 5px; background: linear-gradient(90deg, #ffdd33 50%, #7fd8c4 50%); }
+.szsugo .s1::after { content: "◂▸"; position: absolute; left: 19px; top: 2px; width: 22px; height: 22px; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; font: 700 10px/17px Montserrat, sans-serif; letter-spacing: 1px; }
+.szdoboz { position: relative; margin: 34px 10px 0; }
+#szsav { position: relative; height: 62px; }
+.szd { position: absolute; top: 0; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-right: 1px solid #14181b55; border-radius: 0; box-shadow: none; translate: none !important; font: 700 17px 'Barlow Condensed', Montserrat, sans-serif; color: var(--ink); overflow: hidden; }
+.szd:first-child { border-radius: 9px 0 0 9px; }
+.szd.kij { z-index: 1; box-shadow: inset 0 0 0 3px var(--ink); font-size: 20px; }
+.fog { position: absolute; z-index: 2; top: -9px; bottom: -9px; width: 26px; margin-left: -13px; cursor: ew-resize; touch-action: none; }
+.fog::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--ink); }
+.fog::after { content: ""; position: absolute; left: 4px; top: -7px; width: 12px; height: 12px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; }
+.fog:hover::after { background: #ffdd33; }
+#szbub { position: absolute; z-index: 3; top: -46px; transform: translateX(-50%); padding: 3px 10px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; white-space: nowrap; pointer-events: none; }
+#szvegek { display: flex; justify-content: space-between; margin-top: 13px; font-size: 13px; font-weight: 600; }
+.lejatsz { width: 100%; margin-top: 12px; }
+#szkartya { margin-top: 16px; padding: 14px; border: 1px solid var(--keret); border-top: 12px solid var(--d); border-radius: 10px; }
+.szvegek2 { display: grid; grid-template-columns: 1fr 30px 1fr; align-items: start; text-align: center; }
+.szvegek2 > i { height: 8px; margin-top: 30px; border-radius: 4px; background: var(--d); }
+.szveg { display: grid; justify-items: center; gap: 3px; min-width: 0; }
+.szveg b { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; min-height: 40px; display: grid; align-items: center; }
+.szveg span { font-size: 13px; }
+.szveg div { display: flex; gap: 6px; font-size: 13px; }
+.szveg button { min-height: 40px; min-width: 48px; padding: 0 12px; }
+.szdat { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.szdat .ai { width: 26px; height: 26px; flex: none; }
+.szdat > input { flex: 1; min-width: 0; font-size: 19px; font-weight: 700; }
+.szdat .pipa { gap: 7px; font-size: 14px; white-space: nowrap; }
+#szkartya .sorb { margin-top: 8px; } #szkartya .sorb button, .vagg { display: inline-flex; align-items: center; gap: 8px; }
+#szmentes h3 { margin: 0; }
+#szvalt { list-style: none; margin: -8px 0 0; padding: 0; display: grid; gap: 7px; }
+#szvalt li { padding: 8px 12px; border-radius: 8px; background: var(--felszin); font-size: 14.5px; }
+#szvalt span { display: block; }
+.fogo2 { cursor: grab; }
+.fogo2 b { display: block; margin: 5px; width: 24px; height: 24px; box-sizing: border-box; border: 4px solid #14181b; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #fff, 0 2px 8px 3px #14181b55; }
+.fogo2:hover b, .leaflet-drag-target.fogo2 b { background: #ffdd33; }
+.leaflet-popup.vagas .leaflet-popup-content { margin: 6px; } .leaflet-popup.vagas .leaflet-popup-content-wrapper { border-radius: 12px; }
+#evszam { position: absolute; z-index: 700; right: 28px; top: 18px; font: 700 92px/1 'Barlow Condensed', Montserrat, sans-serif; color: var(--ink); text-shadow: 0 0 14px #fff, 0 0 6px #fff; pointer-events: none; text-align: right; }
+#evszam small { display: block; font-size: 30px; }
+@media (max-width: 900px) { #evszam { font-size: 56px; right: 14px; top: 10px; } #evszam small { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .leaflet-felirat-pane .fn.ez, .ezpont { animation: none; box-shadow: 0 0 0 4px #ffdd33; } }
+.vcim.kicsi { font-size: 18px; }
+.vcim.kicsi .vsz { font-size: 18px; line-height: 28px; }
