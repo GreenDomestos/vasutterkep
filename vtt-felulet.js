@@ -66,9 +66,11 @@
             <div id="f-tk" role="search">${NAGYITO}<input id="f-tq" type="search" placeholder="Állomás vagy vonal keresése" aria-label="Állomás vagy vonal keresése" autocomplete="off"><div id="f-tr" hidden></div></div>
             <section id="f-leg" aria-label="Jelmagyarázat"><button type="button" id="f-lh" aria-expanded="true" aria-controls="f-lt">Mit látsz most?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="f-lt"><div id="f-sorok"></div>
                 <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Színtévesztő mód<em class="kap"></em></label>
+                <button type="button" id="f-eb" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Honnan vannak az adatok?</button>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></div></section>
             <div id="f-zm"><button type="button" id="f-zi" aria-label="Közelítés">+</button><button type="button" id="f-zo" aria-label="Távolítás">−</button><button type="button" id="f-3g" aria-pressed="false" title="Domborzat 3D-ben">3D</button><button type="button" id="f-zr" hidden>Egész ország</button><button type="button" id="f-su" aria-label="Bemutató" title="Hogyan működik?">?</button></div>
             <section id="f-ko" aria-label="Vonalbezárások kormányonként" hidden></section>
+            <section id="f-er" aria-label="Honnan vannak az adatok" hidden></section>
             <aside id="f-fiok" aria-label="Szűrők és minden jel" hidden><header><h2>Szűrők és minden jel</h2><button type="button" id="f-fx" aria-label="Bezárás">×</button></header><div id="f-ft"></div></aside>
             <div id="f-3s" role="status" hidden></div>
             <div id="f-hov" role="status" hidden></div>
@@ -229,6 +231,8 @@
             }
         }
     };
+    /* adatok eredete: a főoldal és a szerkesztő közös besorolójának színei; színtévesztő módban az emberi ellenőrzés fehér */
+    Object.entries(MODOK).forEach(([mod, { stilus }]) => Object.entries(VTT_EREDET.FAJTAK).forEach(([k, f]) => { stilus['er-' + k] = [mod === 'szintev' && k === 'ember' ? '#ffffff' : f.szin, 3.4]; }));
     let szintev = false, STILUS = MODOK.alap.stilus, kiemeltReteg = null;
     const reteg = (status, villamos) => (status === 'open' && villamos ? 'elec' : status);
     window.VTT_vonalStilus = (layer, status, villamos, kijelolt, talalat, vanKijeloles) => {
@@ -293,7 +297,7 @@
        A km-ek és az ábrák továbbra is csak a mai ország területét számolják. */
     const rejtett = new Set();                              // a jelmagyarázatban kikapcsolt rétegek; a „kulfold” a határon túli vonalakat jelenti
     const kulsoSzakasz = (m) => { if (m.kulso === undefined) m.kulso = !(isStationInHungary(m.s1) && isStationInHungary(m.s2)); return m.kulso; };
-    const tulLatszik = () => !rejtett.has('kulfold') && !osszevet && !isAnyPoliticalFilterActive();
+    const tulLatszik = () => !rejtett.has('kulfold') && !osszevet && !eredetBe && !isAnyPoliticalFilterActive();
     const alapSzakaszRejt = isSegmentHiddenByBorder, alapAllomasRejt = isStationHiddenByBorder;
     window.isSegmentHiddenByBorder = (m) => (kulsoSzakasz(m) ? !tulLatszik() : alapSzakaszRejt(m));
     window.isStationHiddenByBorder = (st) => (isStationInHungary(st) ? alapAllomasRejt(st) : !tulLatszik());
@@ -302,6 +306,11 @@
 
     const eredetiRajzAllapot = getSegmentRenderStatus;
     window.getSegmentRenderStatus = function (meta, t) {
+        if (eredetBe) {
+            if (!meta.szakasz || !narrowFilterAllowsLine(meta.line)) return 'none';
+            const e = eredetMezo === 'hely' ? '' : szakaszEredete(meta.szakasz, eredetMezo);
+            return e && !eredetKi.has(e) ? 'er-' + e.split('/')[0] : 'korm-h';
+        }
         if (!osszevet) {
             const e = eredetiRajzAllapot(meta, t);
             if (t < TRIANON || e === 'none' || e === 'unknown' || !kulsoSzakasz(meta) || isLineHighlighted(meta.line.name)) return e;
@@ -312,10 +321,78 @@
         if (!narrowFilterAllowsLine(meta.line)) return 'none';
         return m && f ? 'korm-mf' : `korm-${m ? 'm' : 'f'}${s[m ? 'm' : 'f'].ujra ? 'v' : ''}`;
     };
+    /* ========== Az adatok eredete: ki vagy mi mondta, és ellenőrizte-e szakember (vtt-eredet.js) ========== */
+    const EREDET_MEZO = { nyitas: 'Megnyitás', villamositas: 'Villamosítás', bezarasok: 'Bezárás', hely: 'Állomás helye' };
+    let eredetBe = false, eredetMezo = 'nyitas', eredetKesz = null, eredetSzam = null, eredetPontok = null;
+    const eredetKi = new Set(), eredetNyitva = new Set(['ai']);
+    const szakaszEredete = (s, mezo) => (s.eredet = s.eredet || {})[mezo] ?? (s.eredet[mezo] = VTT_EREDET.szakasz(s, mezo, s[mezo]));
+    /* A dátumváltozatok csak akkor töltődnek le, amikor valaki kíváncsi rájuk */
+    function eredetAdat() {
+        eredetKesz = eredetKesz || Promise.all(['datum_valtozatok', 'valtozat_forrasok'].map(n => fetch(`adatok/${n}.csv`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(n); return r.text(); })
+            .then(t => Papa.parse(t.replace(/^\uFEFF/, ''), { header: true, skipEmptyLines: true }).data)))
+            .then(([v, f]) => {
+                VTT_EREDET.valtozatok(v, f);
+                eredetSzam = Object.fromEntries(Object.keys(EREDET_MEZO).map(m => [m, {}]));
+                const ad = (m, k) => { if (k) eredetSzam[m][k] = (eredetSzam[m][k] || 0) + 1; };
+                VTT_SOROK.vonalon.forEach(l => l.forEach(s => ['nyitas', 'villamositas', 'bezarasok'].forEach(m => ad(m, szakaszEredete(s, m)))));
+                VTT_SOROK.allomas.forEach(a => ad('hely', VTT_EREDET.hely(a)));
+            }).catch(e => { eredetKesz = null; throw e; });
+        return eredetKesz;
+    }
+    const osszeg = (o, fo) => Object.entries(o).reduce((n, [k, v]) => n + (!fo || k.split('/')[0] === fo ? v : 0), 0);
+    const szazalek = (a, b) => { const v = b ? a / b * 100 : 0; return `${(v && v < 10 ? Math.max(.1, Math.floor(v * 10) / 10) : Math.floor(v)).toLocaleString('hu-HU')}%`; };
+    const erSzin = (k) => STILUS['er-' + k][0];
+    const erSav = (o) => `<i class="esav">${Object.keys(VTT_EREDET.FAJTAK).map(k => [k, osszeg(o, k)]).filter(x => x[1]).map(([k, n]) => `<u style="flex:${n};background:${erSzin(k)}" title="${VTT_EREDET.FAJTAK[k].nev}: ${szazalek(n, osszeg(o))}"></u>`).join('')}</i>`;
+    function eredetOssz() {
+        const mind = {};
+        Object.values(eredetSzam).forEach(o => Object.entries(o).forEach(([k, n]) => { mind[k] = (mind[k] || 0) + n; }));
+        return { mind, n: osszeg(mind), jo: osszeg(mind, 'ember') };
+    }
+    function eredetAblak() {
+        $('er').hidden = !eredetBe; $('leg').hidden = eredetBe || osszevet; $('eb').setAttribute('aria-pressed', eredetBe);
+        if (!eredetBe) return;
+        const fej = '<header><h2>Honnan vannak az adatok?</h2><button type="button" class="kx" aria-label="Az adatok eredetének bezárása">×</button></header>';
+        if (!eredetSzam) { $('er').innerHTML = fej + '<p>Számolom…</p>'; return; }
+        const { n, jo } = eredetOssz(), o = eredetSzam[eredetMezo], db = osszeg(o), gorget = $('er').querySelector('.elist')?.scrollTop || 0;
+        const sor = (k, nev, m, al) => `<label class="${al ? 'al' : ''}"><input type="checkbox" value="${k}"${(al ? eredetKi.has(k) : alai(k).every(x => eredetKi.has(x))) ? '' : ' checked'}>${al ? '' : `<i style="background:${erSzin(k)}"></i>`}<span>${nev}</span><b>${szazalek(m, db)}</b><small>${m.toLocaleString('hu-HU')}</small></label>`;
+        $('er').innerHTML = `${fej}<p class="enagy"><b>${szazalek(jo, n)}</b><span>ennyit ellenőrzött már szakember: ${jo.toLocaleString('hu-HU')} a ${n.toLocaleString('hu-HU')} adatból</span></p>
+            <div class="emez" role="radiogroup" aria-label="Melyik adat">${Object.entries(EREDET_MEZO).map(([k, t]) => `<button type="button" role="radio" data-m="${k}" aria-checked="${k === eredetMezo}"><span>${t}</span>${erSav(eredetSzam[k])}</button>`).join('')}</div>
+            <div class="elist">${Object.entries(VTT_EREDET.FAJTAK).map(([k, f]) => {
+                const m = osszeg(o, k), al = Object.entries(f.al).filter(([a]) => o[k + '/' + a]).sort((a, b) => o[k + '/' + b[0]] - o[k + '/' + a[0]]);
+                if (!m && k !== 'ember') return '';
+                return `<div class="efo">${sor(k, f.nev, m)}${al.length > 1 || k === 'ai' && al.length ? `<button type="button" data-ny="${k}" aria-expanded="${eredetNyitva.has(k)}" aria-label="${f.nev}: részletek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}</div>${eredetNyitva.has(k) && (al.length > 1 || k === 'ai') ? al.map(([a, t]) => sor(k + '/' + a, t, o[k + '/' + a], true)).join('') : ''}`;
+            }).join('')}</div>
+            <p class="elab">Vedd ki a pipát, és az a fajta elhalványul a térképen. <a href="szerkeszto/">Segítek ellenőrizni</a></p>`;
+        $('er').querySelector('.elist').scrollTop = gorget;
+    }
+    const alai = (k) => { const a = Object.keys(VTT_EREDET.FAJTAK[k].al); return a.length ? a.map(x => k + '/' + x) : [k]; };
+    /* Az állomások helyének eredete: minden állomás egy színes pont (saját rétegen, a szokásos jelek helyett) */
+    function eredetPontjai() {
+        if (eredetPontok) { eredetPontok.remove(); eredetPontok = null; }
+        if (!eredetBe || !eredetSzam || eredetMezo !== 'hely') return;
+        const rajz = L.canvas({ padding: .3 });
+        eredetPontok = L.layerGroup([...VTT_SOROK.allomas.values()].map(a => [a, VTT_EREDET.hely(a)]).filter(([a, k]) => k !== 'nincs' && !eredetKi.has(k)).map(([a, k]) =>
+            L.circleMarker([+a.szelesseg, +a.hosszusag], { renderer: rajz, radius: 4, stroke: false, fillColor: erSzin(k.split('/')[0]), fillOpacity: .95 }).bindTooltip(`<b>${esc(a.nev)}</b> állomás helye<br>${esc(VTT_EREDET.nev(k))}`, { sticky: true, className: 'station-tooltip' }))).addTo(map);
+    }
+    const eredetRajz = () => { eredetAblak(); eredetPontjai(); scheduleUpdateMap(true); };
+    function eredetNezet(be) {
+        if (be === eredetBe) return;
+        if (be && osszevet) osszevetes(false);
+        eredetBe = be;
+        KERET.paddingTopLeft[0] = be ? 400 : 230;      // a panel szélesebb, mint a jelmagyarázat
+        if (be) {
+            if (isPoliticalTimeLocked()) korszakKi();
+            megall(); clearMapSelection(); $('fiok').hidden = true; $('tobb').setAttribute('aria-expanded', false); ugras(MA);
+            eredetAdat().then(eredetRajz, () => { if (eredetBe) $('er').querySelector('p').textContent = 'Nem sikerült betölteni. Frissítsd az oldalt, és próbáld újra.'; });
+        }
+        eredetRajz();
+        orszag();
+    }
+
     const tizes = (v) => (Math.round(v / 10) * 10).toLocaleString('hu-HU');
     const kormSzin = (k) => STILUS['korm-' + k][0];
     function kormanyAblak() {
-        $('ko').hidden = !osszevet; $('leg').hidden = osszevet;
+        $('ko').hidden = !osszevet; $('leg').hidden = osszevet || eredetBe;
         $('kb').setAttribute('aria-pressed', osszevet);
         if (!osszevet) return;
         const o = kormanyok(), mx = Math.max(o.m.km, o.f.km) || 1, KI = { m: 'az MSZP-kormányok alatt', f: 'a Fidesz-kormányok alatt', u: 'a 2026-os kormányváltás után' };
@@ -331,6 +408,7 @@
     }
     function osszevetes(be) {
         if (be === osszevet) return;
+        if (be) eredetNezet(false);
         osszevet = be; oldalSz = '';
         if (be) { if (isPoliticalTimeLocked()) korszakKi(); megall(); clearMapSelection(); $('fiok').hidden = true; $('tobb').setAttribute('aria-expanded', false); orszag(); ugras(MA); }
         kormanyAblak(); scheduleUpdateMap(true);
@@ -435,6 +513,19 @@
     $('tobb').addEventListener('click', () => fiok(true));
     $('fx').addEventListener('click', () => fiok(false));
     $('kb').addEventListener('click', () => osszevetes(!osszevet));
+    $('eb').addEventListener('click', () => eredetNezet(true));
+    $('er').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.classList.contains('kx')) { eredetNezet(false); $('eb').focus(); return; }
+        if (b.dataset.m) { eredetMezo = b.dataset.m; eredetRajz(); $('er').querySelector(`[data-m="${eredetMezo}"]`).focus(); }
+        if (b.dataset.ny) { const k = b.dataset.ny; if (!eredetNyitva.delete(k)) eredetNyitva.add(k); eredetAblak(); $('er').querySelector(`[data-ny="${k}"]`).focus(); }
+    });
+    $('er').addEventListener('change', (e) => {
+        const k = e.target.value;
+        (k.includes('/') ? [k] : alai(k)).forEach(x => (e.target.checked ? eredetKi.delete(x) : eredetKi.add(x)));
+        eredetRajz(); $('er').querySelector(`[value="${k}"]`).focus();
+    });
     $('ko').addEventListener('click', (e) => {
         const b = e.target.closest('button');
         if (b && b.classList.contains('kx')) osszevetes(false);
@@ -591,7 +682,7 @@
     let bajKulcs = '';
     function balesetJelek() {
         const a = tab === 'h' ? (kezdo ? null : aktualis()) : ek;
-        const l = osszevet ? [] : tab === 'd' ? listazott() : a && a.g && friss(a) ? [a] : [];
+        const l = osszevet || eredetBe ? [] : tab === 'd' ? listazott() : a && a.g && friss(a) ? [a] : [];
         const kulcs = l.map(e => e.i + (e.q <= Q ? 'm' : 'j') + (e === a && friss(e) ? '!' : '')).join();
         if (kulcs === bajKulcs) return;
         bajKulcs = kulcs;
@@ -910,7 +1001,7 @@
     }
     map.on('click', torol);
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { if (szNyitva) { szNyitva = ''; szuroMenu(); } else if (lepes >= 0) bemutato(LEPES.length); else if (!$('fiok').hidden) fiok(false); else if (osszevet && !selectedLineName && !selectedStationName) osszevetes(false); else torol(); return; }
+        if (e.key === 'Escape') { if (szNyitva) { szNyitva = ''; szuroMenu(); } else if (lepes >= 0) bemutato(LEPES.length); else if (!$('fiok').hidden) fiok(false); else if (eredetBe && !selectedLineName && !selectedStationName) eredetNezet(false); else if (osszevet && !selectedLineName && !selectedStationName) osszevetes(false); else torol(); return; }
         if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === '[' || e.key === ']') {
             const l = e.key === ']' ? tortenelem.find(o => o.q > Q) : tortenelem.filter(o => o.q < Q).pop();
@@ -1112,6 +1203,10 @@
         const ota = (a) => (a !== Infinity && a > 0 ? `${honapEv(a)} óta` : '');
         let all;
         const ks = /^korm-[mf]/.test(s) && kormanyok().szak.get(m.segId);
+        if (eredetBe && eredetMezo !== 'hely') {
+            const er = m.szakasz && szakaszEredete(m.szakasz, eredetMezo), ert = m.szakasz && m.szakasz[eredetMezo];
+            return `<h2 class="von">${vonalFej(l)}</h2><p>${esc(m.s1.name)} és ${esc(m.s2.name)} között</p>${allapotSor(er ? erSzin(er.split('/')[0]) : '#8b949a', `${EREDET_MEZO[eredetMezo]}: ${esc(ert || 'nincs adat')}`, '')}${er && er !== 'nincs' ? `<p class="hal">${esc(VTT_EREDET.nev(er))}</p>` : ''}`;
+        }
         if (ks) all = ['m', 'f'].filter(k => ks[k]).map(k => allapotSor(kormSzin(k), `Bezárva: ${honapEv(ks[k].h)}`, `(${OLDAL[k].nev.replace('ok', '')})${ks[k].ujra ? `, újranyílt: ${honapEv(ks[k].ujra)}` : ''}`)).join('');
         else if (s === 'future' && window.VTT_gumivasut && window.VTT_gumivasut.has(l.key)) all = allapotSor('#8b949a', 'Vasútként sosem épült meg');
         else if (s === 'building' || s === 'future') all = allapotSor(s === 'future' ? '#8b949a' : '#f08c1a', s === 'future' ? 'Még nem épült meg' : 'Épül', m.maxOpen !== Infinity ? `megnyitás: ${honapEv(m.maxOpen)}` : '');
@@ -1438,12 +1533,17 @@
         const el = Array.from(adat.net[0], (v, i) => v + adat.net[1][i]), cs = el.indexOf(Math.max(...el)), fogy = 1 - el[EVEK - 1] / el[cs], ep = evtizedek().reduce((a, b) => (b[1] > a[1] ? b : a));
         const gy = MENETIDO.length > 1 ? MENETIDO[0][1] / MENETIDO[MENETIDO.length - 1][1] : 0;
         const abra = (cim, al, id) => `<div><h4>${cim}</h4><p>${al}</p><canvas id="f-${id}" role="img" aria-label="${cim}"></canvas></div>`;
-        p.innerHTML = '<div class="gr">' + abra(`${A + cs}-${rag(A + cs)} volt a leghosszabb, azóta ${resz(fogy)} bezárt`, 'A hálózat hossza a térkép eddigi adatai szerint', 'g1')
+        p.innerHTML = '<div class="eossz" id="f-eo"></div><div class="gr">' + abra(`${A + cs}-${rag(A + cs)} volt a leghosszabb, azóta ${resz(fogy)} bezárt`, 'A hálózat hossza a térkép eddigi adatai szerint', 'g1')
             + abra(`Az ${ep[0]}-es évek építettek a legtöbbet`, 'Átadott (fölfelé) és bezárt (lefelé) kilométerek évtizedenként', 'g2')
             + (gy ? abra(`Budapest–Bécs ${gy > 3.6 && gy < 4.6 ? 'negyedannyi' : 'töredék'} idő alatt`, 'Menetidő', 'g3') : '')
             + (SEBESSEG.length ? abra('Milyen gyorsan mentek a próbafutásokon?', 'A gyűjtött próbák legnagyobb mért sebessége', 'g4') : '')
             + abra('Mi húzta a vonatokat?', 'Gőz: a menetrend szerinti személyvonatok végéig, teherben 1987-ig', 'g5')
             + (MOZDONY.length ? abra('Hány mozdony volt?', `Csak a forrásból ismert évek${(M.kocsiallomany || []).map(k => `. ${k.ev}-${rag(k.ev)} ${k.ertek}`).join('')}.`, 'g6') : '') + '</div>';
+        eredetAdat().then(() => {
+            if (!$('eo')) return;
+            const { mind, n, jo } = eredetOssz();
+            $('eo').innerHTML = `<h4>Az adatok ${szazalek(jo, n)}-át ellenőrizte eddig szakember</h4><p>${jo.toLocaleString('hu-HU')} a ${n.toLocaleString('hu-HU')} adatból: megnyitás, villamosítás, bezárás, állomások helye</p>${erSav(mind)}<ul>${Object.entries(VTT_EREDET.FAJTAK).map(([k, f]) => `<li><i style="background:${erSzin(k)}"></i>${f.nev} <b>${szazalek(osszeg(mind, k), n)}</b></li>`).join('')}</ul><button type="button" data-act="eredet">Megnézem a térképen</button>`;
+        }).catch(() => { /* az ábra nélkül is teljes a fül */ });
         szamAbrak();
         if ($('g3')) savAbra($('g3'), MENETIDO, '#ffb74a');
         if ($('g4')) savAbra($('g4'), SEBESSEG, '#ffb74a');
@@ -1492,6 +1592,7 @@
         if (d.act === 'tura' || d.act === 'tovabb') togglePlay();
         else if (d.act === 'megallo') megalloBe(!megallo);
         else if (d.act === 'osszevet') osszevetes(true);
+        else if (d.act === 'eredet') eredetNezet(true);
         else if (d.act === 'mind') { kiszurt.clear(); szures(); }
         else if (d.hol) repul(hol(E[d.hol]), 12);
         else if (d.act === 'kereso') { $('tabs').querySelector('[data-t=l]').click(); requestAnimationFrame(() => requestAnimationFrame(() => $('q') && $('q').focus())); }
@@ -1550,6 +1651,7 @@
         }
         if (!bemutatoVolt) { bemutatoVolt = true; setTimeout(() => { if (kezdo) bemutato(0); }, 600); }
         const ujIdo = Q !== utolsoQ;
+        if (eredetBe && (Q !== MA || isPoliticalTimeLocked())) eredetNezet(false);
         if (osszevet && (Q !== MA || isPoliticalTimeLocked())) osszevetes(false);      // az összevetés a mai állapotot mutatja: más dátumnál bezárul
         fejlec(); jelmagyarazat(); balesetJelek(); idovonal(); gomb(); nezet();
         if (VTT_TRIANON.fut() && (Q < TRIANON - 1 || Q > TRIANON + 11 || !tulLatszik())) VTT_TRIANON.megall();

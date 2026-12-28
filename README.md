@@ -13,7 +13,7 @@ Saját CSV kipróbálásához nyisd meg az oldalt `#feltoltes` végződéssel: e
 ## Adatszerkesztő szakembereknek
 
 **Egyszerű szerkesztő** (`szerkeszto/`): térképpel, egyszerre egy kérdéssel. A szakember fiók nélkül, a nevével és a forrással küldi be a javításait.
-A beküldések egy Google-táblázatba érkeznek (beállítás: `eszkozok/postalada/README.md`), és a `szerkeszto/jovahagyas.html` oldalon elfogadva kerülnek a térképre.
+A beküldések egy Google-táblázatba érkeznek (beállítás: `eszkozok/postalada/README.md`), a szakemberek a szerkesztő „Szerinted is jó?” lapján ellenőrzik egymást, és amit elfogadtak, azt a térkép gazdája a `szerkeszto/mentes.html` oldalon egy gombbal teszi ki.
 Előnézetben, amíg nincs beállított postaláda, egy próba-postaláda működik, amely csak az adott böngészőben él.
 
 **Részletes nézet** (`szerkeszto/reszletes.html`), haladóknak:

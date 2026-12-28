@@ -1896,5 +1896,5 @@ async function indit() {
   window.addEventListener('hashchange', utvonal);
   window.addEventListener('beforeunload', () => Tarolo.ment({ tablak: T, naplo: NAPLO, ido: Date.now() }));
 }
-// Az egyszerű szerkesztő és a jóváhagyó oldal csak a fenti adatkezelést használja, a saját felületével.
+// Az egyszerű szerkesztő és a mentő oldal csak a fenti adatkezelést használja, a saját felületével.
 if (!document.body.dataset.sajatFelulet) indit();
