@@ -2,7 +2,7 @@
  * A szerkesztő ide küldi a javításokat, és a szakemberek itt ellenőrzik egymást.
  * Beküldeni bárki tud. Véleményt mondani csak meghívóval lehet (Szakértők lap), a térképre menteni csak a kulccsal.
  * Beállítás: README.md ugyanebben a mappában. */
-var LAP = 'Javítások', KULCSLAP = 'Kulcs', SZAKLAP = 'Szakértők', FEJLEC = ['id', 'ido', 'nev', 'allapot', 'leiras', 'javitas', 'kod', 'szavazatok'];
+var LAP = 'Javítások', KULCSLAP = 'Kulcs', SZAKLAP = 'Szakértők', FEJLEC = ['id', 'ido', 'nev', 'allapot', 'leiras', 'javitas', 'kod', 'szavazatok', 'hozzaszolasok'];
 var SZERKESZTO = 'https://greendomestos.github.io/vasutterkep/szerkeszto/';
 
 function onOpen() { SpreadsheetApp.getUi().createMenu('Vasúttérkép').addItem('Új szakember meghívása', 'meghivas').addToUi(); }
@@ -38,6 +38,8 @@ function doPost(e) {
     if (k.muvelet === 'bekuld') return valasz(bekuld(k));
     if (k.muvelet === 'ellenorzes') return valasz(ellenorzes(szakerto(k.kod, true)));
     if (k.muvelet === 'szavaz') return valasz(szavaz(k, szakerto(k.kod, true)));
+    if (k.muvelet === 'hozzaszol') return valasz(hozzaszol(k, szakerto(k.kod, true)));
+    if (k.muvelet === 'hozzatorol') return valasz(hozzatorol(k, szakerto(k.kod, true)));
     if (k.muvelet === 'visszavon') return valasz(visszavon(k, szakerto(k.kod, true)));
     if (!k.kulcs || k.kulcs !== PropertiesService.getScriptProperties().getProperty('KULCS')) throw new Error('Hibás kulcs.');
     if (k.muvelet === 'lista') return valasz({ ok: true, lista: lista() });
@@ -74,7 +76,7 @@ function bekuld(k) {
   var ujak = j.filter(function (x) { return x && /^[\w-]{8,64}$/.test(x.id) && !megvan[x.id]; }).map(function (x) {
     var adat = JSON.stringify(x);
     if (adat.length > 45000) throw new Error('Egy javítás túl hosszú.');
-    return [x.id, new Date().toISOString(), sima(nev, 80), 'uj', sima(x.leiras, 500), adat, en ? en.kod : '', '[]'];
+    return [x.id, new Date().toISOString(), sima(nev, 80), 'uj', sima(x.leiras, 500), adat, en ? en.kod : '', '[]', '[]'];
   });
   if (ujak.length) { var l = lapja(); l.getRange(l.getLastRow() + 1, 1, ujak.length, FEJLEC.length).setValues(ujak); }
   tar.put('db', String(db), 3600);
@@ -83,7 +85,8 @@ function bekuld(k) {
 
 function kiadas(s, kod) {
   return { id: s[0], ido: s[1] instanceof Date ? s[1].toISOString() : s[1], nev: String(s[2]), allapot: s[3], javitas: JSON.parse(s[5]), szakerto: !!s[6], sajat: !!kod && s[6] === kod,
-    szavazatok: JSON.parse(s[7] || '[]').map(function (x) { return { nev: x.nev, igen: x.igen, miert: x.miert, en: !!kod && x.kod === kod }; }) };   // a kódok nem mennek ki
+    szavazatok: JSON.parse(s[7] || '[]').map(function (x) { return { nev: x.nev, igen: x.igen, miert: x.miert, id: x.id, ido: x.ido, en: !!kod && x.kod === kod }; }),
+    hozza: JSON.parse(s[8] || '[]').map(function (x) { return { id: x.id, ido: x.ido, nev: x.nev, szoveg: x.szoveg, valasz: x.valasz, en: !!kod && x.kod === kod }; }) };   // a kódok nem mennek ki
 }
 function lista() { return sorok().filter(function (s) { return s[3] === 'elfogadva'; }).map(function (s) { return kiadas(s); }); }
 /** Minden nyitott javítás és a legutóbb eldőlt harminc. */
@@ -96,9 +99,27 @@ function szavaz(k, en) {
   if (!s || s[3] === 'visszavonva' || s[3] === 'kesz' && JSON.parse(s[5]).t !== 'uzenet') throw new Error('Ez a javítás már lezárult. Töltsd újra az oldalt.');
   if (s[6] === en.kod) throw new Error('A saját javításodat másnak kell ellenőriznie.');
   var sz = JSON.parse(s[7] || '[]').filter(function (x) { return x.kod !== en.kod; }), uzenet = JSON.parse(s[5]).t === 'uzenet';
-  if (k.igen !== null) sz.push({ nev: en.nev, kod: en.kod, igen: k.igen === true, miert: String(k.miert || '').slice(0, 600), ido: new Date().toISOString() });
+  if (k.igen !== null) sz.push({ id: Utilities.getUuid(), nev: en.nev, kod: en.kod, igen: k.igen === true, miert: String(k.miert || '').slice(0, 600), ido: new Date().toISOString() });
   lapja().getRange(i + 2, 8).setValue(JSON.stringify(sz));
   lapja().getRange(i + 2, 4).setValue(uzenet && k.igen === true ? 'kesz' : allapota(!!s[6], sz));
+  return ellenorzes(en);
+}
+
+/** Hozzászólás egy javításhoz. valasz: melyik véleményre vagy hozzászólásra felel; mélyebb szint nincs. */
+function hozzaszol(k, en) {
+  var i = sorok().map(function (s) { return s[0]; }).indexOf(k.id), s = sorok()[i], szoveg = String(k.szoveg || '').trim().slice(0, 600);
+  if (!s || s[3] === 'kesz' || s[3] === 'visszavonva') throw new Error('Ez a javítás már lezárult. Töltsd újra az oldalt.');
+  if (!szoveg) throw new Error('Üres hozzászólás.');
+  var h = JSON.parse(s[8] || '[]'), fo = JSON.parse(s[7] || '[]').concat(h.filter(function (x) { return !x.valasz; })).some(function (x) { return x.id === k.valasz; });
+  if (h.length >= 60) throw new Error('Ehhez a javításhoz már túl sok hozzászólás van.');
+  var uj = { id: Utilities.getUuid(), ido: new Date().toISOString(), nev: en.nev, kod: en.kod, szoveg: szoveg, valasz: fo ? k.valasz : null };
+  lapja().getRange(i + 2, 9).setValue(JSON.stringify(h.concat([uj])));
+  var v = ellenorzes(en); v.hid = uj.id; return v;
+}
+function hozzatorol(k, en) {
+  var i = sorok().map(function (s) { return s[0]; }).indexOf(k.id), h = i < 0 ? [] : JSON.parse(sorok()[i][8] || '[]');
+  if (!h.some(function (x) { return x.id === k.hid && x.kod === en.kod; })) throw new Error('Csak a saját hozzászólásodat törölheted.');
+  lapja().getRange(i + 2, 9).setValue(JSON.stringify(h.filter(function (x) { return x.id !== k.hid; })));
   return ellenorzes(en);
 }
 

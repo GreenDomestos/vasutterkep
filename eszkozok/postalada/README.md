@@ -18,5 +18,6 @@ Töltsd újra a táblázatot. A felső menüben megjelenik a **Vasúttérkép �
 - Beküldeni bárki tud, véleményt mondani csak meghívóval lehet.
 - A meghívott beküldő saját javítása egy „jó” szavazatnak számít, de a sajátjára nem szavazhat.
 - A meghívott beküldő visszavonhatja a saját beküldését, amíg más nem mondott róla véleményt.
+- A meghívottak a javítások alatt beszélgethetnek is. A saját hozzászólását mindenki törölheti; a hozzászólás nem számít szavazatnak.
 - Elfogadva: kettővel több a „jó”, mint a „nem jó”. Elvetve: kettővel több a „nem jó”. A kettő között vitás, és bárki hozzászólhat.
 - A térkép gazdája nem ellenőriz: a `szerkeszto/mentes.html` oldalon egy gombbal kiteszi az elfogadottakat.
