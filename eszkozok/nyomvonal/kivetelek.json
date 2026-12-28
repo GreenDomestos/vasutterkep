@@ -1,0 +1,9 @@
+{
+  "_leiras": "Kézi szabályok a nyomvonalkeresőhöz (Dömötör, 2026.12.28.). at: a két állomás között csak a megadott állomás érintésével megy vonat. nincs: nincs közvetlen pálya, a valódi nézetben nem rajzoljuk. kihagy: ezeken a vonalakon nem keresünk sínt. helyek: becsült helyű állomás pontosabb helye forrásból, csak a nyomvonalhoz (az adattábla nem változik).",
+  "at": { "bukl|bude": "bukf" },
+  "nincs": ["bukl|bujo"],
+  "kihagy": ["961b"],
+  "helyek": {
+    "muke": { "hely": [46.89453, 19.72955], "miert": "Vasútállomások.hu, hozzászólás (2018.09.08.): a megálló a vasút és a Mártírok útja kereszteződésénél volt" }
+  }
+}
