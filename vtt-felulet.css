@@ -207,7 +207,7 @@ html.asztali #f-mp .leaflet-tooltip { background: #fff !important; color: #14191
 html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 
 /* ---------- Jobb panel ---------- */
-#f-side { grid-area: side; position: relative; background: #15191c; border-left: 1px solid #2a3035; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+#f-side { grid-area: side; position: relative; background: #15191c; margin: 12px 12px 14px 0; border: 1px solid #2a3035; border-radius: 16px; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 #f-tabs { display: flex; gap: 22px; padding: 0 24px; border-bottom: 1px solid #2a3035; }
 #f-tabs button { display: flex; align-items: center; gap: 6px; background: none; border: 0; border-bottom: 3px solid transparent; min-height: 46px; padding: 0; color: #b4bcc2; font-size: 15px; }
 #f-tabs button:hover { color: #fff; }
@@ -383,3 +383,18 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
     #f-leg label { min-height: 27px; }
 }
 @media (max-width: 1200px) { #f-m { grid-template-columns: minmax(0, 1fr) 400px; } #f-tabs { gap: 16px; } }
+
+/* ---------- A történet külön kártya, az idővonaltól elválasztva; a lenyitók egyértelműen gombok ---------- */
+#f-m #f-ll > button { padding: 0 11px; border: 1px solid #4a545b; border-radius: 8px; background: #20272c; line-height: 24px; color: #fff; }
+#f-m #f-ll > button:hover { background: #2c353b; border-color: #8b949a; text-decoration: none; }
+#f-m #f-ll > button[aria-expanded=true] { background: #fff; color: #0b0d0f; border-color: #fff; }
+#f-m #f-ll > button svg { width: 13px; height: 13px; margin-right: 6px; stroke-width: 3.2; }
+#f-m #f-ll > button[aria-expanded=true] svg { transform: rotate(180deg); }
+
+#f-m #f-pr { display: flex; gap: 8px; } #f-m #f-pr #f-pl { flex: 1; min-width: 0; }
+#f-m #f-el { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 0 12px; border: 1px solid #4a545b; border-radius: 12px; background: #20272c; font-size: 13px; }
+#f-m #f-el:hover { background: #2c353b; border-color: #8b949a; } #f-m #f-el svg { width: 18px; height: 18px; }
+#f-m #f-r { pointer-events: none; } #f-bx { cursor: ew-resize; touch-action: none; } #f-bx.kozel { cursor: grab; } #f-bx.fog { cursor: grabbing; }
+#f-pn .nagy { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; } #f-pn .nagy svg { width: 20px; height: 20px; flex: none; }
+#f-m #f-pr #f-pl { gap: 6px; padding: 0 6px; font-size: 15px !important; } #f-m #f-pr #f-pl svg { width: 18px; height: 18px; }
+#f-m #f-el { gap: 4px; padding: 0 9px; font-size: 12px; } #f-m #f-el svg { width: 16px; height: 16px; }
