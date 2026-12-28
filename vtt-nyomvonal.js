@@ -1,4 +1,4 @@
-/* VTT – kapcsoló a légvonalas és a valódi nyomvonalú rajz között (PRÓBA: 25-ös és 922-es vonal).
+/* VTT – kapcsoló a légvonalas és a valódi nyomvonalú rajz között (PRÓBA, az egész hálózatra).
    Az adattáblákhoz és a légvonalas rajzhoz nem nyúl: bekapcsolva a szakasz pontjait cseréli a nyomvonalak.js
    pontjaira, kikapcsolva az eredeti pontokat teszi vissza. A km-ek és az ábrák mindkét állásban a légvonalból számolnak.
    Csak a PR-előnézetben vagy az oldal címéhez írt #nyomvonal végződéssel látszik, az élő oldalon nem; telefonon még nincs (ott más a felület). */
@@ -9,6 +9,8 @@
     if (!gombok) return;
 
     let be = false, adat = null, vonalak = null;
+    map.createPane('potlas').style.zIndex = 450;
+    map.getPane('potlas').style.pointerEvents = 'none';
     const potlas = L.layerGroup().addTo(map);      // pontozott jel ott, ahol nincs nyomvonaladat
 
     function kibont(s) {
@@ -22,7 +24,7 @@
         if (m.isBridge || !m.s1.allomasId || !m.s2.allomasId) return null;
         const oda = adat[`${m.line.key}|${m.s1.allomasId}|${m.s2.allomasId}`], vissza = oda ? null : adat[`${m.line.key}|${m.s2.allomasId}|${m.s1.allomasId}`], d = oda || vissza;
         if (!d && !vonalak.has(m.line.key)) return null;
-        if (!d || !Array.isArray(d[0])) return [{ fajta: '', pontok: m.legvonal || m.coords }];
+        if (!d || !Array.isArray(d[0])) return [{ fajta: '', gyanus: !!(d && d[0]), pontok: m.legvonal || m.coords }];
         const l = d.map(([fajta, k]) => ({ fajta, pontok: kibont(k) }));
         return oda ? l : l.reverse().map(x => ({ fajta: x.fajta, pontok: x.pontok.reverse() }));
     }
@@ -36,7 +38,7 @@
         m.coords = d.flatMap((x, i) => (i ? x.pontok.slice(1) : x.pontok));
         layer.baseLine.setLatLngs(m.coords);
         d.filter(x => !x.fajta).forEach(x => {
-            const p = L.polyline(x.pontok, { color: '#fff', weight: 2, opacity: .95, dashArray: '1 7', lineCap: 'round', interactive: false });
+            const p = L.polyline(x.pontok, { color: x.gyanus ? '#ff9a1f' : '#fff', weight: x.gyanus ? 4 : 2, opacity: .95, dashArray: x.gyanus ? '1 8' : '1 7', lineCap: 'round', interactive: false, pane: 'potlas' });
             const mutat = () => { if (be) potlas.addLayer(p); }, rejt = () => potlas.removeLayer(p);
             layer.baseLine.on('add', mutat).on('remove', rejt);
             if (map.hasLayer(layer.baseLine)) mutat();
@@ -63,13 +65,9 @@
     gomb.type = 'button'; gomb.id = 'f-nyv'; gomb.setAttribute('aria-pressed', 'false');
     const kartya = document.createElement('section');
     kartya.id = 'f-nyk'; kartya.hidden = true; kartya.setAttribute('aria-label', 'Valódi nyomvonal, próba');
-    kartya.innerHTML = `<b>Próba: valódi nyomvonal</b><p>Csak a 25-ös és a régi 922-es vonal (Őrség) van átrajzolva.</p>
-        <p><i></i>Fehér pontok: itt nincs használható nyomvonal, egyenes a rajz.</p>
-        <button type="button">Ugrás az Őrségbe</button>
+    kartya.innerHTML = `<p><i></i>Nincs pályaadat, egyenes</p><p class="gy"><i></i>Gyanús, átnézésig egyenes</p>
         <small>Nyomvonal: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap közreműködők</a>, ODbL</small>`;
     const felirat = () => { gomb.textContent = be ? 'Nyomvonal: valódi' : 'Nyomvonal: légvonal'; gomb.title = be ? 'Vissza a mostani, légvonalas rajzra' : 'Átváltás a valódi nyomvonalra (próba)'; gomb.setAttribute('aria-pressed', be); kartya.hidden = !be; };
-    const ugras = () => map.fitBounds([[46.79, 16.33], [46.87, 16.60]], { animate: false });
-    kartya.querySelector('button').addEventListener('click', ugras);
     gomb.addEventListener('click', async () => {
         gomb.disabled = true;
         try { await betolt(); be = !be; mindet(); felirat(); }
@@ -80,9 +78,9 @@
     gombok.appendChild(gomb); gombok.before(kartya);
     const st = document.createElement('style');
     st.textContent = `#f-nyv { white-space: nowrap; } #f-nyv[aria-pressed=true] { background: #fff; color: #0b0d0f; }
-        #f-nyk { position: absolute; right: 16px; bottom: 78px; width: 270px; padding: 14px 16px; border-radius: 12px; background: #1d2226; color: #e8ecee; font-size: 13px; line-height: 1.4; }
-        #f-nyk[hidden] { display: none; } #f-nyk p { margin: 6px 0; } #f-nyk small { display: block; margin-top: 8px; color: #98a1a8; } #f-nyk a { color: inherit; }
+        #f-nyk { position: absolute; right: 16px; bottom: 78px; padding: 10px 14px; border-radius: 12px; background: #1d2226; color: #e8ecee; font-size: 13px; line-height: 1.4; }
+        #f-nyk[hidden] { display: none; } #f-nyk p { margin: 3px 0; } #f-nyk small { display: block; margin-top: 6px; color: #98a1a8; } #f-nyk a { color: inherit; }
         #f-nyk p i { display: inline-block; width: 26px; margin-right: 6px; border-top: 2px dotted #fff; vertical-align: middle; }
-        #f-nyk button { margin-top: 4px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #fff; color: #0b0d0f; font-weight: 600; }`;
+        #f-nyk .gy i { border-top: 4px dotted #ff9a1f; }`;
     document.head.appendChild(st);
 })();
