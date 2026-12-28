@@ -25,9 +25,10 @@ def egyszerusit(q):
 
 sorok = json.load(open(sys.argv[1], encoding='utf-8'))
 csak = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
-ki = {}
+ki = {}; ellent = []
 for r in sorok:
     if csak and r['vonal'] not in csak: continue
+    if r['elteres'] == 'nalunk_bezart_osm_elo' and not r['jelzes']: ellent.append(f"{r['vonal']}|{r['a']}|{r['b']}")
     if r['jegy'] == 'legvonal' or r['jelzes']:
         ki[f"{r['vonal']}|{r['a']}|{r['b']}"] = [r['jelzes'][0] if r['jelzes'] else '']   # marad a légvonal
     else:
@@ -36,3 +37,5 @@ with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('/* Valódi nyomvonalak. © OpenStreetMap közreműködők, licenc: ODbL 1.0 (https://www.openstreetmap.org/copyright).\n'
             '   Gép írja: eszkozok/nyomvonal/. E = mai pálya, F = felhagyott pálya, üres = becsült egyenes; pontok nélkül: marad a légvonal. */\n')
     f.write('window.VTT_NYOMVONALAK = ' + json.dumps(ki, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    f.write('/* Nálunk bezárt, az OpenStreetMap szerint ma is élő pálya: lehet, hogy a mai vonalat követi a régi helyett. */\n')
+    f.write('window.VTT_NYOMVONAL_ELLENTMONDAS = ' + json.dumps(ellent, ensure_ascii=False, separators=(',', ':')) + ';\n')
