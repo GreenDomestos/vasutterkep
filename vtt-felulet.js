@@ -1079,6 +1079,8 @@
     let uzenetIdo = 0;
     const uzenet = (t) => { clearTimeout(uzenetIdo); $('3s').textContent = t; $('3s').hidden = !t; if (t) uzenetIdo = setTimeout(() => { $('3s').hidden = true; }, 6000); };
     let sugottam = false;
+    /* A 3D nézet egyelőre kikapcsolva (lassú, nincs optimalizálva): a gomb rejtve, a kód megmarad. Visszakapcsolás: töröld a következő sort. */
+    $('3g').style.display = 'none';
     $('3g').addEventListener('click', async () => {
         const g = $('3g');
         kartyaEl(); g.disabled = true; g.textContent = D3.be() ? '2D' : '…';
