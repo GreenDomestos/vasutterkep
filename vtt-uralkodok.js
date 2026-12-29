@@ -147,6 +147,9 @@
     };
 
     let utolso = '';
+    /* rövid tisztség a kártyára; a teljes hivatalnév egérrel fölé állva (title) látszik */
+    const ROVID = [[/pártjának? |^a párt |^a kommunista párt /, 'pártvezető'], [/Elnöki Tanács elnöke$/, 'államfő'], [/Kormányzótanács elnöke|Honvédelmi Bizottmány/, 'kormányfő'], [/^külügyi népbiztos/, 'tényleges vezető'], [/^nádor/, 'nádor'], [/^köztársasági elnök, majd/, 'köztársasági elnök'], [/^ideiglenes köztársasági elnök/, 'ideiglenes elnök'], [/^Nemzeti Főtanács/, 'testület']];
+    const rovidit = (cim, min) => { if (min) { let t = cim; if (t.length > 30) t = t.replace('közlekedési', 'közl.').replace('miniszter', 'min.'); return t; } return (ROVID.find(([re]) => re.test(cim)) || [0, cim])[1]; };
     function rajz() {
         if (!be) { doboz.hidden = true; return; }
         const t = ido();
@@ -160,7 +163,7 @@
             const p = x.id ? (D.szemelyek[x.id] || { n: x.id }) : { n: x.nev, k: null };
             const kep = p.k ? `<img src="kepek/uralkodok/${p.k}" alt="${p.n}" loading="lazy" decoding="async">` : '<div class="ur-nincs" aria-hidden="true"></div>';
             const tt = mikor(y, m), sz = (sav.find(r => r.id === x.id && r.a <= tt && tt < r.z) || {}).szin || '#6b757c';
-            return `<figure style="--k:${x.min ? '#2ED573' : sz}" class="ur-szemely${x.min ? ' min kicsi' : i ? ' kicsi' : ' fo'}${p.k ? '' : ' kepnelkul'}" title="${p.n} (${x.cim})${x.biz ? ', az évszám bizonytalan' : ''}">${kep}<figcaption><b>${p.n}</b><small>${x.cim}${x.biz ? ' *' : ''}</small></figcaption></figure>`;
+            return `<figure style="--k:${x.min ? '#6b757c' : sz}" class="ur-szemely${x.min ? ' min' : ''}${p.k ? '' : ' kepnelkul'}" title="${p.n} (${x.cim})${x.biz ? ', az évszám bizonytalan' : ''}">${kep}<figcaption><b>${p.n}</b><small>${rovidit(x.cim, x.min)}${x.biz ? ' *' : ''}</small></figcaption></figure>`;
         }).join('') + '</div>' + (megj ? `<div class="ur-megj">${megj}</div>` : '');
     }
     setInterval(rajz, 250); allas();
