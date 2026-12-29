@@ -39,8 +39,8 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
 #f-tk > .nagyito { position: absolute; left: 14px; top: 13px; width: 18px; height: 18px; color: #b4bcc2; pointer-events: none; }
 #f-tq { box-sizing: border-box; width: 100%; height: 44px; border: 0; border-radius: 10px; background: #14191c; color: #fff; padding: 0 12px 0 42px; font: 500 15px Montserrat, sans-serif; }
 /* az adatok eredete: mindig látható gomb a kereső alatt */
-#f-m #f-eb { position: absolute; right: 16px; top: 68px; z-index: 2; box-sizing: border-box; width: 310px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: baseline; padding: 11px 14px 12px; border: 0; border-radius: 10px; background: #14191c; text-align: left; font-size: 14px;
-    small { font-size: 12px; font-weight: 500; color: #b4bcc2; } .esav { grid-column: 1 / -1; height: 8px; } &:hover { background: #262d32; } &[aria-pressed=true] { box-shadow: 0 0 0 2px #fff; } }
+#f-m #f-eb { position: absolute; right: 334px; top: 16px; z-index: 4; box-sizing: border-box; height: 44px; display: flex; align-items: center; padding: 0 16px; border: 0; border-radius: 10px; background: #14191c; font-size: 14px;
+    small, .esav { display: none; } &:hover { background: #262d32; } &[aria-pressed=true] { box-shadow: 0 0 0 2px #fff; } }
 #f-tq::placeholder { color: #b4bcc2; }
 #f-tr { margin-top: 6px; padding: 6px; border-radius: 10px; background: #14191c;
     button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 5px 10px; border: 0; border-radius: 7px; background: none; text-align: left; line-height: 1.3; font-weight: 600; }
@@ -49,7 +49,7 @@ html.asztali :is(#controls, #sidebar, #sidebarLeft, #stationSearch, #vttDateBar)
     .mind { color: #c3cacf; } p { margin: 8px 10px; font-size: 14px; color: #c3cacf; } }
 .nagyito { width: 16px; height: 16px; flex: none; }
 #f-m :is(#f-tr, #f-pn .vn) u { flex: none; min-width: 28px; padding: 0 5px; border-radius: 4px; background: #333c42; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; text-decoration: none; box-sizing: border-box; }
-@media (max-width: 1440px) { #f-mp:has(#f-fiok:not([hidden])) #f-tk { display: none; } }
+@media (max-width: 1440px) { #f-mp:has(#f-fiok:not([hidden])) :is(#f-tk, #f-eb) { display: none; } }
 /* átadás dátuma az új szakasz mellett */
 .f-atad { pointer-events: none; }
 .f-atad span { display: inline-block; white-space: nowrap; font: 700 13px/20px Montserrat, sans-serif; color: #fff; text-shadow: 0 0 2px #0b0d0f, 0 0 4px #0b0d0f, 0 0 7px #0b0d0f, 0 1px 2px #0b0d0f; animation: f-atad 2.2s both; }
@@ -324,7 +324,7 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 
 /* ---------- Idővonal ---------- */
 #f-tl { grid-area: tl; background: #15191c; border-top: 1px solid #2a3035; display: grid; grid-template-columns: 218px 116px minmax(0, 1fr); gap: 12px; padding: 12px 24px 10px; }
-#f-lb { position: relative; height: 52px; }
+#f-lb { position: relative; height: 78px; }
 #f-lc, #f-tc { position: absolute; inset: 0; }
 #f-bx { position: relative; height: 142px; }
 #f-bx:has(:focus-visible) { outline: 3px solid #8fb0ff; outline-offset: 3px; }
@@ -342,7 +342,8 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 #f-ll { position: relative; font-size: 12px; font-weight: 600; color: #c3cacf; }
 #f-ll > :is(span, button) { position: absolute; right: 0; line-height: 20px; white-space: nowrap; }
 #f-ll > :is(span, button)::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 8px; }
-#f-ll > :nth-child(1) { top: 3px; right: 0; } #f-ll > :nth-child(2) { top: 29px; right: 0; } #f-ll > .zold { top: 86px; } #f-ll > .kek { top: 106px; } #f-ll > .piros { top: 132px; }
+#f-ll > :nth-child(1) { top: 3px; right: 0; } #f-ll > :nth-child(2) { top: 29px; right: 0; } #f-ll > .zold { top: 112px; } #f-ll > .kek { top: 132px; } #f-ll > .piros { top: 158px; }
+#f-ll > #vtt-ur-kapcs { top: 55px; }
 #f-ll > :nth-child(1)::after { border-radius: 50%; background: #ffd166; } #f-ll > :nth-child(2)::after { background: var(--f-piros); transform: rotate(45deg) scale(.85); }
 #f-ll .zold::after { background: var(--f-zold); } #f-ll .kek::after { background: var(--f-vilagos); } #f-ll .piros::after { background: var(--f-piros); }
 #f-pl { min-height: 52px; display: flex; gap: 10px; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: #fff; color: #0b0d0f !important; font-size: 17px !important; }
@@ -398,3 +399,7 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 #f-pn .nagy { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; } #f-pn .nagy svg { width: 20px; height: 20px; flex: none; }
 #f-m #f-pr #f-pl { gap: 6px; padding: 0 6px; font-size: 15px !important; } #f-m #f-pr #f-pl svg { width: 18px; height: 18px; }
 #f-m #f-el { gap: 4px; padding: 0 9px; font-size: 12px; } #f-m #f-el svg { width: 16px; height: 16px; }
+
+/* az idővonal vezérlői lágyan változnak */
+#f-tl :is(button, input, label, span, i, u) { transition: background-color .25s ease, color .25s ease, opacity .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+#f-lb, #f-bx, #f-tp { transition: opacity .3s ease; }
