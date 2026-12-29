@@ -2,6 +2,7 @@
 """OpenHistoricalMap (CC0) Magyarország-határrelációiból korszakonkénti körvonalak (adatok/hatarok.js).
 Használat: python3 ohm_atvetel.py <ohm_relaciok.json> <kimenet.js>
 A bemenet az OHM Overpass-ból jön:  relation(id:...);out geom;   (https://overpass-api.openhistoricalmap.org/api/interpreter)
+A Horvát–Szlavón Királyság relációi (2746845, 2746844, 2692704) is kellenek a bemenetbe.
 Szükséges: pip install shapely"""
 import json, sys
 from shapely.geometry import LineString, box
@@ -43,10 +44,19 @@ KORSZAKOK = [
  (2878068, '1949-08', '1989-09', N(('1800-01', 'Magyar Népköztársaság', 'People’s Republic of Hungary'))),
  (2692358, '1989-10', '9999-12', N(('1800-01', 'Magyarország', 'Hungary'))),
 ]
+# A Horvát–Szlavón Királyság a Szent István-i Magyarország része volt: Trianonig egy közös külső körvonalba kerül
+HORVAT = [('1871-08', 2746845), ('1881-08', 2746844), ('9999-12', 2692704)]
+def horvat(tol):
+    for ig, rid in HORVAT:
+        if tol < ig: return rid
 rel = {e['id']: e for e in json.load(open(sys.argv[1]))['elements']}
 ki = []
 for rid, tol, ig, nev in KORSZAKOK:
-    g = poly(rel[rid]); print(rid, tol, round(g.area, 2), len(gyurak(g)), sum(len(r) for r in gyurak(g)))
+    g = poly(rel[rid])
+    if tol < '1920-06':
+        h = poly(rel[horvat(tol)])
+        g = unary_union([g.buffer(0.01), h.buffer(0.01)]).buffer(-0.01)
+    print(rid, tol, round(g.area, 2), len(gyurak(g)), sum(len(r) for r in gyurak(g)))
     ki.append(dict(tol=tol, ig=ig, hun=dict(r=gyurak(g), c=cimke(g.intersection(KLIP)), n=nev), cs=[]))
 s = json.dumps(ki, ensure_ascii=False, separators=(',', ':'))
 open(sys.argv[2], 'w').write('/* Magyarország korabeli határának körvonala – forrás: OpenHistoricalMap (CC0), eszkozok/ohm_atvetel.py; egyszerűsített. A határok közelítések. */\nwindow.VTT_HATAROK=' + s + ';\n')

@@ -66,17 +66,17 @@
     function tablaBe() {
         tablaKi();
         const T = EN
-            ? { cim: 'Trianon: what did the Hungarian railways lose?', h: 'Network', m: 'Locomotives', sz: 'Passenger cars', t: 'Freight wagons', kb: 'approx.', ig: 'to', l1: 'Sources: ', n: 'Network: pre-war Hungary (the source does not say whether Croatia-Slavonia is included). Rolling stock: the MÁV fleet, summer 1914 to April 1920. “Lost” is the difference of the two figures (my calculation). Other sources give different figures (e.g. the event card on the right).' }
-            : { cim: 'Trianon: mit vesztett a magyar vasút?', h: 'Vasúthálózat', m: 'Mozdony', sz: 'Személykocsi', t: 'Teherkocsi', kb: 'kb.', ig: '→', l1: 'Források: ', n: 'A hálózati szám a háború előtti Magyarországé; a forrás nem mondja ki, hogy Horvát–Szlavónországgal együtt-e. A jármű-számok a MÁV állományára vonatkoznak (1914 nyara → 1920 áprilisa). Az „elveszett” a két szám különbsége, kivonással számoltam. Más források eltérő számot adnak (pl. a jobb oldali esemény).' };
+            ? { cim: 'Trianon: what did the Hungarian railways lose?', h: 'Rail network', hs: 'share of the network lost', m: 'Locomotives', sz: 'Passenger cars', t: 'Freight wagons', kb: 'approx.', ig: 'to', l1: 'Sources: ', n: 'Network share: Frisnyák Zsuzsa. Rolling stock: the MÁV fleet, summer 1914 to April 1920; “lost” is the difference of the two figures (my calculation). Other sources give different figures (e.g. the event card on the right).' }
+            : { cim: 'Trianon: mit vesztett a magyar vasút?', h: 'Vasúthálózat', hs: 'a hálózat elvesztett hányada', m: 'Mozdony', sz: 'Személykocsi', t: 'Teherkocsi', kb: 'kb.', ig: '→', l1: 'Források: ', n: 'A járműszámok a MÁV állományára vonatkoznak (1914 nyara → 1920 áprilisa); az „elveszett” a két szám különbsége, kivonással számoltam. Más források eltérő számot adnak (pl. a jobb oldali esemény).' };
         const sor = (nev, elo, utan, veszt, egys) => `<tr><td>${nev}<br><small style="color:#9aa6b4">${SZ(elo)}${egys ? ' ' + egys : ''} ${T.ig} ${utan}</small></td><td class="m">−${veszt}${egys ? ' ' + egys : ''}</td></tr>`;
         const d = document.createElement('div');
         d.id = 'vtt-trianon-tabla'; d.setAttribute('role', 'status');
         d.innerHTML = `<button class="x" type="button" aria-label="${EN ? 'Close' : 'Bezár'}">×</button><h4>${T.cim}</h4><table>` +
-            sor(T.h, 22869, T.kb + ' 8 000 km', T.kb + ' ' + SZ(14900), 'km') +
+            `<tr><td>${T.h}<br><small style="color:#9aa6b4">${T.hs}</small></td><td class="m">−61,5%</td></tr>` +
             sor(T.m, 3935, T.kb + ' 1 600', T.kb + ' ' + SZ(2300)) +
             sor(T.sz, 8680, SZ(1715), SZ(6965)) +
             sor(T.t, 65000, SZ(18832), SZ(46168)) +
-            `</table><p class="lj">${T.n}</p><p class="lj">${T.l1}<a href="https://telex.hu/komplex/2024/11/18/trianon-vasut-vonat-elso-vilaghaboru-vasuthalozat-tortenelem-hatar" target="_blank" rel="noopener">Telex (Péterffy-Cserháti Katalin)</a>, <a href="https://mnl.gov.hu/sites/default/files/veml/rendezvenyek/2020/2020_06_04_trianon_11/szuts_ig_tanulmany.pdf" target="_blank" rel="noopener">Szűts István Gergely, MNL</a></p>`;
+            `</table><p class="lj">${T.n}</p><p class="lj">${T.l1}Frisnyák Zsuzsa: A magyarországi közlekedés krónikája, 2001, 156. o.; <a href="https://mnl.gov.hu/sites/default/files/veml/rendezvenyek/2020/2020_06_04_trianon_11/szuts_ig_tanulmany.pdf" target="_blank" rel="noopener">Szűts István Gergely, MNL</a></p>`;
         d.querySelector('.x').addEventListener('click', tablaKi);
         map.getContainer().appendChild(d);
         L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
