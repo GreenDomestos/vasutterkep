@@ -59,13 +59,33 @@
     kapcs.addEventListener('click', () => { be = !be; try { localStorage.setItem('vtt-politikai-mod', be ? '1' : '0'); } catch (e) { } allas(); });
 
     /* ---- Az idővonal politikai sávja: az uralkodók (a fő vezető) időszakai színes sávon, rajtuk pöttyként a közlekedésért felelős miniszterek ---- */
-    const SZINEK = ['#c8553d', '#3d7fc8', '#c89b3d', '#6b9a4f', '#9a5fb0', '#3da3a3', '#b0607a', '#7b8794'];
+    /* Színlogika: egy tábor (párt, rendszer) alapszíne; ha a táboron belül vezetőváltás volt, ugyanannak a színnek más árnyalata */
+    const TABOR = { monarchia: [44, 62], szabadsagharc: [275, 40], koztarsasag: [210, 55], tanacs: [0, 80], horthy: [27, 42], nyilas: [0, 0], koalicio: [125, 38], kommunista: [0, 72],
+        mdf: [95, 45], mszp: [0, 72], fidesz: [28, 90], tisza: [186, 65], egyeb: [215, 12] };
+    const PART = { antall_jozsef: 'mdf', boross_peter: 'mdf', horn_gyula: 'mszp', medgyessy_peter: 'mszp', gyurcsany_ferenc: 'mszp', bajnai_gordon: 'mszp', nemeth_miklos: 'mszp', orban_viktor: 'fidesz', magyar_p: 'tisza' };
+    const VILAG = [40, 53, 31, 62, 46, 36];
+    function tabor(id, t) {
+        if (t >= FO_VEGE) return PART[id] || 'egyeb';
+        if (['rakosi', 'gero', 'kadar', 'grosz', 'nyers'].includes(id)) return 'kommunista';
+        if (id === 'kun') return 'tanacs';
+        const k = (d) => ts(d) <= t;
+        if (k('1948-06-01')) return 'kommunista';
+        if (k('1945-04-04')) return 'koalicio';
+        if (k('1944-10-15')) return 'nyilas';
+        if (k('1919-08-01')) return 'horthy';
+        if (k('1919-03-21')) return 'tanacs';
+        if (k('1918-10-31')) return 'koztarsasag';
+        if (k('1849-08-11')) return 'monarchia';
+        if (k('1848-03-15')) return 'szabadsagharc';
+        return 'monarchia';
+    }
     const sav = [];      // { a, z, id, cim }
     (function () {
         const hatar = [];
         ['allamfo', 'vezeto', 'kormanyfo'].forEach(s => D[s].forEach(r => { hatar.push(r.a, r.z); }));
+        ['1848-03-15', '1849-08-11', '1918-10-31', '1919-03-21', '1919-08-01', '1944-10-15', '1945-04-04', '1948-06-01'].forEach(d => hatar.push(ts(d)));
         const pontok = [...new Set(hatar)].sort((x, y) => x - y);
-        let szin = 0, elozo = null;
+        let elozo = null;
         for (let i = 0; i + 1 < pontok.length; i++) {
             const t = pontok[i];
             const ko = kozben('kormanyfo', t), ve = kozben('vezeto', t), al = kozben('allamfo', t);
@@ -73,11 +93,18 @@
             if (!fo || !fo[2]) continue;
             const k = elozo && elozo.id === fo[2] && elozo.z === pontok[i] ? elozo : null;
             if (k) { k.z = pontok[i + 1]; continue; }
-            if (!sav.some(x => x.id === fo[2])) szin = (szin + 1) % SZINEK.length;
-            const mar = sav.find(x => x.id === fo[2]);
-            elozo = { id: fo[2], cim: fo[3], a: pontok[i], z: pontok[i + 1], szin: mar ? mar.szin : SZINEK[szin] };
+            elozo = { id: fo[2], cim: fo[3], a: pontok[i], z: pontok[i + 1], tabor: tabor(fo[2], t) };
             sav.push(elozo);
         }
+        /* árnyalat: a táboron belüli futásban minden új vezető új világosságot kap; aki visszatér, a saját színét kapja vissza */
+        const kioszt = new Map(); let elozoTabor = '', futas = 0;
+        sav.forEach(r => {
+            if (r.tabor !== elozoTabor) { futas = 0; elozoTabor = r.tabor; }
+            const kulcs = r.tabor + '|' + r.id;
+            if (!kioszt.has(kulcs)) kioszt.set(kulcs, VILAG[futas++ % VILAG.length]);
+            const [h, sz] = TABOR[r.tabor], l = kioszt.get(kulcs);
+            r.szin = `hsl(${h} ${sz}% ${l}%)`; r.vilagos = l >= 50;
+        });
         sav.forEach(r => { r.ya = Math.floor(r.a / 372) + (r.a % 372) / 372; r.yz = Math.floor(r.z / 372) + (r.z % 372) / 372; });
     })();
     const miniszterek = D.miniszter.filter(r => r[2]).map(r => ({ id: r[2], cim: r[3], y: Math.floor(r.a / 372) + (r.a % 372) / 372 }));
@@ -93,9 +120,10 @@
                 const a = Math.max(8, X(r.ya)), z = Math.min(w - 8, X(r.yz));
                 if (z - a < .5) return;
                 x.fillStyle = r.szin; x.fillRect(a, y0, Math.max(1, z - a - 1), h);
-                x.font = '700 10px Montserrat, sans-serif'; x.textAlign = 'left'; x.fillStyle = '#fff';
-                const t = nev(r.id).split(' ').slice(-1)[0], tw = x.measureText(t).width;
-                if (z - a > tw + 10) { x.fillStyle = '#0b0d0f'; x.fillText(t, a + 5, sorY + 3.5); }
+                x.font = '700 10px Montserrat, sans-serif'; x.textAlign = 'left'; x.fillStyle = r.vilagos ? '#0b0d0f' : '#fff';
+                let t = nev(r.id); const hely = z - a - 10;
+                if (x.measureText(t).width > hely) { while (t.length > 3 && x.measureText(t + '…').width > hely) t = t.slice(0, -1); t = t.length > 3 ? t.trim() + '…' : ''; }
+                if (t) x.fillText(t, a + 5, sorY + 3.5);
             });
             miniszterek.forEach(m => {
                 if (m.y < YA || m.y > YZ) return;
@@ -123,10 +151,11 @@
         if (kulcs === utolso) return;
         utolso = kulcs;
         doboz.hidden = !lista.length && !megj;
-        doboz.innerHTML = '<div class="ur-cim">Az ország vezetői</div><div class="ur-sor">' + lista.map((x, i) => {
+        doboz.innerHTML = '<div class="ur-sor">' + lista.map((x, i) => {
             const p = x.id ? (D.szemelyek[x.id] || { n: x.id }) : { n: x.nev, k: null };
             const kep = p.k ? `<img src="kepek/uralkodok/${p.k}" alt="${p.n}" loading="lazy" decoding="async">` : '<div class="ur-nincs" aria-hidden="true"></div>';
-            return `<figure class="ur-szemely${x.min ? ' min kicsi' : i ? ' kicsi' : ' fo'}${p.k ? '' : ' kepnelkul'}" title="${p.n} (${x.cim})${x.biz ? ', az évszám bizonytalan' : ''}">${kep}<figcaption><b>${p.n}</b><small>${x.cim}${x.biz ? ' *' : ''}</small></figcaption></figure>`;
+            const tt = mikor(y, m), sz = (sav.find(r => r.id === x.id && r.a <= tt && tt < r.z) || {}).szin || '#6b757c';
+            return `<figure style="--k:${x.min ? '#2ED573' : sz}" class="ur-szemely${x.min ? ' min kicsi' : i ? ' kicsi' : ' fo'}${p.k ? '' : ' kepnelkul'}" title="${p.n} (${x.cim})${x.biz ? ', az évszám bizonytalan' : ''}">${kep}<figcaption><b>${p.n}</b><small>${x.cim}${x.biz ? ' *' : ''}</small></figcaption></figure>`;
         }).join('') + '</div>' + (megj ? `<div class="ur-megj">${megj}</div>` : '');
     }
     setInterval(rajz, 250); allas();
