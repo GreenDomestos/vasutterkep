@@ -123,7 +123,9 @@ class Halo:
             except urllib.error.HTTPError as e:
                 if e.code in (403, 404): self.naplo(f"  HTTP {e.code}: {host}, kihagyom"); break
                 ido = int(e.headers.get("Retry-After", "0") or 0) or 20 * (k + 1)
-                self.naplo(f"  HTTP {e.code} ({host}), várok {ido} mp"); time.sleep(min(ido, 180))
+                if ido > 300:   # a szerver hosszú tiltást kért: nem várjuk végig, ezt a kérést kihagyjuk (legközelebb újra próbálja)
+                    self.naplo(f"  HTTP {e.code} ({host}): a szerver {ido} mp várakozást kér, ezt most kihagyom, a többivel folytatom"); break
+                self.naplo(f"  HTTP {e.code} ({host}), várok {ido} mp"); time.sleep(ido)
             except (urllib.error.URLError, OSError, ValueError) as e:
                 if "403" in str(e) and "Tunnel" in str(e):   # a hálózat nem engedi ezt a szervert: nincs értelme próbálkozni
                     self.tiltott.add(host); self.naplo(f"  a(z) {host} nem érhető el ebből a hálózatból (tiltott), a futás végéig kihagyom"); return None
@@ -375,7 +377,10 @@ def main():
     ap.add_argument("--keresesek", type=int, default=3, help="legfeljebb ennyi keresés nyelvenként és vonalanként")
     ap.add_argument("--minden-cikk", action="store_true", help="a cikkes keresést azokra a vonalakra is lefuttatja, amikhez a tömeges források már adtak nyitási dátumot")
     ap.add_argument("--hu-kihagy", action="store_true", help="a magyar Wikipédiát kihagyja (az már korábban át lett nézve)")
+    ap.add_argument("--kapcsolat", default=os.environ.get("VTT_KAPCSOLAT", ""), help="elérhetőséged (e-mail vagy weboldal), a Wikimedia kéri a letöltőprogramoktól; nem kötelező, de csökkenti a 429-es hibákat")
     a = ap.parse_args()
+    global UA
+    if a.kapcsolat: UA = f"VTT-railway-history-research/1.0 (low volume; cached; contact: {a.kapcsolat})"
     forr = set(a.forrasok.split(",")); os.makedirs(a.kimenet, exist_ok=True)
     nfn = open(os.path.join(a.kimenet, "futas_naplo.txt"), "a", encoding="utf-8")
     def naplo(s):
