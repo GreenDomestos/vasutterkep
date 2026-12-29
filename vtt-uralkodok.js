@@ -109,11 +109,15 @@
     })();
     const miniszterek = D.miniszter.filter(r => r[2]).map(r => ({ id: r[2], cim: r[3], y: Math.floor(r.a / 372) + (r.a % 372) / 372 }));
     const nev = (id) => (D.szemelyek[id] || { n: id }).n;
+    let fade = 0;
     window.VTT_POLIT = {
         be: () => be,
+        /* a sáv lágyan tűnik elő és el; igaz, ha még mozog */
+        lagyit(dt) { const cel = be ? 1 : 0; if (Math.abs(cel - fade) < .01) { fade = cel; return false; } fade += (cel - fade) * (1 - Math.exp(-dt / 110)); return true; },
         /* x: vászon, w: szélesség, X: év → képpont, sorY: a sáv közepe */
         rajz(x, w, X, sorY, YA, YZ) {
-            if (!be) return;
+            if (fade < .01) return;
+            x.save(); x.globalAlpha = fade;
             const h = 16, y0 = sorY - h / 2;
             sav.forEach(r => {
                 if (r.yz < YA || r.ya > YZ) return;
@@ -130,6 +134,7 @@
                 const a = X(m.y);
                 x.beginPath(); x.arc(a, sorY, 3.6, 0, 7); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 1.4; x.strokeStyle = '#14191c'; x.stroke();
             });
+            x.restore();
         },
         /* az egér alatt álló sáv vagy pötty szövege */
         talal(px, X) {

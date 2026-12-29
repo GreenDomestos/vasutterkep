@@ -772,21 +772,25 @@
     /* ========== Idővonal ========== */
     /* Nagyítható idővonal: a látott szakasz [n0, n1] év; görgővel nagyítunk a kurzornál, Shift+görgővel vagy a nagyított idővonal szélén lépünk */
     let n0 = A, n1 = B + 1, huz = false;
+    /* T0–T1: a cél, n0–n1: az éppen rajzolt ablak; a kettő között lágyan (ease) mozgunk. szabad: a néző maga görgette az ablakot, a lejátszás nem rántja vissza */
+    let T0 = A, T1 = B + 1, szabad = false, lepekAkt = null, idoElozo = 0, kerett = 0;
+    const mozgat = () => { if (!kerett) kerett = requestAnimationFrame(() => { kerett = 0; idovonal(); }); };
     const X = (y, w) => 8 + (y - n0) / (n1 - n0) * (w - 16);
     const yX = (px, w) => n0 + (px - 8) / (w - 16) * (n1 - n0);
-    const nagyitva = () => n1 - n0 < B + 1 - A - .01;
+    const nagyitva = () => T1 - T0 < B + 1 - A - .01;
     function nezet_(a, b) {                       // az ablak az egész idővonalon belül marad
         const hossz = Math.min(B + 1 - A, Math.max(6, b - a));
-        n0 = Math.max(A, Math.min(B + 1 - hossz, a)); n1 = n0 + hossz;
-        idovonal();
+        T0 = Math.max(A, Math.min(B + 1 - hossz, a)); T1 = T0 + hossz;
+        mozgat();
     }
     $('tl').addEventListener('wheel', (e) => {
         if (!e.target.closest('#f-lb, #f-bx')) return;
         e.preventDefault();
         const w = $('bx').clientWidth, r = $('bx').getBoundingClientRect(), y = yX(e.clientX - r.left, w);
-        if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const d = (e.deltaX || e.deltaY) / (w - 16) * (n1 - n0); return nezet_(n0 + d, n1 + d); }
+        if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const d = (e.deltaX || e.deltaY) / (w - 16) * (n1 - n0); szabad = true; return nezet_(T0 + d, T1 + d); }
         const f = Math.exp(e.deltaY * .0015);       // lefelé görgetve kicsinyít
-        nezet_(y - (y - n0) * f, y + (n1 - y) * f);
+        szabad = true;
+        nezet_(y - (y - T0) * f, y + (T1 - y) * f);
     }, { passive: false });
     $('tl').addEventListener('dblclick', (e) => { if (e.target.closest('#f-bx') && nagyitva()) nezet_(A, B + 1); });
     /* Az idő-jelző (playhead) húzása: az átlátszó csúszka helyett saját kezelés, hogy a nagyítással is működjön */
@@ -803,12 +807,17 @@
     function idovonal() {
         const w = $('bx').clientWidth, H = 142, kozep = 76;
         if (!w) return;
-        if (nagyitva() && !huz) {           // lejátszás közben az ablak követi az idő-jelzőt
-            const q = Q / 12, h = n1 - n0;
-            if (q > n1 - h * .08) { n0 = Math.min(B + 1 - h, q - h * .2); n1 = n0 + h; } else if (q < n0 + h * .02) { n0 = Math.max(A, q - h * .8); n1 = n0 + h; }
+        const most = performance.now(), dt = Math.min(60, idoElozo ? most - idoElozo : 16), al = 1 - Math.exp(-dt / 130); idoElozo = most;
+        if (nagyitva() && !huz && isPlaying && !szabad) {           // lejátszás közben az ablak követi az idő-jelzőt (ha a néző nem görgette el)
+            const q = Q / 12, h = T1 - T0;
+            if (q > T1 - h * .08) { T0 = Math.min(B + 1 - h, q - h * .2); T1 = T0 + h; } else if (q < T0 + h * .02) { T0 = Math.max(A, q - h * .8); T1 = T0 + h; }
         }
+        let aktiv = false;
+        if (Math.abs(T0 - n0) + Math.abs(T1 - n1) > .002) { n0 += (T0 - n0) * al; n1 += (T1 - n1) * al; aktiv = true; } else { n0 = T0; n1 = T1; }
         const x = vaszon($('tc'), w, H), osz = Math.max(1.5, (w - 16) / EVEK * (B + 1 - A) / (n1 - n0) - 1);
+        if (window.VTT_POLIT && window.VTT_POLIT.lagyit(dt)) aktiv = true;
         jelolok();
+        if (aktiv) mozgat();
         x.font = '600 13px ' + BETU;
         KORSZAK.forEach(([y, t], i) => {
             const u = X(KORSZAK[i + 1] ? KORSZAK[i + 1][0] : B + 1, w) - X(y, w);
@@ -822,7 +831,9 @@
             const i0 = Math.max(0, Math.floor(n0 - A)), i1 = Math.min(EVEK - 1, Math.ceil(n1 - A));
             let fel = 1, le = 1;
             for (let i = i0; i <= i1; i++) { fel = Math.max(fel, adat.uj[i] + adat.vill[i]); le = Math.max(le, adat.zart[i]); }
-            lepek = Math.min(52 / fel, 44 / le);
+            const cel = Math.min(52 / fel, 44 / le);
+            if (lepekAkt === null || Math.abs(cel - lepekAkt) < cel * .002) lepekAkt = cel; else { lepekAkt += (cel - lepekAkt) * al; aktiv = true; }
+            lepek = lepekAkt;
         }
         if (adat && adat.uj) for (let i = 0; i < EVEK; i++) {
             const a = adat.uj[i] * lepek, z = adat.zart[i] * lepek, volt = A + i <= ev(), bx = X(A + i + .5, w) - osz / 2;
@@ -902,7 +913,7 @@
         for (const h of helyek) { const u = (h[1] - a) ** 2 + (h[2] - b) ** 2; if (u < d) { d = u; o = h; } }
         return o;
     };
-    window.addEventListener('vtt-polit', () => jelolok());
+    window.addEventListener('vtt-polit', () => mozgat());
     $('lc').addEventListener('pointermove', (e) => {
         const rr = $('lc').getBoundingClientRect(), pt = window.VTT_POLIT && e.clientY - rr.top > 53 ? window.VTT_POLIT.talal(e.clientX - rr.left, (y) => X(y, $('lc').clientWidth)) : null;
         if (pt) { ramutat = null; jelolok(); $('lc').style.cursor = 'default'; $('tp').hidden = false; $('tp').innerHTML = pt.html; $('tp').style.left = Math.max(130, Math.min($('lc').clientWidth - 130, pt.x)) + 'px'; return; }
@@ -924,7 +935,10 @@
         slider.value = String(Math.max(0, Math.min(parseInt(slider.max, 10), Math.round(q) - QS)));
         slider.dispatchEvent(new Event('input'));
     }
-    const kezzel = (q) => { megall(); ek = null; kezdo = false; ugras(q); };
+    const kezzel = (q) => {
+        megall(); ek = null; kezdo = false; ugras(q);
+        const y = q / 12, h = T1 - T0; if (nagyitva() && (y < T0 || y > T1)) nezet_(y - h / 2, y + h / 2);      // az ugrás után az idő-jelző látszik
+    };
 
     /* A lejátszó a fő szkripté; itt csak a tempó és az eseményeknél tartott szünet dől el (ms) */
     const HONAP_MS = [260, 130, 45];
@@ -953,6 +967,7 @@
             clearMapSelection(); ek = null; kezdo = false; tab = 'h'; panelKulcs = '';
             if (kozelben()) orszag();
         }
+        if (!isPlaying) szabad = false;
         eredetiLejatszas();
         szunet = !isPlaying && Number(slider.value) < Number(slider.max); tart = false;
         if (isPlaying) scheduleUpdateMap(true);

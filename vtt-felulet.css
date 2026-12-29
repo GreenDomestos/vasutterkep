@@ -399,3 +399,7 @@ html.asztali #f-mp .leaflet-tooltip::before { display: none; }
 #f-pn .nagy { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; } #f-pn .nagy svg { width: 20px; height: 20px; flex: none; }
 #f-m #f-pr #f-pl { gap: 6px; padding: 0 6px; font-size: 15px !important; } #f-m #f-pr #f-pl svg { width: 18px; height: 18px; }
 #f-m #f-el { gap: 4px; padding: 0 9px; font-size: 12px; } #f-m #f-el svg { width: 16px; height: 16px; }
+
+/* az idővonal vezérlői lágyan változnak */
+#f-tl :is(button, input, label, span, i, u) { transition: background-color .25s ease, color .25s ease, opacity .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+#f-lb, #f-bx, #f-tp { transition: opacity .3s ease; }
