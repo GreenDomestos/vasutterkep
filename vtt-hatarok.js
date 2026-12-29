@@ -33,7 +33,6 @@
     function epit(k, t, rajzol) {
         const g = L.layerGroup();
         const utak = gyurukbol(g, k.hun.r, {});
-        felirat(g, k.hun.c, nevAt(k.hun.n, t));
         if (rajzol) utak.forEach(u => {                                     // a vonal „kirajzolódik”
             const p = u._path; if (!p || !p.getTotalLength) return;
             const h = p.getTotalLength();
@@ -108,6 +107,22 @@
         if (t < TA - 1 || t > TA + 12) nullaz();
         frissit(t);
     }
+    /* ---- a többi modul számára: egy pont az adott hónapban az országhatáron belül volt-e; milyen területre igazodjon az „egész ország” nézet ---- */
+    const bent = (r, la, lo) => { let b = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], c2 = r[j]; if ((a[1] > lo) !== (c2[1] > lo) && la < (c2[0] - a[0]) * (lo - a[1]) / (c2[1] - a[1]) + a[0]) b = !b; } return b; };
+    const pontCache = new WeakMap();
+    window.VTT_ben = (c, t) => {
+        if (!c) return true;
+        const k = D.find(e => e.a <= t && t < e.z); if (!k) return false;
+        let m = pontCache.get(c); if (!m) pontCache.set(c, m = {});
+        if (!(k.tol in m)) m[k.tol] = k.hun.r.some(r => bent(r, c[0], c[1]));
+        return m[k.tol];
+    };
+    window.VTT_hatarTer = (t) => {                                          // a nézethez: az akkori ország (a kiegyezés előtt a Magyar Királyság) befoglaló téglalapja
+        let i = D.findIndex(e => e.a <= t && t < e.z); if (i < 0) return null;
+        if (D[i].hun.bir) i = D.findIndex(e => !e.hun.bir);
+        const pt = [].concat(...D[i].hun.r);
+        return [[Math.min(...pt.map(p => p[0])), Math.min(...pt.map(p => p[1]))], [Math.max(...pt.map(p => p[0])), Math.max(...pt.map(p => p[1]))]];
+    };
     const c = document.getElementById('filterBorders');
     if (c) {
         be = c.checked;
