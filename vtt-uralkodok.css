@@ -2,8 +2,13 @@
 #vtt-ur { position: absolute; left: 310px; top: 12px; z-index: 1; display: flex; flex-direction: column; gap: 2px; pointer-events: none; font-family: Montserrat, sans-serif; max-width: calc(100% - 700px); }
 #f-mp:has(#f-fiok:not([hidden])) #vtt-ur { left: 680px; }
 #vtt-ur-lap[hidden] { display: none; }
-#vtt-ur-kapcs { pointer-events: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; margin-top: 8px; border: 1px solid #ffffff2e; border-radius: 999px; background: #14191cd9; color: #c3cacf; font: 600 12px Montserrat, sans-serif; cursor: pointer; }
-#vtt-ur-kapcs:hover { color: #fff; border-color: #fff8; }
+/* asztali: a kapcsoló az idővonal sorainak neve (Események, Balesetek, Politikai mód), kis négyzet jelzi, hogy be van-e kapcsolva */
+#f-ll > #vtt-ur-kapcs.sorban { padding: 0; border: 0; background: none; color: #c3cacf; font: 600 12px/20px Montserrat, sans-serif; cursor: pointer; }
+#f-ll > #vtt-ur-kapcs.sorban:hover { text-decoration: underline; color: #fff; }
+#f-ll > #vtt-ur-kapcs.sorban::after { border-radius: 3px; box-sizing: border-box; border: 1.5px solid #8c969c; }
+#f-ll > #vtt-ur-kapcs.sorban[aria-checked=true] { color: #fff; } #f-ll > #vtt-ur-kapcs.sorban[aria-checked=true]::after { background: #2ED573; border-color: #2ED573; }
+#vtt-ur-kapcs:not(.sorban) { position: absolute; z-index: 3; pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border: 1px solid #ffffff2e; border-radius: 999px; background: #14191cd9; color: #c3cacf; font: 600 12px Montserrat, sans-serif; cursor: pointer; }
+#vtt-ur-kapcs:not(.sorban):hover { color: #fff; border-color: #fff8; }
 #vtt-ur-kapcs i { width: 26px; height: 15px; border-radius: 8px; background: #3a444a; position: relative; transition: background .15s; }
 #vtt-ur-kapcs i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; transition: transform .15s; }
 #vtt-ur-kapcs[aria-checked=true] { color: #fff; } #vtt-ur-kapcs[aria-checked=true] i { background: #2ED573; } #vtt-ur-kapcs[aria-checked=true] i::after { transform: translateX(11px); }
@@ -29,3 +34,7 @@ html:not(.asztali) #vtt-ur-lap .ur-cim { display: none; }
 /* a közlekedésért felelős miniszter: kis zöld jelzés a név mellett */
 #vtt-ur-lap .min { margin-left: 8px; padding-left: 14px; border-left: 2px dashed #2ED57388; }
 #vtt-ur-lap .min figcaption small { color: #1f7a45; }
+
+/* telefonos felület: a kapcsoló alul, a két gomb (Statisztika, Vonalak) között, kis helyen */
+html:not(.asztali) #vtt-ur-kapcs { position: fixed; left: 50%; transform: translateX(-50%); bottom: 53px; z-index: 1200; min-height: 44px; padding: 0 10px 0 8px; gap: 6px; font-size: 11px; }
+html:not(.asztali) body:has(:is(#sidebar, #sidebarLeft).open) #vtt-ur-kapcs { display: none; }

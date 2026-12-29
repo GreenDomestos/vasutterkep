@@ -64,7 +64,7 @@
                 <select id="f-mo" aria-label="Hónap" title="Kattints rá, és válassz hónapot">${HONAP.map((h, i) => `<option value="${i}">${h}</option>`).join('')}</select>
                 <div id="f-km" hidden>Politikai korszak nézete<button type="button">Vissza az időhöz</button></div></div>
             <div id="f-tk" role="search">${NAGYITO}<input id="f-tq" type="search" placeholder="Állomás vagy vonal keresése" aria-label="Állomás vagy vonal keresése" autocomplete="off"><div id="f-tr" hidden></div></div>
-            <button type="button" id="f-eb" aria-pressed="false"><span>Honnan vannak az adatok?</span><small>&nbsp;</small><i class="esav"></i></button>
+            <button type="button" id="f-eb" aria-pressed="false" title="Honnan vannak az adatok?" aria-label="Források: honnan vannak az adatok?"><span>Források</span><small>&nbsp;</small><i class="esav"></i></button>
             <section id="f-leg" aria-label="Jelmagyarázat"><button type="button" id="f-lh" aria-expanded="true" aria-controls="f-lt">Mit látsz most?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="f-lt"><div id="f-sorok"></div>
                 <label id="f-szv" title="Színtévesztők számára is jól elkülönülő színek és vonalminták"><input type="checkbox" role="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Színtévesztő mód<em class="kap"></em></label>
                 <button type="button" id="f-tobb" aria-expanded="false" aria-controls="f-fiok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.0L10.2 1.8L13.8 1.8L13.9 5.0L15.6 5.8L18.0 3.5L20.5 6.0L18.2 8.4L19.0 10.1L22.2 10.2L22.2 13.8L19.0 13.9L18.2 15.6L20.5 18.0L18.0 20.5L15.6 18.2L13.9 19.0L13.8 22.2L10.2 22.2L10.1 19.0L8.4 18.2L6.0 20.5L3.5 18.0L5.8 15.6L5.0 13.9L1.8 13.8L1.8 10.2L5.0 10.1L5.8 8.4L3.5 6.0L6.0 3.5L8.4 5.8z"/><circle cx="12" cy="12" r="3"/></svg>Szűrők és minden jel</button></div></section>
@@ -837,10 +837,11 @@
     let helyek = [], ramutat = null;
     const rombusz = (x, a, b, k) => { x.beginPath(); x.moveTo(a, b - k); x.lineTo(a + k, b); x.lineTo(a, b + k); x.lineTo(a - k, b); x.closePath(); };
     function jelolok() {
-        const w = $('lb').clientWidth, x = vaszon($('lc'), w, 52), akt = (tab === 'h' && !kezdo) || ek ? aktualis() : null, csop = {};
+        const w = $('lb').clientWidth, x = vaszon($('lc'), w, 78), akt = (tab === 'h' && !kezdo) || ek ? aktualis() : null, csop = {};
         latszo(JELOLT).forEach(e => { const k = e.y + (e.g ? 'b' : 'e'); (csop[k] = csop[k] || []).push(e); });
-        x.fillStyle = '#2a3035'; x.fillRect(8, 13, w - 16, 1); x.fillRect(8, 39, w - 16, 1);
-        x.fillStyle = '#fff'; x.fillRect(X(Q / 12, w) - 1, 0, 2, 52);
+        x.fillStyle = '#2a3035'; x.fillRect(8, 13, w - 16, 1); x.fillRect(8, 39, w - 16, 1); x.fillRect(8, 65, w - 16, 1);
+        if (window.VTT_POLIT) window.VTT_POLIT.rajz(x, w, (y) => X(y, w), 65, n0, n1);
+        x.fillStyle = '#fff'; x.fillRect(X(Q / 12, w) - 1, 0, 2, 78);
         helyek = [];
         for (const k in csop) csop[k].forEach((e, i, a) => helyek.push([e, X((e.q + .5) / 12, w), (e.g ? 39 : 13) + (i - (a.length - 1) / 2) * (a.length > 2 ? 7 : 10)]));
         /* Ami még nem történt meg, az halvány szürke; a pöttyök menet közben „gyúlnak ki” */
@@ -893,7 +894,10 @@
         for (const h of helyek) { const u = (h[1] - a) ** 2 + (h[2] - b) ** 2; if (u < d) { d = u; o = h; } }
         return o;
     };
+    window.addEventListener('vtt-polit', () => jelolok());
     $('lc').addEventListener('pointermove', (e) => {
+        const rr = $('lc').getBoundingClientRect(), pt = window.VTT_POLIT && e.clientY - rr.top > 53 ? window.VTT_POLIT.talal(e.clientX - rr.left, (y) => X(y, $('lc').clientWidth)) : null;
+        if (pt) { ramutat = null; jelolok(); $('lc').style.cursor = 'default'; $('tp').hidden = false; $('tp').innerHTML = pt.html; $('tp').style.left = Math.max(130, Math.min($('lc').clientWidth - 130, pt.x)) + 'px'; return; }
         const h = jelAlatt(e), n = h && h[0];
         $('lc').style.cursor = n ? 'pointer' : 'default';
         if (n === ramutat) return;
