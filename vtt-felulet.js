@@ -983,7 +983,7 @@
     function trianon(tagul) {
         if (NYUGODT || !tulLatszik() || D3.be()) return false;
         const szakaszok = segmentLayers.filter(l => l.visible && kulsoSzakasz(l.meta) && getSegmentRenderStatus(l.meta, Q + 1) === 'kulfold').map(({ meta: m, vastag }) => ({
-            coords: m.coords, szin: (STILUS[getSegmentStatus(m, TRIANON - 1)] || STILUS.open)[0], vastag: Math.round(vastag * 2), atlepi: isStationInHungary(m.s1) !== isStationInHungary(m.s2)
+            coords: [m.coords[0], m.coords[m.coords.length - 1]], szin: (STILUS[getSegmentStatus(m, TRIANON - 1)] || STILUS.open)[0], vastag: Math.round(vastag * 2), atlepi: isStationInHungary(m.s1) !== isStationInHungary(m.s2)
         }));
         if (!szakaszok.length) return false;
         /* az egész országot mutató nézet a nagy Magyarországról indul, a végén a mai országra szűkül; közelítve a kamera marad */
@@ -1470,7 +1470,7 @@
         const jegyzet = f.notes.map(n => n.split('; ').filter(x => !/^(hely[ :]|az egymásra eső)/.test(x)).join('; ')).filter(Boolean);   // a hely eredetét már a forrásjel mondja el
         const itt = l.stations.find(s => s.name === st.name) || {}, FAJTA = { 'c-build': 'epites', 'c-open': 'nyitas', 'c-close': 'bezaras' };
         const jel = (o) => (forras() && o[3] ? forrasJel(forras().allomasDatum(itt, l.key, o[1] === 'Újranyitás' ? 'bezaras' : FAJTA[o[0]], o[3])) : '');
-        const adatok = [...d.map(o => [o[1], szepDatum(o[2]) || '–', o[0], jel(o)]), hasValidCoords(st.coords) && ['Helye', `${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°`, '', forrasJel(allomasHelye(st, itt.allomasId))], f.tipus && ['Típusa', f.tipus], f.altNames && ['Régi nevei', f.altNames]].filter(Boolean);
+        const adatok = [...d.map(o => [o[1], szepDatum(o[2]) || '–', o[0], jel(o)]), hasValidCoords(st.coords) && ['Helye', (st.eredetiHely || st.coords).map(c => c.toFixed(4) + '°').join(', '), '', forrasJel(allomasHelye(st, itt.allomasId))], f.tipus && ['Típusa', f.tipus], f.altNames && ['Régi nevei', f.altNames]].filter(Boolean);
         return `<div class="in"><figure class="foto"${st.wikiCikk ? ` id="f-foto" data-title="${esc(st.wikiCikk)}"` : ''}>${NINCSKEP}</figure>
             ${adatok.length ? adatLista(adatok) : ''}<canvas id="f-sf"></canvas>
             ${jegyzet.length ? `<p class="mj">${jegyzet.map(esc).join('<br>')}</p>` : ''}

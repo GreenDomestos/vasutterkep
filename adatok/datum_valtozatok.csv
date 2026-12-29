@@ -32,12 +32,12 @@ szakaszok,1|szrr|szar,villamositas,1932.,eredeti,,,
 szakaszok,1|szrr|szar,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
 szakaszok,1|szar|szrl,villamositas,1932.,eredeti,,,
 szakaszok,1|szar|szrl,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
-szakaszok,1|szrl|agal,villamositas,1932.,eredeti,,,
-szakaszok,1|szrl|agal,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
-szakaszok,1|agal|fega,villamositas,1932.,eredeti,,,
-szakaszok,1|agal|fega,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
-szakaszok,1|fega|tatb,villamositas,1932.,eredeti,,,
-szakaszok,1|fega|tatb,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
+szakaszok,1|szrl|fega,villamositas,1932.,eredeti,,,
+szakaszok,1|szrl|fega,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
+szakaszok,1|fega|agal,villamositas,1932.,eredeti,,,
+szakaszok,1|fega|agal,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
+szakaszok,1|agal|tatb,villamositas,1932.,eredeti,,,
+szakaszok,1|agal|tatb,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
 szakaszok,1|tatb|vert,villamositas,1932.,eredeti,,,
 szakaszok,1|tatb|vert,villamositas,1932.09.12.,ai_kereses,biztos,,191;192;193;194
 szakaszok,1|vert|tova,villamositas,1932.,eredeti,,,
@@ -2681,12 +2681,12 @@ szakaszok,145|tsvk|tsje,nyitas,1896.10.03.,eredeti,,,
 szakaszok,145|tsvk|tsje,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
 szakaszok,145|tsje|tsja,nyitas,1896.10.03.,eredeti,,,
 szakaszok,145|tsje|tsja,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
-szakaszok,145|tsja|obog,nyitas,1896.10.03.,eredeti,,,
-szakaszok,145|tsja|obog,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
-szakaszok,145|obog|ujbo,nyitas,1896.10.03.,eredeti,,,
-szakaszok,145|obog|ujbo,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
-szakaszok,145|ujbo|tske,nyitas,1896.10.03.,eredeti,,,
-szakaszok,145|ujbo|tske,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
+szakaszok,145|tsja|ujbo,nyitas,1896.10.03.,eredeti,,,
+szakaszok,145|tsja|ujbo,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
+szakaszok,145|ujbo|obog,nyitas,1896.10.03.,eredeti,,,
+szakaszok,145|ujbo|obog,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
+szakaszok,145|obog|tske,nyitas,1896.10.03.,eredeti,,,
+szakaszok,145|obog|tske,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
 szakaszok,145|tske|kere,nyitas,1896.10.03.,eredeti,,,
 szakaszok,145|tske|kere,nyitas,1897.12.09.,ai_kereses,biztos,A mostani 1896.10.03. a Kecskemét–Lakitelek vonalé. A Szolnok–Kiskunfélegyháza vonal egy évvel később nyílt meg.,156;157;158
 szakaszok,145|kere|laki,nyitas,1896.10.03.,eredeti,,,
