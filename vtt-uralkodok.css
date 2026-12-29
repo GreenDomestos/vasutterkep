@@ -3,21 +3,30 @@
 #f-mp:has(#f-fiok:not([hidden])) #vtt-ur { left: 400px; }
 #vtt-ur-lap[hidden] { display: none; }
 #vtt-ur-lap .ur-sor { display: flex; align-items: flex-end; gap: 8px; }
-/* minden kártya pontosan egyforma: azonos szélesség és magasság, azonos arányú fotó, fix helyű név és tisztség */
-#vtt-ur-lap figure { --w: 100px; --kep: 124px; box-sizing: border-box; margin: 0; width: var(--w); height: calc(var(--kep) + 64px); background: #14191c; border: 2px solid var(--k, #6b757c); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; flex: none; animation: ur-be .35s ease-out; }
-@keyframes ur-be { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-#vtt-ur-lap img, #vtt-ur-lap .ur-nincs { display: block; flex: none; width: 100%; height: var(--kep); object-fit: cover; object-position: center top; background: #2a3035; }
-#vtt-ur-lap figcaption { flex: none; box-sizing: border-box; height: 64px; padding: 4px 4px 0; text-align: center; line-height: 1.15; background: #14191c; overflow: hidden; }
-#vtt-ur-lap figcaption b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 2.3em; font-size: 10.5px; font-weight: 700; color: #fff; }
-#vtt-ur-lap figcaption small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 9px; font-weight: 600; color: #98a1a8; }
+/* alaphelyzet: kis, egyforma portrék egy sorban (kép + a név egy sorban); egérrel fölé állva (telefonon koppintásra) a portré nagy kártyává nyílik a többi fölé, a többi nem mozdul */
+#vtt-ur-lap .ur-slot { position: relative; flex: none; width: 76px; height: 70px; pointer-events: auto; cursor: pointer; }
+#vtt-ur-lap figure { box-sizing: border-box; margin: 0; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 76px; height: 70px; background: #14191c; border: 2px solid var(--k, #6b757c); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; animation: ur-be .6s ease-out; transition: width .26s ease, height .26s ease, box-shadow .26s ease; }
+@keyframes ur-be { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ur-fel { from { opacity: 0; } to { opacity: 1; } }
+#vtt-ur-lap img, #vtt-ur-lap .ur-nincs { display: block; flex: none; width: 100%; height: 48px; object-fit: cover; object-position: center top; background: #2a3035; transition: height .26s ease; }
+#vtt-ur-lap figcaption { flex: none; box-sizing: border-box; height: 18px; padding: 2px 3px 0; text-align: center; line-height: 1.15; background: #14191c; overflow: hidden; transition: height .26s ease; }
+#vtt-ur-lap figcaption b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9px; font-weight: 700; color: #fff; }
+#vtt-ur-lap figcaption small { display: none; }
 #vtt-ur-lap .min figcaption small { color: #2ED573; }
+#vtt-ur-lap .ur-slot.nyitva { z-index: 6; }
+#vtt-ur-lap .ur-slot.nyitva figure { width: 100px; height: 188px; box-shadow: 0 8px 24px #000a; }
+#vtt-ur-lap .ur-slot.nyitva img, #vtt-ur-lap .ur-slot.nyitva .ur-nincs { height: 124px; }
+#vtt-ur-lap .ur-slot.nyitva figcaption { height: 64px; padding-top: 4px; }
+#vtt-ur-lap .ur-slot.nyitva figcaption b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; height: 2.3em; font-size: 10.5px; }
+#vtt-ur-lap .ur-slot.nyitva figcaption small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 9px; font-weight: 600; color: #98a1a8; animation: ur-fel .3s .1s both; }
+#vtt-ur-lap .ur-slot.nyitva.min figcaption small, #vtt-ur-lap .min.ur-slot.nyitva figcaption small { color: #2ED573; }
+@media (hover: hover) { #vtt-ur-lap .ur-slot:hover { z-index: 6; } #vtt-ur-lap .ur-slot:hover figure { width: 100px; height: 188px; box-shadow: 0 8px 24px #000a; } #vtt-ur-lap .ur-slot:hover img, #vtt-ur-lap .ur-slot:hover .ur-nincs { height: 124px; } #vtt-ur-lap .ur-slot:hover figcaption { height: 64px; padding-top: 4px; } #vtt-ur-lap .ur-slot:hover figcaption b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; height: 2.3em; font-size: 10.5px; } #vtt-ur-lap .ur-slot:hover figcaption small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; font-size: 9px; font-weight: 600; color: #98a1a8; animation: ur-fel .3s .1s both; } #vtt-ur-lap .min.ur-slot:hover figcaption small { color: #2ED573; } }
 #vtt-ur-lap .ur-megj { align-self: flex-end; font-size: 11px; font-weight: 600; color: #c3cacf; background: #14191cdd; padding: 3px 9px; border-radius: 4px; }
-@media (prefers-reduced-motion: reduce) { #vtt-ur-lap figure { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #vtt-ur-lap figure, #vtt-ur-lap img, #vtt-ur-lap figcaption { animation: none; transition: none; } }
 /* keskeny ablak (régi, telefonos felület): a vezérlősáv alatt, kisebben */
 html:not(.asztali) #vtt-ur { position: fixed; left: 8px; right: auto; bottom: auto; top: var(--sidebar-top, 150px); max-width: calc(100% - 16px); }
-html:not(.asztali) #vtt-ur-lap figure { --w: 72px; --kep: 90px; height: calc(var(--kep) + 34px); }
-html:not(.asztali) #vtt-ur-lap figcaption { height: 34px; padding-top: 2px; } html:not(.asztali) #vtt-ur-lap figcaption b { font-size: 9px; }
-html:not(.asztali) #vtt-ur-lap figcaption small { display: none; }
+html:not(.asztali) #vtt-ur-lap .ur-slot { width: 60px; height: 58px; } html:not(.asztali) #vtt-ur-lap figure { width: 60px; height: 58px; }
+html:not(.asztali) #vtt-ur-lap img, html:not(.asztali) #vtt-ur-lap .ur-nincs { height: 40px; } html:not(.asztali) #vtt-ur-lap figcaption b { font-size: 8px; }
 
 /* asztali: a kapcsoló az idővonal sorainak neve (Események, Balesetek, Politikai mód), kis négyzet jelzi, hogy be van-e kapcsolva */
 #f-ll > #vtt-ur-kapcs.sorban { padding: 0; border: 0; background: none; color: #c3cacf; font: 600 12px/20px Montserrat, sans-serif; cursor: pointer; }
