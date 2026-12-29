@@ -816,10 +816,18 @@
             x.fillStyle = ez ? '#47535b' : i % 2 ? '#1a1f23' : '#1e2529'; x.fillRect(X(y, w), 0, u, H - 20);
             x.font = (ez ? '800' : '600') + ' 13px ' + BETU; x.fillStyle = ez ? '#fff' : '#98a1a8'; if (x.measureText(t).width < u - 10) x.fillText(t, X(y, w) + 6, 15);
         });
+        /* a magasság a látott időszakhoz igazodik: a szakasz legnagyobb értéke tölti ki a sávot, így nagyítva is látszanak a különbségek */
+        let lepek = adat && adat.lepek;
+        if (adat && adat.uj) {
+            const i0 = Math.max(0, Math.floor(n0 - A)), i1 = Math.min(EVEK - 1, Math.ceil(n1 - A));
+            let fel = 1, le = 1;
+            for (let i = i0; i <= i1; i++) { fel = Math.max(fel, adat.uj[i] + adat.vill[i]); le = Math.max(le, adat.zart[i]); }
+            lepek = Math.min(52 / fel, 44 / le);
+        }
         if (adat && adat.uj) for (let i = 0; i < EVEK; i++) {
-            const a = adat.uj[i] * adat.lepek, z = adat.zart[i] * adat.lepek, volt = A + i <= ev(), bx = X(A + i + .5, w) - osz / 2;
+            const a = adat.uj[i] * lepek, z = adat.zart[i] * lepek, volt = A + i <= ev(), bx = X(A + i + .5, w) - osz / 2;
             x.fillStyle = volt ? ZOLD : ZOLD_JOVO; x.fillRect(bx, kozep - a, osz, a);
-            const v = adat.vill[i] * adat.lepek;
+            const v = adat.vill[i] * lepek;
             x.globalAlpha = volt ? 1 : .4; x.fillStyle = VILAGOS; x.fillRect(bx, kozep - a - v, osz, v); x.globalAlpha = 1;
             x.fillStyle = volt ? PIROS : PIROS_JOVO; x.fillRect(bx, kozep + 1, osz, z);
         }
