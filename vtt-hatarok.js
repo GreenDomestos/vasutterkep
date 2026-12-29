@@ -85,7 +85,7 @@
     function trianon(t) {
         szellemEl();
         const g = L.layerGroup();
-        gyurukbol(g, D[0].hun.r, { opacity: .38, weight: 2, dashArray: '6 5' });
+        gyurukbol(g, D[TRI - 1].hun.r, { opacity: .38, weight: 2, dashArray: '6 5' });
         szellem = g.addTo(map);
         frissit(t, true);
         setTimeout(tablaBe, 1800);
