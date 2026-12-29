@@ -54,7 +54,7 @@ def egyes(*gs): return unary_union(gs)
 # ---------- Korszakok. Minden csoport: kulcs, atomok, [[mikortól, magyar név, angol név], ...] ----------
 def N(*t): return [list(x) for x in t]
 KORSZAKOK = [
- dict(tol='1846-01', ig='1920-05', hun=egyes(HU, SK, AT_B, SI_P, HR_K, RS_VOJ, RO_HU, UA_Z), hunnev=N(('1846-01','Magyar Királyság','Kingdom of Hungary')), cs=[
+ dict(tol='1800-01', ig='1920-05', hun=egyes(HU, SK, AT_B, SI_P, HR_K, RS_VOJ, RO_HU, UA_Z), hunnev=N(('1800-01','Magyar Királyság','Kingdom of Hungary')), cs=[
    ('AUT', egyes(AT_R, SI_R, CZ, HR_X), N(('1846-01','Osztrák Császárság','Austrian Empire'), ('1867-03','Osztrák tartományok','Austrian lands'))),
    ('ROM', RO_R, N(('1846-01','Havasalföld és Moldva','Wallachia and Moldavia'), ('1862-01','Románia','Romania'))),
    ('SRB', RS_R, N(('1846-01','Szerbia','Serbia'))),
@@ -124,7 +124,7 @@ def cimke(g):
     return [round(p.y, 2), round(p.x, 2)]
 ki = []
 for k in KORSZAKOK:
-    cs = [dict(k=kk, r=gyurak(g), c=cimke(g), n=n) for kk, g, n in k['cs']]
+    cs = []   # a szomszédok határát nem rajzoljuk: csak Magyarország saját körvonala kell
     ki.append(dict(tol=k['tol'], ig=k['ig'], hun=dict(r=gyurak(k['hun']), c=cimke(k['hun']), n=k['hunnev']), cs=[c for c in cs if c['r']]))
 s = json.dumps(ki, ensure_ascii=False, separators=(',', ':'))
 open(sys.argv[3], 'w').write('/* A korabeli országhatárok – eszkozok/hatarok_epites.py készíti a Natural Earth mai egységeiből; közelítés, nem pontos történeti határ. */\nwindow.VTT_HATAROK=' + s + ';\n')

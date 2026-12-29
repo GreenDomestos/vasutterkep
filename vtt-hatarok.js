@@ -1,5 +1,5 @@
-/* VTT – korabeli országhatárok: az idővonallal együtt változnak (adatok/hatarok.js, eszkozok/hatarok_epites.py).
-   Az akkori magyar állam vastag aranysárga vonallal és halvány kitöltéssel, a szomszédok szaggatott szürkéskékkel, nevükkel. A határok közelítések. */
+/* VTT – az akkori Magyarország határának körvonala: az idővonallal együtt változik (adatok/hatarok.js, eszkozok/hatarok_epites.py).
+   Csak körvonal, belül színezés nélkül. Trianonnál a nagy határ halványan ott marad, közben kirajzolódik benne a kicsi, és felugrik egy infótábla. */
 (function () {
     'use strict';
     const D = window.VTT_HATAROK;
@@ -7,35 +7,92 @@
     const EN = window.VTT_NYELV === 'en';
     const kulcs = (s) => { const [y, m] = s.split('-').map(Number); return y * 12 + (m - 1); };
     D.forEach(k => { k.a = kulcs(k.tol); k.z = kulcs(k.ig) + 1; });
+    const TRI = D.findIndex(k => k.tol === '1920-06');              // az első korszak a Nagy-Magyarország, ez a mai-féle ország
+    const RAJZ_MS = 3400, SZELLEM_MS = 9000;                         // a kis határ kirajzolása; ennyi ideig marad ott a nagy
     const pane = map.createPane('hatarok');
     pane.style.zIndex = 300; pane.style.pointerEvents = 'none';
     const svg = L.svg({ pane: 'hatarok', padding: 0.5 });
     const stilus = document.createElement('style');
-    stilus.textContent = '.vtt-hat-nev{background:none;border:0;box-shadow:none;color:#b9c6d6;font:600 11px/1.1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 3px #111,0 0 6px #111;pointer-events:none}' +
-        '.vtt-hat-nev span{display:block;transform:translate(-50%,-50%);width:max-content}.vtt-hat-nev.hun{color:#ffd166;font-size:13px}' +
-        '#hatarok-be{animation:vtthatbe .6s}@keyframes vtthatbe{from{opacity:0}to{opacity:1}}';
+    stilus.textContent = '.vtt-hat-nev{background:none;border:0;box-shadow:none;color:#ffd166;font:600 12px/1.1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 3px #111,0 0 6px #111;pointer-events:none}' +
+        '.vtt-hat-nev span{display:block;transform:translate(-50%,-50%);width:max-content}' +
+        '.vtt-hat-szellem{transition:opacity 1.6s}.vtt-hat-szellem.el{opacity:0!important}' +
+        '#vtt-trianon-tabla{position:absolute;z-index:1100;top:84px;right:14px;width:310px;max-width:calc(100% - 28px);box-sizing:border-box;padding:14px 16px 12px;border-radius:12px;background:rgba(18,20,24,.94);color:#e8ecf1;font:13px/1.4 Montserrat,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);border:1px solid rgba(255,209,102,.35);animation:vtttabla .5s}' +
+        '@keyframes vtttabla{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}' +
+        '#vtt-trianon-tabla h4{margin:0 24px 8px 0;font-size:14px;color:#ffd166}' +
+        '#vtt-trianon-tabla table{width:100%;border-collapse:collapse}#vtt-trianon-tabla td{padding:3px 0;vertical-align:top}' +
+        '#vtt-trianon-tabla td:last-child{text-align:right;white-space:nowrap}#vtt-trianon-tabla .m{color:#ff6b6b;font-weight:700}' +
+        '#vtt-trianon-tabla .lj{margin:8px 0 0;font-size:11px;color:#9aa6b4}#vtt-trianon-tabla .lj a{color:#9fc2ff}' +
+        '#vtt-trianon-tabla .x{position:absolute;top:6px;right:8px;width:26px;height:26px;border:0;border-radius:6px;background:none;color:#aab4c0;font-size:18px;cursor:pointer}' +
+        '#vtt-trianon-tabla .x:hover{background:rgba(255,255,255,.1)}';
     document.head.appendChild(stilus);
     const nevAt = (n, t) => { let r = ''; for (const x of n) if (kulcs(x[0]) <= t) r = EN ? x[2] : x[1]; return r; };
-    let aktualis = null, reteg = null, be = true, utolso = -1;
+    let aktualis = null, reteg = null, be = true, utolso = -1, szellem = null, tabla = null;
 
-    function epit(k, t) {
+    const gyurukbol = (g, gyuruk, opt) => gyuruk.map(r => L.polygon(r, Object.assign({ renderer: svg, pane: 'hatarok', interactive: false, lineJoin: 'round', fill: false, color: '#ffd166', weight: 2.6, opacity: .95 }, opt)).addTo(g));
+    const felirat = (g, c, szoveg) => { if (c && szoveg) L.marker(c, { icon: L.divIcon({ className: 'vtt-hat-nev', html: '<span>' + szoveg + '</span>', iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'hatarok' }).addTo(g); };
+    function epit(k, t, rajzol) {
         const g = L.layerGroup();
-        const rajz = (gyuruk, opt) => gyuruk.forEach(r => L.polygon(r, Object.assign({ renderer: svg, pane: 'hatarok', interactive: false, lineJoin: 'round' }, opt)).addTo(g));
-        const felirat = (c, szoveg, osztaly) => { if (c && szoveg) L.marker(c, { icon: L.divIcon({ className: 'vtt-hat-nev ' + osztaly, html: '<span>' + szoveg + '</span>', iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'hatarok' }).addTo(g); };
-        k.cs.forEach(c => { rajz(c.r, { color: '#9fb3c8', weight: 1.3, opacity: .7, fill: false, dashArray: '5 4' }); felirat(c.c, nevAt(c.n, t), ''); });
-        rajz(k.hun.r, { color: '#ffd166', weight: 2.6, opacity: .95, fillColor: '#ffd166', fillOpacity: .06 });
-        felirat(k.hun.c, nevAt(k.hun.n, t), 'hun');
+        const utak = gyurukbol(g, k.hun.r, {});
+        felirat(g, k.hun.c, nevAt(k.hun.n, t));
+        if (rajzol) utak.forEach(u => {                                     // a vonal „kirajzolódik”
+            const p = u._path; if (!p || !p.getTotalLength) return;
+            const h = p.getTotalLength();
+            p.style.transition = 'none'; p.style.strokeDasharray = h + ' ' + h; p.style.strokeDashoffset = h;
+            p.getBoundingClientRect();
+            p.style.transition = 'stroke-dashoffset ' + RAJZ_MS + 'ms ease-in-out'; p.style.strokeDashoffset = 0;
+            setTimeout(() => { p.style.strokeDasharray = ''; p.style.transition = ''; }, RAJZ_MS + 100);
+        });
         return g;
     }
-    function frissit(t) {
+    function szellemEl() {
+        if (!szellem) return;
+        const s = szellem; szellem = null;
+        s.eachLayer(l => { const p = l._path; if (p) { p.classList.add('vtt-hat-szellem'); p.getBoundingClientRect(); p.classList.add('el'); } });
+        setTimeout(() => map.removeLayer(s), 1800);
+    }
+    function frissit(t, trianon) {
         const k = D.find(e => e.a <= t && t < e.z) || null;
-        const azon = k ? k.tol + '|' + k.cs.map(c => nevAt(c.n, t)).join('|') + nevAt(k.hun.n, t) : '';
-        if (azon === aktualis) return;
+        const azon = k ? k.tol + '|' + nevAt(k.hun.n, t) : '';
+        if (azon === aktualis && !trianon) return;
         aktualis = azon;
         const regi = reteg; reteg = null;
-        if (k && be) reteg = epit(k, t).addTo(map);
+        if (k && be) reteg = epit(k, t, trianon).addTo(map);
         if (regi) map.removeLayer(regi);
     }
+
+    /* ---- Trianon-animáció: a nagy határ halványan marad, a kicsi kirajzolódik; infótábla ---- */
+    const SZ = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    function tablaKi() { if (tabla) { tabla.remove(); tabla = null; } }
+    function tablaBe() {
+        tablaKi();
+        const T = EN
+            ? { cim: 'Trianon: what did the Hungarian railways lose?', h: 'Network', m: 'Locomotives', sz: 'Passenger cars', t: 'Freight wagons', kb: 'approx.', ig: 'to', l1: 'Sources: ', n: 'Network: pre-war Hungary (the source does not say whether Croatia-Slavonia is included). Rolling stock: the MÁV fleet, summer 1914 to April 1920. “Lost” is the difference of the two figures (my calculation). Other sources give different figures (e.g. the event card on the right).' }
+            : { cim: 'Trianon: mit vesztett a magyar vasút?', h: 'Vasúthálózat', m: 'Mozdony', sz: 'Személykocsi', t: 'Teherkocsi', kb: 'kb.', ig: '→', l1: 'Források: ', n: 'A hálózati szám a háború előtti Magyarországé; a forrás nem mondja ki, hogy Horvát–Szlavónországgal együtt-e. A jármű-számok a MÁV állományára vonatkoznak (1914 nyara → 1920 áprilisa). Az „elveszett” a két szám különbsége, kivonással számoltam. Más források eltérő számot adnak (pl. a jobb oldali esemény).' };
+        const sor = (nev, elo, utan, veszt, egys) => `<tr><td>${nev}<br><small style="color:#9aa6b4">${SZ(elo)}${egys ? ' ' + egys : ''} ${T.ig} ${utan}</small></td><td class="m">−${veszt}${egys ? ' ' + egys : ''}</td></tr>`;
+        const d = document.createElement('div');
+        d.id = 'vtt-trianon-tabla'; d.setAttribute('role', 'status');
+        d.innerHTML = `<button class="x" type="button" aria-label="${EN ? 'Close' : 'Bezár'}">×</button><h4>${T.cim}</h4><table>` +
+            sor(T.h, 22869, T.kb + ' 8 000 km', T.kb + ' ' + SZ(14900), 'km') +
+            sor(T.m, 3935, T.kb + ' 1 600', T.kb + ' ' + SZ(2300)) +
+            sor(T.sz, 8680, SZ(1715), SZ(6965)) +
+            sor(T.t, 65000, SZ(18832), SZ(46168)) +
+            `</table><p class="lj">${T.n}</p><p class="lj">${T.l1}<a href="https://telex.hu/komplex/2024/11/18/trianon-vasut-vonat-elso-vilaghaboru-vasuthalozat-tortenelem-hatar" target="_blank" rel="noopener">Telex (Péterffy-Cserháti Katalin)</a>, <a href="https://mnl.gov.hu/sites/default/files/veml/rendezvenyek/2020/2020_06_04_trianon_11/szuts_ig_tanulmany.pdf" target="_blank" rel="noopener">Szűts István Gergely, MNL</a></p>`;
+        d.querySelector('.x').addEventListener('click', tablaKi);
+        map.getContainer().appendChild(d);
+        L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+        tabla = d;
+    }
+    function trianon(t) {
+        szellemEl();
+        const g = L.layerGroup();
+        gyurukbol(g, D[0].hun.r, { opacity: .38, weight: 2, dashArray: '6 5' });
+        szellem = g.addTo(map);
+        frissit(t, true);
+        setTimeout(tablaBe, 1800);
+        setTimeout(() => { if (szellem === g) szellemEl(); }, SZELLEM_MS);
+    }
+    function nullaz() { szellemEl(); tablaKi(); }
+
     function ido() {
         const r = document.getElementById('f-r');
         if (r) return Number(r.value);
@@ -43,13 +100,20 @@
         const H = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
         return m ? Number(m[1]) * 12 + Math.max(0, H.indexOf(m[2].toLowerCase())) : null;
     }
-    function kor() { const t = ido(); if (t !== null && t !== utolso) { utolso = t; frissit(t); } }
+    function kor() {
+        const t = ido(); if (t === null || t === utolso) return;
+        const elo = utolso; utolso = t;
+        const TA = D[TRI].a;
+        if (be && elo >= 0 && elo < TA && t >= TA && t - elo <= 12) return trianon(t);       // folyamatos előrelépés: animáció
+        if (t < TA - 1 || t > TA + 12) nullaz();
+        frissit(t);
+    }
     const c = document.getElementById('filterBorders');
     if (c) {
         be = c.checked;
         c.addEventListener('change', () => {
             be = c.checked; aktualis = null;
-            if (!be && reteg) { map.removeLayer(reteg); reteg = null; } else frissit(utolso);
+            if (!be) { if (reteg) { map.removeLayer(reteg); reteg = null; } nullaz(); } else frissit(utolso);
         });
     }
     if (map.attributionControl) map.attributionControl.addAttribution(EN ? 'Historical borders: approximate' : 'Korabeli határok: közelítés');
