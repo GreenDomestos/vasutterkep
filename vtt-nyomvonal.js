@@ -1,17 +1,11 @@
-/* VTT – kapcsoló a légvonalas és a valódi nyomvonalú rajz között (PRÓBA, az egész hálózatra).
-   Az adattáblákhoz és a légvonalas rajzhoz nem nyúl: bekapcsolva a szakasz pontjait cseréli a nyomvonalak.js
-   pontjaira, kikapcsolva az eredeti pontokat teszi vissza. A km-ek és az ábrák mindkét állásban a légvonalból számolnak.
-   Csak a PR-előnézetben vagy az oldal címéhez írt #nyomvonal végződéssel látszik, az élő oldalon nem.
-   A becsült helyű állomásokat a megtalált sínre tolja; kikapcsoláskor ezek is visszakerülnek.
-   Ellenőrző nézet: a megtalált (fehér), a meg nem talált (piros pöttyös) és a megszűnt, pálya nélküli (sárga pöttyös) szakaszok, évtől függetlenül. */
+/* VTT – valódi nyomvonal (alap) és légvonalas rajz (biztonsági változat), kapcsolóval a szűrők között.
+   Az adattáblákhoz és a légvonalas rajzhoz nem nyúl: a szakasz pontjait cseréli a nyomvonalak.js pontjaira, légvonalra
+   váltva az eredeti pontokat teszi vissza. A km-ek és az ábrák mindkét állásban a légvonalból számolnak.
+   Ha a nyomvonalak.js nem töltődik be, a térkép a légvonalas rajzzal működik tovább.
+   A becsült helyű állomásokat a megtalált sínre tolja; légvonalra váltva ezek is visszakerülnek.
+   Nyomvonal-ellenőrző: a megtalált (fehér), a meg nem talált (piros pöttyös) és a megszűnt, pálya nélküli (sárga pöttyös) szakaszok, évtől függetlenül. */
 (function () {
     'use strict';
-    if (!/\/elonezet\//.test(location.pathname) && !/nyomvonal/.test(location.hash)) return;
-    let gombok = document.getElementById('f-zm');
-    if (!gombok) {                                  // telefonos felület: saját hely a vezérlő alatt
-        gombok = document.createElement('div'); gombok.className = 'ny-tel'; document.body.appendChild(gombok);
-    }
-
     let be = false, allomasok = {}, adat = null, vonalak = null;
     map.createPane('potlas').style.zIndex = 450;
     map.getPane('potlas').style.pointerEvents = 'none';
@@ -69,7 +63,7 @@
         m.coords = d.flatMap((x, i) => (i ? x.pontok.slice(1) : x.pontok));
         layer.baseLine.setLatLngs(m.coords);
         d.filter(x => !x.fajta).forEach(x => {
-            const p = L.polyline(x.pontok, { color: x.gyanus ? '#ff9a1f' : '#fff', weight: x.gyanus ? 4 : 2, opacity: .95, dashArray: x.gyanus ? '1 8' : '1 7', lineCap: 'round', interactive: false, pane: 'potlas' });
+            const p = L.polyline(x.pontok, { color: '#fff', weight: 2, opacity: .95, dashArray: '1 7', lineCap: 'round', interactive: false, pane: 'potlas' });
             const elozo = layer.nyLe, mutat = () => { if (be) potlas.addLayer(p); }, rejt = () => potlas.removeLayer(p);
             layer.baseLine.on('add', mutat).on('remove', rejt);
             layer.nyLe = () => { if (elozo) elozo(); rejt(); layer.baseLine.off('add', mutat).off('remove', rejt); };
@@ -82,7 +76,7 @@
         segmentLayers.forEach(({ meta: m }) => [m.s1, m.s2].forEach(s => { if (allomasok[s.allomasId]) nevek.set(s.name, allomasok[s.allomasId]); }));
         stationsMap.forEach(s => {
             const uj = be && nevek.get(s.name);
-            if (uj) { s.eredetiHely = s.eredetiHely || s.coords; s.coords = [uj[0], uj[1]]; s.igazitas = uj; }
+            if (uj) { isStationInHungary(s); s.eredetiHely = s.eredetiHely || s.coords; s.coords = [uj[0], uj[1]]; s.igazitas = uj; }
             else if (s.eredetiHely) { s.coords = s.eredetiHely; delete s.eredetiHely; delete s.igazitas; }
         });
         stationLayers.forEach(l => { if (hasValidCoords(l.station.coords)) l.marker.setLatLng(l.station.coords); });
@@ -98,6 +92,13 @@
     const eredeti = window.pushSegmentLayerFromMeta;
     window.pushSegmentLayerFromMeta = (meta) => { eredeti(meta); if (be) atrajzol(segmentLayers[segmentLayers.length - 1]); };
 
+    const epites = window.buildMapLayers;
+    window.buildMapLayers = (kesz) => epites(() => {
+        if (be) { segmentLayers.forEach(l => { if (!l.meta.legvonal) atrajzol(l); }); allomasHelyek(); }   // ami a nyomvonaladat megérkezése előtt épült
+        if (ellReteg) { ellReteg.remove(); ellPontok.remove(); ellReteg = ellPontok = null; if (ell) ellenorzo(true); }
+        if (kesz) kesz();
+    });
+
     const betolt = () => adat ? Promise.resolve() : new Promise((jo, rossz) => {
         const s = document.createElement('script');
         s.src = 'nyomvonalak.js'; s.onload = () => { adat = window.VTT_NYOMVONALAK; allomasok = window.VTT_NYOMVONAL_ALLOMASOK || {};
@@ -110,7 +111,8 @@
     const OK = { visszafordul: 'oda-vissza jár', hosszu_kerulo: 'túl nagy kerülő', messze_a_sin: 'messze van a sín az állomástól' };
     let ell = false, ellReteg = null, ellPontok = null, szam = [0, 0, 0, 0];
     function ellEpit() {
-        map.createPane('talalat').style.zIndex = 460;
+        if (!map.getPane('talalat')) map.createPane('talalat').style.zIndex = 460;
+        szam = [0, 0, 0, 0];
         const rajz = L.canvas({ pane: 'talalat', tolerance: 6 }), ellent = new Set(window.VTT_NYOMVONAL_ELLENTMONDAS || []), hianyok = [];
         ellReteg = L.layerGroup(); ellPontok = L.layerGroup();
         segmentLayers.forEach(({ meta: m }) => {
@@ -158,41 +160,79 @@
         pontokBe();
     }
 
-    const gomb = document.createElement('button');
-    gomb.type = 'button'; gomb.id = 'f-nyv'; gomb.setAttribute('aria-pressed', 'false');
+    /* ---------- Kapcsolók a szűrők között (asztali fiók, telefonos Szűrők lap) és az ellenőrző jelmagyarázata a térképen ---------- */
+    const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap közreműködők</a>';
+    const FORRAS = `Nyomvonal: © ${OSM} (ODbL)`;
+    const M_RAJZ = 'Valódi: a vonalak a sínek valódi helyén futnak, az OpenStreetMap alapján. Ahol a pályának nincs nyoma, ott becsült ív látszik, pöttyözve. Légvonal: az állomásokat egyenes köti össze. A km-ek mindkét rajznál a légvonalból számolnak.';
+    const M_ELL = 'Megmutatja, melyik szakasznak van meg a valódi pályája, és hol hiányzik. Minden vonal látszik, évtől függetlenül.';
+    const radiok = '<label><input type="radio" name="f-nyv" value="valodi"><span>Valódi</span></label><label><input type="radio" name="f-nyv" value="legvonal"><span>Légvonal</span></label>';
+    const kapcsolo = '<input type="checkbox" id="f-nye" role="switch" aria-label="Nyomvonal-ellenőrző">';
+    const tabla = document.querySelector('#f-ft .szt');
+    if (tabla) {
+        const sugo = (t) => `<button type="button" class="fj" data-s="${t}" aria-label="Magyarázat"><i>i</i></button>`;
+        tabla.insertAdjacentHTML('beforeend', `<div class="szk"><span>Vonalak rajza${sugo(M_RAJZ)}</span><div role="radiogroup" aria-label="Vonalak rajza">${radiok}</div></div>
+            <div class="szr"><span>Nyomvonal-ellenőrző${sugo(M_ELL)}</span><span>${kapcsolo}</span><span></span></div>`);
+    } else {
+        document.getElementById('politicalPanel').insertAdjacentHTML('beforebegin', `<div class="map-filter-group"><div class="map-filter-title">Vonalak rajza</div><p class="map-filter-desc">${M_RAJZ}</p>
+            ${radiok.replace(/<label>/g, '<label class="map-filter-option">')}</div>
+            <div class="map-filter-group"><div class="map-filter-title">Nyomvonal-ellenőrző</div><p class="map-filter-desc">${M_ELL}</p>
+            <label class="map-filter-option">${kapcsolo.replace(' role="switch"', '')}<span>Megjelenítés</span></label></div>`);
+    }
+    const elsoJel = document.querySelector('#legendPanelBody .legend-section');
+    if (elsoJel) elsoJel.insertAdjacentHTML('beforeend', '<div class="legend-item"><span class="ny-jel"></span><span>Becsült ív, nincs pályaadat</span></div>');
     const kartya = document.createElement('section');
-    kartya.id = 'f-nyk'; kartya.hidden = true; kartya.setAttribute('aria-label', 'Valódi nyomvonal, próba');
-    kartya.innerHTML = `<div></div><button type="button" id="f-nye" role="switch" aria-checked="false">Ellenőrző nézet<i></i></button>
-        <small>Nyomvonal: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap közreműködők</a>, ODbL</small>`;
-    const ellGomb = kartya.querySelector('#f-nye');
-    const jelek = () => {
-        ellGomb.setAttribute('aria-checked', ell);
-        kartya.firstElementChild.innerHTML = ell
-            ? `<p class="jo"><i></i>Megtalált nyomvonal (${szam[0].toLocaleString('hu-HU')} szakasz)</p><p class="rossz"><i></i>Nem találtam jót (${szam[1].toLocaleString('hu-HU')} szakasz)</p><p class="regi"><i></i>Megszűnt vonal, nincs már nyoma (${szam[2].toLocaleString('hu-HU')} szakasz)</p><p class="igaz"><i></i>Becsült helyről sínre igazított állomás (${szam[3].toLocaleString('hu-HU')}), közelről látszik</p><p>Minden vonal látszik, évtől függetlenül.</p>`
-            : '<p><i></i>Nincs pályaadat, becsült ív</p><p class="gy"><i></i>Gyanús, átnézésig becsült ív</p>';
+    kartya.id = 'f-nyk'; kartya.hidden = true; kartya.setAttribute('aria-label', 'Nyomvonal-ellenőrző');
+    (document.getElementById('f-mp') || document.body).appendChild(kartya);
+    const valaszto = [...document.querySelectorAll('input[name=f-nyv]')], ellGomb = document.getElementById('f-nye');
+    let forrasKint = false;
+    const felirat = () => {
+        valaszto.forEach(v => { v.checked = (v.value === 'valodi') === be; });
+        ellGomb.checked = ell; kartya.hidden = !ell;
+        if (forrasKint !== be) map.attributionControl[(forrasKint = be) ? 'addAttribution' : 'removeAttribution'](FORRAS);
+        if (!ell) return;
+        const sor = (o, t, n) => `<p class="${o}"><i></i><span>${t}</span><b>${n.toLocaleString('hu-HU')}</b></p>`;
+        kartya.innerHTML = `<header><h3>Nyomvonal-ellenőrző</h3><button type="button" aria-label="Kilépés az ellenőrzőből">×</button></header>
+            ${sor('jo', 'Megtalált pálya', szam[0])}${sor('rossz', 'Nem találtam jót', szam[1])}${sor('regi', 'Megszűnt, nincs nyoma', szam[2])}${sor('igaz', 'Sínre igazított állomás', szam[3])}<small>Az állomások közelről látszanak.</small>`;
     };
-    ellGomb.addEventListener('click', () => { ellenorzo(!ell); jelek(); });
-    const felirat = () => { gomb.textContent = be ? 'Nyomvonal: valódi' : 'Nyomvonal: légvonal'; gomb.title = be ? 'Vissza a mostani, légvonalas rajzra' : 'Átváltás a valódi nyomvonalra (próba)'; gomb.setAttribute('aria-pressed', be); kartya.hidden = !be; jelek(); };
-    gomb.addEventListener('click', async () => {
-        gomb.disabled = true;
-        try { await betolt(); be = !be; if (!be) ellenorzo(false); allomasHelyek(); utana.forEach(u => { u.all = most >= u.ho; }); mindet(); updateMap(false); felirat(); }
-        catch (h) { console.warn(h); gomb.textContent = 'A nyomvonal nem töltődött be'; }
-        gomb.disabled = false;
-    });
-    felirat();
-    gombok.appendChild(gomb); if (gombok.className === 'ny-tel') gombok.appendChild(kartya); else gombok.before(kartya);
+    let menet = 0;
+    async function rajz(valodi) {
+        const en = ++menet;
+        if (valodi) await betolt();
+        if (en !== menet || be === valodi) return;
+        be = valodi;
+        if (!be) ellenorzo(false);
+        if (!mapLayersBuilt) return;                 // most épül a térkép: az építés vége teszi rendbe
+        allomasHelyek(); utana.forEach(u => { u.all = most >= u.ho; }); mindet(); updateMap(false);
+    }
+    const hiba = (h) => { console.warn('A nyomvonal nem töltődött be, marad a légvonalas rajz.', h); felirat(); };
+    const jegyez = (v) => { try { localStorage.setItem('vtt-nyomvonal', v); } catch (_) { /* nem baj */ } };
+    valaszto.forEach(v => v.addEventListener('change', () => { jegyez(v.value); rajz(v.value === 'valodi').then(felirat, hiba); }));
+    const D3 = () => window.VTT_3D && VTT_3D.be();
+    const ellAllit = async (uj) => {
+        try {
+            if (uj) { await rajz(true); if (D3()) VTT_3D.valt(); }
+            if (!mapLayersBuilt) uj = false;
+            ellenorzo(uj); felirat();
+            if (uj && !tabla) { const o = document.getElementById('sidebarLeft'); if (o.classList.contains('open')) document.getElementById('sidebarLeftToggle').click(); }   // telefonon a lap eltakarná a térképet
+        } catch (h) { hiba(h); }
+    };
+    ellGomb.addEventListener('change', () => ellAllit(ellGomb.checked));
+    kartya.addEventListener('click', (e) => { if (e.target.closest('button')) ellAllit(false); });
+    const g3 = document.getElementById('f-3g');
+    if (g3) g3.addEventListener('click', () => { if (ell) ellAllit(false); }, true);
+    let kezdet = 'valodi';
+    try { kezdet = localStorage.getItem('vtt-nyomvonal') || kezdet; } catch (_) { /* az alap jön */ }
+    if (kezdet === 'legvonal') felirat(); else rajz(true).then(felirat, hiba);
+
     const st = document.createElement('style');
-    st.textContent = `#f-nyv { white-space: nowrap; } #f-nyv[aria-pressed=true] { background: #fff; color: #0b0d0f; }
-        #f-nyk { position: absolute; right: 16px; bottom: 78px; padding: 10px 14px; border-radius: 12px; background: #1d2226; color: #e8ecee; font-size: 13px; line-height: 1.4; }
-        #f-nyk[hidden] { display: none; } #f-nyk p { margin: 3px 0; } #f-nyk small { display: block; margin-top: 6px; color: #98a1a8; } #f-nyk a { color: inherit; }
-        #f-nyk p i { display: inline-block; width: 26px; margin-right: 6px; border-top: 2px dotted #fff; vertical-align: middle; }
-        #f-nyk .gy i { border-top: 4px dotted #ff9a1f; } #f-nyk .jo i { border-top: 3px solid #fff; } #f-nyk .rossz i { border-top: 4px dotted #ff4757; } #f-nyk .regi i { border-top: 4px dotted #ffd23f; } #f-nyk .igaz i { width: 10px; height: 10px; margin: 0 14px 0 8px; border: 0; border-radius: 50%; background: #3ddc97; }
-        #f-nyv, #f-nye { touch-action: manipulation; } #f-nyk { z-index: 3; } #f-nye { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 40px; margin-top: 6px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-        #f-nye i { position: relative; width: 34px; height: 18px; border-radius: 9px; background: #5a646b; } #f-nye i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
-        #f-nye[aria-checked=true] i { background: #ff4757; } #f-nye[aria-checked=true] i::after { left: 19px; }
+    st.textContent = `#f-nyk { position: absolute; right: 16px; bottom: 84px; z-index: 3; width: 268px; box-sizing: border-box; padding: 8px 14px 12px; border-radius: 12px; background: #14191c; color: #e8ecee; font-size: 13px; line-height: 1.4; }
+        #f-nyk[hidden] { display: none; } #f-nyk header { display: flex; align-items: center; justify-content: space-between; } #f-nyk h3 { margin: 0; font-size: 14px; font-weight: 700; }
+        #f-nyk button { width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; color: #fff; font-size: 24px; cursor: pointer; }
+        #f-nyk p { display: flex; align-items: center; margin: 4px 0; } #f-nyk p b { margin-left: auto; font-variant-numeric: tabular-nums; } #f-nyk small { display: block; margin-top: 6px; color: #98a1a8; font-size: 12px; }
+        #f-nyk p i { width: 26px; margin-right: 10px; border-top: 3px solid #fff; } #f-nyk .rossz i { border-top: 4px dotted #ff4757; } #f-nyk .regi i { border-top: 4px dotted #ffd23f; } #f-nyk .igaz i { width: 10px; height: 10px; margin: 0 18px 0 8px; border: 0; border-radius: 50%; background: #3ddc97; }
+        .ny-jel { display: inline-block; width: 28px; border-top: 2px dotted #fff; }
         .ny-ell :is(.leaflet-overlay-pane, .leaflet-marker-pane, .leaflet-shadow-pane, .leaflet-potlas-pane, .leaflet-feny-pane, .leaflet-evszak-pane, #f-leg, #f-eb, #vtt-ur) { display: none !important; }
         .leaflet-tooltip.ny-sugo { max-width: 260px; white-space: normal; width: max-content; padding: 8px 12px; border: 0; border-radius: 8px; background: #fff; color: #14191c; font-size: 13px; line-height: 1.4; }
-        .ny-tel { position: fixed; left: 8px; top: 146px; z-index: 900; } .ny-tel > button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #1d2226; color: #fff; font: 600 14px sans-serif; }
-        .ny-tel #f-nyk { position: static; margin-top: 6px; max-width: 270px; }`;
+        body > #f-nyk { position: fixed; left: 8px; right: auto; bottom: auto; top: 146px; z-index: 900; }`;
     document.head.appendChild(st);
 })();

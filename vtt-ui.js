@@ -176,7 +176,7 @@
         const entry = st.perLine.get(viewKey) || {};
         const tl = stationDates(entry);
         const coord = hasValidCoords(st.coords)
-            ? `${st.coords[0].toFixed(4)}°, ${st.coords[1].toFixed(4)}°`
+            ? (st.eredetiHely || st.coords).map(c => c.toFixed(4) + '°').join(', ')
             : '';
         const tipus = f.tipus ? f.tipus.charAt(0).toUpperCase() + f.tipus.slice(1) : '';
         const wiki = st.wikiCikk ? 'https://hu.wikipedia.org/wiki/' + encodeURIComponent(st.wikiCikk.replace(/ /g, '_')) : '';
