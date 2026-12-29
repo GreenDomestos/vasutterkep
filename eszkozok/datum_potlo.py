@@ -330,6 +330,31 @@ def wikidata_orszag(h, iso):
                 if d: e["d"].add((mezo, d[0], d[1], mit))
     return ki
 
+def wikidata_orszag_api(h, iso):
+    """Tartalék: ha a SPARQL-szerver tiltja a kérést, a közönséges Wikidata-API-n át (keresés + elemek letöltése 50-esével) kérjük le ugyanazt."""
+    qids, off = [], 0
+    while off < 3000:
+        r = h.kerj(f"wdapi-s:{iso}:{off}", "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "query", "list": "search", "srsearch": f"haswbstatement:P31=Q728937 haswbstatement:P17={ORSZAG_WD[iso]}", "srlimit": 500, "sroffset": off, "srprop": "", "format": "json"}), szunet=3)
+        if r is None: return None
+        van = [x["title"] for x in r.get("query", {}).get("search", [])]; qids += van
+        if len(van) < 500: break
+        off += 500
+    ki = {}
+    for i in range(0, len(qids), 50):
+        r = h.kerj(f"wdapi-e:{'|'.join(qids[i:i + 50])}", "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "wbgetentities", "ids": "|".join(qids[i:i + 50]), "props": "claims|labels", "format": "json"}), szunet=3)
+        if r is None: continue
+        for qid, e in r.get("entities", {}).items():
+            cim = {l["value"] for l in e.get("labels", {}).values()}; d = set()
+            for prop, mezo, mit in (("P1619", "nyitas", "hivatalos nyitás dátuma (P1619)"), ("P571", "nyitas", "alapítás/létrehozás dátuma (P571)"), ("P576", "bezaras", "megszűnés dátuma (P576)")):
+                for cl in e.get("claims", {}).get(prop, []):
+                    v = (cl.get("mainsnak", {}).get("datavalue") or {}).get("value")
+                    x = ido_wikidata(v) if isinstance(v, dict) else None
+                    if x: d.add((mezo, x[0], x[1], mit))
+            ki[qid] = {"cimkek": cim, "d": d}
+    return ki
+
 def wikidata_vonalhoz(adat_orszagok, elso, utolso, mind=()):
     """Wikidata-elemek, amelyek címkéjében a vonal két végállomása (egyezés 2), vagy legalább két állomása (egyezés 1) szerepel.
     -> [(qid, cimke, egyezes, [(mezo, datum, rs, mit)])]"""
@@ -398,6 +423,7 @@ def main():
     for iso in kello:
         if "wikidata" in forr:
             naplo(f"Wikidata, {iso}: összes vasútvonal-elem lekérése"); r = wikidata_orszag(h, iso)
+            if r is None: naplo("  a SPARQL-szerver nem válaszolt, tartalékként a Wikidata-API-t használom"); r = wikidata_orszag_api(h, iso)
             if r is not None: wd_pool[iso] = r; naplo(f"  {len(r)} elem")
         if "osm" in forr:
             naplo(f"OpenStreetMap, {iso}: összes dátumcímkés vasútszakasz lekérése (több percig tarthat)"); r = osm_orszag(h, iso)
