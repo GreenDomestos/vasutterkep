@@ -52,6 +52,7 @@
             if (!be && reteg) { map.removeLayer(reteg); reteg = null; } else frissit(utolso);
         });
     }
+    if (map.attributionControl) map.attributionControl.addAttribution(EN ? 'Historical borders: approximate' : 'Korabeli határok: közelítés');
     setInterval(kor, 120);
     kor();
 })();
