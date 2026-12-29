@@ -214,7 +214,7 @@ def main(meta, people, people2=None):
     if hiany: raise SystemExit('Nincs a névsorban: ' + ', '.join(hiany))
     for k in sz:
         nev, fajl = P[k]; m = M.get(fajl, {})
-        kep = k + '.webp' if os.path.exists(f'../kepek/uralkodok/{k}.webp') else None
+        kep = next((k + e for e in ('.jpg', '.webp') if os.path.exists(f'../kepek/uralkodok/{k}{e}')), None)
         sz[k] = {'n': nev, 'k': kep, 'f': fajl, 'sz': m.get('Artist', '')[:120], 'l': m.get('LicenseShortName', '')}
     d = {'szemelyek': sz, 'allamfo': [list(r) for r in ALLAMFO], 'kormanyfo': [list(r) for r in KORMANYFO], 'vezeto': [list(r) for r in VEZETO], 'miniszter': [list(r) for r in MINISZTER]}
     open('../uralkodok.js', 'w', encoding='utf-8').write('/* Ezt az eszkozok/uralkodok_adat.py írja, ne kézzel szerkeszd. */\nwindow.VTT_URALKODOK = ' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
