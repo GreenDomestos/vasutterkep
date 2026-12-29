@@ -2,7 +2,12 @@
 """Hiányzó dátumok (nyitás, bezárás, villamosítás, építés kezdete) gyűjtése külföldi Wikipédia-cikkekből,
 a Wikidatából és az OpenStreetMap/OpenRailwayMap vonaladataiból. ÉJSZAKÁRA IS HAGYHATÓ.
 
-Amit tesz
+Amit tesz (gyors, háromlépéses)
+  1. Országonként EGY lekérdezés a Wikidatából (vasútvonal-elemek, nyitás/megszűnés dátuma) és az OpenStreetMap-ből (minden start_date/end_date címkés vasúti pályaszakasz); a párosítás helyben történik.
+  2. Ami így nyitási dátumot kapott, azt nem keresi tovább (kivéve: --minden-cikk).
+  3. A maradék vonalakhoz keres cikket a vonal országának nyelvén a Wikipédián (lent: a régi, lassabb módszer).
+
+A lassabb cikkes rész részletesen
   - Bemenet: adatok/irodalom/datum_nelkuli_vonalak.csv (a dátum nélküli vonalak) + adatok/ táblái (állomások, koordináták, helyi nevek).
   - Minden vonalhoz a végállomások helyi neveivel keres a vonal országának nyelvén (hr, sk, ro, sr, de, cs, ...) a Wikipédián,
     csak olyan cikket fogad el, amelynek címében/bevezetőjében a két végállomás szerepel, és a cikkből KIEMELI a dátumos mondatokat.
@@ -21,7 +26,7 @@ Kimenet (alapból a datum_potlas/ mappa):
     datum_javaslatok.csv        egy sor = egy dátumjelölt, forrással (ezt kell átnézni)
     vonalankent_osszegzes.csv   egy sor = egy vonal: talált-e valamit, mi a legkorábbi nyitás-jelölt
     gyorsitotar/                minden letöltött válasz; ezért újraindításkor nem tölt le semmit kétszer
-Futásidő: kb. 20-40 kérés vonalanként, 3 mp szünettel; 340 vonalhoz kb. 6-10 óra. Udvarias: egyszerre egy kérés, szünetekkel,
+Futásidő: a tömeges rész kb. 10-30 perc (az OSM-lekérdezés országonként percekig tarthat), a cikkes rész a maradék vonalakra 1-4 óra. Udvarias: egyszerre egy kérés, szünetekkel,
 Retry-After-t betartja, hiba esetén lassít, nem terheli tömegesen a szervereket.
 """
 import argparse, csv, hashlib, json, math, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -118,7 +123,7 @@ class Halo:
             except urllib.error.HTTPError as e:
                 if e.code in (403, 404): self.naplo(f"  HTTP {e.code}: {host}, kihagyom"); break
                 ido = int(e.headers.get("Retry-After", "0") or 0) or 20 * (k + 1)
-                self.naplo(f"  HTTP {e.code} ({host}), várok {ido} mp"); time.sleep(min(ido, 600))
+                self.naplo(f"  HTTP {e.code} ({host}), várok {ido} mp"); time.sleep(min(ido, 180))
             except (urllib.error.URLError, OSError, ValueError) as e:
                 if "403" in str(e) and "Tunnel" in str(e):   # a hálózat nem engedi ezt a szervert: nincs értelme próbálkozni
                     self.tiltott.add(host); self.naplo(f"  a(z) {host} nem érhető el ebből a hálózatból (tiltott), a futás végéig kihagyom"); return None
@@ -236,8 +241,8 @@ def wikipedia_vonal(h, szam, ny, elso, utolso, hossz_kereses):
     return ered
 
 def ido_wikidata(v):
-    m = re.match(r"([+-])(\d{4})-(\d\d)-(\d\d)", v.get("time", ""))
-    if not m or m.group(1) != "+": return None
+    m = re.match(r"([+-]?)(\d{4})-(\d\d)-(\d\d)", v.get("time", ""))
+    if not m or m.group(1) == "-": return None
     p = v.get("precision", 9); ev, ho, nap = int(m.group(2)), int(m.group(3)), int(m.group(4))
     return (f"{ev}.", "év") if p <= 9 or not ho else (f"{ev}.{ho:02d}.", "hónap") if p == 10 or not nap else (f"{ev}.{ho:02d}.{nap:02d}.", "nap")
 
@@ -278,22 +283,11 @@ def osm_datum(s):
     ev, ho, nap = m.group(1), m.group(2), m.group(3)
     return (f"{ev}.{ho}.{nap}.", "nap") if nap else (f"{ev}.{ho}.", "hónap") if ho else (f"{ev}.", "év")
 
-def osm_vonal(h, szam, pontok):
-    """A vonal állomásait összekötő törtvonal mentén futó, dátumcímkés OSM-szakaszok. -> {mező: [(dátum, részl, [way-ek...])]}"""
+def osm_vonal(pool, pontok):
+    """A vonal állomásait összekötő törtvonal mentén futó, dátumcímkés OSM-szakaszok. -> {mező: [(dátum, részl, [way-ek...], hossz-arány)]}"""
     if len(pontok) < 2: return {}
-    ways = {}
-    for i in range(0, len(pontok) - 1, 14):          # hosszú vonal: darabokban
-        db = pontok[i:i + 15]
-        s, w, n, e = min(p[0] for p in db) - .02, min(p[1] for p in db) - .03, max(p[0] for p in db) + .02, max(p[1] for p in db) + .03
-        bb = f"{s:.4f},{w:.4f},{n:.4f},{e:.4f}"
-        q = (f'[out:json][timeout:90];(way["railway"~"^({VASUT})$"]["start_date"]({bb});way["railway"~"^({VASUT})$"]["opening_date"]({bb});'
-             f'way["railway"~"^({VASUT})$"]["end_date"]({bb}););out tags geom;')
-        r = None
-        for u in OVERPASS:
-            r = h.kerj(f"osm:{bb}:{q[-40:]}", u, adat=urllib.parse.urlencode({"data": q}).encode(), szunet=10, proba=2)
-            if r is not None: break
-        if r is None: return None
-        for el in r.get("elements", []): ways[el["id"]] = el
+    la, lo = [p[0] for p in pontok], [p[1] for p in pontok]
+    ways = {el["id"]: el for el in pool if any(g and min(la) - .02 <= g["lat"] <= max(la) + .02 and min(lo) - .03 <= g["lon"] <= max(lo) + .03 for g in el.get("geometry", [])[:1] + el.get("geometry", [])[-1:])}
     seg = list(zip(pontok, pontok[1:])); hossz_ossz = sum(tav_m(a, b) for a, b in seg) or 1
     csop = defaultdict(list)
     for w in ways.values():
@@ -309,6 +303,57 @@ def osm_vonal(h, szam, pontok):
     ki = defaultdict(list)
     for (mezo, d, rs), l in csop.items(): ki[mezo].append((d, rs, l, sum(x["hossz"] for x in l) / hossz_ossz))
     return ki
+
+# ---------- TÖMEGES lekérdezések (országonként egyszer, nem vonalanként) ----------
+ORSZAG_WD = {"HR": "Q224", "SK": "Q214", "RO": "Q218", "RS": "Q403", "SI": "Q215", "AT": "Q40", "UA": "Q212", "CZ": "Q213", "PL": "Q36", "BA": "Q225", "HU": "Q28"}
+ORSZAGOK = [(500, 599, ["HR", "SI", "AT", "BA"]), (600, 699, ["SK", "CZ", "PL", "UA", "AT"]), (700, 799, ["RO", "UA", "RS"]),
+            (800, 899, ["RS", "HR", "RO", "BA"]), (900, 999, ["AT", "HU"]), (1, 499, ["HU"])]
+def orszagok_a_vonalhoz(szam):
+    n = int(re.match(r"\d+", szam).group()); return next((o for a, b, o in ORSZAGOK if a <= n <= b), [])
+
+def wikidata_orszag(h, iso):
+    """Egy ország összes vasútvonal-eleme, többnyelvű címkékkel és dátumokkal. -> {qid: {"cimkek": [...], "d": [(mezo, datum, rs, mit)]}}"""
+    opt = " ".join("OPTIONAL{?l p:%s/psv:%s [wikibase:timeValue ?%s; wikibase:timePrecision ?%sp]}" % (P, P, P.lower(), P.lower()) for P in ("P1619", "P571", "P576"))
+    q = ("SELECT ?l ?lab ?p1619 ?p1619p ?p571 ?p571p ?p576 ?p576p WHERE { ?l wdt:P31/wdt:P279* wd:Q728937 . ?l wdt:P17 wd:%s . %s ?l rdfs:label ?lab . "
+         "FILTER(LANG(?lab) IN ('hr','sk','cs','ro','sr','sh','sl','de','en','hu','pl','uk','bs','sr-el')) }" % (ORSZAG_WD[iso], opt))
+    r = h.kerj(f"wdbulk:{iso}", "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"}), szunet=5, proba=4)
+    if r is None: return None
+    ki = {}
+    for b in r["results"]["bindings"]:
+        qid = b["l"]["value"].rsplit("/", 1)[1]; e = ki.setdefault(qid, {"cimkek": set(), "d": set()})
+        e["cimkek"].add(b["lab"]["value"])
+        for k, mezo, mit in (("p1619", "nyitas", "hivatalos nyitás dátuma (P1619)"), ("p571", "nyitas", "alapítás/létrehozás dátuma (P571)"), ("p576", "bezaras", "megszűnés dátuma (P576)")):
+            if k in b:
+                d = ido_wikidata({"time": b[k]["value"], "precision": int(b.get(k + "p", {}).get("value", 9))})
+                if d: e["d"].add((mezo, d[0], d[1], mit))
+    return ki
+
+def wikidata_vonalhoz(adat_orszagok, elso, utolso, mind=()):
+    """Wikidata-elemek, amelyek címkéjében a vonal két végállomása (egyezés 2), vagy legalább két állomása (egyezés 1) szerepel.
+    -> [(qid, cimke, egyezes, [(mezo, datum, rs, mit)])]"""
+    ki = []
+    kulcsok = [{k for k in (kulcs(x) for x in n) if len(k) >= 5} for n in mind if n]
+    gyak = defaultdict(int)
+    for ks in kulcsok:
+        for k in ks: gyak[k] += 1
+    kulcsok = [{k for k in ks if gyak[k] == 1} for ks in kulcsok]    # csak a vonalon egyedi nevek (a „Zagreb” több állomás nevében is szerepel)
+    for iso, elemek in adat_orszagok.items():
+        for qid, e in elemek.items():
+            if not e["d"]: continue
+            for c in sorted(e["cimkek"]):
+                t = toks(c)
+                if kulcs_egyezik(elso, t) and kulcs_egyezik(utolso, t): ki.append((qid, c, 2, sorted(e["d"]))); break
+                if len({k for ks in kulcsok for k in ks if any(x.startswith(k) for x in t)}) >= 2: ki.append((qid, c, 1, sorted(e["d"]))); break
+    return ki
+
+def osm_orszag(h, iso):
+    """Az ország összes dátumcímkés vasúti pályaszakasza egyetlen lekérdezéssel."""
+    q = (f'[out:json][timeout:600][maxsize:1073741824];area["ISO3166-1"="{iso}"][admin_level=2]->.a;'
+         f'(way["railway"~"^({VASUT})$"]["start_date"](area.a);way["railway"~"^({VASUT})$"]["opening_date"](area.a);way["railway"~"^({VASUT})$"]["end_date"](area.a););out tags geom;')
+    for u in OVERPASS:
+        r = h.kerj(f"osmbulk:{iso}", u, adat=urllib.parse.urlencode({"data": q}).encode(), szunet=15, proba=3)
+        if r is not None: return r.get("elements", [])
+    return None
 
 # ---------- fő folyamat ----------
 FEJ_J = ["vonal", "vonal_neve", "mezo", "datum", "reszletesseg", "forras_tipus", "nyelv", "cikk_vagy_elem", "forras_link", "idezet_vagy_adat",
@@ -328,6 +373,7 @@ def main():
     ap.add_argument("--csak", default="", help="vesszővel elválasztott vonalszámok"); ap.add_argument("--max", type=int, default=0)
     ap.add_argument("--forrasok", default="wikipedia,wikidata,osm"); ap.add_argument("--nyelvek", default="", help="a nyelvek felülírása, pl. hr,de")
     ap.add_argument("--keresesek", type=int, default=3, help="legfeljebb ennyi keresés nyelvenként és vonalanként")
+    ap.add_argument("--minden-cikk", action="store_true", help="a cikkes keresést azokra a vonalakra is lefuttatja, amikhez a tömeges források már adtak nyitási dátumot")
     ap.add_argument("--hu-kihagy", action="store_true", help="a magyar Wikipédiát kihagyja (az már korábban át lett nézve)")
     a = ap.parse_args()
     forr = set(a.forrasok.split(",")); os.makedirs(a.kimenet, exist_ok=True)
@@ -341,6 +387,16 @@ def main():
     vonalak.sort(key=lambda v: (not (500 <= int(re.match(r"\d+", v["vonal"]).group()) <= 899), v["vonal"]))   # külföldiek előre
     if a.max: vonalak = vonalak[:a.max]
     naplo(f"Indul: {len(vonalak)} vonal, források: {', '.join(sorted(forr))}")
+    # 1. lépés: országonként EGY lekérdezés a Wikidatából és az OSM-ből (percek alatt megvan, utána csak helyben párosítunk)
+    wd_pool, osm_pool = {}, {}
+    kello = sorted({o for v in vonalak for o in orszagok_a_vonalhoz(v["vonal"])})
+    for iso in kello:
+        if "wikidata" in forr:
+            naplo(f"Wikidata, {iso}: összes vasútvonal-elem lekérése"); r = wikidata_orszag(h, iso)
+            if r is not None: wd_pool[iso] = r; naplo(f"  {len(r)} elem")
+        if "osm" in forr:
+            naplo(f"OpenStreetMap, {iso}: összes dátumcímkés vasútszakasz lekérése (több percig tarthat)"); r = osm_orszag(h, iso)
+            if r is not None: osm_pool[iso] = r; naplo(f"  {len(r)} pályaszakasz")
     sorok, osszegzes = [], []
     most = date.today().strftime("%Y.%m.%d.")
     for i, v in enumerate(vonalak, 1):
@@ -351,7 +407,19 @@ def main():
         if a.hu_kihagy and "hu" in nyelvek: nyelvek.remove("hu")
         naplo(f"[{i}/{len(vonalak)}] {szam} {v['nev']} ({'/'.join(elso[:2])} – {'/'.join(utolso[:2])}) nyelvek: {','.join(nyelvek)}")
         jel, elfogadott = [], []
-        if "wikipedia" in forr:
+        wdk = {o: wd_pool[o] for o in orszagok_a_vonalhoz(szam) if o in wd_pool}
+        for qid, cimke, egy_w, ds in wikidata_vonalhoz(wdk, elso, utolso, [x['nevek'] for x in st]):
+            for mezo, d, rs, mit in ds:
+                jel.append(dict(mezo=mezo, datum=d, rs=rs, tip="wikidata", ny="", cim=f"{cimke} ({qid})", link=f"https://www.wikidata.org/wiki/{qid}", idezet=mit, egy=egy_w))
+        if "osm" in forr:
+            pontok = [s["ll"] for s in st if s["ll"]]
+            pool = [el for o in orszagok_a_vonalhoz(szam) for el in osm_pool.get(o, [])]
+            for mezo, l in (osm_vonal(pool, pontok) or {}).items():
+                for d, rs, ways, resz in l:
+                    azon = ", ".join(f"way/{w['id']}" for w in ways[:6])
+                    jel.append(dict(mezo=mezo, datum=d, rs=rs, tip="osm", ny="", cim=f"{len(ways)} pályaszakasz", link="https://www.openstreetmap.org/" + f"way/{ways[0]['id']}",
+                                    idezet=f"{azon}{' …' if len(ways) > 6 else ''}; a vonal hosszának kb. {resz*100:.0f}%-a; címke: {ways[0]['cimke']}", egy=None, resz=resz))
+        if "wikipedia" in forr and (a.minden_cikk or not any(j["mezo"] == "nyitas" for j in jel)):
             for k, ny in enumerate(nyelvek):
                 for cim, egy, szoveg, qid in wikipedia_vonal(h, szam, ny, elso, utolso, a.keresesek if k == 0 else 1):
                     if egy == 0: continue
@@ -361,13 +429,6 @@ def main():
                     if "wikidata" in forr and qid:
                         for mezo, d, rs, mit in wikidata(h, qid):
                             jel.append(dict(mezo=mezo, datum=d, rs=rs, tip="wikidata", ny=ny, cim=qid, link=f"https://www.wikidata.org/wiki/{qid}", idezet=mit, egy=egy))
-        if "osm" in forr:
-            pontok = [s["ll"] for s in st if s["ll"]]
-            for mezo, l in (osm_vonal(h, szam, pontok) or {}).items():
-                for d, rs, ways, resz in l:
-                    azon = ", ".join(f"way/{w['id']}" for w in ways[:6])
-                    jel.append(dict(mezo=mezo, datum=d, rs=rs, tip="osm", ny="", cim=f"{len(ways)} pályaszakasz", link="https://www.openstreetmap.org/" + f"way/{ways[0]['id']}",
-                                    idezet=f"{azon}{' …' if len(ways) > 6 else ''}; a vonal hosszának kb. {resz*100:.0f}%-a; címke: {ways[0]['cimke']}", egy=None, resz=resz))
         # bizonyosság: hány független forrás (típus+nyelv) adja ugyanazt az évet
         forr_ev = defaultdict(set)
         for j in jel: forr_ev[(j["mezo"], ev_of(j["datum"]))].add((j["tip"], j["ny"]))
@@ -376,7 +437,7 @@ def main():
             if j["tip"] == "osm":
                 j["biz"], j["ok"] = ("közepes", f"OSM-címke; a vonal hosszának kb. {j['resz']*100:.0f}%-át fedi") if j["resz"] >= .5 else ("alacsony", f"OSM-címke, csak a vonal kis részét fedi ({j['resz']*100:.0f}%), lehet részszakasz")
             elif j["egy"] == 1:
-                j["biz"], j["ok"] = "alacsony", "a cikk címében csak az egyik végállomás van: lehet, hogy más vagy nagyobb vonalról szól"
+                j["biz"], j["ok"] = "alacsony", "a cikk/elem címében nem mindkét végállomás szerepel (csak a vonal két állomása): lehet, hogy részszakasz vagy nagyobb vonal"
             elif j["mezo"] == "epites_kezdete":
                 j["biz"], j["ok"] = "alacsony", "kulcsszavas mondat, az építés kezdetét nehéz gépiesen biztosan kiolvasni"
             elif j["tip"] == "wikidata":
