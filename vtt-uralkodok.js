@@ -161,14 +161,13 @@
         doboz.hidden = !lista.length && !megj;
         doboz.innerHTML = '<div class="ur-sor">' + lista.map((x, i) => {
             const p = x.id ? (D.szemelyek[x.id] || { n: x.id }) : { n: x.nev, k: null };
-            const kep = p.k ? `<img src="kepek/uralkodok/${p.k}" alt="${p.n}" loading="lazy" decoding="async">` : '<div class="ur-nincs" aria-hidden="true"></div>';
+            const kep = p.k ? `<img src="kepek/uralkodok/${p.k}" alt="${p.n}" decoding="async">` : '<div class="ur-nincs" aria-hidden="true"></div>';
             const tt = mikor(y, m), sz = (sav.find(r => r.id === x.id && r.a <= tt && tt < r.z) || {}).szin || '#6b757c';
-            return `<div class="ur-slot${x.min ? ' min' : ''}" tabindex="0"><figure style="--k:${x.min ? '#6b757c' : sz}" class="ur-szemely${x.min ? ' min' : ''}${p.k ? '' : ' kepnelkul'}" title="${p.n} (${x.cim})${x.biz ? ', az évszám bizonytalan' : ''}">${kep}<figcaption><b>${p.n}</b><small>${rovidit(x.cim, x.min)}${x.biz ? ' *' : ''}</small></figcaption></figure></div>`;
-        }).join('') + '</div>' + (megj ? `<div class="ur-megj">${megj}</div>` : '');
+            return `<div class="ur-slot${x.min ? ' min' : ''}" tabindex="0"><figure style="--k:${x.min ? '#6b757c' : sz}" class="ur-szemely${x.min ? ' min' : ''}${p.k ? '' : ' kepnelkul'}" title="${p.n} (${x.cim})${x.biz ? ', az évszám bizonytalan' : ''}">${kep}<figcaption><b>${p.n}</b><small>${rovidit(x.cim, x.min)}${x.biz ? ' *' : ''}</small></figcaption></figure></div>` + (i === 0 && megj ? `<div class="ur-megj">${megj}</div>` : '');
+        }).join('') + (!lista.length && megj ? `<div class="ur-megj">${megj}</div>` : '') + '</div>';
     }
-    /* koppintásra (telefonon) vagy billentyűvel nyílik a kártya; egérrel a :hover nyitja */
-    doboz.addEventListener('click', (e) => { const s = e.target.closest('.ur-slot'); const volt = s && s.classList.contains('nyitva'); doboz.querySelectorAll('.nyitva').forEach(n => n.classList.remove('nyitva')); if (s && !volt) s.classList.add('nyitva'); e.stopPropagation(); });
-    doboz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } else if (e.key === 'Escape') doboz.querySelectorAll('.nyitva').forEach(n => n.classList.remove('nyitva')); });
-    document.addEventListener('click', () => doboz.querySelectorAll('.nyitva').forEach(n => n.classList.remove('nyitva')));
+    /* kattintásra nyílik a kártya és nyitva marad; újabb kattintásra (vagy Enter) összecsukódik */
+    doboz.addEventListener('click', (e) => { const s = e.target.closest('.ur-slot'); if (s) s.classList.toggle('nyitva'); });
+    doboz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } });
     setInterval(rajz, 250); allas();
 })();
