@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statisztika ablak – látványterv</title>
+<style>
+:root{--bg:#10151c;--panel:#18202b;--line:#2a3544;--text:#e8edf3;--mut:#8b9aad;--acc:#2ed573;
+--c1:#2ed573;--c2:#4aa3ff;--c3:#ffb347;--c4:#c77dff;--c5:#ff6b81;--c6:#7d8a9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.badge{display:inline-block;background:#3a2c10;color:#ffcf70;border:1px solid #6b4e12;border-radius:999px;padding:3px 12px;font-size:13px}
+h1{font-size:22px;margin:10px 0 2px}
+.sub{color:var(--mut);margin:0 0 14px}
+.bar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.year{font-size:34px;font-weight:700;min-width:100px;color:var(--acc);font-variant-numeric:tabular-nums}
+button{background:#223044;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px;cursor:pointer}
+button:hover{background:#2b3d55}
+input[type=range]{width:100%;min-width:200px;accent-color:var(--acc);height:28px}
+.sw{flex:1;min-width:200px}.ticks{position:relative;height:16px;color:var(--mut);font-size:12px;margin:0 10px}.ticks span{position:absolute;transform:translateX(-50%)}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 2px}
+.card p.n{color:var(--mut);font-size:13px;margin:0 0 8px}
+.full{grid-column:1/-1}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.dot{width:11px;height:11px;border-radius:3px;flex:none}
+.row .nm{flex:1}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:7px;background:#222c3a;border-radius:4px;margin:-2px 0 4px 19px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:4px;transition:width .25s}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700}
+.tip{color:var(--mut);font-size:13px;margin-top:10px}
+.pr{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.pr span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+.note{color:#ffcf70;font-size:13px;margin:12px 0 0}
+@media(max-width:760px){.ticks span:nth-child(even){display:none}#km text{font-size:12px}#pr text{font-size:20px}.grid{grid-template-columns:1fr}.year{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">⚠ Látványterv – Társaságok és jegyár: valódi, forrásolt adatok (hiányok jelölve)</span>
+<h1>Statisztika ablak</h1>
+<p class="sub">Így nézhetne ki a térkép mellett egy kis ablak, ami az idővel együtt „halad”: melyik társaságnak mennyi vonala van, és mennyibe került a jegy. Húzd a csúszkát!</p>
+
+<div class="bar">
+  <button id="play">▶ Lejátszás</button>
+  <div class="year" id="year">1850</div>
+  <div class="sw"><input type="range" id="sl" min="1850" max="1914" step="1" value="1850">
+  <div class="ticks" id="ticks"></div></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Mely társaságok működtek, és mekkorák voltak?</h2>
+    <p class="n">Minden sáv egy vasúttársaság élete; a számok a Wikipédia adatai szerint az <b>államosításkori</b> hosszt mutatják (nem évenkénti hosszt!). A halvány kezdet: a kezdőév nincs a forrásban.</p>
+    <svg id="km" viewBox="0 0 640 380"></svg>
+  </div>
+  <div class="card">
+    <h2 id="listTitle">Állás 1900-ban</h2>
+    <p class="n">Ekkor működő társaságok</p>
+    <div id="list"></div>
+    <div class="total"><span>Teljes hálózat <small style="font-weight:400;color:var(--mut)">(legutóbbi adat)</small></span><span id="tot"></span></div>
+    <p class="tip">💡 Az 1880-as évekre az állam megvette a legtöbb magántársaságot; 1914-ben a hálózat 21 200 km-éből 18 933 km volt a MÁV kezelésében. Egyedül a Déli Vasút maradt magán 1932-ig.</p>
+  </div>
+  <div class="card full">
+    <h2>Mennyibe került a jegy?</h2>
+    <p class="n"><b>Valódi, forrással megadott adatpontok</b> (III. osztály, korona, inflációs korrekció nélkül). A szaggatott szakasz: <b>nincs adat</b>, ott csak a két pont közötti egyenes látszik.</p>
+    <svg id="pr" viewBox="0 0 1000 280"></svg>
+    <div class="pr" id="prleg"></div>
+    <p class="tip">💡 1889-ben a zónatarifa a 225 km-nél hosszabb utakat egységesen 4 koronára vitte le (korábban Magyarország az egyik legdrágább vasúti jegyárú ország volt Európában), 1903-ra viszont az árak nagyjából megduplázódtak. <small>Források: Godena Albert disszertációja, 40–41. o.; Vasúttörténet, KTSZ 2021/1.</small></p>
+    <h2 style="margin-top:16px">És ma?</h2>
+    <p class="n">Forint-korszak, a pengő és a háború utáni pénzek miatt a koronával nem vonható össze egy grafikonra.</p>
+    <div id="mai"></div>
+    <p class="tip">Közbenső időszakok (nincs számszerű adat): 1912 új díjszabás · 1927 korona → pengő (÷12 500) · 1946 forint · 1951–1980 változatlan díjtábla · 1991 +80%. <small>Forrás: iho.hu, „Száztíz éves a vasúti személyszállítás tarifarendszere”.</small></p>
+  </div>
+</div>
+</div>
+<p class="note" style="padding:0 4px">Források: hu.wikipedia.org – „Magyarország vasúttörténete” (államosítási táblázat, 1914-es adatok), „Déli Vasút”, „Kassa–Oderbergi Vasút”, „Tiszavidéki Vasút”, „Alföld–Fiumei Vasút”, „Osztrák–Magyar Államvasút-Társaság”; jegyár: lásd a jegyár-kártyát. A hiányzó adatokat nem pótoltuk ki.</p>
+</div>
+
+<script>
+// ---- ADATOK: forrásolt (lásd megjegyzések) ----
+// Wikipédia: Magyarország vasúttörténete (táblázat: államosítás); Déli Vasút, Kassa–Oderbergi, Tiszavidéki, Alföld–Fiumei, ÁVT cikkek
+// s: kezdőév (null = nincs a forrásban), e: megszűnés/államosítás, km: hossz, n: megjegyzés
+const CO=[
+ {n:'Magyar Északi Vasút',s:null,e:1868,km:126,c:'--c6'},
+ {n:'Magyar Keleti Vasút',s:null,e:1876,km:603,c:'--c6'},
+ {n:'Vágvölgyi Vasút',s:null,e:1879,km:140,c:'--c6'},
+ {n:'Tiszavidéki Vasút',s:1856,e:1880,km:604,c:'--c3'},
+ {n:'Első Erdélyi Vasút',s:null,e:1884,km:290,c:'--c6'},
+ {n:'Duna–Drávai Vasút',s:null,e:1884,km:165,c:'--c6'},
+ {n:'Alföld–Fiumei Vasút',s:1863,e:1885,km:393,c:'--c4'},
+ {n:'Magyar Északkeleti Vasút',s:1868,e:1890,km:559,c:'--c6'},
+ {n:'Osztrák–Magyar Államvasút-Társ.',s:1854,e:1891,km:1207,c:'--c2'},
+ {n:'Kassa–Oderbergi Vasút',s:1866,e:1921,km:362,note:'a teljes fővonal; a magyar rész nincs megadva',c:'--c5'},
+ {n:'Déli Vasút',s:1858,e:1932,km:760,note:'a magyar hálózat 1885 végén; 1923 után 560 km',c:'--c2'},
+ {n:'MÁV (Államvasutak)',s:1868,e:1914,km:18933,note:'1914-ben, kezelésében',c:'--c1',open:true}];
+const ANCH=[[1866,2200,'több mint 2200 km'],[1867,2341,'2341 km'],[1914,21200,'21 200 km']]; // teljes hálózat
+const Y0=1850,Y1=1914,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const sl=document.getElementById('sl'),yr=document.getElementById('year');
+document.getElementById('ticks').innerHTML=[1850,1860,1870,1880,1890,1900,1910,1914].map(y=>`<span style="left:${(y-1850)/64*100}%">${y}</span>`).join('');
+// ---- Gantt ----
+const W=640,L=190,R=30,T=8,RH=26,H=T+CO.length*RH+28;
+const X=y=>L+(Math.min(Math.max(y,Y0),Y1)-Y0)/(Y1-Y0)*(W-L-R);
+const km=document.getElementById('km');km.setAttribute('viewBox',`0 0 ${W} ${H}`);
+function drawKm(y){let s='';
+ for(const q of [1850,1860,1870,1880,1890,1900,1910])s+=`<line x1="${X(q)}" x2="${X(q)}" y1="${T}" y2="${H-24}" stroke="#2a3544"/><text x="${X(q)}" y="${H-8}" text-anchor="middle">${q}</text>`;
+ CO.forEach((c,i)=>{const yy=T+i*RH,col=css(c.c),x0=X(c.s??Y0),x1=c.open?X(Y1):X(c.e),on=y>=(c.s??Y0)&&(c.open||y<=c.e);
+  s+=`<text x="${L-8}" y="${yy+16}" text-anchor="end" style="fill:${on?'#e8edf3':'#8b9aad'}">${c.n}</text>`;
+  const gid='g'+i;
+  if(c.s==null)s+=`<defs><linearGradient id="${gid}"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>`;
+  s+=`<rect x="${x0}" y="${yy+5}" width="${Math.max(2,x1-x0)}" height="${RH-10}" rx="4" fill="${c.s==null?`url(#${gid})`:col}" opacity="${on?.95:.3}"/>`;
+  if(c.e<=1914&&!c.open)s+=`<text x="${x1+4}" y="${yy+16}" style="fill:${col}">✕${c.e} · ${fmt(c.km)} km</text>`;
+  else s+=`<text x="${x0+8}" y="${yy+16}" style="fill:#10151c;font-weight:700;opacity:${on?1:.5}">${c.open?'':'✕'+c.e+' · '}${fmt(c.km)} km</text>`;});
+ s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${T}" y2="${H-24}" stroke="#fff" stroke-dasharray="3 3"/>`;km.innerHTML=s}
+function drawList(y){document.getElementById('listTitle').textContent=`Állás ${y}-ben`;
+ const on=CO.filter(c=>y>=(c.s??Y0)&&(c.open||y<=c.e));
+ document.getElementById('list').innerHTML=(on.map(c=>`<div class="row"><span class="dot" style="background:${css(c.c)}"></span><span class="nm">${c.n}${c.s==null?' <small style="color:var(--mut)">(kezdet?)</small>':''}</span><span class="v">${fmt(c.km)} km</span></div><div class="track"><i style="width:${Math.min(100,c.km/1500*100)}%;background:${css(c.c)}"></i></div>`).join('')||'<p class="n">–</p>')+'<p class="n" style="margin-top:6px">A hossz az államosításkori (a MÁV-é: 1914-es) érték, nem az adott évé. Évenkénti hosszra nincs forrásunk.</p>';
+ const a=ANCH.filter(p=>p[0]<=y).pop();document.getElementById('tot').textContent=a?`${a[0]}: ${a[2]}`:'1848–49: 240 km'}
+const PR={ // [év, korona] – valódi pontok, forrás: Godena A. disszertáció 40–41. o.
+ '226–300 km (pl. Budapest–Bécs)':{c:'--c1',dx:0,dy:-12,a:'middle',p:[[1889,4],[1903,8]]},
+ '401 km felett (pl. Budapest–Kolozsvár)':{c:'--c3',dx:0,dy:-12,a:'middle',p:[[1889,4],[1903,10]]}};
+const MAI=[['2023','Budapest–Debrecen, II. osztály','4 940 Ft',4940,'Pénzcentrum (MÁV-adat)'],
+ ['2027. jan. 9-től','200 km, teljes ár','3 410 Ft',3410,'MÁV távolság alapú díjtábla'],
+ ['2027. jan. 9-től','220 km, teljes ár','3 690 Ft',3690,'MÁV távolság alapú díjtábla'],
+ ['2027. jan. 9-től','500 km felett','6 400 Ft',6400,'MÁV távolság alapú díjtábla']];
+// ---- jegyár ----
+const pr=document.getElementById('pr'),PW=1000,PH=280,PL=62,PR_=20,PT=12,PB=26,PM=12,P0=1880,P1=1914;
+const PX=y=>PL+(y-P0)/(P1-P0)*(PW-PL-PR_),PY=v=>PT+(1-v/PM)*(PH-PT-PB);
+document.getElementById('prleg').innerHTML=Object.entries(PR).map(([n,o])=>`<span style="--c:${css(o.c)}">${n}</span>`).join('');
+document.getElementById('mai').innerHTML=MAI.map(m=>`<div class="row"><span class="nm">${m[1]} <small style="color:var(--mut)">· ${m[0]} · ${m[4]}</small></span><span class="v">${m[2]}</span></div><div class="track" style="margin-left:0"><i style="width:${m[3]/6400*100}%;background:var(--acc)"></i></div>`).join('')+'<p class="tip">⚠ A 2023-as Debrecen-ár és a 2027-es táblázat első ránézésre nem fér össze (talán eltérő jegytípus); ezt még tisztázni kell.</p>';
+function drawPr(y){let s='';for(let v=0;v<=PM;v+=2)s+=`<line x1="${PL}" x2="${PW-PR_}" y1="${PY(v)}" y2="${PY(v)}" stroke="#2a3544"/><text x="${PL-6}" y="${PY(v)+4}" text-anchor="end">${v} K</text>`;
+ for(let q=1880;q<=1910;q+=10)s+=`<text x="${PX(q)}" y="${PH-8}" text-anchor="middle">${q}</text>`;
+ s+=`<rect x="${PX(P0)}" y="${PT}" width="${PX(1889)-PX(P0)}" height="${PH-PT-PB}" fill="#ffffff" opacity=".04"/><text x="${PX(P0)+8}" y="${PH-PB-8}">nincs adat (1889 előtt)</text>`;
+ s+=`<rect x="${PX(1903)}" y="${PT}" width="${PX(P1)-PX(1903)}" height="${PH-PT-PB}" fill="#ffffff" opacity=".04"/><text x="${PX(1903)+8}" y="${PH-PB-8}">nincs adat (1903 után)</text>`;
+ for(const [n,o] of Object.entries(PR)){const col=css(o.c);
+  s+=`<path d="M${o.p.map(p=>PX(p[0])+','+PY(p[1])).join('L')}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="8 6" opacity=".9"/>`;
+  for(const p of o.p)s+=`<circle cx="${PX(p[0])}" cy="${PY(p[1])}" r="6" fill="${col}"/><text x="${PX(p[0])+o.dx}" y="${PY(p[1])+o.dy}" text-anchor="${o.a}" style="fill:${col};font-weight:700;font-size:15px">${p[1]} K (${p[0]})</text>`}
+ if(y>=P0&&y<=P1)s+=`<line x1="${PX(y)}" x2="${PX(y)}" y1="${PT}" y2="${PH-PB}" stroke="#fff" stroke-dasharray="3 3"/>`;pr.innerHTML=s}
+function upd(){const y=+sl.value;yr.textContent=y;drawKm(y);drawList(y);drawPr(y)}
+sl.addEventListener('input',()=>{stop();upd()});
+let timer=null;const pb=document.getElementById('play');
+function stop(){if(timer){clearInterval(timer);timer=null;pb.textContent='▶ Lejátszás'}}
+pb.onclick=()=>{if(timer)return stop();if(+sl.value>=Y1)sl.value=Y0;pb.textContent='⏸ Szünet';
+ timer=setInterval(()=>{if(+sl.value>=Y1)return stop();sl.value=+sl.value+1;upd()},180)};
+sl.value=1900;upd();
+</script>
+</body>
+</html>
