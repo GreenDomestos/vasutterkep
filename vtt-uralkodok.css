@@ -43,3 +43,7 @@ html:not(.asztali) body:has(:is(#sidebar, #sidebarLeft).open) #vtt-ur-kapcs { di
 
 /* ahol nincs fotó: egyforma méretű keret személy-ikonnal */
 #vtt-ur-lap .ur-nincs { background: #2a3035 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234b555c'%3E%3Ccircle cx='12' cy='8.5' r='4'/%3E%3Cpath d='M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z'/%3E%3C/svg%3E") center 60% / 62% no-repeat; }
+/* telefon: a névkártyák sora fent van, ezért a nagy kártya lefelé nyílik; a Trianon-tábla a sor alá kerül, a kinyitott portré fölé kerül */
+html:not(.asztali) #vtt-ur-lap figure { bottom: auto; top: 0; }
+html:not(.asztali) #vtt-ur:has(.nyitva) { z-index: 1150; }
+html:not(.asztali) #vtt-trianon-tabla { top: 190px; }
