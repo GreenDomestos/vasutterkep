@@ -146,7 +146,7 @@
     const KERET = { paddingTopLeft: [230, 30], paddingBottomRight: [10, 20] };
     /* az „egész ország” 1920 júniusáig a történelmi, utána a mai Magyarország; a 3D nézet mindig a mait mutatja */
     const KARPAT = L.latLngBounds([44.7, 15.6], [49.5, 26.2]), TRIANON = 1920 * 12 + 6;      // a békeszerződés aláírása: 1920. június 4.
-    const orszagTer = () => (Q + 1 < TRIANON && !window.VTT_3D.be() ? KARPAT : MAGYARORSZAG);
+    const orszagTer = () => { const h = !window.VTT_3D.be() && window.VTT_hatarTer && window.VTT_hatarTer(Q); return h ? L.latLngBounds(h) : (Q + 1 < TRIANON && !window.VTT_3D.be() ? KARPAT : MAGYARORSZAG); };   // az akkori országhatárhoz igazodik
     let orszagraMegy = false;                               // éppen az egész ország felé tart a kamera
     const orszag = (anim, ter) => { map[anim === 'repul' && !NYUGODT ? 'flyToBounds' : 'fitBounds'](ter || orszagTer(), { animate: anim !== false && !NYUGODT, duration: .9, ...KERET }); orszagraMegy = true; };   // balra a jelmagyarázatnak marad hely
     const eztMutatja = (ter) => { const h = map._getBoundsCenterZoom(ter, KERET); return Math.abs(map.getZoom() - h.zoom) < .05 && map.project(h.center).distanceTo(map.project(map.getCenter())) < 12; };
@@ -242,7 +242,7 @@
         const vill = villamos || status === 'political-electrified', magos = vill && szintev && !talalat;
         const vastag = (magos ? 4.6 : vill ? 3.4 : st[1]) * m;
         layer.vastag = vastag;
-        layer.halvany = (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1) * (kiemeltReteg && kiemeltReteg !== (kulsoSzakasz(layer.meta) ? 'kulfold' : reteg(status, villamos)) ? 0.15 : 1);
+        layer.halvany = (vanKijeloles && !kijelolt && !talalat ? 0.3 : 1) * (kiemeltReteg && kiemeltReteg !== (kulsoAkkor(layer.meta, Q) ? 'kulfold' : reteg(status, villamos)) ? 0.15 : 1);
         return {
             color: talalat ? ROZSA : st[0], weight: vastag, dashArray: st[2] || null, opacity: (st[3] || 1) * layer.halvany,
             szegely: evszakKi ? 0 : 2.4, mag: magos ? vastag * 0.6 : 0, masodik: st[4] || null
@@ -297,12 +297,15 @@
        A km-ek és az ábrák továbbra is csak a mai ország területét számolják. */
     const rejtett = new Set();                              // a jelmagyarázatban kikapcsolt rétegek; a „kulfold” a határon túli vonalakat jelenti
     const kulsoSzakasz = (m) => { if (m.kulso === undefined) m.kulso = !(isStationInHungary(m.s1) && isStationInHungary(m.s2)); return m.kulso; };
+    /* 1938–45-ben a visszakapott területek az akkori országhatáron belül vannak: ott a vonal nem szürke (az alap a mai határ) */
+    const benneAkkor = (st, t) => isStationInHungary(st) || (t >= TRIANON && !!window.VTT_ben && window.VTT_ben(st.coords, t));
+    const kulsoAkkor = (m, t) => kulsoSzakasz(m) && !(t >= TRIANON && benneAkkor(m.s1, t) && benneAkkor(m.s2, t));
     const tulLatszik = () => !rejtett.has('kulfold') && !osszevet && !eredetBe && !isAnyPoliticalFilterActive();
     const alapSzakaszRejt = isSegmentHiddenByBorder, alapAllomasRejt = isStationHiddenByBorder;
-    window.isSegmentHiddenByBorder = (m) => (kulsoSzakasz(m) ? !tulLatszik() : alapSzakaszRejt(m));
-    window.isStationHiddenByBorder = (st) => (isStationInHungary(st) ? alapAllomasRejt(st) : !tulLatszik());
+    window.isSegmentHiddenByBorder = (m) => (kulsoAkkor(m, Q) ? !tulLatszik() : alapSzakaszRejt(m));
+    window.isStationHiddenByBorder = (st) => (benneAkkor(st, Q) ? alapAllomasRejt(st) : !tulLatszik());
     window.VTT_hatarVan = () => Q + 1 >= TRIANON;
-    window.VTT_kulfoldiJel = (st, t) => t >= TRIANON && !isStationInHungary(st);
+    window.VTT_kulfoldiJel = (st, t) => t >= TRIANON && !benneAkkor(st, t);
 
     const eredetiRajzAllapot = getSegmentRenderStatus;
     window.getSegmentRenderStatus = function (meta, t) {
@@ -313,7 +316,7 @@
         }
         if (!osszevet) {
             const e = eredetiRajzAllapot(meta, t);
-            if (t < TRIANON || e === 'none' || e === 'unknown' || !kulsoSzakasz(meta) || isLineHighlighted(meta.line.name)) return e;
+            if (t < TRIANON || e === 'none' || e === 'unknown' || !kulsoAkkor(meta, t) || isLineHighlighted(meta.line.name)) return e;
             return KOD[e] === 3 ? 'none' : 'kulfold';           // a határon túl később bezárt vonal egyszerűen eltűnik
         }
         const s = kormanyok().szak.get(meta.segId), m = s && s.m && oldalSz !== 'f', f = s && s.f && oldalSz !== 'm';
@@ -428,7 +431,7 @@
     const palyak = new Map();
     const kozosPalya = (id) => { let o = palyak.get(id); if (!o) palyak.set(id, o = {}); return o; };
     window.VTT_reteg = (layer, status, villamos) => {
-        const k0 = reteg(status, villamos), k = kulsoSzakasz(layer.meta) ? 'kulfold' : k0, kozos = layer.meta.kozos || (layer.meta.kozos = kozosPalya(layer.meta.segId));
+        const k0 = reteg(status, villamos), k = kulsoAkkor(layer.meta, Q) ? 'kulfold' : k0, kozos = layer.meta.kozos || (layer.meta.kozos = kozosPalya(layer.meta.segId));
         if (kozos[k] !== rajzSzam) { kozos[k] = rajzSzam; kmNyers[k] = (kmNyers[k] || 0) + layer.meta.dist; }
         return !rejtett.has(k0) && !rejtett.has(k);
     };

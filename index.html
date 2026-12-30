@@ -873,6 +873,11 @@
                 <span>Vonalak levágása a határnál</span>
             </label>
             <p class="map-filter-desc" style="margin:2px 0 0 22px;">A határon átlépő vonalak a határ előtti utolsó állomásig látszanak, a túloldali rész és állomásai nem.</p>
+            <label class="map-filter-option">
+                <input type="checkbox" id="filterBorders" checked />
+                <span>Korabeli országhatárok</span>
+            </label>
+            <p class="map-filter-desc" style="margin:2px 0 0 22px;">Az akkori Magyarország határának körvonala, az idővonallal együtt változik (1920-ban a nagy határ halványan ott marad). A határok közelítések (az OpenHistoricalMap adataiból, egyszerűsítve).</p>
         </div>
         <div class="map-filter-group">
             <div class="map-filter-title">Dátum nélküli vonalak</div>
@@ -4761,6 +4766,8 @@
 <script src="vtt-esemenyek.js"></script>
 <script src="vtt-3d.js"></script>
 <script src="vtt-trianon.js"></script>
+<script src="adatok/hatarok.js"></script>
+<script src="vtt-hatarok.js"></script>
 <script src="vtt-felulet.js"></script>
 <script src="vtt-nyomvonal.js"></script>
 <script src="uralkodok.js"></script>
